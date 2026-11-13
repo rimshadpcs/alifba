@@ -1,0 +1,368 @@
+{
+  "type": "journey",
+  "version": 4,
+  "premium": false,
+  "storagePath": "activities/hajj/v1/",
+  "cardArt": "hajj",
+  "hajjType": "tamattu",
+  "intro": {
+    "lines": [
+      "Assalamu alaikum! Today we're going on the most special journey a Muslim can make: Hajj!",
+      "Millions of people come from all over the world to Makkah. Many pilgrims start with Umrah, so that's where we'll begin. Let's go!"
+    ]
+  },
+  "parts": [
+    { "id": "umrah", "order": 1, "title": "Umrah first", "stamp": "umrah_done" },
+    { "id": "hajj", "order": 2, "title": "The days of Hajj", "stamp": "little_hajji" }
+  ],
+  "stops": [
+    {
+      "id": "ihram", "order": 1, "part": "umrah",
+      "title": "Ihram", "subtitle": "Get ready at the miqat",
+      "scene": "scenes/ihram.webp",
+      "steps": [
+        { "id": "ihram-1", "type": "explain", "lines": [
+          "We've arrived at the miqat. This is the place where pilgrims get ready for Umrah.",
+          "Before going past the miqat, every pilgrim must enter ihram, a special state for Hajj and Umrah."
+        ]},
+        { "id": "ihram-2", "type": "explore", "intro": "Tap the glowing spots to look around.", "hotspots": [
+          { "id": "sign", "label": "Miqat", "anchor": { "x": 0.2, "y": 0.4 }, "text": "The Prophet ﷺ set special places around Makkah. Pilgrims enter ihram before passing them." },
+          { "id": "wash", "label": "Washing area", "anchor": { "x": 0.5, "y": 0.45 }, "text": "Pilgrims take a bath and get clean before ihram." },
+          { "id": "masjid", "label": "Masjid", "anchor": { "x": 0.8, "y": 0.38 }, "text": "Many pilgrims pray here before they start." }
+        ]},
+        { "id": "ihram-3", "type": "drag", "intro": "First, let's get clean! Drag the water to take a bath, then trim the nails.",
+          "items": [ { "id": "water", "label": "Water", "sprite": "water_jug" }, { "id": "clippers", "label": "Nail clippers", "sprite": "nail_clippers" } ],
+          "targets": [ { "id": "man", "figure": "man", "anchor": { "x": 0.35, "y": 0.45 }, "accepts": ["water", "clippers"] }, { "id": "woman", "figure": "woman", "anchor": { "x": 0.65, "y": 0.45 }, "accepts": ["water", "clippers"] } ],
+          "doneText": "Nice and clean! Now it's time to dress for ihram." },
+        { "id": "ihram-4", "type": "dress", "figure": "man", "intro": "Dress him for ihram. Men wear two simple white cloths.",
+          "items": [
+            { "id": "izar", "label": "Izar", "sprite": "izar", "correct": true, "slot": "waist", "text": "The izar wraps around the waist." },
+            { "id": "rida", "label": "Rida", "sprite": "rida", "correct": true, "slot": "shoulders", "text": "The rida goes over the shoulders." },
+            { "id": "sandals", "label": "Sandals", "sprite": "ihram_sandals", "correct": true, "slot": "feet", "text": "Simple sandals that leave the top of the foot uncovered." },
+            { "id": "shirt", "label": "Shirt", "sprite": "shirt", "correct": false, "tip": "Men don't wear stitched clothes like shirts in ihram." },
+            { "id": "cap", "label": "Cap", "sprite": "cap", "correct": false, "tip": "Men keep their heads uncovered in ihram." }
+          ],
+          "doneText": "He's in his ihram clothes! Rich or poor, every man looks the same, because everyone is equal before Allah." },
+        { "id": "ihram-5", "type": "dress", "figure": "woman", "intro": "Now dress her for ihram. Women wear their normal modest clothes.",
+          "items": [
+            { "id": "dress", "label": "Long dress", "sprite": "long_dress", "correct": true, "slot": "body", "text": "A long, loose, modest dress. It can be any colour." },
+            { "id": "scarf", "label": "Headscarf", "sprite": "headscarf", "correct": true, "slot": "head", "text": "Her headscarf covers her hair." },
+            { "id": "shoes", "label": "Shoes", "sprite": "simple_shoes", "correct": true, "slot": "feet", "text": "Comfortable shoes for lots of walking." },
+            { "id": "perfume", "label": "Perfume", "sprite": "perfume", "correct": false, "tip": "No perfume once you're in ihram." },
+            { "id": "gloves", "label": "Gloves", "sprite": "gloves", "correct": false, "tip": "Women don't wear gloves in ihram." }
+          ],
+          "doneText": "She's ready too! Simple and modest, ready to worship Allah." },
+        { "id": "ihram-6", "type": "say", "intro": "Now they make the intention for Umrah. Tap to say it.",
+          "phrases": [ { "arabic": "لَبَّيْكَ اللَّهُمَّ عُمْرَةً", "transliteration": "Labbayk Allahumma 'umrah", "meaning": "Here I am, O Allah, for Umrah." } ],
+          "outro": "Now they are in ihram!" },
+        { "id": "ihram-7", "type": "say", "intro": "From now on, pilgrims say the talbiyah again and again. Tap each line to say it.",
+          "phrases": [
+            { "arabic": "لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ", "transliteration": "Labbayk Allahumma labbayk", "meaning": "Here I am, O Allah, here I am." },
+            { "arabic": "لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ", "transliteration": "Labbayka la sharika laka labbayk", "meaning": "Here I am. You have no partner. Here I am." },
+            { "arabic": "إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ", "transliteration": "Innal-hamda wan-ni'mata laka wal-mulk", "meaning": "All praise, all blessings and all power belong to You." },
+            { "arabic": "لَا شَرِيكَ لَكَ", "transliteration": "La sharika lak", "meaning": "You have no partner." }
+          ],
+          "outro": "Beautiful! Pilgrims keep saying the talbiyah all the way to the Kaaba." },
+        { "id": "ihram-8", "type": "sort", "intro": "In ihram, some things are not allowed. Sort the cards!",
+          "bins": [ { "id": "yes", "label": "Yes, always" }, { "id": "no", "label": "Not in ihram" } ],
+          "cards": [
+            { "id": "pray", "label": "Pray", "bin": "yes", "tip": "Prayer is always good, in ihram too!" },
+            { "id": "talbiyah", "label": "Say the talbiyah", "bin": "yes", "tip": "Pilgrims say the talbiyah all through ihram." },
+            { "id": "kind", "label": "Be kind", "bin": "yes", "tip": "Being kind is always good." },
+            { "id": "help", "label": "Help others", "bin": "yes", "tip": "Helping others is always good." },
+            { "id": "perfume", "label": "Put on perfume", "bin": "no", "tip": "No perfume once you're in ihram." },
+            { "id": "nails", "label": "Cut hair or nails", "bin": "no", "tip": "No cutting hair or nails in ihram." },
+            { "id": "argue", "label": "Argue or fight", "bin": "no", "tip": "No arguing or fighting in ihram." },
+            { "id": "hunt", "label": "Hurt animals", "bin": "no", "tip": "No hurting animals in ihram." }
+          ],
+          "doneText": "Well done! Now we're ready to travel to Makkah." }
+      ]
+    },
+    {
+      "id": "tawaf", "order": 2, "part": "umrah",
+      "title": "Tawaf", "subtitle": "Circle the Kaaba 7 times",
+      "scene": "scenes/tawaf.webp",
+      "steps": [
+        { "id": "tawaf-1", "type": "explain", "lines": [
+          "We've reached Masjid al-Haram in Makkah, and there is the Kaaba!",
+          "Prophet Ibrahim and his son Ismail built it, so that people would worship Allah alone."
+        ]},
+        { "id": "tawaf-2", "type": "explore", "intro": "Tap the glowing spots around the Kaaba.", "hotspots": [
+          { "id": "black-stone", "label": "Black Stone", "anchor": { "x": 0.44, "y": 0.5 }, "text": "Tawaf starts at the corner with the Black Stone." },
+          { "id": "maqam", "label": "Maqam Ibrahim", "anchor": { "x": 0.6, "y": 0.58 }, "text": "The stone Prophet Ibrahim stood on while building the Kaaba. His footprints are still on it!" },
+          { "id": "hijr", "label": "Hijr Isma'il", "anchor": { "x": 0.36, "y": 0.4 }, "text": "This low curved wall is part of the Kaaba, so pilgrims walk around the outside of it." }
+        ]},
+        { "id": "tawaf-3", "type": "say", "intro": "At the Black Stone corner, pilgrims point their right hand towards it and say:",
+          "phrases": [ { "arabic": "بِسْمِ اللَّهِ وَاللَّهُ أَكْبَرُ", "transliteration": "Bismillah, wallahu akbar", "meaning": "In the name of Allah, and Allah is the Greatest." } ],
+          "outro": "Now tawaf begins!" },
+        { "id": "tawaf-4", "type": "trace", "path": "loop", "around": "kaaba", "direction": "anticlockwise", "repeat": 7, "start": "black-stone",
+          "intro": "Walk around the Kaaba 7 times, keeping it on your left. Start at the Black Stone corner.",
+          "lapText": "Pilgrims make dua and remember Allah as they walk.",
+          "doneText": "Seven rounds, masha'Allah!" },
+        { "id": "tawaf-5", "type": "say", "intro": "Between the last corner and the Black Stone, many pilgrims say this dua:",
+          "phrases": [
+            { "arabic": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ", "transliteration": "Rabbana atina fid-dunya hasanah, wa fil-akhirati hasanah, wa qina 'adhaban-nar", "meaning": "Our Lord, give us good in this world and good in the next, and protect us from the Fire." }
+          ]},
+        { "id": "tawaf-6", "type": "explain", "lines": [
+          "After tawaf, pilgrims pray two rak'ahs behind Maqam Ibrahim, or anywhere in the masjid if it's crowded."
+        ]}
+      ]
+    },
+    {
+      "id": "zamzam", "order": 3, "part": "umrah",
+      "title": "Zamzam", "subtitle": "The blessed water of Hajar and Ismail",
+      "scene": "scenes/zamzam.webp",
+      "steps": [
+        { "id": "zamzam-1", "type": "explain", "lines": [
+          "Long ago, Hajar was alone in this valley with her baby Ismail, and they had no water.",
+          "She trusted Allah and searched hard. Then Allah made water burst from the ground near baby Ismail.",
+          "This is the well of Zamzam, and it is still flowing today, thousands of years later!"
+        ]},
+        { "id": "zamzam-2", "type": "drag", "intro": "Drag the cup to the Zamzam fountain to fill it.",
+          "items": [ { "id": "cup", "label": "Cup", "sprite": "zamzam_cup" } ],
+          "targets": [ { "id": "fountain", "label": "Zamzam fountain", "anchor": { "x": 0.5, "y": 0.45 }, "accepts": ["cup"] } ],
+          "doneText": "The cup is full of Zamzam water!" },
+        { "id": "zamzam-3", "type": "say", "intro": "Before drinking, we say:",
+          "phrases": [ { "arabic": "بِسْمِ اللَّهِ", "transliteration": "Bismillah", "meaning": "In the name of Allah." } ],
+          "outro": "Pilgrims drink Zamzam and make dua to Allah." }
+      ]
+    },
+    {
+      "id": "sai", "order": 4, "part": "umrah",
+      "title": "Sa'i", "subtitle": "Walk between Safa and Marwah",
+      "scene": "scenes/sai.webp",
+      "steps": [
+        { "id": "sai-1", "type": "explain", "lines": [
+          "When Hajar was looking for water, she ran between two hills, Safa and Marwah, seven times.",
+          "Pilgrims walk between them too, to remember her trust in Allah. This is called sa'i."
+        ]},
+        { "id": "sai-2", "type": "explore", "intro": "Tap the glowing spots.", "hotspots": [
+          { "id": "safa", "label": "Safa", "anchor": { "x": 0.12, "y": 0.5 }, "text": "Sa'i starts here, at the hill of Safa." },
+          { "id": "marwah", "label": "Marwah", "anchor": { "x": 0.88, "y": 0.5 }, "text": "Sa'i ends here, at the hill of Marwah." },
+          { "id": "green", "label": "Green lights", "anchor": { "x": 0.5, "y": 0.3 }, "text": "Between the green lights, men walk faster, just like Hajar ran." }
+        ]},
+        { "id": "sai-3", "type": "say", "intro": "At Safa, pilgrims recite this verse from the Quran:",
+          "phrases": [ { "arabic": "إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ", "transliteration": "Innas-Safa wal-Marwata min sha'a'irillah", "meaning": "Safa and Marwah are among the signs of Allah." } ]},
+        { "id": "sai-4", "type": "trace", "path": "line", "from": "safa", "to": "marwah", "repeat": 7,
+          "intro": "Walk from Safa to Marwah. Each way counts as one. Do it 7 times!",
+          "doneText": "You finished at Marwah! Just like Hajar, never give up and always trust Allah." }
+      ]
+    },
+    {
+      "id": "trim-umrah", "order": 5, "part": "umrah",
+      "title": "Trim the hair", "subtitle": "Umrah complete!",
+      "scene": "scenes/trim-umrah.webp",
+      "steps": [
+        { "id": "trim-1", "type": "explain", "lines": [
+          "To finish Umrah, pilgrims cut their hair."
+        ]},
+        { "id": "trim-2", "type": "drag", "intro": "Drag the scissors to each of them.",
+          "items": [ { "id": "scissors", "label": "Scissors", "sprite": "scissors" } ],
+          "targets": [
+            { "id": "man", "figure": "man_ihram", "anchor": { "x": 0.35, "y": 0.45 }, "accepts": ["scissors"], "text": "Men shave their heads or cut their hair short all over." },
+            { "id": "woman", "figure": "woman_ihram", "anchor": { "x": 0.65, "y": 0.45 }, "accepts": ["scissors"], "text": "Women trim just a little, about a fingertip's length." }
+          ],
+          "doneText": "Masha'Allah! Umrah is complete!" },
+        { "id": "trim-3", "type": "explain", "lines": [
+          "Now pilgrims come out of ihram until Hajj begins. They can wear their normal clothes again."
+        ]},
+        { "id": "trim-4", "type": "stamp", "stamp": "umrah_done", "text": "You've earned your Umrah stamp!" }
+      ]
+    },
+    {
+      "id": "mina", "order": 6, "part": "hajj", "day": 8,
+      "title": "Mina", "subtitle": "8th Dhul Hijjah · The city of tents",
+      "scene": "scenes/mina.webp",
+      "steps": [
+        { "id": "mina-1", "type": "explain", "lines": [
+          "It's the 8th day of Dhul Hijjah, and Hajj begins!",
+          "Pilgrims put on ihram again, right where they are staying in Makkah."
+        ]},
+        { "id": "mina-2", "type": "dress", "figure": "man", "intro": "Help him put his ihram back on.",
+          "items": [
+            { "id": "izar", "label": "Izar", "sprite": "izar", "correct": true, "slot": "waist" },
+            { "id": "rida", "label": "Rida", "sprite": "rida", "correct": true, "slot": "shoulders" },
+            { "id": "sandals", "label": "Sandals", "sprite": "ihram_sandals", "correct": true, "slot": "feet" },
+            { "id": "shirt", "label": "Shirt", "sprite": "shirt", "correct": false, "tip": "Remember: no stitched clothes for men in ihram." }
+          ],
+          "doneText": "Ready for Hajj!" },
+        { "id": "mina-3", "type": "say", "intro": "Now they make the intention for Hajj:",
+          "phrases": [ { "arabic": "لَبَّيْكَ اللَّهُمَّ حَجًّا", "transliteration": "Labbayk Allahumma hajjan", "meaning": "Here I am, O Allah, for Hajj." } ],
+          "outro": "And the talbiyah starts again: Labbayk Allahumma labbayk!" },
+        { "id": "mina-4", "type": "explore", "intro": "Then everyone travels to Mina. Tap to look around.", "hotspots": [
+          { "id": "tents", "label": "Tents", "anchor": { "x": 0.5, "y": 0.45 }, "text": "Mina is a valley full of white tents. Millions of pilgrims stay here." },
+          { "id": "prayer", "label": "Prayer", "anchor": { "x": 0.25, "y": 0.4 }, "text": "In Mina, pilgrims pray Dhuhr, Asr, Maghrib, Isha and Fajr. The four-rak'ah prayers are shortened to two." },
+          { "id": "rest", "label": "Rest", "anchor": { "x": 0.75, "y": 0.42 }, "text": "They rest and get ready, because tomorrow is the biggest day of Hajj." }
+        ]}
+      ]
+    },
+    {
+      "id": "arafat", "order": 7, "part": "hajj", "day": 9,
+      "title": "Arafat", "subtitle": "9th · The greatest day of Hajj",
+      "scene": "scenes/arafat.webp",
+      "steps": [
+        { "id": "arafat-1", "type": "explain", "lines": [
+          "The 9th day is the Day of Arafah, the most important day of Hajj!",
+          "The Prophet ﷺ said that Hajj is Arafah. Without standing at Arafat, there is no Hajj."
+        ]},
+        { "id": "arafat-2", "type": "explore", "intro": "Tap the glowing spots.", "hotspots": [
+          { "id": "rahmah", "label": "Jabal ar-Rahmah", "anchor": { "x": 0.5, "y": 0.35 }, "text": "The Mount of Mercy, in the middle of the plain of Arafat." },
+          { "id": "namirah", "label": "Masjid Namirah", "anchor": { "x": 0.2, "y": 0.42 }, "text": "Here pilgrims pray Dhuhr and Asr together, shortened, and listen to a talk." },
+          { "id": "sermon", "label": "Farewell Sermon", "anchor": { "x": 0.78, "y": 0.42 }, "text": "The Prophet ﷺ gave his famous Farewell Sermon at Arafat." }
+        ]},
+        { "id": "arafat-3", "type": "explain", "lines": [
+          "From midday until sunset, pilgrims stand, raise their hands and make dua. It's a day of forgiveness."
+        ]},
+        { "id": "arafat-4", "type": "say", "intro": "The Prophet ﷺ said the best words on this day are:",
+          "phrases": [
+            { "arabic": "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ", "transliteration": "La ilaha illallahu wahdahu la sharika lah", "meaning": "There is no god but Allah, alone, with no partner." },
+            { "arabic": "لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ", "transliteration": "Lahul-mulku wa lahul-hamdu wa huwa 'ala kulli shay'in qadir", "meaning": "His is the kingdom and His is the praise, and He has power over everything." }
+          ]},
+        { "id": "arafat-5", "type": "drag", "intro": "What would you ask Allah for? Drag your duas up to the sky.",
+          "items": [
+            { "id": "family", "label": "My family", "sprite": "dua_family" },
+            { "id": "forgive", "label": "Forgiveness", "sprite": "dua_heart" },
+            { "id": "jannah", "label": "Jannah", "sprite": "dua_door" },
+            { "id": "knowledge", "label": "Knowledge", "sprite": "dua_book" }
+          ],
+          "targets": [ { "id": "sky", "label": "Sky", "anchor": { "x": 0.5, "y": 0.15 }, "accepts": ["family", "forgive", "jannah", "knowledge"] } ],
+          "doneText": "Ameen! Allah loves when we ask Him. Muslims who aren't at Hajj can fast on this day." }
+      ]
+    },
+    {
+      "id": "muzdalifah", "order": 8, "part": "hajj", "day": 9,
+      "title": "Muzdalifah", "subtitle": "A night under the stars",
+      "scene": "scenes/muzdalifah.webp",
+      "steps": [
+        { "id": "muzdalifah-1", "type": "explain", "lines": [
+          "After sunset, pilgrims leave Arafat and travel to Muzdalifah.",
+          "Here they pray Maghrib and Isha together, then sleep under the open sky, full of stars."
+        ]},
+        { "id": "muzdalifah-2", "type": "drag", "intro": "Collect 7 small pebbles, about the size of a chickpea. Big rocks won't fit!",
+          "items": [
+            { "id": "pebble", "label": "Small pebble", "sprite": "pebble", "count": 9 },
+            { "id": "rock", "label": "Big rock", "sprite": "rock", "count": 3, "reject": true, "tip": "Too big! Pebbles should be small, like a chickpea." }
+          ],
+          "targets": [ { "id": "pouch", "label": "Pouch", "anchor": { "x": 0.8, "y": 0.5 }, "accepts": ["pebble"], "needed": 7 } ],
+          "doneText": "Great collecting! Keep them safe for tomorrow." },
+        { "id": "muzdalifah-3", "type": "explain", "lines": [
+          "After praying Fajr, pilgrims make dua, then head back to Mina before the sun rises."
+        ]}
+      ]
+    },
+    {
+      "id": "jamarat-aqabah", "order": 9, "part": "hajj", "day": 10,
+      "title": "The big Jamarah", "subtitle": "10th · Seven pebbles, like Ibrahim",
+      "scene": "scenes/jamarat-aqabah.webp",
+      "steps": [
+        { "id": "jamarah-1", "type": "explain", "lines": [
+          "It's the 10th day, the day of Eid al-Adha! Pilgrims go to the Jamarat.",
+          "There are three stone pillars, but today pilgrims throw only at the biggest one, Jamrat al-Aqabah."
+        ]},
+        { "id": "jamarah-2", "type": "explain", "lines": [
+          "This reminds us of Prophet Ibrahim, who refused Shaytan when Shaytan tried to stop him from obeying Allah."
+        ]},
+        { "id": "jamarah-3", "type": "throw", "intro": "Throw 7 pebbles at the big pillar. Say Allahu Akbar with each one!",
+          "callout": "Allahu Akbar",
+          "targets": [ { "id": "big", "label": "Big pillar", "anchor": { "x": 0.5, "y": 0.4 }, "sprite": "pillar_large", "size": "large", "count": 7 } ],
+          "doneText": "Allahu Akbar! Just like Ibrahim, we say no to Shaytan." }
+      ]
+    },
+    {
+      "id": "sacrifice", "order": 10, "part": "hajj", "day": 10,
+      "title": "The sacrifice", "subtitle": "Share the meat with those in need",
+      "scene": "scenes/sacrifice.webp",
+      "steps": [
+        { "id": "sacrifice-1", "type": "explain", "lines": [
+          "Long ago, Allah tested Prophet Ibrahim with something very hard, and Ibrahim was ready to obey.",
+          "Allah saw his obedience and sent a ram instead.",
+          "So today, pilgrims offer a sacrifice, and Muslims all over the world do the same for Eid al-Adha."
+        ]},
+        { "id": "sacrifice-2", "type": "drag", "intro": "The meat is shared. Drag a portion to each basket.",
+          "items": [ { "id": "meat", "label": "Meat", "sprite": "meat_portion", "count": 3 } ],
+          "targets": [
+            { "id": "family", "label": "Family", "sprite": "basket_house", "anchor": { "x": 0.25, "y": 0.5 }, "accepts": ["meat"], "needed": 1 },
+            { "id": "friends", "label": "Friends", "sprite": "basket_heart", "anchor": { "x": 0.5, "y": 0.5 }, "accepts": ["meat"], "needed": 1 },
+            { "id": "needy", "label": "People in need", "sprite": "basket_hands", "anchor": { "x": 0.75, "y": 0.5 }, "accepts": ["meat"], "needed": 1 }
+          ],
+          "doneText": "Wonderful sharing! Eid Mubarak!" }
+      ]
+    },
+    {
+      "id": "shave-trim", "order": 11, "part": "hajj", "day": 10,
+      "title": "Shave or trim", "subtitle": "A fresh start",
+      "scene": "scenes/shave-trim.webp",
+      "steps": [
+        { "id": "shave-1", "type": "drag", "intro": "Just like after Umrah, pilgrims cut their hair. Drag the scissors to each of them.",
+          "items": [ { "id": "scissors", "label": "Scissors", "sprite": "scissors" } ],
+          "targets": [
+            { "id": "man", "figure": "man_ihram", "anchor": { "x": 0.35, "y": 0.45 }, "accepts": ["scissors"], "text": "Men shave their heads or cut their hair short all over." },
+            { "id": "woman", "figure": "woman_ihram", "anchor": { "x": 0.65, "y": 0.45 }, "accepts": ["scissors"], "text": "Women trim about a fingertip's length." }
+          ],
+          "doneText": "A fresh start!" },
+        { "id": "shave-2", "type": "sort", "intro": "Now most of the ihram rules end. What's allowed again?",
+          "bins": [ { "id": "yes", "label": "Allowed again" }, { "id": "always", "label": "Always good" } ],
+          "cards": [
+            { "id": "clothes", "label": "Normal clothes", "bin": "yes", "tip": "After shaving, normal clothes are allowed again." },
+            { "id": "perfume", "label": "Perfume", "bin": "yes", "tip": "Perfume is allowed again now." },
+            { "id": "nails", "label": "Cutting nails", "bin": "yes", "tip": "Cutting nails is allowed again." },
+            { "id": "pray", "label": "Praying", "bin": "always", "tip": "Praying is always good, not just now." },
+            { "id": "kind", "label": "Being kind", "bin": "always", "tip": "Being kind is always good." }
+          ],
+          "doneText": "But Hajj isn't finished yet. There's one very important tawaf left!" }
+      ]
+    },
+    {
+      "id": "tawaf-ifadah", "order": 12, "part": "hajj", "day": 10,
+      "title": "Tawaf al-Ifadah", "subtitle": "Back to the Kaaba",
+      "scene": "scenes/tawaf-ifadah.webp",
+      "steps": [
+        { "id": "ifadah-1", "type": "explain", "lines": [
+          "Now pilgrims return to the Kaaba for Tawaf al-Ifadah.",
+          "This tawaf is so important that Hajj isn't complete without it."
+        ]},
+        { "id": "ifadah-2", "type": "trace", "path": "loop", "around": "kaaba", "direction": "anticlockwise", "repeat": 7, "start": "black-stone",
+          "intro": "Start at the Black Stone corner and walk around 7 times, Kaaba on your left.",
+          "doneText": "Seven rounds, masha'Allah!" },
+        { "id": "ifadah-3", "type": "trace", "path": "line", "from": "safa", "to": "marwah", "repeat": 7, "scene": "scenes/sai.webp",
+          "intro": "Then pilgrims walk between Safa and Marwah again, 7 times, starting at Safa.",
+          "doneText": "Masha'Allah! The main parts of Hajj are done." }
+      ]
+    },
+    {
+      "id": "days-mina", "order": 13, "part": "hajj", "day": 11,
+      "title": "Days in Mina", "subtitle": "Three pillars, three days",
+      "scene": "scenes/days-mina.webp",
+      "steps": [
+        { "id": "daysmina-1", "type": "explain", "lines": [
+          "Pilgrims go back to Mina for two or three more days, the 11th, 12th and 13th.",
+          "Each day, they throw seven pebbles at each of the three pillars: small, then middle, then big. That's 21 pebbles a day!"
+        ]},
+        { "id": "daysmina-2", "type": "throw", "intro": "Start with the small pillar. Say Allahu Akbar with each pebble!",
+          "callout": "Allahu Akbar", "sequence": true,
+          "targets": [
+            { "id": "small", "label": "Small pillar", "anchor": { "x": 0.2, "y": 0.45 }, "sprite": "pillar_small", "size": "small", "count": 7, "afterText": "After the small pillar, pilgrims stop and make dua." },
+            { "id": "middle", "label": "Middle pillar", "anchor": { "x": 0.5, "y": 0.42 }, "sprite": "pillar_medium", "size": "medium", "count": 7, "afterText": "After the middle pillar, they make dua again." },
+            { "id": "big", "label": "Big pillar", "anchor": { "x": 0.8, "y": 0.4 }, "sprite": "pillar_large", "size": "large", "count": 7 }
+          ],
+          "doneText": "21 pebbles, Allahu Akbar! These are also days to remember Allah a lot." }
+      ]
+    },
+    {
+      "id": "tawaf-wada", "order": 14, "part": "hajj",
+      "title": "Farewell Tawaf", "subtitle": "Goodbye, Makkah",
+      "scene": "scenes/tawaf-wada.webp",
+      "steps": [
+        { "id": "wada-1", "type": "explain", "lines": [
+          "Before leaving Makkah, pilgrims say goodbye to the Kaaba with one last tawaf: the Farewell Tawaf."
+        ]},
+        { "id": "wada-2", "type": "trace", "path": "loop", "around": "kaaba", "direction": "anticlockwise", "repeat": 7, "start": "black-stone",
+          "intro": "One last time: 7 rounds, Kaaba on your left.",
+          "doneText": "Masha'Allah!" },
+        { "id": "wada-3", "type": "say", "intro": "Prophet Ibrahim and Ismail made this dua when they built the Kaaba. Pilgrims ask the same:",
+          "phrases": [ { "arabic": "رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ", "transliteration": "Rabbana taqabbal minna, innaka antas-Sami'ul-'Alim", "meaning": "Our Lord, accept this from us. You are the All-Hearing, the All-Knowing." } ]},
+        { "id": "wada-4", "type": "stamp", "stamp": "little_hajji", "text": "You've completed the whole journey of Hajj! May Allah let you visit His House one day. You're a Little Hajji!" }
+      ]
+    }
+  ]
+}

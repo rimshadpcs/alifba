@@ -1,0 +1,44 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="300dp"
+    android:height="200dp"
+    android:viewportWidth="300"
+    android:viewportHeight="200">
+    <path android:name="bg" android:fillColor="#D6ECF8" android:pathData="M0 0 H300 V200 H0 Z" />
+    <group android:name="door_glow">
+        <path android:fillColor="#F6C445" android:fillAlpha="0.22" android:pathData="M139 104 a56 56 0 1 0 112 0 a56 56 0 1 0 -112 0 Z" />
+        <path android:fillColor="#F6C445" android:fillAlpha="0.3" android:pathData="M157 104 a38 38 0 1 0 76 0 a38 38 0 1 0 -76 0 Z" />
+    </group>
+    <group android:name="doors">
+        <path android:fillColor="#E8B33A" android:pathData="M39 170 V62 a21 21 0 0 1 42 0 V170 Z" />
+        <path android:fillColor="#F6E7C1" android:pathData="M42 170 V62 a18 18 0 0 1 36 0 V170 Z" />
+        <path android:fillColor="#E9D3A0" android:pathData="M42 170 V62 a18 18 0 0 1 18 -18 V170 Z" />
+        <path android:fillColor="#E8B33A" android:pathData="M67.2 118 a2.8 2.8 0 1 0 5.6 0 a2.8 2.8 0 1 0 -5.6 0 Z" />
+        <path android:fillColor="#E8B33A" android:pathData="M84 170 V62 a21 21 0 0 1 42 0 V170 Z" />
+        <path android:fillColor="#F6E7C1" android:pathData="M87 170 V62 a18 18 0 0 1 36 0 V170 Z" />
+        <path android:fillColor="#E9D3A0" android:pathData="M87 170 V62 a18 18 0 0 1 18 -18 V170 Z" />
+        <path android:fillColor="#E8B33A" android:pathData="M112.2 118 a2.8 2.8 0 1 0 5.6 0 a2.8 2.8 0 1 0 -5.6 0 Z" />
+        <path android:fillColor="#E8B33A" android:pathData="M129 170 V62 a21 21 0 0 1 42 0 V170 Z" />
+        <path android:fillColor="#F6E7C1" android:pathData="M132 170 V62 a18 18 0 0 1 36 0 V170 Z" />
+        <path android:fillColor="#E9D3A0" android:pathData="M132 170 V62 a18 18 0 0 1 18 -18 V170 Z" />
+        <path android:fillColor="#E8B33A" android:pathData="M157.2 118 a2.8 2.8 0 1 0 5.6 0 a2.8 2.8 0 1 0 -5.6 0 Z" />
+        <path android:fillColor="#E8B33A" android:pathData="M174 170 V62 a21 21 0 0 1 42 0 V170 Z" />
+        <path android:fillColor="#E8B33A" android:pathData="M219 170 V62 a21 21 0 0 1 42 0 V170 Z" />
+        <path android:fillColor="#F6E7C1" android:pathData="M222 170 V62 a18 18 0 0 1 36 0 V170 Z" />
+        <path android:fillColor="#E9D3A0" android:pathData="M222 170 V62 a18 18 0 0 1 18 -18 V170 Z" />
+        <path android:fillColor="#E8B33A" android:pathData="M247.2 118 a2.8 2.8 0 1 0 5.6 0 a2.8 2.8 0 1 0 -5.6 0 Z" />
+    </group>
+    <group android:name="book">
+        <path android:fillColor="#4A7FE0" android:pathData="M12 176 Q84 156 150 172 Q216 156 288 176 V200 H12 Z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M22 173 Q86 155 150 169 Q214 155 278 173 V197 Q214 181 150 195 Q86 181 22 197 Z" />
+        <path android:fillColor="#E6E6EE" android:pathData="M22 169.5 Q86 151.5 150 165.5 Q214 151.5 278 169.5 V193.5 Q214 177.5 150 191.5 Q86 177.5 22 193.5 Z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M22 166 Q86 148 150 162 Q214 148 278 166 V190 Q214 174 150 188 Q86 174 22 190 Z" />
+        <path android:fillColor="#E6E6EE" android:pathData="M150 162 Q141 160 133 157.5 V183.5 Q141 186 150 188 Z" />
+    </group>
+    <group android:name="door_light">
+        <path android:fillColor="#F6C445" android:pathData="M177 160 V62 a18 18 0 0 1 36 0 V160 Z" />
+        <path android:fillColor="#F6C445" android:fillAlpha="0.45" android:pathData="M177 160 L213 160 L240 198 L146 198 Z" />
+    </group>
+    <group android:name="door_leaf">
+        <path android:fillColor="#E9D3A0" android:pathData="M177 160 V62 A18 18 0 0 1 188 47.8 V160 Z" />
+    </group>
+</vector>

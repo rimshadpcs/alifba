@@ -82,6 +82,18 @@ fun BottomNavigationBar(
                 }
             )
 
+            // Activities (Play) — single icon asset (activities.png), same pill selection treatment.
+            NavItem(
+                icon = R.drawable.activities,
+                label = stringResource(id = R.string.play),
+                isSelected = currentDestination == BottomNavDestination.Activities,
+                isTablet = isTablet,
+                onClick = {
+                    SoundEffectManager.playClickSound()
+                    onDestinationClick(BottomNavDestination.Activities)
+                }
+            )
+
             // Stories — single icon asset (stories.png), same pill-outline selection treatment.
             NavItem(
                 icon = R.drawable.stories,
@@ -93,20 +105,6 @@ fun BottomNavigationBar(
                     onDestinationClick(BottomNavDestination.Stories)
                 }
             )
-
-            // Activities (Play) — temporarily hidden until feature is ready
-            /*
-            NavItem(
-                icon = if (currentDestination == BottomNavDestination.Activities) R.drawable.nav_activities_filled else R.drawable.nav_activities_gray,
-                label = stringResource(id = R.string.play),
-                isSelected = currentDestination == BottomNavDestination.Activities,
-                isTablet = isTablet,
-                onClick = {
-                    SoundEffectManager.playClickSound()
-                    onDestinationClick(BottomNavDestination.Activities)
-                }
-            )
-            */
 
             // Account (Profile Picture)
             Column (

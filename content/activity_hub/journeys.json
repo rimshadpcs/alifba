@@ -1,0 +1,26 @@
+{
+  "title": "Journeys",
+  "icon": "path",
+  "order": 1,
+  "visible": true,
+  "style": {
+    "layout": "row",
+    "cardSize": "medium",
+    "headerColor": "#FFFFFF",
+    "accentColor": "#4A7FE0"
+  },
+  "items": [
+    {
+      "id": "hajj",
+      "title": "Hajj walk-through",
+      "subtitle": "Walk the steps of Hajj",
+      "countLabel": "14 stops",
+      "cardArt": "hajj",
+      "cardArtRemote": "activities/hajj/card.svg",
+      "badge": "new",
+      "premium": false,
+      "visible": true,
+      "order": 1
+    }
+  ]
+}

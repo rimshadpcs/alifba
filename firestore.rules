@@ -37,10 +37,30 @@ service cloud.firestore {
       return collection in ['users', 'activity_feedback', 'devices', 'progress', 'children', 'gifts'];
     }
 
+    // Content that only signed-in users (guests included) may read. Rules are OR'd together, so a
+    // collection has to be listed here to be kept out of the public-read rule below.
+    function isSignedInContent(collection) {
+      return collection in ['activity_hub', 'activities'];
+    }
+
     // Content (chapters, lessons, badges and all story collections, plus any new ones): anyone
     // can read, so onboarding, signed-out screens and the QA build work. Nobody writes from an app.
     match /{collection}/{document=**} {
-      allow read: if !isPrivate(collection);
+      allow read: if !isPrivate(collection) && !isSignedInContent(collection);
+      allow write: if false;
+    }
+
+    // Sections and cards of the Play (Activities) tab, written only by scripts/content-seed
+    // (admin access). The tab sits behind sign-in, so reads need a signed-in user.
+    match /activity_hub/{document=**} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    // What each activity is made of (its parts, stops and, in subcollections, its locales),
+    // written only by scripts/content-seed. Same access as the tab that opens them.
+    match /activities/{document=**} {
+      allow read: if signedIn();
       allow write: if false;
     }
 

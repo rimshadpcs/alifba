@@ -1,0 +1,13 @@
+{
+  "title": "Explore",
+  "icon": "search",
+  "order": 2,
+  "visible": true,
+  "style": {
+    "layout": "row",
+    "cardSize": "medium",
+    "headerColor": "#FFFFFF",
+    "accentColor": "#4A7FE0"
+  },
+  "items": []
+}

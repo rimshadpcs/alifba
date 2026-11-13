@@ -16,7 +16,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-// import com.alifba.alifba.presenation.activities.ActivitiesScreen // Temporarily hidden
+import com.alifba.alifba.presenation.activities.ActivitiesScreen
 import com.alifba.alifba.presenation.home.HomeViewModel
 import com.alifba.alifba.presenation.home.layout.ProfileViewModel
 import com.alifba.alifba.ui_components.dialogs.ParentGate
@@ -79,23 +79,18 @@ fun ProfileScreenWithNavigation(
                         onAudioPlayerOpened = { shouldOpenAudioPlayer = false }
                     )
                 }
-                // Activities (Play) — temporarily hidden until feature is ready
-                /*
                 BottomNavDestination.Activities -> {
                     ActivitiesScreen(
                         onShowBottomNav = { show -> showBottomNav = show },
-                        profileViewModel = profileViewModel
+                        onClose = { currentDestination = BottomNavDestination.Account }
                     )
                 }
-                */
                 BottomNavDestination.Account -> {
                     ProfileScreen(
                         navController = navController,
                         profileViewModel = profileViewModel
                     )
                 }
-
-                BottomNavDestination.Activities -> TODO()
             }
         }
         

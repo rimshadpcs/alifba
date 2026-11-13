@@ -1,0 +1,13 @@
+{
+  "title": "Play: memory & matching",
+  "icon": "cards",
+  "order": 4,
+  "visible": true,
+  "style": {
+    "layout": "row",
+    "cardSize": "medium",
+    "headerColor": "#FFFFFF",
+    "accentColor": "#4A7FE0"
+  },
+  "items": []
+}

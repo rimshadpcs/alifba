@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.currentBackStackEntryAsState
-// import com.alifba.alifba.presenation.activities.ActivitiesScreen // Temporarily hidden
+import com.alifba.alifba.presenation.activities.ActivitiesScreen
 import com.alifba.alifba.presenation.SubscriptionViewModel
 import com.alifba.alifba.presenation.home.HomeViewModel
 import com.alifba.alifba.presenation.home.layout.profile.ProfileScreen
@@ -99,32 +99,17 @@ fun HomeScreenWithNavigation(
                         onAudioPlayerOpened = { shouldOpenAudioPlayer = false }
                     )
                 }
-                // Activities (Play) — temporarily hidden until feature is ready
-                /*
                 BottomNavDestination.Activities -> {
                     ActivitiesScreen(
                         onShowBottomNav = { show -> showBottomNav = show },
-                        profileViewModel = profileViewModel
+                        onClose = { currentDestination = BottomNavDestination.Home }
                     )
                 }
-                */
                 BottomNavDestination.Account -> {
                     ProfileScreen(
                         navController = navController,
                         profileViewModel = profileViewModel
                     )
-                }
-
-                // Activities (Play) — feature not ready yet; the nav item above is commented
-                // out so this isn't reachable by tapping, but a TODO() here is a crash waiting
-                // for any other path (state restoration, re-enabling the nav item) that lands
-                // on this case. Falls back to Stories rather than rendering nothing; the state
-                // write is deferred to LaunchedEffect since writing directly during composition
-                // is unsafe.
-                BottomNavDestination.Activities -> {
-                    LaunchedEffect(Unit) {
-                        currentDestination = BottomNavDestination.Stories
-                    }
                 }
             }
         }

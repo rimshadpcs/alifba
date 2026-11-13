@@ -39,6 +39,11 @@ beforeEach(async () => {
       await setDoc(doc(db, `${c}/101`), { title: 'Story', status: 'free' });
     }
     await setDoc(doc(db, 'companions_stories/1'), { title: 'A future content collection' });
+    await setDoc(doc(db, 'activity_hub/index'), { version: 1, sections: [] });
+    await setDoc(doc(db, 'activity_hub/journeys'), { title: 'Journeys', order: 1, visible: true });
+    await setDoc(doc(db, 'activity_hub/journeys/items/hajj'), { title: 'Hajj walk-through', order: 1 });
+    await setDoc(doc(db, 'activities/hajj'), { type: 'journey', version: 1 });
+    await setDoc(doc(db, 'activities/hajj/locales/en'), { title: 'Hajj walk-through' });
     await setDoc(doc(db, `users/${PARENT}`), { userId: PARENT, email: EMAIL, parentName: 'P', profiles: [], premiumStatus: 'active' });
     await setDoc(doc(db, `users/${PARENT}/devices/device1`), { fcmToken: 't' });
     await setDoc(doc(db, `users/${PARENT}/children/c1`), { name: 'kid' });
@@ -185,4 +190,79 @@ test('guest can read content and only their own (possibly missing) account', asy
   await assertSucceeds(getDoc(doc(db, 'users/anonUid')));
   await assertSucceeds(setDoc(doc(db, 'activity_feedback/anonUid'), { selected_activity: 'x' }));
   await assertFails(getDoc(doc(db, `users/${PARENT}`)));
+});
+
+// ---- Play (Activities) tab content: signed-in read only ----
+
+test('activity hub is readable by signed-in users and guests, but not by strangers', async () => {
+  await assertSucceeds(getDoc(doc(parent(), 'activity_hub/index')));
+  await assertSucceeds(getDocs(collection(parent(), 'activity_hub')));
+  await assertSucceeds(getDoc(doc(guest(), 'activity_hub/index')));
+  await assertFails(getDoc(doc(stranger(), 'activity_hub/index')));
+  await assertFails(getDocs(collection(stranger(), 'activity_hub')));
+});
+
+test('nobody can write the activity hub from an app', async () => {
+  for (const db of [stranger(), guest(), parent()]) {
+    await assertFails(setDoc(doc(db, 'activity_hub/index'), { version: 2 }));
+    await assertFails(updateDoc(doc(db, 'activity_hub/index'), { sections: [] }));
+    await assertFails(deleteDoc(doc(db, 'activity_hub/index')));
+    await assertFails(setDoc(doc(db, 'activity_hub/other'), { injected: true }));
+  }
+});
+
+test('activity hub sections and their items: signed-in read only, no app writes', async () => {
+  for (const db of [parent(), guest()]) {
+    await assertSucceeds(getDoc(doc(db, 'activity_hub/journeys')));
+    await assertSucceeds(getDocs(collection(db, 'activity_hub')));
+    await assertSucceeds(getDoc(doc(db, 'activity_hub/journeys/items/hajj')));
+    await assertSucceeds(getDocs(collection(db, 'activity_hub/journeys/items')));
+  }
+  await assertFails(getDoc(doc(stranger(), 'activity_hub/journeys')));
+  await assertFails(getDoc(doc(stranger(), 'activity_hub/journeys/items/hajj')));
+  await assertFails(getDocs(collection(stranger(), 'activity_hub/journeys/items')));
+  for (const db of [stranger(), guest(), parent()]) {
+    await assertFails(setDoc(doc(db, 'activity_hub/journeys'), { title: 'x' }));
+    await assertFails(updateDoc(doc(db, 'activity_hub/journeys'), { visible: false }));
+    await assertFails(setDoc(doc(db, 'activity_hub/journeys/items/injected'), { title: 'x' }));
+    await assertFails(updateDoc(doc(db, 'activity_hub/journeys/items/hajj'), { premium: false }));
+    await assertFails(deleteDoc(doc(db, 'activity_hub/journeys/items/hajj')));
+  }
+});
+
+test('activities and what is under them: signed-in read only, no app writes', async () => {
+  for (const db of [parent(), guest()]) {
+    await assertSucceeds(getDoc(doc(db, 'activities/hajj')));
+    await assertSucceeds(getDocs(collection(db, 'activities')));
+    await assertSucceeds(getDoc(doc(db, 'activities/hajj/locales/en')));
+  }
+  await assertFails(getDoc(doc(stranger(), 'activities/hajj')));
+  await assertFails(getDocs(collection(stranger(), 'activities')));
+  await assertFails(getDoc(doc(stranger(), 'activities/hajj/locales/en')));
+  for (const db of [stranger(), guest(), parent()]) {
+    await assertFails(setDoc(doc(db, 'activities/hajj'), { premium: false }));
+    await assertFails(updateDoc(doc(db, 'activities/hajj'), { premium: false }));
+    await assertFails(deleteDoc(doc(db, 'activities/hajj')));
+    await assertFails(setDoc(doc(db, 'activities/hajj/locales/en'), { title: 'x' }));
+    await assertFails(setDoc(doc(db, 'activities/injected'), { type: 'journey' }));
+  }
+});
+
+// ---- Journey progress: users/{uid}/activity_progress/{activityId} ----
+
+test('activity progress is readable and writable only by its owner', async () => {
+  const mine = doc(parent(), `users/${PARENT}/activity_progress/hajj`);
+  await assertSucceeds(setDoc(mine, { completedStops: ['ihram'], lastStop: 'ihram', stamps: [], contentVersion: 1 }));
+  await assertSucceeds(getDoc(mine));
+  await assertSucceeds(updateDoc(mine, { completedStops: ['ihram', 'tawaf'] }));
+  await assertSucceeds(getDocs(collection(parent(), `users/${PARENT}/activity_progress`)));
+
+  // A guest keeps progress under their own anonymous uid
+  await assertSucceeds(setDoc(doc(guest(), 'users/anonUid/activity_progress/hajj'), { completedStops: [] }));
+
+  for (const db of [stranger(), guest(), env.authenticatedContext(OTHER, { email: 'other@example.com' }).firestore()]) {
+    await assertFails(getDoc(doc(db, `users/${PARENT}/activity_progress/hajj`)));
+    await assertFails(setDoc(doc(db, `users/${PARENT}/activity_progress/hajj`), { completedStops: ['x'] }));
+    await assertFails(deleteDoc(doc(db, `users/${PARENT}/activity_progress/hajj`)));
+  }
 });

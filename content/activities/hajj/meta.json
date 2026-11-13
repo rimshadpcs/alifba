@@ -1,0 +1,494 @@
+{
+  "type": "journey",
+  "version": 1,
+  "premium": false,
+  "storagePath": "activities/hajj/v1/",
+  "cardArt": "hajj",
+  "hajjType": "tamattu",
+  "intro": {
+    "narration": [],
+    "audio": "intro.mp3"
+  },
+  "parts": [
+    {
+      "id": "umrah",
+      "order": 1,
+      "title": "Umrah first",
+      "stamp": "umrah_done"
+    },
+    {
+      "id": "hajj",
+      "order": 2,
+      "title": "The days of Hajj",
+      "stamp": "little_hajji"
+    }
+  ],
+  "stops": [
+    {
+      "id": "ihram",
+      "order": 1,
+      "part": "umrah",
+      "interaction": "pick",
+      "scene": "scenes/ihram.webp",
+      "anchors": {
+        "items": [
+          {
+            "x": 0.16,
+            "y": 0.4
+          },
+          {
+            "x": 0.31,
+            "y": 0.4
+          },
+          {
+            "x": 0.46,
+            "y": 0.4
+          },
+          {
+            "x": 0.61,
+            "y": 0.4
+          },
+          {
+            "x": 0.76,
+            "y": 0.4
+          }
+        ],
+        "bag": {
+          "x": 0.88,
+          "y": 0.58
+        }
+      },
+      "title": "Ihram",
+      "subtitle": "Wear the white and say the talbiyah",
+      "narration": [],
+      "prompt": "Drag the ihram clothes into the bag.",
+      "success": "",
+      "audio": {
+        "narration": "ihram_narration.mp3",
+        "prompt": "ihram_prompt.mp3",
+        "success": "ihram_success.mp3"
+      },
+      "quiz": []
+    },
+    {
+      "id": "tawaf",
+      "order": 2,
+      "part": "umrah",
+      "interaction": "circle",
+      "repeat": 7,
+      "scene": "scenes/tawaf.webp",
+      "anchors": {
+        "kaaba": {
+          "x": 0.5,
+          "y": 0.42
+        }
+      },
+      "title": "Tawaf",
+      "subtitle": "Walk around the Kaaba seven times",
+      "narration": [],
+      "prompt": "Drag your finger around the Kaaba, anti-clockwise, seven times.",
+      "success": "",
+      "audio": {
+        "narration": "tawaf_narration.mp3",
+        "prompt": "tawaf_prompt.mp3",
+        "success": "tawaf_success.mp3"
+      },
+      "quiz": []
+    },
+    {
+      "id": "zamzam",
+      "order": 3,
+      "part": "umrah",
+      "interaction": "tap",
+      "scene": "scenes/zamzam.webp",
+      "sprite": "cup",
+      "anchors": {
+        "target": {
+          "x": 0.5,
+          "y": 0.45
+        }
+      },
+      "title": "Zamzam",
+      "subtitle": "Drink the blessed Zamzam water",
+      "narration": [],
+      "prompt": "Tap the cup to drink Zamzam water.",
+      "success": "",
+      "audio": {
+        "narration": "zamzam_narration.mp3",
+        "prompt": "zamzam_prompt.mp3",
+        "success": "zamzam_success.mp3"
+      },
+      "quiz": []
+    },
+    {
+      "id": "sai",
+      "order": 4,
+      "part": "umrah",
+      "interaction": "swipe",
+      "repeat": 7,
+      "scene": "scenes/sai.webp",
+      "anchors": {
+        "safa": {
+          "x": 0.15,
+          "y": 0.5
+        },
+        "marwah": {
+          "x": 0.85,
+          "y": 0.5
+        }
+      },
+      "title": "Sa'i",
+      "subtitle": "Walk between Safa and Marwah seven times",
+      "narration": [],
+      "prompt": "Drag the footsteps from Safa to Marwah and back, seven times.",
+      "success": "",
+      "audio": {
+        "narration": "sai_narration.mp3",
+        "prompt": "sai_prompt.mp3",
+        "success": "sai_success.mp3"
+      },
+      "quiz": []
+    },
+    {
+      "id": "trim-umrah",
+      "order": 5,
+      "part": "umrah",
+      "interaction": "snip",
+      "scene": "scenes/trim-umrah.webp",
+      "sprite": "scissors",
+      "anchors": {
+        "target": {
+          "x": 0.5,
+          "y": 0.42
+        }
+      },
+      "title": "Trim your hair",
+      "subtitle": "A little trim, and Umrah is complete",
+      "narration": [],
+      "prompt": "Tap the scissors three times to trim your hair.",
+      "success": "",
+      "audio": {
+        "narration": "trim-umrah_narration.mp3",
+        "prompt": "trim-umrah_prompt.mp3",
+        "success": "trim-umrah_success.mp3"
+      },
+      "quiz": []
+    },
+    {
+      "id": "mina",
+      "order": 6,
+      "part": "hajj",
+      "interaction": "tap",
+      "day": 8,
+      "scene": "scenes/mina.webp",
+      "sprite": "tent",
+      "anchors": {
+        "target": {
+          "x": 0.5,
+          "y": 0.48
+        }
+      },
+      "title": "Mina",
+      "subtitle": "Stay in the city of tents",
+      "narration": [],
+      "prompt": "Tap the glowing spot to put up your tent.",
+      "success": "",
+      "audio": {
+        "narration": "mina_narration.mp3",
+        "prompt": "mina_prompt.mp3",
+        "success": "mina_success.mp3"
+      },
+      "quiz": []
+    },
+    {
+      "id": "arafat",
+      "order": 7,
+      "part": "hajj",
+      "interaction": "hold",
+      "day": 9,
+      "scene": "scenes/arafat.webp",
+      "sprite": "palms",
+      "anchors": {
+        "target": {
+          "x": 0.5,
+          "y": 0.42
+        }
+      },
+      "title": "Arafat",
+      "subtitle": "Stand and make dua on the Day of Arafat",
+      "narration": [],
+      "prompt": "Press and hold the hands to make dua.",
+      "success": "",
+      "audio": {
+        "narration": "arafat_narration.mp3",
+        "prompt": "arafat_prompt.mp3",
+        "success": "arafat_success.mp3"
+      },
+      "quiz": []
+    },
+    {
+      "id": "muzdalifah",
+      "order": 8,
+      "part": "hajj",
+      "interaction": "collect",
+      "repeat": 7,
+      "day": 9,
+      "scene": "scenes/muzdalifah.webp",
+      "anchors": {
+        "pebbles": [
+          {
+            "x": 0.14,
+            "y": 0.44
+          },
+          {
+            "x": 0.24,
+            "y": 0.56
+          },
+          {
+            "x": 0.33,
+            "y": 0.4
+          },
+          {
+            "x": 0.42,
+            "y": 0.54
+          },
+          {
+            "x": 0.5,
+            "y": 0.42
+          },
+          {
+            "x": 0.57,
+            "y": 0.58
+          },
+          {
+            "x": 0.65,
+            "y": 0.44
+          },
+          {
+            "x": 0.72,
+            "y": 0.56
+          },
+          {
+            "x": 0.29,
+            "y": 0.6
+          },
+          {
+            "x": 0.78,
+            "y": 0.4
+          }
+        ],
+        "pouch": {
+          "x": 0.9,
+          "y": 0.52
+        }
+      },
+      "title": "Muzdalifah",
+      "subtitle": "Rest under the stars and gather pebbles",
+      "narration": [],
+      "prompt": "Tap seven pebbles to put them in the pouch.",
+      "success": "",
+      "audio": {
+        "narration": "muzdalifah_narration.mp3",
+        "prompt": "muzdalifah_prompt.mp3",
+        "success": "muzdalifah_success.mp3"
+      },
+      "quiz": []
+    },
+    {
+      "id": "jamarat-aqabah",
+      "order": 9,
+      "part": "hajj",
+      "interaction": "flick",
+      "repeat": 7,
+      "day": 10,
+      "scene": "scenes/jamarat-aqabah.webp",
+      "anchors": {
+        "pillar": {
+          "x": 0.5,
+          "y": 0.36
+        },
+        "pebble": {
+          "x": 0.5,
+          "y": 0.6
+        }
+      },
+      "title": "Jamarat al-Aqabah",
+      "subtitle": "Throw seven pebbles at the big pillar",
+      "narration": [],
+      "prompt": "Flick a pebble up at the pillar, seven times.",
+      "success": "",
+      "audio": {
+        "narration": "jamarat-aqabah_narration.mp3",
+        "prompt": "jamarat-aqabah_prompt.mp3",
+        "success": "jamarat-aqabah_success.mp3"
+      },
+      "quiz": []
+    },
+    {
+      "id": "sacrifice",
+      "order": 10,
+      "part": "hajj",
+      "interaction": "share",
+      "day": 10,
+      "scene": "scenes/sacrifice.webp",
+      "anchors": {
+        "portions": [
+          {
+            "x": 0.3,
+            "y": 0.3
+          },
+          {
+            "x": 0.5,
+            "y": 0.3
+          },
+          {
+            "x": 0.7,
+            "y": 0.3
+          }
+        ],
+        "baskets": [
+          {
+            "x": 0.25,
+            "y": 0.56
+          },
+          {
+            "x": 0.5,
+            "y": 0.56
+          },
+          {
+            "x": 0.75,
+            "y": 0.56
+          }
+        ]
+      },
+      "title": "The sacrifice",
+      "subtitle": "Share the meat with people in need",
+      "narration": [],
+      "prompt": "Drag one portion into each basket.",
+      "success": "",
+      "audio": {
+        "narration": "sacrifice_narration.mp3",
+        "prompt": "sacrifice_prompt.mp3",
+        "success": "sacrifice_success.mp3"
+      },
+      "quiz": []
+    },
+    {
+      "id": "shave-trim",
+      "order": 11,
+      "part": "hajj",
+      "interaction": "snip",
+      "day": 10,
+      "scene": "scenes/shave-trim.webp",
+      "sprite": "scissors",
+      "anchors": {
+        "target": {
+          "x": 0.5,
+          "y": 0.42
+        }
+      },
+      "title": "Shave or trim",
+      "subtitle": "Cut your hair after the sacrifice",
+      "narration": [],
+      "prompt": "Tap the scissors three times to cut your hair.",
+      "success": "",
+      "audio": {
+        "narration": "shave-trim_narration.mp3",
+        "prompt": "shave-trim_prompt.mp3",
+        "success": "shave-trim_success.mp3"
+      },
+      "quiz": []
+    },
+    {
+      "id": "tawaf-ifadah",
+      "order": 12,
+      "part": "hajj",
+      "interaction": "circle",
+      "repeat": 7,
+      "day": 10,
+      "scene": "scenes/tawaf-ifadah.webp",
+      "anchors": {
+        "kaaba": {
+          "x": 0.5,
+          "y": 0.42
+        }
+      },
+      "title": "Tawaf al-Ifadah",
+      "subtitle": "Go back to the Kaaba for seven more rounds",
+      "narration": [],
+      "prompt": "Drag your finger around the Kaaba, anti-clockwise, seven times.",
+      "success": "",
+      "audio": {
+        "narration": "tawaf-ifadah_narration.mp3",
+        "prompt": "tawaf-ifadah_prompt.mp3",
+        "success": "tawaf-ifadah_success.mp3"
+      },
+      "quiz": []
+    },
+    {
+      "id": "days-mina",
+      "order": 13,
+      "part": "hajj",
+      "interaction": "flick",
+      "repeat": 21,
+      "day": 11,
+      "scene": "scenes/days-mina.webp",
+      "anchors": {
+        "pillars": [
+          {
+            "x": 0.25,
+            "y": 0.36
+          },
+          {
+            "x": 0.5,
+            "y": 0.36
+          },
+          {
+            "x": 0.75,
+            "y": 0.36
+          }
+        ],
+        "pebble": {
+          "x": 0.5,
+          "y": 0.6
+        }
+      },
+      "title": "Days in Mina",
+      "subtitle": "Throw pebbles at all three pillars",
+      "narration": [],
+      "prompt": "Flick seven pebbles at each pillar, from left to right.",
+      "success": "",
+      "audio": {
+        "narration": "days-mina_narration.mp3",
+        "prompt": "days-mina_prompt.mp3",
+        "success": "days-mina_success.mp3"
+      },
+      "quiz": []
+    },
+    {
+      "id": "tawaf-wada",
+      "order": 14,
+      "part": "hajj",
+      "interaction": "circle",
+      "repeat": 7,
+      "scene": "scenes/tawaf-wada.webp",
+      "anchors": {
+        "kaaba": {
+          "x": 0.5,
+          "y": 0.42
+        }
+      },
+      "title": "Farewell Tawaf",
+      "subtitle": "Say goodbye to the Kaaba with a last tawaf",
+      "narration": [],
+      "prompt": "Drag your finger around the Kaaba, anti-clockwise, seven times.",
+      "success": "",
+      "audio": {
+        "narration": "tawaf-wada_narration.mp3",
+        "prompt": "tawaf-wada_prompt.mp3",
+        "success": "tawaf-wada_success.mp3"
+      },
+      "quiz": []
+    }
+  ]
+}

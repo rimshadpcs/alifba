@@ -1,0 +1,16 @@
+{
+  "name": "alifba-content-seed",
+  "private": true,
+  "type": "module",
+  "description": "Validates the JSON under ../../content and writes it to Firestore (emulator by default)",
+  "scripts": {
+    "seed:activity-hub": "node seed-activity-hub.mjs",
+    "emulator:activity-hub": "cd ../.. && firebase emulators:exec --only firestore --project demo-alifba-rules 'node scripts/content-seed/seed-activity-hub.mjs'",
+    "seed:activities": "node seed-activities.mjs",
+    "emulator:activities": "cd ../.. && firebase emulators:exec --only firestore --project demo-alifba-rules 'node scripts/content-seed/seed-activities.mjs'"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.0",
+    "zod": "^3.23.8"
+  }
+}
