@@ -1,8 +1,8 @@
 <resources>
     <string name="app_name">Alifba</string>
-    <string name="home">Home</string>
-    <string name="stories">Stories</string>
+    <string name="home">Learn</string>
+    <string name="stories">Listen</string>
     <string name="activities">Activities</string>
     <string name="play">Play</string>
-    <string name="profile">Profile</string>
+    <string name="profile">Me</string>
 </resources>

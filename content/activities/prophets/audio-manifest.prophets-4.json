@@ -1,0 +1,380 @@
+{
+  "clips": {
+    "ilyas-1_lines_0.mp3": {
+      "hash": "01f2853ca2eb1178",
+      "source": "abaa86c274d369ba",
+      "bytes": 37032
+    },
+    "ilyas-1_lines_1.mp3": {
+      "hash": "ddef56e94ea28004",
+      "source": "bdbe5cdc8079f6a0",
+      "bytes": 48108
+    },
+    "ilyas-2_arabic_0.mp3": {
+      "hash": "6c4c28c9272dfc53",
+      "source": "6b1bfd9cb02c9ca8",
+      "bytes": 29300
+    },
+    "ilyas-2_intro_0.mp3": {
+      "hash": "61af9005898e8030",
+      "source": "beeb434b6b7a2bea",
+      "bytes": 36823
+    },
+    "ilyas-2_meaning_0.mp3": {
+      "hash": "b0dd6ab7f805f3f6",
+      "source": "d6197635d15a3bd8",
+      "bytes": 28464
+    },
+    "ilyas-3_lines_0.mp3": {
+      "hash": "8e7a75ceb5bc3761",
+      "source": "b3373dab4a891b03",
+      "bytes": 34524
+    },
+    "ilyas-3_lines_1.mp3": {
+      "hash": "a54b10158db304fe",
+      "source": "a2f1d8ef93735245",
+      "bytes": 33479
+    },
+    "intro_lines_0.mp3": {
+      "hash": "628a4942b3c80f28",
+      "source": "6e83486db7a637ff",
+      "bytes": 28882
+    },
+    "intro_lines_1.mp3": {
+      "hash": "93f7c973d7e9afb5",
+      "source": "791c6bb51b2675b9",
+      "bytes": 70678
+    },
+    "isa-2_lines_0.mp3": {
+      "hash": "4e59e4cb6f50b662",
+      "source": "fb2018da8ff11072",
+      "bytes": 75902
+    },
+    "isa-2_lines_1.mp3": {
+      "hash": "ccfdb3ca1d2453e4",
+      "source": "821e62dfb8e1f751",
+      "bytes": 39122
+    },
+    "isa-3_lines_0.mp3": {
+      "hash": "18cabb5cb0b0c543",
+      "source": "d5d94ca3e4d88d78",
+      "bytes": 65453
+    },
+    "isa-4_intro_0.mp3": {
+      "hash": "66c0ba52de7c7fb3",
+      "source": "f78e73ec1add4815",
+      "bytes": 41420
+    },
+    "isa-4_text_0.mp3": {
+      "hash": "f6f192bcb3f29ef7",
+      "source": "a88388d1b3bfd3f4",
+      "bytes": 30136
+    },
+    "isa-5_arabic_0.mp3": {
+      "hash": "7ea278011a7a1170",
+      "source": "23fb6ca72b7d442f",
+      "bytes": 33688
+    },
+    "isa-5_intro_0.mp3": {
+      "hash": "d51f141438be7226",
+      "source": "0f24e8eabeb606cf",
+      "bytes": 30136
+    },
+    "isa-5_meaning_0.mp3": {
+      "hash": "d2242466382f6bb5",
+      "source": "f61ed8373295c990",
+      "bytes": 36823
+    },
+    "isa-6_intro_0.mp3": {
+      "hash": "58c42f3ae1382fc0",
+      "source": "9d66ffbe23ddd2cb",
+      "bytes": 30345
+    },
+    "isa-6_text_0.mp3": {
+      "hash": "3982d5c178e41397",
+      "source": "ba173b1a7e0c9a11",
+      "bytes": 77156
+    },
+    "isa-7_lines_0.mp3": {
+      "hash": "9aa1deb1ee40eb95",
+      "source": "8bef14c11d5b8004",
+      "bytes": 53959
+    },
+    "isa-7_lines_1.mp3": {
+      "hash": "d121fd0377036252",
+      "source": "28b68d61b011af65",
+      "bytes": 77574
+    },
+    "muhammad-1_intro_0.mp3": {
+      "hash": "379d961bc5abd40e",
+      "source": "adc4dfb6cff0851a",
+      "bytes": 21358
+    },
+    "muhammad-2_lines_0.mp3": {
+      "hash": "a8e14a9e46021ebc",
+      "source": "e7e1db59641a2ca0",
+      "bytes": 55213
+    },
+    "muhammad-2_lines_1.mp3": {
+      "hash": "d4c943792bc54823",
+      "source": "d85cbaed97b3d2b6",
+      "bytes": 39331
+    },
+    "muhammad-3_intro_0.mp3": {
+      "hash": "0ef27df2dc35171b",
+      "source": "bdbc22fe7d0074c1",
+      "bytes": 9238
+    },
+    "muhammad-3_text_0.mp3": {
+      "hash": "35076cb977369192",
+      "source": "bfa4d1727a660a07",
+      "bytes": 58557
+    },
+    "muhammad-4_arabic_0.mp3": {
+      "hash": "871b1ccd44c4d029",
+      "source": "fe2ac05ed3b2d9b4",
+      "bytes": 26792
+    },
+    "muhammad-4_intro_0.mp3": {
+      "hash": "b4bc97ef398060c5",
+      "source": "feded746b87762dd",
+      "bytes": 29091
+    },
+    "muhammad-4_meaning_0.mp3": {
+      "hash": "534047a896d0f48f",
+      "source": "497a72f66dfc95c0",
+      "bytes": 28046
+    },
+    "muhammad-5_lines_0.mp3": {
+      "hash": "8980efc6316307fb",
+      "source": "34ca32c2119d647f",
+      "bytes": 62318
+    },
+    "muhammad-5_lines_1.mp3": {
+      "hash": "44c9813d43966c28",
+      "source": "b4b52b707144d07e",
+      "bytes": 33897
+    },
+    "muhammad-6_arabic_0.mp3": {
+      "hash": "d06f225eaf0242e8",
+      "source": "b50c335fd1936c99",
+      "bytes": 17597
+    },
+    "muhammad-6_intro_0.mp3": {
+      "hash": "9ee7b70057a66476",
+      "source": "816c7f45cabf85cf",
+      "bytes": 37450
+    },
+    "muhammad-6_meaning_0.mp3": {
+      "hash": "a62a9ca61d3230e2",
+      "source": "11a1d5ad009f2b97",
+      "bytes": 24075
+    },
+    "muhammad-7_text_0.mp3": {
+      "hash": "8171ea63b44c8f46",
+      "source": "fbd9ccdf43693e90",
+      "bytes": 72558
+    },
+    "yahya-2_lines_0.mp3": {
+      "hash": "294ad5ef69522987",
+      "source": "f81576dd6f6db4fd",
+      "bytes": 60856
+    },
+    "yahya-2_lines_1.mp3": {
+      "hash": "c73948160f079036",
+      "source": "660bdea4cf59783e",
+      "bytes": 25538
+    },
+    "yahya-3_lines_0.mp3": {
+      "hash": "711ee2420597f091",
+      "source": "36b42250a1d51d8c",
+      "bytes": 68170
+    },
+    "yahya-3_lines_1.mp3": {
+      "hash": "5f6c4136032166ea",
+      "source": "181bbf25501deb5b",
+      "bytes": 55213
+    },
+    "yahya-4_doneText_0.mp3": {
+      "hash": "527668d919d43216",
+      "source": "bbde9b88dd1fc5f5",
+      "bytes": 47690
+    },
+    "yahya-4_intro_0.mp3": {
+      "hash": "93b6588e7c96ccd3",
+      "source": "a0c6d2f63a333f43",
+      "bytes": 35360
+    },
+    "yahya-4_tip_0.mp3": {
+      "hash": "5f1cfa349947fc5b",
+      "source": "fd42a4987b5f0b28",
+      "bytes": 19896
+    },
+    "yahya-4_tip_1.mp3": {
+      "hash": "133a20538eaf8cd6",
+      "source": "c2d3257773df2a8d",
+      "bytes": 19896
+    },
+    "yahya-4_tip_2.mp3": {
+      "hash": "6dcd600d3d059f9e",
+      "source": "34af27a5223b4802",
+      "bytes": 24493
+    },
+    "yahya-4_tip_3.mp3": {
+      "hash": "06117babfc308152",
+      "source": "a12255505d7bcee2",
+      "bytes": 24702
+    },
+    "yahya-4_tip_4.mp3": {
+      "hash": "7a1ed470e28192fa",
+      "source": "8ab9a84fd41c316e",
+      "bytes": 17597
+    },
+    "yasa-1_intro_0.mp3": {
+      "hash": "b4e67cd514e69b4b",
+      "source": "8acb7dfbe4c3ef69",
+      "bytes": 19269
+    },
+    "yasa-2_lines_0.mp3": {
+      "hash": "d0b3cd9aa33e977a",
+      "source": "ff1bce67062a7a21",
+      "bytes": 26374
+    },
+    "yasa-2_lines_1.mp3": {
+      "hash": "d18027c10296a68b",
+      "source": "473ebdf44a0457d5",
+      "bytes": 41838
+    },
+    "yasa-3_doneText_0.mp3": {
+      "hash": "b125f4bf1654d0e7",
+      "source": "0381d10822d55881",
+      "bytes": 48317
+    },
+    "yasa-3_intro_0.mp3": {
+      "hash": "dc914b943a47d036",
+      "source": "ee4b6f15ae886401",
+      "bytes": 43719
+    },
+    "yunus-1_intro_0.mp3": {
+      "hash": "31b1706ec7e3e7aa",
+      "source": "8ab9143ba4ecd10d",
+      "bytes": 18851
+    },
+    "yunus-2_lines_0.mp3": {
+      "hash": "d9a87bddea775836",
+      "source": "4571c102f75c7ccf",
+      "bytes": 55213
+    },
+    "yunus-2_lines_1.mp3": {
+      "hash": "70c36c5fca3d22fb",
+      "source": "8641bb8e919ea434",
+      "bytes": 42465
+    },
+    "yunus-3_lines_0.mp3": {
+      "hash": "eec4729e01967946",
+      "source": "483e690bf00bae4e",
+      "bytes": 56885
+    },
+    "yunus-3_lines_1.mp3": {
+      "hash": "98cbea91dab3d379",
+      "source": "59c49b93dbe1b4fb",
+      "bytes": 53123
+    },
+    "yunus-4_arabic_0.mp3": {
+      "hash": "4a7ac31ca4d15bb9",
+      "source": "2d37df76dcec195e",
+      "bytes": 21358
+    },
+    "yunus-4_arabic_1.mp3": {
+      "hash": "fec164557c013c7e",
+      "source": "6ed217587e77b6ee",
+      "bytes": 15716
+    },
+    "yunus-4_intro_0.mp3": {
+      "hash": "4f78faeede3f94c1",
+      "source": "ed9b08c67d5b5712",
+      "bytes": 67961
+    },
+    "yunus-4_meaning_0.mp3": {
+      "hash": "175417b5d5526e9d",
+      "source": "85450d85d96285c8",
+      "bytes": 27628
+    },
+    "yunus-4_meaning_1.mp3": {
+      "hash": "d32afdf670dc5356",
+      "source": "84dd35f66be40b5a",
+      "bytes": 11327
+    },
+    "yunus-5_intro_0.mp3": {
+      "hash": "be89236f2448d33b",
+      "source": "7f8146a5ff3c6fec",
+      "bytes": 21776
+    },
+    "yunus-5_text_0.mp3": {
+      "hash": "c8f7f52776d61d32",
+      "source": "62ff621d6204063a",
+      "bytes": 59602
+    },
+    "yunus-6_lines_0.mp3": {
+      "hash": "51e35f3337334121",
+      "source": "c0a6631cc6df1625",
+      "bytes": 40167
+    },
+    "yunus-6_lines_1.mp3": {
+      "hash": "1e3b996f6fce21d8",
+      "source": "2bfe9765dd167de8",
+      "bytes": 34942
+    },
+    "zakariyya-2_lines_0.mp3": {
+      "hash": "3334ddb17d5cb2eb",
+      "source": "70ab27d760a72b66",
+      "bytes": 59811
+    },
+    "zakariyya-3_intro_0.mp3": {
+      "hash": "08c4bf68ae6885b3",
+      "source": "22679a5366ece455",
+      "bytes": 45600
+    },
+    "zakariyya-3_text_0.mp3": {
+      "hash": "6412b6b7991b6253",
+      "source": "eb78a1f8c1faa739",
+      "bytes": 83216
+    },
+    "zakariyya-4_lines_0.mp3": {
+      "hash": "af1e340507ff067c",
+      "source": "eabd4e3652972d82",
+      "bytes": 69424
+    },
+    "zakariyya-5_arabic_0.mp3": {
+      "hash": "084b60f5a8f640ed",
+      "source": "09b38db17b8bf260",
+      "bytes": 21985
+    },
+    "zakariyya-5_arabic_1.mp3": {
+      "hash": "7bffa0b33d1c8253",
+      "source": "347172187093501c",
+      "bytes": 12790
+    },
+    "zakariyya-5_intro_0.mp3": {
+      "hash": "3bc1f43d27723d9c",
+      "source": "b97d318de1c08a12",
+      "bytes": 19060
+    },
+    "zakariyya-5_meaning_0.mp3": {
+      "hash": "41c2a7a06393baa2",
+      "source": "843735f2fe78335f",
+      "bytes": 23657
+    },
+    "zakariyya-5_meaning_1.mp3": {
+      "hash": "202642772a09a49c",
+      "source": "a14fa3cdc020e9b6",
+      "bytes": 13417
+    },
+    "zakariyya-5_outro_0.mp3": {
+      "hash": "33f6f3b5d1e06d8f",
+      "source": "9be934a3918750c7",
+      "bytes": 70469
+    }
+  },
+  "voice": "c4b29cbca2cd4ba5b4b840a67765b77e"
+}

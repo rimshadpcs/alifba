@@ -9,6 +9,8 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.alifba.alifba.data.models.Story
 import com.alifba.alifba.ui_components.widgets.buttons.SoundEffectManager
 import com.alifba.alifba.presenation.SubscriptionViewModel
+import com.alifba.alifba.presenation.paywall.Paywall
+import com.alifba.alifba.presenation.paywall.PaywallVariant
 import androidx.navigation.NavController
 
 @Composable
@@ -22,6 +24,8 @@ fun StoriesWithAudioPlayerScreen(
 ) {
     var selectedStory by remember { mutableStateOf(initialSelectedStory) }
     var showPremiumUnlock by remember { mutableStateOf(false) }
+    // The premium story the child tapped, played straight after a purchase
+    var lockedStory by remember { mutableStateOf<Story?>(null) }
     var showAllFavorites by remember { mutableStateOf(false) }
     var showAllStories by remember { mutableStateOf(false) }
     var showAllSahabaStories by remember { mutableStateOf(false) }
@@ -49,14 +53,35 @@ fun StoriesWithAudioPlayerScreen(
     
     when {
         showPremiumUnlock -> {
-            RevenueCatPaywall(
-                onClose = {
+            Paywall(
+                variant = PaywallVariant.Stories,
+                legacySource = "audio_story",
+                onPurchased = {
+                    // Play the story they tapped, now that it's unlocked
                     showPremiumUnlock = false
-                    if (!isPremium && subscriptionViewModel.recordStandardPaywallSkip()) {
+                    lockedStory?.let { story ->
+                        audioViewModel.stopAndClearAudio()
+                        showAllFavorites = false
+                        showAllStories = false
+                        showAllSahabaStories = false
+                        showAllProphetMuhammadStories = false
+                        showAllWomenAndMothersStories = false
+                        showAllMiraclesStories = false
+                        selectedStory = story
+                    }
+                    lockedStory = null
+                },
+                onDismiss = {
+                    showPremiumUnlock = false
+                    lockedStory = null
+                    if (subscriptionViewModel.recordStandardPaywallSkip()) {
                         navController.navigate("discountPaywall")
                     }
                 },
-                source = "audio_story"
+                onGateCancelled = {
+                    showPremiumUnlock = false
+                    lockedStory = null
+                }
             )
         }
         showAllFavorites -> {
@@ -64,6 +89,7 @@ fun StoriesWithAudioPlayerScreen(
             AllFavoritesScreen(
                 onStoryClick = { story ->
                     if (story.status == "premium" && !isPremium) {
+                        lockedStory = story
                         showPremiumUnlock = true
                     } else {
                         audioViewModel.stopAndClearAudio()
@@ -79,6 +105,7 @@ fun StoriesWithAudioPlayerScreen(
             AllStoriesScreen(
                 onStoryClick = { story ->
                     if (story.status == "premium" && !isPremium) {
+                        lockedStory = story
                         showPremiumUnlock = true
                     } else {
                         audioViewModel.stopAndClearAudio()
@@ -94,6 +121,7 @@ fun StoriesWithAudioPlayerScreen(
             AllSahabaStoriesScreen(
                 onStoryClick = { story ->
                     if (story.status == "premium" && !isPremium) {
+                        lockedStory = story
                         showPremiumUnlock = true
                     } else {
                         audioViewModel.stopAndClearAudio()
@@ -109,6 +137,7 @@ fun StoriesWithAudioPlayerScreen(
             AllProphetMuhammadStoriesScreen(
                 onStoryClick = { story ->
                     if (story.status == "premium" && !isPremium) {
+                        lockedStory = story
                         showPremiumUnlock = true
                     } else {
                         audioViewModel.stopAndClearAudio()
@@ -124,6 +153,7 @@ fun StoriesWithAudioPlayerScreen(
             AllWomenAndMothersStoriesScreen(
                 onStoryClick = { story ->
                     if (story.status == "premium" && !isPremium) {
+                        lockedStory = story
                         showPremiumUnlock = true
                     } else {
                         audioViewModel.stopAndClearAudio()
@@ -139,6 +169,7 @@ fun StoriesWithAudioPlayerScreen(
             AllMiraclesStoriesScreen(
                 onStoryClick = { story ->
                     if (story.status == "premium" && !isPremium) {
+                        lockedStory = story
                         showPremiumUnlock = true
                     } else {
                         audioViewModel.stopAndClearAudio()
@@ -170,6 +201,7 @@ fun StoriesWithAudioPlayerScreen(
             StoriesScreen(
                 onStoryClick = { story ->
                     if (story.status == "premium" && !isPremium) {
+                        lockedStory = story
                         showPremiumUnlock = true
                     } else {
                         audioViewModel.stopAndClearAudio()
@@ -180,6 +212,7 @@ fun StoriesWithAudioPlayerScreen(
                 onFavoritesMoreClick = { showAllFavorites = true },
                 onProphetMuhammadStoryClick = { story ->
                     if (story.status == "premium" && !isPremium) {
+                        lockedStory = story
                         showPremiumUnlock = true
                     } else {
                         audioViewModel.stopAndClearAudio()
@@ -192,6 +225,7 @@ fun StoriesWithAudioPlayerScreen(
                 },
                 onSahabaStoryClick = { story ->
                     if (story.status == "premium" && !isPremium) {
+                        lockedStory = story
                         showPremiumUnlock = true
                     } else {
                         audioViewModel.stopAndClearAudio()
@@ -204,6 +238,7 @@ fun StoriesWithAudioPlayerScreen(
                 },
                 onWomenAndMothersStoryClick = { story ->
                     if (story.status == "premium" && !isPremium) {
+                        lockedStory = story
                         showPremiumUnlock = true
                     } else {
                         audioViewModel.stopAndClearAudio()
@@ -216,6 +251,7 @@ fun StoriesWithAudioPlayerScreen(
                 },
                 onMiraclesStoryClick = { story ->
                     if (story.status == "premium" && !isPremium) {
+                        lockedStory = story
                         showPremiumUnlock = true
                     } else {
                         audioViewModel.stopAndClearAudio()

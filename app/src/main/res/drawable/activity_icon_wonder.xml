@@ -1,0 +1,11 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Wonder: a big gold sparkle with two small ones, in the other section icons' style -->
+    <path android:fillColor="#E0A93B" android:strokeColor="#2B2622" android:strokeWidth="2.4" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M30 8 Q33 29 54 32 Q33 35 30 56 Q27 35 6 32 Q27 29 30 8 Z" />
+    <path android:fillColor="#FBF2DC" android:pathData="M30 18 Q31.500 30 40 32 Q31.500 33 30 43 Q28.500 33 20 32 Q28.500 30 30 18 Z" />
+    <path android:fillColor="#F3E3C3" android:strokeColor="#2B2622" android:strokeWidth="2.4" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M51 6 Q52.200 13.800 59 15 Q52.200 16.200 51 24 Q49.800 16.200 43 15 Q49.800 13.800 51 6 Z" />
+    <path android:fillColor="#C95B6B" android:strokeColor="#2B2622" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M52 41 Q52.900 46.100 58 47 Q52.900 47.900 52 53 Q51.100 47.900 46 47 Q51.100 46.100 52 41 Z" />
+</vector>

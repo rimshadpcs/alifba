@@ -1,0 +1,285 @@
+{
+  "_about": "Stamps earned in activities. scripts/content-seed/seed-stamps.mjs uploads each image to Storage at activities/badges/{id}.png and writes badges/{id} in Firestore, so an earned stamp shows with the child's achievements. Each id is a stamp id used by an activity's parts. Raise a stamp's \"version\" when its picture changes, so apps that have the old one saved fetch the new one.",
+  "stamps": [
+    {
+      "id": "umrah_done",
+      "activity": "umrah",
+      "name": "Umrah Stamp",
+      "description": "You completed the Umrah journey.",
+      "image": "umrah_done.png",
+      "version": 3
+    },
+    {
+      "id": "hajj_umrah",
+      "activity": "hajj",
+      "name": "Umrah in Hajj",
+      "description": "You finished Umrah on the Hajj journey.",
+      "image": "hajj_umrah.png",
+      "version": 1
+    },
+    {
+      "id": "little_hajji",
+      "activity": "hajj",
+      "name": "Little Hajji",
+      "description": "You completed the whole Hajj journey.",
+      "image": "little_hajji.png",
+      "version": 2
+    },
+    {
+      "id": "seerah_complete",
+      "activity": "seerah",
+      "name": "Seerah River",
+      "description": "You sailed through the whole life of the Prophet ﷺ.",
+      "image": "seerah_complete.png",
+      "version": 1
+    },
+    {
+      "id": "prophets_ch1",
+      "activity": "prophets-1",
+      "name": "The first prophets",
+      "description": "You met the first five prophets: Adam, Idris, Nuh, Hud and Salih.",
+      "image": "prophets_ch1.png",
+      "version": 2
+    },
+    {
+      "id": "prophets_ch2",
+      "activity": "prophets-2",
+      "name": "Ibrahim's family",
+      "description": "You met Ibrahim, Lut, Ismail, Ishaq, Ya'qub and Yusuf.",
+      "image": "prophets_ch2.png",
+      "version": 1
+    },
+    {
+      "id": "prophets_ch3",
+      "activity": "prophets-3",
+      "name": "Patience and power",
+      "description": "You met the prophets from Ayyub to Sulayman.",
+      "image": "prophets_ch3.png",
+      "version": 1
+    },
+    {
+      "id": "prophets_ch4",
+      "activity": "prophets-4",
+      "name": "The last prophets",
+      "description": "You met the prophets from Ilyas to Muhammad ﷺ.",
+      "image": "prophets_ch4.png",
+      "version": 1
+    },
+    {
+      "id": "prophets_complete",
+      "activity": "prophets",
+      "name": "Stories of the Prophets",
+      "description": "You walked the whole trail of the 25 prophets.",
+      "image": "prophets_complete.png",
+      "version": 1
+    },
+    {
+      "id": "zoo_desert",
+      "activity": "quran-zoo",
+      "name": "Desert explorer",
+      "description": "You found every animal in the desert.",
+      "image": "zoo_desert.png",
+      "version": 2
+    },
+    {
+      "id": "zoo_farm",
+      "activity": "quran-zoo",
+      "name": "Farm friend",
+      "description": "You found every animal on the farm.",
+      "image": "zoo_farm.png",
+      "version": 2
+    },
+    {
+      "id": "zoo_garden",
+      "activity": "quran-zoo",
+      "name": "Garden spotter",
+      "description": "You found every animal in the garden.",
+      "image": "zoo_garden.png",
+      "version": 2
+    },
+    {
+      "id": "zoo_sky",
+      "activity": "quran-zoo",
+      "name": "Sky watcher",
+      "description": "You found every bird in the sky.",
+      "image": "zoo_sky.png",
+      "version": 2
+    },
+    {
+      "id": "zoo_hills",
+      "activity": "quran-zoo",
+      "name": "Hill climber",
+      "description": "You found every animal in the hills.",
+      "image": "zoo_hills.png",
+      "version": 2
+    },
+    {
+      "id": "quran_zoo_keeper",
+      "activity": "quran-zoo",
+      "name": "Quran zoo keeper",
+      "description": "You found all 22 animals of the Quran zoo.",
+      "image": "quran_zoo_keeper.png",
+      "version": 2
+    },
+    {
+      "id": "garden_trees",
+      "activity": "sunnah-garden",
+      "name": "Tree planter",
+      "description": "You grew every fruit tree in the Sunnah garden.",
+      "image": "garden_trees.png",
+      "version": 2
+    },
+    {
+      "id": "garden_vines",
+      "activity": "sunnah-garden",
+      "name": "Vine grower",
+      "description": "You grew every vine and vegetable in the Sunnah garden.",
+      "image": "garden_vines.png",
+      "version": 2
+    },
+    {
+      "id": "garden_herbs",
+      "activity": "sunnah-garden",
+      "name": "Herb keeper",
+      "description": "You grew every herb and seed in the Sunnah garden.",
+      "image": "garden_herbs.png",
+      "version": 2
+    },
+    {
+      "id": "garden_field",
+      "activity": "sunnah-garden",
+      "name": "Field farmer",
+      "description": "You grew the wheat in the field.",
+      "image": "garden_field.png",
+      "version": 2
+    },
+    {
+      "id": "sunnah_gardener",
+      "activity": "sunnah-garden",
+      "name": "Sunnah gardener",
+      "description": "You grew all 14 plants of the Sunnah garden.",
+      "image": "sunnah_gardener.png",
+      "version": 2
+    },
+    {
+      "id": "little_chef_1",
+      "activity": "sunnah-kitchen",
+      "name": "Little chef",
+      "description": "You cooked 4 recipes in the Sunnah kitchen.",
+      "image": "little_chef_1.png",
+      "version": 2
+    },
+    {
+      "id": "little_chef_2",
+      "activity": "sunnah-kitchen",
+      "name": "Kitchen helper",
+      "description": "You cooked 8 recipes in the Sunnah kitchen.",
+      "image": "little_chef_2.png",
+      "version": 2
+    },
+    {
+      "id": "sunnah_chef",
+      "activity": "sunnah-kitchen",
+      "name": "Sunnah chef",
+      "description": "You cooked all 11 recipes of the Sunnah kitchen.",
+      "image": "sunnah_chef.png",
+      "version": 2
+    },
+    {
+      "id": "water_coast",
+      "activity": "wonders-of-water",
+      "name": "Coast explorer",
+      "description": "You found every wonder along the coast.",
+      "image": "water_coast.png",
+      "version": 2
+    },
+    {
+      "id": "water_surface",
+      "activity": "wonders-of-water",
+      "name": "Sea sailor",
+      "description": "You found every wonder on the open sea.",
+      "image": "water_surface.png",
+      "version": 2
+    },
+    {
+      "id": "water_underwater",
+      "activity": "wonders-of-water",
+      "name": "Reef spotter",
+      "description": "You found every wonder under the sea.",
+      "image": "water_underwater.png",
+      "version": 2
+    },
+    {
+      "id": "water_deep",
+      "activity": "wonders-of-water",
+      "name": "Deep sea diver",
+      "description": "You found the wonders of the deep.",
+      "image": "water_deep.png",
+      "version": 2
+    },
+    {
+      "id": "water_explorer",
+      "activity": "wonders-of-water",
+      "name": "Water explorer",
+      "description": "You found all 15 wonders of water.",
+      "image": "water_explorer.png",
+      "version": 2
+    },
+    {
+      "id": "book_jannah_gates",
+      "activity": "gates-of-jannah",
+      "name": "Gate opener",
+      "description": "You read Gates of Jannah and opened all eight doors.",
+      "image": "book_jannah_gates.png",
+      "version": 1
+    },
+    {
+      "id": "book_signs_nature",
+      "activity": "signs-in-nature",
+      "name": "Sign spotter",
+      "description": "You found all eight signs in nature.",
+      "image": "book_signs_nature.png",
+      "version": 1
+    },
+    {
+      "id": "quran_facts",
+      "activity": "amazing-quran",
+      "name": "Quran treasure keeper",
+      "description": "You found all 15 treasures of the Quran.",
+      "image": "quran_facts.png",
+      "version": 2
+    },
+    {
+      "id": "jannah_wudu",
+      "activity": "gates-of-jannah",
+      "name": "Wudu ready",
+      "description": "You did the steps of wudu and said the shahadah at the Gates of Jannah.",
+      "image": "jannah_wudu.png",
+      "version": 1
+    },
+    {
+      "id": "little_discoverer",
+      "activity": "muslim-discoverers",
+      "name": "Little discoverer",
+      "description": "You built a whole city of learning with the Muslim discoverers.",
+      "image": "little_discoverer.png",
+      "version": 2
+    },
+    {
+      "id": "star_guide",
+      "activity": "night-sky",
+      "name": "Star guide",
+      "description": "You found all nine wonders of the night sky and guided the caravan home.",
+      "image": "star_guide.png",
+      "version": 1
+    },
+    {
+      "id": "body_wonders",
+      "activity": "my-amazing-body",
+      "name": "Body explorer",
+      "description": "You found all nine wonders of your amazing body.",
+      "image": "body_wonders.png",
+      "version": 1
+    }
+  ]
+}

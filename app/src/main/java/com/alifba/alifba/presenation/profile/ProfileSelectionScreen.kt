@@ -43,7 +43,8 @@ import androidx.navigation.NavController
 import com.alifba.alifba.R
 import com.alifba.alifba.presenation.login.AuthViewModel
 import com.alifba.alifba.presenation.login.ChildProfile
-import com.alifba.alifba.presenation.stories.RevenueCatPaywall
+import com.alifba.alifba.presenation.paywall.Paywall
+import com.alifba.alifba.presenation.paywall.PaywallVariant
 import com.alifba.alifba.ui_components.theme.*
 import com.alifba.alifba.presenation.SubscriptionViewModel
 
@@ -65,9 +66,8 @@ fun ProfileSelectionScreen(
     var showDeleteDialog by remember { mutableStateOf(false) }
     var profileToDelete by remember { mutableStateOf<Int?>(null) }
     var showPremiumUpgrade by remember { mutableStateOf(false) }
-    // Same race-free purchase signal used elsewhere — isPremium.value isn't reliable at
-    // onClose time since setPremium() writes to DataStore asynchronously.
-    var justPurchasedFromAddProfile by remember { mutableStateOf(false) }
+    // The extra profile the parent tapped (null = the Add tile), carried on with after a purchase
+    var pendingProfileIndex by remember { mutableStateOf<Int?>(null) }
 
     LaunchedEffect(Unit) {
         authViewModel.fetchUserProfile()
@@ -207,6 +207,7 @@ fun ProfileSelectionScreen(
                                                         }
                                                     } else {
                                                         // Show premium unlock when tapping extra profiles
+                                                        pendingProfileIndex = tile.index
                                                         showPremiumUpgrade = true
                                                     }
                                                 }
@@ -225,6 +226,7 @@ fun ProfileSelectionScreen(
                                                 if (canAdd) {
                                                     navController.navigate("addProfile")
                                                 } else {
+                                                    pendingProfileIndex = null
                                                     showPremiumUpgrade = true
                                                 }
                                             }
@@ -254,16 +256,34 @@ fun ProfileSelectionScreen(
 
     // Show Premium Upgrade Screen
     if (showPremiumUpgrade) {
-        RevenueCatPaywall(
-            onPurchased = { justPurchasedFromAddProfile = true },
-            onClose = {
+        Paywall(
+            variant = PaywallVariant.AddProfile,
+            legacySource = "add_profile",
+            onPurchased = {
                 showPremiumUpgrade = false
-                if (!justPurchasedFromAddProfile && subscriptionViewModel.recordStandardPaywallSkip()) {
+                // Carry on with what the parent tapped: the extra profile, or adding a new one
+                val index = pendingProfileIndex
+                pendingProfileIndex = null
+                if (index != null) {
+                    authViewModel.switchToChildProfile(index)
+                    navController.navigate("homeScreen") {
+                        popUpTo("profileSelection") { inclusive = true }
+                    }
+                } else if ((parentAccountState?.profiles?.size ?: 0) < 3) {
+                    navController.navigate("addProfile")
+                }
+            },
+            onDismiss = {
+                showPremiumUpgrade = false
+                pendingProfileIndex = null
+                if (subscriptionViewModel.recordStandardPaywallSkip()) {
                     navController.navigate("discountPaywall")
                 }
-                justPurchasedFromAddProfile = false
             },
-            source = "add_profile"
+            onGateCancelled = {
+                showPremiumUpgrade = false
+                pendingProfileIndex = null
+            }
         )
     }
 }

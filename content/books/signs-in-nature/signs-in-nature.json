@@ -1,0 +1,602 @@
+{
+  "type": "book",
+  "version": 1,
+  "premium": false,
+  "storagePath": "books/signs-in-nature/v1/",
+  "title": "Signs in nature",
+  "subtitle": "Sky, rain, mountains and colours in the Quran",
+  "cover": "art/cover.webp",
+  "badge": {
+    "id": "book_signs_nature",
+    "label": "Sign spotter"
+  },
+  "pages": [
+    {
+      "id": "intro",
+      "order": 1,
+      "art": "art/intro.webp",
+      "text": [
+        "Allah tells us to look around at the world He made.",
+        "The sky, the rain, the mountains and the flowers are all signs that help us know Him.",
+        "Let's find eight of them!"
+      ],
+      "interaction": {
+        "type": "popup",
+        "prompt": "Tap the picture!",
+        "parts": [
+          "sun",
+          "cloud",
+          "mountain",
+          "flowers"
+        ]
+      }
+    },
+    {
+      "id": "sky",
+      "order": 2,
+      "art": "art/sky.webp",
+      "title": "The sky without pillars",
+      "text": [
+        "A house needs pillars to hold up its roof.",
+        "But Allah raised the whole sky above us, without any pillars we can see!"
+      ],
+      "ayah": {
+        "arabic": "اللَّهُ الَّذِي رَفَعَ السَّمَاوَاتِ بِغَيْرِ عَمَدٍ تَرَوْنَهَا",
+        "transliteration": "Allahul-ladhi rafa'as-samawati bighayri 'amadin tarawnaha",
+        "meaning": "Allah is the One who raised the heavens without pillars that you can see.",
+        "ref": "Ar-Ra'd 13:2"
+      },
+      "interaction": {
+        "type": "popup",
+        "prompt": "Tap to lift the sky!",
+        "parts": [
+          "sky_dome",
+          "clouds"
+        ]
+      },
+      "lookOutside": "Look up at the sky. Can you see any pillars holding it up?"
+    },
+    {
+      "id": "sun-moon",
+      "order": 3,
+      "art": "art/sun-moon.webp",
+      "title": "The sun and the moon",
+      "text": [
+        "The sun and the moon each move along their own path in space.",
+        "They never crash into each other, because Allah keeps them in perfect order."
+      ],
+      "ayah": {
+        "arabic": "وَكُلٌّ فِي فَلَكٍ يَسْبَحُونَ",
+        "transliteration": "Wa kullun fi falakin yasbahun",
+        "meaning": "And each one swims along in its own orbit.",
+        "ref": "Ya-Sin 36:40"
+      },
+      "interaction": {
+        "type": "slider",
+        "prompt": "Drag to move them along their paths!",
+        "track": "orbit",
+        "parts": [
+          "sun",
+          "moon"
+        ]
+      },
+      "lookOutside": "Tonight, look for the moon. Is it a thin crescent or a big round circle?"
+    },
+    {
+      "id": "night-day",
+      "order": 4,
+      "art": "art/night-day.webp",
+      "title": "Night and day",
+      "text": [
+        "Every day, the sun rises and the sky turns bright. Every evening, it sets and the night comes.",
+        "Allah made the day for working and playing, and the night for resting."
+      ],
+      "ayah": {
+        "arabic": "إِنَّ فِي خَلْقِ السَّمَاوَاتِ وَالْأَرْضِ وَاخْتِلَافِ اللَّيْلِ وَالنَّهَارِ لَآيَاتٍ",
+        "transliteration": "Inna fi khalqis-samawati wal-ardi wakhtilafil-layli wan-nahari la'ayat",
+        "meaning": "In the creation of the heavens and the earth, and the night and day following each other, there are signs.",
+        "ref": "Al Imran 3:190"
+      },
+      "interaction": {
+        "type": "slider",
+        "prompt": "Drag the sun across the sky, from morning to night!",
+        "track": "arc",
+        "parts": [
+          "sun",
+          "moon",
+          "stars"
+        ]
+      },
+      "lookOutside": "When does the sun set today? That's when Maghrib begins!"
+    },
+    {
+      "id": "rain",
+      "order": 5,
+      "art": "art/rain.webp",
+      "title": "Rain brings the land to life",
+      "text": [
+        "Sometimes the ground is dry and brown, and nothing grows.",
+        "Then Allah sends the rain, and the earth wakes up, full of green plants!"
+      ],
+      "ayah": {
+        "arabic": "فَإِذَا أَنْزَلْنَا عَلَيْهَا الْمَاءَ اهْتَزَّتْ وَرَبَتْ",
+        "transliteration": "Fa-idha anzalna 'alayhal-ma'a-htazzat wa rabat",
+        "meaning": "When We send down rain on it, it stirs and swells with life.",
+        "ref": "Fussilat 41:39"
+      },
+      "interaction": {
+        "type": "reveal",
+        "prompt": "Tap the clouds to make it rain!",
+        "effect": "rain",
+        "spots": [
+          {
+            "id": "cloud-1",
+            "reveals": "plants-left",
+            "x": 0.2,
+            "y": 0.2
+          },
+          {
+            "id": "cloud-2",
+            "reveals": "plants-middle",
+            "x": 0.5,
+            "y": 0.16
+          },
+          {
+            "id": "cloud-3",
+            "reveals": "plants-right",
+            "x": 0.8,
+            "y": 0.2
+          }
+        ]
+      },
+      "lookOutside": "After it rains, look at the plants. Do they look fresher?"
+    },
+    {
+      "id": "clouds",
+      "order": 6,
+      "art": "art/clouds.webp",
+      "title": "Clouds, wind and hail",
+      "text": [
+        "Allah drives the clouds along with the wind, joins them together, and piles them up high.",
+        "Then rain falls from inside them, and sometimes even little balls of ice, called hail!"
+      ],
+      "ayah": {
+        "arabic": "أَلَمْ تَرَ أَنَّ اللَّهَ يُزْجِي سَحَابًا",
+        "transliteration": "Alam tara annallaha yuzji sahaban",
+        "meaning": "Have you not seen that Allah drives the clouds along?",
+        "ref": "An-Nur 24:43"
+      },
+      "interaction": {
+        "type": "popup",
+        "prompt": "Tap to push the clouds together!",
+        "parts": [
+          "clouds_join",
+          "rain",
+          "hail"
+        ]
+      },
+      "lookOutside": "Look at the clouds today. Are they small and fluffy, or big and grey?"
+    },
+    {
+      "id": "mountains",
+      "order": 7,
+      "art": "art/mountains.webp",
+      "title": "Mountains like pegs",
+      "text": [
+        "Allah made the earth like a soft bed for us to live on.",
+        "And He made the mountains like pegs, the kind that hold a tent firmly in place."
+      ],
+      "ayah": {
+        "arabic": "أَلَمْ نَجْعَلِ الْأَرْضَ مِهَادًا وَالْجِبَالَ أَوْتَادًا",
+        "transliteration": "Alam naj'alil-arda mihada, wal-jibala awtada",
+        "meaning": "Did We not make the earth a resting place, and the mountains as pegs?",
+        "ref": "An-Naba 78:6–7"
+      },
+      "interaction": {
+        "type": "popup",
+        "prompt": "Tap to make the mountains rise!",
+        "parts": [
+          "mountain-1",
+          "mountain-2",
+          "mountain-3"
+        ]
+      },
+      "lookOutside": "Have you ever seen a mountain or a big hill? Think how heavy and strong it is!"
+    },
+    {
+      "id": "one-water",
+      "order": 8,
+      "art": "art/one-water.webp",
+      "title": "One water, many fruits",
+      "text": [
+        "Plants growing side by side drink the very same water.",
+        "Yet one grows sweet dates, another sour lemons, another juicy grapes. Only Allah can do that!"
+      ],
+      "ayah": {
+        "arabic": "يُسْقَىٰ بِمَاءٍ وَاحِدٍ",
+        "transliteration": "Yusqa bima'in wahid",
+        "meaning": "They are watered with the same water.",
+        "ref": "Ar-Ra'd 13:4"
+      },
+      "interaction": {
+        "type": "reveal",
+        "prompt": "Tap each plant to see what grows!",
+        "effect": "pop",
+        "spots": [
+          {
+            "id": "plant-1",
+            "reveals": "dates",
+            "x": 0.2,
+            "y": 0.42
+          },
+          {
+            "id": "plant-2",
+            "reveals": "lemons",
+            "x": 0.5,
+            "y": 0.58
+          },
+          {
+            "id": "plant-3",
+            "reveals": "grapes",
+            "x": 0.8,
+            "y": 0.5
+          }
+        ]
+      },
+      "lookOutside": "Next time you eat fruit, think: it all grew from water and soil!"
+    },
+    {
+      "id": "colours",
+      "order": 9,
+      "art": "art/colours.webp",
+      "title": "Colours everywhere",
+      "text": [
+        "Allah made fruits in many colours, mountains with white and red stripes, and animals of every colour too.",
+        "No two flowers or birds are exactly the same!"
+      ],
+      "ayah": {
+        "arabic": "ثَمَرَاتٍ مُخْتَلِفًا أَلْوَانُهَا",
+        "transliteration": "Thamaratin mukhtalifan alwanuha",
+        "meaning": "Fruits of different colours.",
+        "ref": "Fatir 35:27"
+      },
+      "interaction": {
+        "type": "reveal",
+        "prompt": "Tap to fill the page with colour!",
+        "effect": "spread",
+        "spots": [
+          {
+            "id": "fruits",
+            "reveals": "fruit-colours",
+            "x": 0.28,
+            "y": 0.76
+          },
+          {
+            "id": "mountain",
+            "reveals": "mountain-stripes",
+            "x": 0.66,
+            "y": 0.4
+          },
+          {
+            "id": "birds",
+            "reveals": "bird-colours",
+            "x": 0.24,
+            "y": 0.24
+          }
+        ]
+      },
+      "lookOutside": "How many different colours can you find outside today?"
+    },
+    {
+      "id": "dua",
+      "order": 10,
+      "art": "art/dua.webp",
+      "text": [
+        "When people who think deeply look at all these signs, they say something beautiful.",
+        "Let's say it too!"
+      ],
+      "interaction": {
+        "type": "say",
+        "say": [
+          {
+            "arabic": "رَبَّنَا مَا خَلَقْتَ هَٰذَا بَاطِلًا سُبْحَانَكَ",
+            "transliteration": "Rabbana ma khalaqta hadha batilan subhanak",
+            "meaning": "Our Lord, You did not create all this for nothing. Glory be to You!"
+          }
+        ],
+        "outro": "Every time you look outside, you can find a sign of Allah."
+      },
+      "source": "Al Imran 3:191"
+    }
+  ],
+  "note": "Each page presents a sign to reflect on, as the Quran describes it. Avoid presenting verses as scientific predictions.",
+  "quiz": [
+    {
+      "question": "What holds up the sky?",
+      "options": [
+        "Allah, without pillars we can see",
+        "Big stone pillars",
+        "The clouds"
+      ],
+      "answer": 0,
+      "explain": "Allah raised the sky without any pillars we can see."
+    },
+    {
+      "question": "What happens when rain falls on dry land?",
+      "options": [
+        "The land comes to life with plants",
+        "It turns to sand",
+        "Nothing at all"
+      ],
+      "answer": 0,
+      "explain": "When Allah sends rain, the dead land stirs and grows green."
+    },
+    {
+      "question": "Allah made the mountains like…",
+      "options": [
+        "Pegs",
+        "Pillows",
+        "Balloons"
+      ],
+      "answer": 0,
+      "explain": "Allah made the mountains like pegs that hold a tent in place."
+    }
+  ],
+  "audio": {
+    "intro_text": {
+      "tts": "الله tells us to look around at the world He made. The sky, the rain, the mountains and the flowers are all signs that help us know Him. Let's find eight of them!",
+      "file": "audio/intro_text.mp3",
+      "words": "audio/intro_text.words.json"
+    },
+    "sky_title": {
+      "tts": "The sky without pillars",
+      "file": "audio/sky_title.mp3",
+      "words": "audio/sky_title.words.json"
+    },
+    "sky_text": {
+      "tts": "A house needs pillars to hold up its roof. But الله raised the whole sky above us, without any pillars we can see!",
+      "file": "audio/sky_text.mp3",
+      "words": "audio/sky_text.words.json"
+    },
+    "sky_ayah_arabic": {
+      "tts": "اللَّهُ الَّذِي رَفَعَ السَّمَاوَاتِ بِغَيْرِ عَمَدٍ تَرَوْنَهَا",
+      "file": "audio/sky_ayah_arabic.mp3",
+      "words": "audio/sky_ayah_arabic.words.json"
+    },
+    "sky_ayah_meaning": {
+      "tts": "الله is the One who raised the heavens without pillars that you can see.",
+      "file": "audio/sky_ayah_meaning.mp3",
+      "words": "audio/sky_ayah_meaning.words.json"
+    },
+    "sky_look": {
+      "tts": "Look up at the sky. Can you see any pillars holding it up?",
+      "file": "audio/sky_look.mp3",
+      "words": "audio/sky_look.words.json"
+    },
+    "sun-moon_title": {
+      "tts": "The sun and the moon",
+      "file": "audio/sun-moon_title.mp3",
+      "words": "audio/sun-moon_title.words.json"
+    },
+    "sun-moon_text": {
+      "tts": "The sun and the moon each move along their own path in space. They never crash into each other, because الله keeps them in perfect order.",
+      "file": "audio/sun-moon_text.mp3",
+      "words": "audio/sun-moon_text.words.json"
+    },
+    "sun-moon_ayah_arabic": {
+      "tts": "وَكُلٌّ فِي فَلَكٍ يَسْبَحُونَ",
+      "file": "audio/sun-moon_ayah_arabic.mp3",
+      "words": "audio/sun-moon_ayah_arabic.words.json"
+    },
+    "sun-moon_ayah_meaning": {
+      "tts": "And each one swims along in its own orbit.",
+      "file": "audio/sun-moon_ayah_meaning.mp3",
+      "words": "audio/sun-moon_ayah_meaning.words.json"
+    },
+    "sun-moon_look": {
+      "tts": "Tonight, look for the moon. Is it a thin crescent or a big round circle?",
+      "file": "audio/sun-moon_look.mp3",
+      "words": "audio/sun-moon_look.words.json"
+    },
+    "night-day_title": {
+      "tts": "Night and day",
+      "file": "audio/night-day_title.mp3",
+      "words": "audio/night-day_title.words.json"
+    },
+    "night-day_text": {
+      "tts": "Every day, the sun rises and the sky turns bright. Every evening, it sets and the night comes. الله made the day for working and playing, and the night for resting.",
+      "file": "audio/night-day_text.mp3",
+      "words": "audio/night-day_text.words.json"
+    },
+    "night-day_ayah_arabic": {
+      "tts": "إِنَّ فِي خَلْقِ السَّمَاوَاتِ وَالْأَرْضِ وَاخْتِلَافِ اللَّيْلِ وَالنَّهَارِ لَآيَاتْ",
+      "file": "audio/night-day_ayah_arabic.mp3",
+      "words": "audio/night-day_ayah_arabic.words.json"
+    },
+    "night-day_ayah_meaning": {
+      "tts": "In the creation of the heavens and the earth, and the night and day following each other, there are signs.",
+      "file": "audio/night-day_ayah_meaning.mp3",
+      "words": "audio/night-day_ayah_meaning.words.json"
+    },
+    "night-day_look": {
+      "tts": "When does the sun set today? That's when المَغْرِب begins!",
+      "file": "audio/night-day_look.mp3",
+      "words": "audio/night-day_look.words.json"
+    },
+    "rain_title": {
+      "tts": "Rain brings the land to life",
+      "file": "audio/rain_title.mp3",
+      "words": "audio/rain_title.words.json"
+    },
+    "rain_text": {
+      "tts": "Sometimes the ground is dry and brown, and nothing grows. Then الله sends the rain, and the earth wakes up, full of green plants!",
+      "file": "audio/rain_text.mp3",
+      "words": "audio/rain_text.words.json"
+    },
+    "rain_ayah_arabic": {
+      "tts": "فَإِذَا أَنْزَلْنَا عَلَيْهَا الْمَاءَ اهْتَزَّتْ وَرَبَتْ",
+      "file": "audio/rain_ayah_arabic.mp3",
+      "words": "audio/rain_ayah_arabic.words.json"
+    },
+    "rain_ayah_meaning": {
+      "tts": "When We send down rain on it, it stirs and swells with life.",
+      "file": "audio/rain_ayah_meaning.mp3",
+      "words": "audio/rain_ayah_meaning.words.json"
+    },
+    "rain_look": {
+      "tts": "After it rains, look at the plants. Do they look fresher?",
+      "file": "audio/rain_look.mp3",
+      "words": "audio/rain_look.words.json"
+    },
+    "clouds_title": {
+      "tts": "Clouds, wind and hail",
+      "file": "audio/clouds_title.mp3",
+      "words": "audio/clouds_title.words.json"
+    },
+    "clouds_text": {
+      "tts": "الله drives the clouds along with the wind, joins them together, and piles them up high. Then rain falls from inside them, and sometimes even little balls of ice, called hail!",
+      "file": "audio/clouds_text.mp3",
+      "words": "audio/clouds_text.words.json"
+    },
+    "clouds_ayah_arabic": {
+      "tts": "أَلَمْ تَرَ أَنَّ اللَّهَ يُزْجِي سَحَابًا",
+      "file": "audio/clouds_ayah_arabic.mp3",
+      "words": "audio/clouds_ayah_arabic.words.json"
+    },
+    "clouds_ayah_meaning": {
+      "tts": "Have you not seen that الله drives the clouds along?",
+      "file": "audio/clouds_ayah_meaning.mp3",
+      "words": "audio/clouds_ayah_meaning.words.json"
+    },
+    "clouds_look": {
+      "tts": "Look at the clouds today. Are they small and fluffy, or big and grey?",
+      "file": "audio/clouds_look.mp3",
+      "words": "audio/clouds_look.words.json"
+    },
+    "mountains_title": {
+      "tts": "Mountains like pegs",
+      "file": "audio/mountains_title.mp3",
+      "words": "audio/mountains_title.words.json"
+    },
+    "mountains_text": {
+      "tts": "الله made the earth like a soft bed for us to live on. And He made the mountains like pegs, the kind that hold a tent firmly in place.",
+      "file": "audio/mountains_text.mp3",
+      "words": "audio/mountains_text.words.json"
+    },
+    "mountains_ayah_arabic": {
+      "tts": "أَلَمْ نَجْعَلِ الْأَرْضَ مِهَادَا، وَالْجِبَالَ أَوْتَادَا",
+      "file": "audio/mountains_ayah_arabic.mp3",
+      "words": "audio/mountains_ayah_arabic.words.json"
+    },
+    "mountains_ayah_meaning": {
+      "tts": "Did We not make the earth a resting place, and the mountains as pegs?",
+      "file": "audio/mountains_ayah_meaning.mp3",
+      "words": "audio/mountains_ayah_meaning.words.json"
+    },
+    "mountains_look": {
+      "tts": "Have you ever seen a mountain or a big hill? Think how heavy and strong it is!",
+      "file": "audio/mountains_look.mp3",
+      "words": "audio/mountains_look.words.json"
+    },
+    "one-water_title": {
+      "tts": "One water, many fruits",
+      "file": "audio/one-water_title.mp3",
+      "words": "audio/one-water_title.words.json"
+    },
+    "one-water_text": {
+      "tts": "Plants growing side by side drink the very same water. Yet one grows sweet dates, another sour lemons, another juicy grapes. Only الله can do that!",
+      "file": "audio/one-water_text.mp3",
+      "words": "audio/one-water_text.words.json"
+    },
+    "one-water_ayah_arabic": {
+      "tts": "يُسْقَىٰ بِمَاءٍ وَاحِدْ",
+      "file": "audio/one-water_ayah_arabic.mp3",
+      "words": "audio/one-water_ayah_arabic.words.json"
+    },
+    "one-water_ayah_meaning": {
+      "tts": "They are watered with the same water.",
+      "file": "audio/one-water_ayah_meaning.mp3",
+      "words": "audio/one-water_ayah_meaning.words.json"
+    },
+    "one-water_look": {
+      "tts": "Next time you eat fruit, think: it all grew from water and soil!",
+      "file": "audio/one-water_look.mp3",
+      "words": "audio/one-water_look.words.json"
+    },
+    "colours_title": {
+      "tts": "Colours everywhere",
+      "file": "audio/colours_title.mp3",
+      "words": "audio/colours_title.words.json"
+    },
+    "colours_text": {
+      "tts": "الله made fruits in many colours, mountains with white and red stripes, and animals of every colour too. No two flowers or birds are exactly the same!",
+      "file": "audio/colours_text.mp3",
+      "words": "audio/colours_text.words.json"
+    },
+    "colours_ayah_arabic": {
+      "tts": "ثَمَرَاتٍ مُخْتَلِفًا أَلْوَانُهَا",
+      "file": "audio/colours_ayah_arabic.mp3",
+      "words": "audio/colours_ayah_arabic.words.json"
+    },
+    "colours_ayah_meaning": {
+      "tts": "Fruits of different colours.",
+      "file": "audio/colours_ayah_meaning.mp3",
+      "words": "audio/colours_ayah_meaning.words.json"
+    },
+    "colours_look": {
+      "tts": "How many different colours can you find outside today?",
+      "file": "audio/colours_look.mp3",
+      "words": "audio/colours_look.words.json"
+    },
+    "dua_text": {
+      "tts": "When people who think deeply look at all these signs, they say something beautiful. Let's say it too!",
+      "file": "audio/dua_text.mp3",
+      "words": "audio/dua_text.words.json"
+    },
+    "say_1_arabic": {
+      "tts": "رَبَّنَا مَا خَلَقْتَ هَٰذَا بَاطِلًا سُبْحَانَكْ",
+      "file": "audio/say_1_arabic.mp3",
+      "words": "audio/say_1_arabic.words.json"
+    },
+    "say_1_meaning": {
+      "tts": "Our Lord, You did not create all this for nothing. Glory be to You!",
+      "file": "audio/say_1_meaning.mp3",
+      "words": "audio/say_1_meaning.words.json"
+    },
+    "outro": {
+      "tts": "Every time you look outside, you can find a sign of الله.",
+      "file": "audio/outro.mp3",
+      "words": "audio/outro.words.json"
+    },
+    "quiz_1_question": {
+      "tts": "What holds up the sky?",
+      "file": "audio/quiz_1_question.mp3",
+      "words": "audio/quiz_1_question.words.json"
+    },
+    "quiz_1_explain": {
+      "tts": "الله raised the sky without any pillars we can see.",
+      "file": "audio/quiz_1_explain.mp3",
+      "words": "audio/quiz_1_explain.words.json"
+    },
+    "quiz_2_question": {
+      "tts": "What happens when rain falls on dry land?",
+      "file": "audio/quiz_2_question.mp3",
+      "words": "audio/quiz_2_question.words.json"
+    },
+    "quiz_2_explain": {
+      "tts": "When الله sends rain, the dead land stirs and grows green.",
+      "file": "audio/quiz_2_explain.mp3",
+      "words": "audio/quiz_2_explain.words.json"
+    },
+    "quiz_3_question": {
+      "tts": "الله made the mountains like…",
+      "file": "audio/quiz_3_question.mp3",
+      "words": "audio/quiz_3_question.words.json"
+    },
+    "quiz_3_explain": {
+      "tts": "الله made the mountains like pegs that hold a tent in place.",
+      "file": "audio/quiz_3_explain.mp3",
+      "words": "audio/quiz_3_explain.words.json"
+    }
+  }
+}

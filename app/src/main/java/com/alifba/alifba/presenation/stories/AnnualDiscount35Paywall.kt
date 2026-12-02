@@ -1,5 +1,7 @@
 package com.alifba.alifba.presenation.stories
 
+import com.alifba.alifba.ui_components.dialogs.ParentGate
+import androidx.compose.runtime.saveable.rememberSaveable
 import com.alifba.alifba.utils.PremiumAccess
 import android.app.Activity
 import androidx.compose.animation.core.LinearEasing
@@ -169,6 +171,13 @@ fun AnnualDiscount35Paywall(
     onClose: () -> Unit,
     onSuccess: () -> Unit
 ) {
+    // A grown-up first, before the offer shows, as on iOS: every way here (a skipped paywall,
+    // a notification) leads straight to a purchase button
+    var parentGatePassed by rememberSaveable { mutableStateOf(false) }
+    if (!parentGatePassed) {
+        ParentGate(onVerified = { parentGatePassed = true }, onDismiss = onClose)
+        return
+    }
     val context = LocalContext.current
     val activity = context as? Activity
     val subscriptionViewModel: SubscriptionViewModel = hiltViewModel()

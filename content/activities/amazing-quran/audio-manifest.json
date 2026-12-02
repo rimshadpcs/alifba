@@ -1,0 +1,314 @@
+{
+  "clips": {
+    "intro_text": {
+      "hash": "012177d06c8ebaf2",
+      "source": "cedc4e3498cb78ba",
+      "bytes": 92412
+    },
+    "iqra_title": {
+      "hash": "4ce1431f2c6d47a2",
+      "source": "1424476ab107ea26",
+      "bytes": 11536
+    },
+    "iqra_fact": {
+      "hash": "36d5b3800980dd4e",
+      "source": "e7cb22c7f377f949",
+      "bytes": 88441
+    },
+    "iqra_prompt": {
+      "hash": "53e1912b4b7d561d",
+      "source": "19de8158d847d2ce",
+      "bytes": 10074
+    },
+    "iqra_say_arabic": {
+      "hash": "db2f3ee8fa37a07c",
+      "source": "e581128734a7b91a",
+      "bytes": 17388
+    },
+    "iqra_say_meaning": {
+      "hash": "67efd643ed91390c",
+      "source": "53ba28f947af75bf",
+      "bytes": 20940
+    },
+    "ramadan_title": {
+      "hash": "bc8b3ef617e2c795",
+      "source": "b3f2e8f3363f9f11",
+      "bytes": 10283
+    },
+    "ramadan_fact": {
+      "hash": "8cf8b08d1d047025",
+      "source": "200f8669afa90d2d",
+      "bytes": 71514
+    },
+    "ramadan_prompt": {
+      "hash": "c22112c6d091b90c",
+      "source": "422d86ca0bfc68b0",
+      "bytes": 11745
+    },
+    "ramadan_say_arabic": {
+      "hash": "8528742707fd228d",
+      "source": "a564b192afe859da",
+      "bytes": 24284
+    },
+    "ramadan_say_meaning": {
+      "hash": "bab8ec6fab8b900e",
+      "source": "1e5532a41f1c24df",
+      "bytes": 17388
+    },
+    "23-years_title": {
+      "hash": "3dc240a658279904",
+      "source": "3761ae37b196aa91",
+      "bytes": 8820
+    },
+    "23-years_fact": {
+      "hash": "6c5d40f1e1f3902e",
+      "source": "84660f85b67f59cd",
+      "bytes": 76320
+    },
+    "23-years_prompt": {
+      "hash": "c8d08a7e3d7e683b",
+      "source": "7ba498a2a30ac6e7",
+      "bytes": 27001
+    },
+    "114_title": {
+      "hash": "2f8966fb7c1088af",
+      "source": "e52cfc0a47d53277",
+      "bytes": 18224
+    },
+    "114_fact": {
+      "hash": "492e2a491e410b5e",
+      "source": "60e7ff74e6e7caac",
+      "bytes": 62318
+    },
+    "114_prompt": {
+      "hash": "72cb22f6706ac299",
+      "source": "08aa428b779a8e65",
+      "bytes": 15089
+    },
+    "30-juz_title": {
+      "hash": "cb0d59e23c17cfdd",
+      "source": "4643af249ab2caff",
+      "bytes": 9238
+    },
+    "30-juz_fact": {
+      "hash": "f154af9e013179fd",
+      "source": "b57c2aaa686483d6",
+      "bytes": 94292
+    },
+    "30-juz_prompt": {
+      "hash": "0b915c26d3a432c2",
+      "source": "9beecbe2af8fde48",
+      "bytes": 23448
+    },
+    "verses_title": {
+      "hash": "b4cbf671c87f9544",
+      "source": "62b61a600ee9681a",
+      "bytes": 10909
+    },
+    "verses_fact": {
+      "hash": "fc406af28272f059",
+      "source": "5b2aea3cdbe7350c",
+      "bytes": 78828
+    },
+    "verses_prompt": {
+      "hash": "2024f9bb2585bc5f",
+      "source": "6139417380f66d50",
+      "bytes": 19478
+    },
+    "long-short_title": {
+      "hash": "7e4cca1ba4efd906",
+      "source": "f4154e17794bae1c",
+      "bytes": 13417
+    },
+    "long-short_fact": {
+      "hash": "3b6efeb03744b329",
+      "source": "b211f1081efaf4f4",
+      "bytes": 79246
+    },
+    "long-short_prompt": {
+      "hash": "032836a482b1e5c9",
+      "source": "e8255369a2193022",
+      "bytes": 14044
+    },
+    "fatihah_title": {
+      "hash": "1990886dcaf3420f",
+      "source": "bbf846767b323963",
+      "bytes": 10909
+    },
+    "fatihah_fact": {
+      "hash": "a5d75b6359e60970",
+      "source": "3f7117b0c26983be",
+      "bytes": 83843
+    },
+    "fatihah_prompt": {
+      "hash": "aee68c0ea7c56182",
+      "source": "b0bbb30eb41501b9",
+      "bytes": 17806
+    },
+    "ikhlas_title": {
+      "hash": "58d46e64ca874a2d",
+      "source": "c5422e1af9c066b7",
+      "bytes": 12581
+    },
+    "ikhlas_fact": {
+      "hash": "127d09cc447a22b6",
+      "source": "3eabe21b9745983b",
+      "bytes": 93038
+    },
+    "ikhlas_prompt": {
+      "hash": "87245d84ca62c999",
+      "source": "48840b0e0d4aa842",
+      "bytes": 19478
+    },
+    "ikhlas_say_arabic": {
+      "hash": "bd65f91dbb6cb0f7",
+      "source": "87c9734829da0178",
+      "bytes": 14671
+    },
+    "ikhlas_say_meaning": {
+      "hash": "47b303d1a7b41bf2",
+      "source": "04a06d83b8459206",
+      "bytes": 24911
+    },
+    "kursi_title": {
+      "hash": "92f5308a0b35c81d",
+      "source": "e0a8e36d07a93e87",
+      "bytes": 10074
+    },
+    "kursi_fact": {
+      "hash": "3242486a419a49e2",
+      "source": "b830b1292145615a",
+      "bytes": 80918
+    },
+    "kursi_prompt": {
+      "hash": "6cf2f5ad3b42c48d",
+      "source": "f5e9b4ede3b6e8be",
+      "bytes": 10283
+    },
+    "kursi_say_arabic": {
+      "hash": "0bfdd764abbb4280",
+      "source": "808b903f9a9add2a",
+      "bytes": 29091
+    },
+    "kursi_say_meaning": {
+      "hash": "3def567175d44205",
+      "source": "973b45de8cc3db57",
+      "bytes": 44346
+    },
+    "tawbah_title": {
+      "hash": "28b07b3236129dfa",
+      "source": "55221fd5f45ccb6d",
+      "bytes": 10074
+    },
+    "tawbah_fact": {
+      "hash": "098c29be0c1b577e",
+      "source": "f6e10b0fbf92e000",
+      "bytes": 58975
+    },
+    "tawbah_prompt": {
+      "hash": "8db7dc2ce972e7a3",
+      "source": "58f53a8fc101df2a",
+      "bytes": 16761
+    },
+    "naml_title": {
+      "hash": "d78cf6715651f529",
+      "source": "01f7a98007921e90",
+      "bytes": 10909
+    },
+    "naml_fact": {
+      "hash": "67e75693f8be68d8",
+      "source": "849cb9803e180cac",
+      "bytes": 75693
+    },
+    "naml_prompt": {
+      "hash": "77071d458f90bb0a",
+      "source": "de8ff3390ad201bd",
+      "bytes": 20732
+    },
+    "naml_say_arabic": {
+      "hash": "9b264f4db437f3b0",
+      "source": "a83ca7b2c2b3d1ef",
+      "bytes": 18015
+    },
+    "naml_say_meaning": {
+      "hash": "423bea555066c39f",
+      "source": "8491f24fc56a2fa8",
+      "bytes": 32016
+    },
+    "maryam_title": {
+      "hash": "5be9f1ab50b43490",
+      "source": "4cdffbfd76e5d485",
+      "bytes": 9447
+    },
+    "maryam_fact": {
+      "hash": "0a349ddf0e525639",
+      "source": "456a6327997c57d7",
+      "bytes": 75066
+    },
+    "maryam_prompt": {
+      "hash": "ca9c4504dbb015d8",
+      "source": "f26da35ed2d46d5b",
+      "bytes": 9865
+    },
+    "musa_title": {
+      "hash": "1b7dc70aaf419c5a",
+      "source": "caf5d504b81aa7bc",
+      "bytes": 12163
+    },
+    "musa_fact": {
+      "hash": "59b92b5b7bd40670",
+      "source": "b6c2b2030dab517c",
+      "bytes": 105577
+    },
+    "musa_prompt": {
+      "hash": "3370b9242ac4d552",
+      "source": "9aaa9e14d56054e2",
+      "bytes": 12999
+    },
+    "protected_title": {
+      "hash": "53c86707d666e72e",
+      "source": "ea69ef725b2afeaf",
+      "bytes": 11954
+    },
+    "protected_fact": {
+      "hash": "f73eebe8aa2c0363",
+      "source": "a60689fd0984fec4",
+      "bytes": 113100
+    },
+    "protected_prompt": {
+      "hash": "719449e087baa95e",
+      "source": "aec89bf8275ec7b0",
+      "bytes": 10700
+    },
+    "protected_say_arabic": {
+      "hash": "9e72a45655b17b67",
+      "source": "b3271f4515b623b7",
+      "bytes": 32016
+    },
+    "protected_say_meaning": {
+      "hash": "231cdd7396154a55",
+      "source": "cc63a876f817450d",
+      "bytes": 27628
+    },
+    "finale_text": {
+      "hash": "a3c4a4a02d47caa4",
+      "source": "a78b8928622228d7",
+      "bytes": 90949
+    },
+    "finale_say_arabic": {
+      "hash": "6470f25ef4c1ff61",
+      "source": "580e9200fb8f3a08",
+      "bytes": 13208
+    },
+    "finale_say_meaning": {
+      "hash": "8de299898c34dd6d",
+      "source": "be5ba478593bcd96",
+      "bytes": 21567
+    },
+    "finale_outro": {
+      "hash": "b527ee681865c8ba",
+      "source": "0bc7fe73e6bd7436",
+      "bytes": 30554
+    }
+  }
+}

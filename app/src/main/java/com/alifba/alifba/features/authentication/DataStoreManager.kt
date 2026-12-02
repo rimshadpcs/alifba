@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -41,7 +42,9 @@ class DataStoreManager @Inject constructor(
         val DEVICE_ID = stringPreferencesKey("device_id")
         val DISCOUNT_EXPIRY_TIMESTAMP = stringPreferencesKey("discount_expiry_timestamp")
         val HAS_SEEN_DOWNSELL_MODAL = booleanPreferencesKey("has_seen_downsell_modal")
+        val LAST_UNTIMED_DISCOUNT_AT = longPreferencesKey("last_untimed_discount_at")
         val STANDARD_PAYWALL_SKIP_COUNT = intPreferencesKey("standard_paywall_skip_count")
+        val GIFT_ON_NEXT_LAUNCH = booleanPreferencesKey("discount_gift_on_next_launch")
     }
 
     object ChapterPrefKeys {
@@ -95,6 +98,11 @@ class DataStoreManager @Inject constructor(
         .map { preferences -> preferences[PreferencesKeys.HAS_SEEN_DOWNSELL_MODAL] ?: false }
         .stateIn(coroutineScope, SharingStarted.Eagerly, false)
 
+    /** When the untimed discount last followed a skip, for the once-a-week cap */
+    val lastUntimedDiscountAt: StateFlow<Long> = dataStore.data
+        .map { preferences -> preferences[PreferencesKeys.LAST_UNTIMED_DISCOUNT_AT] ?: 0L }
+        .stateIn(coroutineScope, SharingStarted.Eagerly, 0L)
+
     val standardPaywallSkipCount: StateFlow<Int> = dataStore.data
         .map { preferences -> preferences[PreferencesKeys.STANDARD_PAYWALL_SKIP_COUNT] ?: 0 }
         .stateIn(coroutineScope, SharingStarted.Eagerly, 0)
@@ -116,6 +124,8 @@ class DataStoreManager @Inject constructor(
                 preferences.remove(PreferencesKeys.DISCOUNT_EXPIRY_TIMESTAMP)
                 preferences.remove(PreferencesKeys.HAS_SEEN_DOWNSELL_MODAL)
                 preferences.remove(PreferencesKeys.STANDARD_PAYWALL_SKIP_COUNT)
+                preferences.remove(PreferencesKeys.LAST_UNTIMED_DISCOUNT_AT)
+                preferences.remove(PreferencesKeys.GIFT_ON_NEXT_LAUNCH)
             }
         }
     }
@@ -123,6 +133,55 @@ class DataStoreManager @Inject constructor(
     suspend fun setDiscountExpiryTimestamp(timestamp: Long) {
         dataStore.edit { preferences ->
             preferences[PreferencesKeys.DISCOUNT_EXPIRY_TIMESTAMP] = timestamp.toString()
+        }
+    }
+
+    /**
+     * Starts the one 24-hour gift window if it has never started, in a single read-and-write so
+     * it can't be restarted. Returns the deadline and whether this call started it.
+     */
+    suspend fun startDiscountDeadlineIfNeeded(windowMillis: Long): Pair<Long, Boolean> {
+        var deadline = 0L
+        var started = false
+        dataStore.edit { preferences ->
+            val existing = preferences[PreferencesKeys.DISCOUNT_EXPIRY_TIMESTAMP]?.toLongOrNull() ?: 0L
+            if (existing == 0L) {
+                deadline = System.currentTimeMillis() + windowMillis
+                preferences[PreferencesKeys.DISCOUNT_EXPIRY_TIMESTAMP] = deadline.toString()
+                started = true
+            } else {
+                deadline = existing
+            }
+        }
+        return deadline to started
+    }
+
+    /** Queues the 20% gift for the next app launch (after a skip on the post-sign-up step) */
+    suspend fun setGiftOnNextLaunch(queued: Boolean) {
+        dataStore.edit { preferences ->
+            preferences[PreferencesKeys.GIFT_ON_NEXT_LAUNCH] = queued
+        }
+    }
+
+    /**
+     * Clears the queued gift and returns whether it should open now: it was queued, the user
+     * isn't premium, and the gift has never been shown (no deadline yet).
+     */
+    suspend fun takeGiftOnNextLaunch(): Boolean {
+        var take = false
+        dataStore.edit { preferences ->
+            val queued = preferences[PreferencesKeys.GIFT_ON_NEXT_LAUNCH] ?: false
+            preferences.remove(PreferencesKeys.GIFT_ON_NEXT_LAUNCH)
+            val premium = preferences[PreferencesKeys.IS_PREMIUM] ?: false
+            val deadline = preferences[PreferencesKeys.DISCOUNT_EXPIRY_TIMESTAMP]?.toLongOrNull() ?: 0L
+            take = queued && !premium && deadline == 0L
+        }
+        return take
+    }
+
+    suspend fun setLastUntimedDiscountAt(timestamp: Long) {
+        dataStore.edit { preferences ->
+            preferences[PreferencesKeys.LAST_UNTIMED_DISCOUNT_AT] = timestamp
         }
     }
 

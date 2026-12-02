@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200">
+  <rect id="bg" x="0" y="0" width="300" height="200" fill="#FBE8DA"/>
+  <g id="step-1"><rect x="33.0" y="86" width="54" height="54" rx="9.7" fill="#C9962B"/><rect x="33.0" y="82" width="54" height="54" rx="9.7" fill="#E8B33A"/><rect x="36.5" y="85.5" width="47" height="47" rx="7.6" fill="#FFF6DC"/><g transform="translate(60.0 109) scale(0.8)"><polygon points="-12,-7 0,-15 12,-7" fill="#96603A"/><rect x="-8.5" y="-7" width="17" height="10" fill="#B07A4A"/><path d="M-18 3 H18 C16 11 10 15 3 15 H-3 C-10 15 -16 11 -18 3 Z" fill="#96603A"/><rect x="-18" y="1" width="36" height="5" rx="2.5" fill="#B07A4A"/></g></g>
+  <g><circle cx="60.0" cy="64" r="2.8" fill="#1F2A4A"/></g>
+  <g id="step-2"><rect x="123" y="86" width="54" height="54" rx="9.7" fill="#C9962B"/><rect x="123" y="82" width="54" height="54" rx="9.7" fill="#E8B33A"/><rect x="126.5" y="85.5" width="47" height="47" rx="7.6" fill="#FFF6DC"/><g transform="translate(150 109) scale(0.8)"><g transform="rotate(22)"><rect x="-2.2" y="-15" width="4.4" height="32" rx="2.2" fill="#96603A"/><circle cx="0" cy="-15" r="4.6" fill="#7A4526"/></g></g></g>
+  <g><circle cx="146.0" cy="64" r="2.8" fill="#1F2A4A"/><circle cx="154.0" cy="64" r="2.8" fill="#1F2A4A"/></g>
+  <g id="step-3"><rect x="213" y="86" width="54" height="54" rx="9.7" fill="#C9962B"/><rect x="213" y="82" width="54" height="54" rx="9.7" fill="#E8B33A"/><rect x="216.5" y="85.5" width="47" height="47" rx="7.6" fill="#FFF6DC"/><g transform="translate(240 109) scale(0.8)"><polygon points="-14,9 -14,-6 -7,2 0,-10 7,2 14,-6 14,9" fill="#E8B33A"/><rect x="-14" y="6" width="28" height="5.5" rx="1.5" fill="#C9962B"/><circle cx="-14" cy="-7" r="2.6" fill="#E8B33A"/><circle cx="0" cy="-11" r="2.6" fill="#E8B33A"/><circle cx="14" cy="-7" r="2.6" fill="#E8B33A"/></g></g>
+  <g><circle cx="232.0" cy="64" r="2.8" fill="#1F2A4A"/><circle cx="240.0" cy="64" r="2.8" fill="#1F2A4A"/><circle cx="248.0" cy="64" r="2.8" fill="#1F2A4A"/></g>
+  <g><rect x="91" y="106" width="16" height="6" rx="3" fill="#4A7FE0"/><polygon points="105,101 119,109 105,117" fill="#4A7FE0"/></g>
+  <g><rect x="181" y="106" width="16" height="6" rx="3" fill="#4A7FE0"/><polygon points="195,101 209,109 195,117" fill="#4A7FE0"/></g>
+</svg>

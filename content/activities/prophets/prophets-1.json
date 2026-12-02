@@ -1,0 +1,250 @@
+{
+  "type": "journey",
+  "version": 6,
+  "format": 2,
+  "premium": false,
+  "collection": "prophets",
+  "chapter": 1,
+  "storagePath": "activities/prophets-1/v1/",
+  "cardArt": "prophets-1",
+  "theme": "trail",
+  "view": "diorama",
+  "intro": { "narration": {
+      "lines_0": { "tts": "السَّلَامُ عَلَيْكُم! الله sent many prophets to teach people to worship Him alone. The قُرْآن tells us the names of twenty-five of them.", "audio": "audio/intro_lines_0.mp3" },
+      "lines_1": { "tts": "In this chapter, we'll meet the very first ones. Let's walk the trail!", "audio": "audio/intro_lines_1.mp3" }
+    },
+    "lines": [
+      "Assalamu alaikum! Allah sent many prophets to teach people to worship Him alone. The Quran tells us the names of 25 of them.",
+      "In this chapter, we'll meet the very first ones. Let's walk the trail!"
+    ]
+  },
+  "parts": [ { "id": "first", "order": 1, "title": "The first prophets" } ],
+  "chapterBadge": "prophets_ch1",
+  "stops": [
+    {
+      "id": "adam", "order": 1, "part": "first",
+      "title": "Adam", "subtitle": "The first human and the first prophet",
+      "sticker": { "id": "adam", "label": "The tree in the garden", "sprite": "sticker_tree" },
+      "land": "garden",
+      "scene": "scenes/adam.webp",
+      "steps": [
+        { "id": "adam-1", "type": "explain", "narration": {
+            "lines_0": { "tts": "الله created the very first human, آدَم, from clay, and made him the first prophet.", "audio": "audio/adam-1_lines_0.mp3" },
+            "lines_1": { "tts": "الله taught آدَم the names of all things, something even the angels didn't know.", "audio": "audio/adam-1_lines_1.mp3" }
+          }, "lines": [
+          "Allah created the very first human, Adam, from clay, and made him the first prophet.",
+          "Allah taught Adam the names of all things, something even the angels didn't know."
+        ]},
+        { "id": "adam-2", "type": "explore", "narration": {
+            "intro_0": { "tts": "الله taught آدَم the names of things. Tap each one to learn its name!", "audio": "audio/adam-2_intro_0.mp3" },
+            "text_0": { "tts": "The sun, which gives us light and warmth.", "audio": "audio/adam-2_text_0.mp3" },
+            "text_1": { "tts": "A tree, which gives us fruit and shade.", "audio": "audio/adam-2_text_1.mp3" },
+            "text_2": { "tts": "Water, which every living thing needs.", "audio": "audio/adam-2_text_2.mp3" },
+            "text_3": { "tts": "A bird, flying high in the sky.", "audio": "audio/adam-2_text_3.mp3" },
+            "text_4": { "tts": "A mountain, tall and strong.", "audio": "audio/adam-2_text_4.mp3" }
+          }, "intro": "Allah taught Adam the names of things. Tap each one to learn its name!", "hotspots": [
+          { "id": "sun", "label": "Sun", "sprite": "sun", "anchor": { "x": 0.72, "y": 0.27 }, "text": "The sun, which gives us light and warmth." },
+          { "id": "tree", "label": "Tree", "sprite": "round_tree", "anchor": { "x": 0.26, "y": 0.56 }, "text": "A tree, which gives us fruit and shade." },
+          { "id": "water", "label": "Water", "sprite": "pond", "anchor": { "x": 0.5, "y": 0.56 }, "text": "Water, which every living thing needs." },
+          { "id": "bird", "label": "Bird", "sprite": "bird_flock", "anchor": { "x": 0.5, "y": 0.27 }, "text": "A bird, flying high in the sky." },
+          { "id": "mountain", "label": "Mountain", "sprite": "hill_safa", "anchor": { "x": 0.76, "y": 0.56 }, "text": "A mountain, tall and strong." }
+        ]},
+        { "id": "adam-3", "type": "explain", "narration": {
+            "lines_0": { "tts": "آدَم and his wife حَوَّاء lived in a beautiful garden in الجَنَّة. They could eat from everything, except one tree.", "audio": "audio/adam-3_lines_0.mp3" },
+            "lines_1": { "tts": "But الشَّيْطَان tricked them, and they ate from it. They felt very sorry, and they asked الله to forgive them.", "audio": "audio/adam-3_lines_1.mp3" }
+          }, "lines": [
+          "Adam and his wife Hawwa lived in a beautiful garden in Jannah. They could eat from everything, except one tree.",
+          "But Shaytan tricked them, and they ate from it. They felt very sorry, and they asked Allah to forgive them."
+        ]},
+        { "id": "adam-4", "type": "say", "narration": {
+            "intro_0": { "tts": "This is the دُعَاءْ they made. Tap to say it.", "audio": "audio/adam-4_intro_0.mp3" },
+            "arabic_0": { "tts": "رَبَّنَا ظَلَمْنَا أَنْفُسَنَا", "audio": "audio/adam-4_arabic_0.mp3" },
+            "meaning_0": { "tts": "Our Lord, we have wronged ourselves.", "audio": "audio/adam-4_meaning_0.mp3" },
+            "arabic_1": { "tts": "وَإِنْ لَمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ", "audio": "audio/adam-4_arabic_1.mp3" },
+            "meaning_1": { "tts": "If You don't forgive us and have mercy on us, we will be among the losers.", "audio": "audio/adam-4_meaning_1.mp3" },
+            "outro_0": { "tts": "الله forgave them. When we make a mistake, we can say sorry to الله too, and He loves to forgive.", "audio": "audio/adam-4_outro_0.mp3" }
+          }, "intro": "This is the dua they made. Tap to say it.",
+          "phrases": [
+            { "arabic": "رَبَّنَا ظَلَمْنَا أَنْفُسَنَا", "transliteration": "Rabbana zalamna anfusana", "meaning": "Our Lord, we have wronged ourselves." },
+            { "arabic": "وَإِنْ لَمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ", "transliteration": "Wa in lam taghfir lana wa tarhamna lanakunanna minal-khasirin", "meaning": "If You don't forgive us and have mercy on us, we will be among the losers." }
+          ],
+          "outro": "Allah forgave them. When we make a mistake, we can say sorry to Allah too, and He loves to forgive." }
+      ]
+    },
+    {
+      "id": "idris", "order": 2, "part": "first",
+      "title": "Idris", "subtitle": "Truthful and patient",
+      "sticker": { "id": "idris", "label": "A star on a high place", "sprite": "sticker_star_mountain" },
+      "land": "heights",
+      "scene": "scenes/idris.webp",
+      "steps": [
+        { "id": "idris-1", "type": "walk", "narration": {
+            "intro_0": { "tts": "Follow the star to the next prophet!", "audio": "audio/idris-1_intro_0.mp3" }
+          }, "intro": "Follow the star to the next prophet!", "mode": "star" },
+        { "id": "idris-2", "type": "explain", "narration": {
+            "lines_0": { "tts": "الله tells us that إِدْرِيس was a prophet who was always truthful.", "audio": "audio/idris-2_lines_0.mp3" },
+            "lines_1": { "tts": "He was also very patient, and الله raised him to a high place.", "audio": "audio/idris-2_lines_1.mp3" }
+          }, "lines": [
+          "Allah tells us that Idris was a prophet who was always truthful.",
+          "He was also very patient, and Allah raised him to a high place."
+        ]},
+        { "id": "idris-3", "type": "sort", "narration": {
+            "intro_0": { "tts": "Being truthful like إِدْرِيس. Sort the cards!", "audio": "audio/idris-3_intro_0.mp3" },
+            "tip_0": { "tts": "Owning up to a mistake is being truthful.", "audio": "audio/idris-3_tip_0.mp3" },
+            "tip_1": { "tts": "Truthful people keep their promises.", "audio": "audio/idris-3_tip_1.mp3" },
+            "tip_2": { "tts": "That's exactly what truthful means.", "audio": "audio/idris-3_tip_2.mp3" },
+            "tip_3": { "tts": "Blaming others for our mistake isn't truthful.", "audio": "audio/idris-3_tip_3.mp3" },
+            "tip_4": { "tts": "Pretending is not telling the truth.", "audio": "audio/idris-3_tip_4.mp3" },
+            "doneText_0": { "tts": "مَاشَاءَ اللَّه! الله loves people who are truthful, like إِدْرِيس.", "audio": "audio/idris-3_doneText_0.mp3" }
+          }, "intro": "Being truthful like Idris. Sort the cards!",
+          "bins": [ { "id": "yes", "label": "Truthful" }, { "id": "no", "label": "Not truthful" } ],
+          "cards": [
+            { "id": "admit", "label": "Saying sorry when I break something", "bin": "yes", "tip": "Owning up to a mistake is being truthful." },
+            { "id": "promise", "label": "Keeping my promise", "bin": "yes", "tip": "Truthful people keep their promises." },
+            { "id": "real", "label": "Telling what really happened", "bin": "yes", "tip": "That's exactly what truthful means." },
+            { "id": "blame", "label": "Blaming someone else", "bin": "no", "tip": "Blaming others for our mistake isn't truthful." },
+            { "id": "pretend", "label": "Pretending I did my homework", "bin": "no", "tip": "Pretending is not telling the truth." }
+          ],
+          "doneText": "Masha'Allah! Allah loves people who are truthful, like Idris." }
+      ]
+    },
+    {
+      "id": "nuh", "order": 3, "part": "first",
+      "title": "Nuh", "subtitle": "The ark and the great flood",
+      "sticker": { "id": "nuh", "label": "The ark", "sprite": "sticker_ark" },
+      "scene": "scenes/nuh.webp",
+      "land": "shore",
+      "steps": [
+        { "id": "nuh-1", "type": "walk" },
+        { "id": "nuh-2", "type": "explain", "narration": {
+            "lines_0": { "tts": "Prophet نُوح invited his people to worship الله for nine hundred and fifty years! But only a few believed him.", "audio": "audio/nuh-2_lines_0.mp3" },
+            "lines_1": { "tts": "الله told نُوح to build a huge ark. His people laughed at him, because there was no sea nearby. But نُوح kept going.", "audio": "audio/nuh-2_lines_1.mp3" }
+          }, "lines": [
+          "Prophet Nuh invited his people to worship Allah for 950 years! But only a few believed him.",
+          "Allah told Nuh to build a huge ark. His people laughed at him, because there was no sea nearby. But Nuh kept going."
+        ]},
+        { "id": "nuh-3", "type": "drag", "narration": {
+            "intro_0": { "tts": "Help build the ark! Drag the wooden planks into place.", "audio": "audio/nuh-3_intro_0.mp3" },
+            "doneText_0": { "tts": "The ark is ready!", "audio": "audio/nuh-3_doneText_0.mp3" }
+          }, "intro": "Help build the ark! Drag the wooden planks into place.",
+          "items": [ { "id": "plank", "label": "Plank", "sprite": "wood_plank", "count": 6 } ],
+          "targets": [ { "id": "ark", "label": "Ark", "sprite": "ark_frame", "anchor": { "x": 0.5, "y": 0.5 }, "accepts": ["plank"], "needed": 6 } ],
+          "doneText": "The ark is ready!" },
+        { "id": "nuh-4", "type": "drag", "narration": {
+            "intro_0": { "tts": "الله told نُوح to take a pair of every kind of animal. Drag them onto the ark, two by two!", "audio": "audio/nuh-4_intro_0.mp3" },
+            "doneText_0": { "tts": "Everyone is on board, with the believers too.", "audio": "audio/nuh-4_doneText_0.mp3" }
+          }, "backdrop": "flood", "intro": "Allah told Nuh to take a pair of every kind of animal. Drag them onto the ark, two by two!",
+          "items": [
+            { "id": "camel", "label": "Camels", "sprite": "pair_camels" },
+            { "id": "sheep", "label": "Sheep", "sprite": "pair_sheep" },
+            { "id": "lion", "label": "Lions", "sprite": "pair_lions" },
+            { "id": "bird", "label": "Birds", "sprite": "pair_birds" },
+            { "id": "elephant", "label": "Elephants", "sprite": "pair_elephants" }
+          ],
+          "targets": [ { "id": "ark", "label": "Ark", "sprite": "ark", "anchor": { "x": 0.6, "y": 0.5 }, "accepts": ["camel", "sheep", "lion", "bird", "elephant"] } ],
+          "doneText": "Everyone is on board, with the believers too." },
+        { "id": "nuh-5", "type": "say", "narration": {
+            "intro_0": { "tts": "As the ark set off, نُوح said:", "audio": "audio/nuh-5_intro_0.mp3" },
+            "arabic_0": { "tts": "بِسْمِ اللَّهِ مَجْرَاهَا وَمُرْسَاهَا", "audio": "audio/nuh-5_arabic_0.mp3" },
+            "meaning_0": { "tts": "In the name of الله it sails and it stops.", "audio": "audio/nuh-5_meaning_0.mp3" }
+          }, "intro": "As the ark set off, Nuh said:",
+          "phrases": [
+            { "arabic": "بِسْمِ اللَّهِ مَجْرَاهَا وَمُرْسَاهَا", "transliteration": "Bismillahi majraha wa mursaha", "meaning": "In the name of Allah it sails and it stops." }
+          ]},
+        { "id": "nuh-6", "type": "explain", "narration": {
+            "lines_0": { "tts": "The rain poured and the water rose, with waves like mountains. But the ark sailed safely.", "audio": "audio/nuh-6_lines_0.mp3" },
+            "lines_1": { "tts": "When the water went down, the ark came to rest on a mountain called الجُودِيّ. نُوح's patience was rewarded!", "audio": "audio/nuh-6_lines_1.mp3" }
+          }, "lines": [
+          "The rain poured and the water rose, with waves like mountains. But the ark sailed safely.",
+          "When the water went down, the ark came to rest on a mountain called Judi. Nuh's patience was rewarded!"
+        ]}
+      ]
+    },
+    {
+      "id": "hud", "order": 4, "part": "first",
+      "title": "Hud", "subtitle": "The people of the tall pillars",
+      "sticker": { "id": "hud", "label": "The strong wind", "sprite": "sticker_wind" },
+      "land": "dunes",
+      "scene": "scenes/hud.webp",
+      "steps": [
+        { "id": "hud-1", "type": "walk", "narration": {
+            "intro_0": { "tts": "The flood is over. Sail the ark to the next prophet!", "audio": "audio/hud-1_intro_0.mp3" }
+          }, "intro": "The flood is over. Sail the ark to the next prophet!", "mode": "ark" },
+        { "id": "hud-2", "type": "explain", "narration": {
+            "lines_0": { "tts": "Prophet هُود was sent to a people called عَاد. They were very tall and strong, and they built amazing cities.", "audio": "audio/hud-2_lines_0.mp3" }
+          }, "lines": [
+          "Prophet Hud was sent to a people called 'Ad. They were very tall and strong, and they built amazing cities."
+        ]},
+        { "id": "hud-3", "type": "explore", "narration": {
+            "intro_0": { "tts": "Tap to explore the land of عَاد.", "audio": "audio/hud-3_intro_0.mp3" },
+            "text_0": { "tts": "Their city, إِرَم, had tall pillars. الله says nothing like it was ever built in other lands.", "audio": "audio/hud-3_text_0.mp3" },
+            "text_1": { "tts": "They built towers on every high place, just to show off.", "audio": "audio/hud-3_text_1.mp3" },
+            "text_2": { "tts": "They became proud and asked: who is stronger than us? They forgot that الله made them strong.", "audio": "audio/hud-3_text_2.mp3" }
+          }, "intro": "Tap to explore the land of 'Ad.", "hotspots": [
+          { "id": "pillars", "label": "Tall pillars", "sprite": "tall_pillars", "anchor": { "x": 0.3, "y": 0.56 }, "text": "Their city, Iram, had tall pillars. Allah says nothing like it was ever built in other lands." },
+          { "id": "towers", "label": "Towers", "sprite": "tower", "anchor": { "x": 0.54, "y": 0.56 }, "text": "They built towers on every high place, just to show off." },
+          { "id": "pride", "label": "Their pride", "sprite": "tribe_banner", "anchor": { "x": 0.78, "y": 0.56 }, "text": "They became proud and asked: who is stronger than us? They forgot that Allah made them strong." }
+        ]},
+        { "id": "hud-4", "type": "say", "narration": {
+            "intro_0": { "tts": "هُود told them: ask الله to forgive you, and He will send you rain and make you even stronger. Tap to say it.", "audio": "audio/hud-4_intro_0.mp3" },
+            "arabic_0": { "tts": "أَسْتَغْفِرُ اللَّهَ", "audio": "audio/hud-4_arabic_0.mp3" },
+            "meaning_0": { "tts": "I ask الله to forgive me.", "audio": "audio/hud-4_meaning_0.mp3" },
+            "outro_0": { "tts": "Saying أَسْتَغْفِرُ اللَّه brings blessings, like rain on a dry land.", "audio": "audio/hud-4_outro_0.mp3" }
+          }, "intro": "Hud told them: ask Allah to forgive you, and He will send you rain and make you even stronger. Tap to say it.",
+          "phrases": [ { "arabic": "أَسْتَغْفِرُ اللَّهَ", "transliteration": "Astaghfirullah", "meaning": "I ask Allah to forgive me." } ],
+          "outro": "Saying Astaghfirullah brings blessings, like rain on a dry land." },
+        { "id": "hud-5", "type": "explain", "narration": {
+            "lines_0": { "tts": "But most of the people of عَاد refused to listen. So الله sent a very strong wind.", "audio": "audio/hud-5_lines_0.mp3" },
+            "lines_1": { "tts": "الله saved هُود and the people who believed. Real strength comes from الله, not from tall buildings.", "audio": "audio/hud-5_lines_1.mp3" }
+          }, "lines": [
+          "But most of the people of 'Ad refused to listen. So Allah sent a very strong wind.",
+          "Allah saved Hud and the people who believed. Real strength comes from Allah, not from tall buildings."
+        ]}
+      ]
+    },
+    {
+      "id": "salih", "order": 5, "part": "first",
+      "title": "Salih", "subtitle": "The she-camel from Allah",
+      "sticker": { "id": "salih", "label": "The she-camel", "sprite": "sticker_she_camel" },
+      "land": "rocks",
+      "scene": "scenes/salih.webp",
+      "steps": [
+        { "id": "salih-1", "type": "walk", "narration": {
+            "intro_0": { "tts": "Ride the wind to the next prophet!", "audio": "audio/salih-1_intro_0.mp3" }
+          }, "intro": "Ride the wind to the next prophet!", "mode": "wind" },
+        { "id": "salih-2", "type": "explain", "narration": {
+            "lines_0": { "tts": "Prophet صَالِح was sent to a people called ثَمُود. They were so skilled that they carved their houses right into the mountains!", "audio": "audio/salih-2_lines_0.mp3" }
+          }, "lines": [
+          "Prophet Salih was sent to a people called Thamud. They were so skilled that they carved their houses right into the mountains!"
+        ]},
+        { "id": "salih-3", "type": "explore", "narration": {
+            "intro_0": { "tts": "Tap to explore.", "audio": "audio/salih-3_intro_0.mp3" },
+            "text_0": { "tts": "ثَمُود carved beautiful homes out of solid rock.", "audio": "audio/salih-3_text_0.mp3" },
+            "text_1": { "tts": "The people asked صَالِح for a sign. So الله sent a special she-camel, as a sign from Him.", "audio": "audio/salih-3_text_1.mp3" },
+            "text_2": { "tts": "الله said the she-camel had her own day to drink from the well, and the people had theirs.", "audio": "audio/salih-3_text_2.mp3" }
+          }, "intro": "Tap to explore.", "hotspots": [
+          { "id": "homes", "label": "Rock homes", "sprite": "rock_homes", "anchor": { "x": 0.3, "y": 0.56 }, "text": "Thamud carved beautiful homes out of solid rock." },
+          { "id": "camel", "label": "The she-camel", "sprite": "she_camel", "anchor": { "x": 0.56, "y": 0.56 }, "text": "The people asked Salih for a sign. So Allah sent a special she-camel, as a sign from Him." },
+          { "id": "well", "label": "The well", "sprite": "zamzam_well", "anchor": { "x": 0.8, "y": 0.56 }, "text": "Allah said the she-camel had her own day to drink from the well, and the people had theirs." }
+        ]},
+        { "id": "salih-4", "type": "drag", "narration": {
+            "intro_0": { "tts": "Today is the she-camel's turn. Bring her water from the well!", "audio": "audio/salih-4_intro_0.mp3" },
+            "doneText_0": { "tts": "She's had her drink! Being kind to animals is something الله loves.", "audio": "audio/salih-4_doneText_0.mp3" }
+          }, "backdrop": "camel_drink", "intro": "Today is the she-camel's turn. Bring her water from the well!",
+          "items": [ { "id": "bucket", "label": "Bucket", "sprite": "water_bucket", "count": 3 } ],
+          "targets": [ { "id": "camel", "label": "She-camel", "sprite": "she_camel", "anchor": { "x": 0.62, "y": 0.5 }, "accepts": ["bucket"], "needed": 3 } ],
+          "doneText": "She's had her drink! Being kind to animals is something Allah loves." },
+        { "id": "salih-5", "type": "explain", "narration": {
+            "lines_0": { "tts": "صَالِح told his people: don't harm her. But some of them didn't listen, and they hurt the she-camel.", "audio": "audio/salih-5_lines_0.mp3" },
+            "lines_1": { "tts": "الله saved صَالِح and the believers. الله's signs must always be respected.", "audio": "audio/salih-5_lines_1.mp3" }
+          }, "lines": [
+          "Salih told his people: don't harm her. But some of them didn't listen, and they hurt the she-camel.",
+          "Allah saved Salih and the believers. Allah's signs must always be respected."
+        ]},
+        { "id": "salih-6", "type": "stamp", "narration": {
+            "text_0": { "tts": "مَاشَاءَ اللَّه! You've met the first five prophets: آدَم, إِدْرِيس, نُوح, هُود and صَالِح. Next up: إِبْرَاهِيم's family!", "audio": "audio/salih-6_text_0.mp3" }
+          }, "stamp": "prophets_ch1", "text": "Masha'Allah! You've met the first five prophets: Adam, Idris, Nuh, Hud and Salih. Next up: Ibrahim's family!" }
+      ]
+    }
+  ]
+}

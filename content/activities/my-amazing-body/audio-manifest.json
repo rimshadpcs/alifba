@@ -1,0 +1,309 @@
+{
+  "clips": {
+    "intro_text": {
+      "hash": "b74f9d0ce5ce86c6",
+      "source": "c365a5a6184c09af",
+      "bytes": 101607
+    },
+    "intro_ayah_arabic": {
+      "hash": "10d4ded09617d41c",
+      "source": "51a62e03906159f9",
+      "bytes": 22403
+    },
+    "intro_ayah_meaning": {
+      "hash": "ddffda3caaf1451a",
+      "source": "e6d08912966c7887",
+      "bytes": 23030
+    },
+    "choose_kind": {
+      "hash": "ed89e34e8f46be5f",
+      "source": "5acc11652fd6675c",
+      "bytes": 28673
+    },
+    "choose_skin": {
+      "hash": "56aaadb0ff5623ed",
+      "source": "ed6ecde7070a9d57",
+      "bytes": 15507
+    },
+    "heart_title": {
+      "hash": "84bc6313412571c2",
+      "source": "3f158f6c7fe4650f",
+      "bytes": 14671
+    },
+    "heart_text": {
+      "hash": "30683b7246ffc713",
+      "source": "c1db18c3fccd1018",
+      "bytes": 99308
+    },
+    "heart_prompt": {
+      "hash": "d018e78cf213d742",
+      "source": "4b857dbf4a066454",
+      "bytes": 30972
+    },
+    "heart_try": {
+      "hash": "d130f17f7ce917f3",
+      "source": "beefa5ac9b0e9f31",
+      "bytes": 56676
+    },
+    "lungs_title": {
+      "hash": "bfb4662f518f707b",
+      "source": "f4f80ef869a5846f",
+      "bytes": 12581
+    },
+    "lungs_text": {
+      "hash": "baeb82cfe05965bb",
+      "source": "9a76e3d41d6b069b",
+      "bytes": 83007
+    },
+    "lungs_prompt": {
+      "hash": "3e42277f560784c5",
+      "source": "4c85382fc3f37243",
+      "bytes": 47272
+    },
+    "lungs_try": {
+      "hash": "c4cc2b8dd5c8aaf0",
+      "source": "c92c6a3e5c429ab7",
+      "bytes": 49153
+    },
+    "fingerprints_title": {
+      "hash": "7823df6f517ee15b",
+      "source": "43975d68fa5a2b84",
+      "bytes": 18015
+    },
+    "fingerprints_text": {
+      "hash": "73dd254c3de1dee6",
+      "source": "321333573b77098d",
+      "bytes": 112683
+    },
+    "fingerprints_prompt": {
+      "hash": "345e63079a976438",
+      "source": "e7764cbdaa0b560d",
+      "bytes": 23866
+    },
+    "fingerprints_ayah_arabic": {
+      "hash": "7fecb16e6a2eb878",
+      "source": "97e6712d52a26069",
+      "bytes": 24075
+    },
+    "fingerprints_ayah_meaning": {
+      "hash": "3b009afe25de2f45",
+      "source": "c6728f68ef5bbfe0",
+      "bytes": 31807
+    },
+    "fingerprints_try": {
+      "hash": "e4da82c3f6e09391",
+      "source": "0d97b654669949dc",
+      "bytes": 35987
+    },
+    "fingerprints_done": {
+      "hash": "de4f5349dd5c66d6",
+      "source": "2eb81dd7f769cbea",
+      "bytes": 13417
+    },
+    "eyes_title": {
+      "hash": "22c7edfff93d5840",
+      "source": "a291a516af24a221",
+      "bytes": 12999
+    },
+    "eyes_text": {
+      "hash": "859be084e98ee967",
+      "source": "5cfe8e359cb484b6",
+      "bytes": 76111
+    },
+    "eyes_prompt": {
+      "hash": "489de88399bf13cd",
+      "source": "82d243acc8c41ea1",
+      "bytes": 27837
+    },
+    "eyes_ayah_arabic": {
+      "hash": "4a40781662fbf529",
+      "source": "653ff2922f72c229",
+      "bytes": 17179
+    },
+    "eyes_ayah_meaning": {
+      "hash": "9a168a6f1de875b8",
+      "source": "6100e2ff258dd359",
+      "bytes": 15716
+    },
+    "eyes_try": {
+      "hash": "426eb6a565c6e3f5",
+      "source": "bdeee1b73cacbe94",
+      "bytes": 35778
+    },
+    "eyes_colour_red": {
+      "hash": "9b2314f0fd858a0d",
+      "source": "dc89d85ecd45a730",
+      "bytes": 6939
+    },
+    "eyes_colour_orange": {
+      "hash": "2a5782cd577cd72c",
+      "source": "248f2150eae085ad",
+      "bytes": 7148
+    },
+    "eyes_colour_yellow": {
+      "hash": "b0739ad207b002f8",
+      "source": "d38cb7587db3970a",
+      "bytes": 6730
+    },
+    "eyes_colour_green": {
+      "hash": "6c1238b74f5b57be",
+      "source": "8db61674f3d62251",
+      "bytes": 7148
+    },
+    "eyes_colour_blue": {
+      "hash": "1217797fb2371a2c",
+      "source": "7fa1550c7fa02e71",
+      "bytes": 5685
+    },
+    "eyes_colour_purple": {
+      "hash": "b503b1a24787aa23",
+      "source": "944b1f9eeeea6ad8",
+      "bytes": 5894
+    },
+    "ears_title": {
+      "hash": "a2791b0136e2c7f1",
+      "source": "3a64e91ef8a8ca38",
+      "bytes": 16552
+    },
+    "ears_text": {
+      "hash": "0e2c7c12b61a8cb6",
+      "source": "ff3393009993b753",
+      "bytes": 90531
+    },
+    "ears_prompt": {
+      "hash": "76f2517bce5136ff",
+      "source": "772b74f773a4f038",
+      "bytes": 27628
+    },
+    "ears_try": {
+      "hash": "c5f5db5bcddd1b0c",
+      "source": "5fbaf00089b4c62c",
+      "bytes": 38913
+    },
+    "brain_title": {
+      "hash": "fcc056046c916f39",
+      "source": "f2df4ed1ab61eab0",
+      "bytes": 10492
+    },
+    "brain_text": {
+      "hash": "9146717e9a242b09",
+      "source": "765fb8035d75b9da",
+      "bytes": 94083
+    },
+    "brain_prompt": {
+      "hash": "d5081f9b59d3fdba",
+      "source": "1636ae04cf44163d",
+      "bytes": 28046
+    },
+    "brain_try": {
+      "hash": "79a2b52871ee3a5e",
+      "source": "2ccb48241b1cf34d",
+      "bytes": 50616
+    },
+    "bones_title": {
+      "hash": "1a107f8029a18c53",
+      "source": "f03743083c7de0d5",
+      "bytes": 15925
+    },
+    "bones_text": {
+      "hash": "e0636f4fe01ecf7d",
+      "source": "393dfdcb00c21adb",
+      "bytes": 105159
+    },
+    "bones_prompt": {
+      "hash": "9d9639fac848cf6d",
+      "source": "226e21bdd2fa1e9c",
+      "bytes": 26374
+    },
+    "bones_try": {
+      "hash": "1797cb56288092dc",
+      "source": "9fc545ccf5cce949",
+      "bytes": 38077
+    },
+    "tummy_title": {
+      "hash": "978f3ab9cb1ed5d4",
+      "source": "129ac150868c0742",
+      "bytes": 7775
+    },
+    "tummy_text": {
+      "hash": "4d81e539238d9ebb",
+      "source": "3ae346ba0bdf0544",
+      "bytes": 119788
+    },
+    "tummy_prompt": {
+      "hash": "8330dabc0977c024",
+      "source": "df3d031c149af4e4",
+      "bytes": 44137
+    },
+    "tummy_try": {
+      "hash": "46726f4f4348cf63",
+      "source": "1818aa6490777b3a",
+      "bytes": 45391
+    },
+    "tummy_full": {
+      "hash": "4f532b65a0a5b911",
+      "source": "6e0bcc4b1c60091e",
+      "bytes": 12372
+    },
+    "sleep_title": {
+      "hash": "d59b4d243bb3bc27",
+      "source": "67501104c2de0c73",
+      "bytes": 12163
+    },
+    "sleep_text": {
+      "hash": "c412d9e54d5fb0e7",
+      "source": "adead629d91cf396",
+      "bytes": 80082
+    },
+    "sleep_prompt": {
+      "hash": "1da9e6c152430a4c",
+      "source": "77e8c184e6ea5392",
+      "bytes": 37450
+    },
+    "sleep_ayah_arabic": {
+      "hash": "15e842a45d07f55f",
+      "source": "d71d83fd093d4563",
+      "bytes": 17388
+    },
+    "sleep_ayah_meaning": {
+      "hash": "5af2f390d121cf51",
+      "source": "e8daefde9c04cc37",
+      "bytes": 14671
+    },
+    "sleep_try": {
+      "hash": "6af9fab8b30c6069",
+      "source": "fc88782e96572c4e",
+      "bytes": 52287
+    },
+    "finale_text": {
+      "hash": "853d7e3ee7979bb9",
+      "source": "87c492d11662c872",
+      "bytes": 141313
+    },
+    "finale_ayah_arabic": {
+      "hash": "685312c7b4dafaf3",
+      "source": "eaf422c8dc3ee6b0",
+      "bytes": 24911
+    },
+    "finale_ayah_meaning": {
+      "hash": "22bd4d672a8f08d8",
+      "source": "b101f52bc2adb971",
+      "bytes": 19687
+    },
+    "finale_say_arabic": {
+      "hash": "ecc238547d0bd120",
+      "source": "137af392c0e1910d",
+      "bytes": 27419
+    },
+    "finale_say_meaning": {
+      "hash": "cc281a546925421f",
+      "source": "80fe76fc77f300be",
+      "bytes": 41003
+    },
+    "finale_outro": {
+      "hash": "d33b374dc25da096",
+      "source": "07cfd1b79c86c475",
+      "bytes": 43301
+    }
+  }
+}

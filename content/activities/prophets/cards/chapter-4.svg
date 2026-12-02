@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200">
+  <rect id="sky" x="0" y="0" width="300" height="200" fill="#34407A"/>
+  <rect x="0" y="84" width="300" height="60" fill="#56579A"/>
+  <rect x="0" y="118" width="300" height="34" fill="#E79A7B" fill-opacity="0.55"/>
+  <g id="moon"><circle cx="52" cy="40" r="17" fill="#FFF6DC"/><circle cx="60" cy="35" r="15" fill="#34407A"/></g>
+  <g id="stars" fill="#FFF6DC"><circle cx="104" cy="28" r="2.2"/><circle cx="142" cy="56" r="1.8"/><circle cx="26" cy="84" r="1.6"/><circle cx="270" cy="30" r="2.2"/><circle cx="178" cy="24" r="1.8"/><circle cx="96" cy="78" r="1.6"/></g>
+  <g id="mountain-of-light"><circle cx="222" cy="60" r="34" fill="#F6C445" fill-opacity="0.22"/><circle cx="222" cy="60" r="20" fill="#F6C445" fill-opacity="0.35"/><path d="M140 150 L198 78 C206 62 236 60 246 78 L300 136 V150 Z" fill="#7A5A48"/><path d="M222 64 C234 64 242 70 246 78 L300 136 V150 H250 Z" fill="#63463A"/><path d="M212 92 a10 11 0 0 1 20 0 V100 H212 Z" fill="#FFF6DC"/><path d="M216 93 a6 7 0 0 1 12 0 V100 H216 Z" fill="#F6C445"/></g>
+  <path id="shore" d="M120 150 C170 138 240 142 300 146 V200 H120 Z" fill="#B8936E"/>
+  <path id="sea" d="M0 140 C24 132 48 148 72 140 C96 132 120 148 144 142 C168 150 176 168 190 200 H0 Z" fill="#4A7FE0"/>
+  <g id="whale"><path d="M22 168 C22 146 46 136 72 138 C98 140 116 152 122 166 C104 176 60 182 22 168 Z" fill="#2F4F9E"/><path d="M34 172 C60 180 96 176 118 168 C104 178 60 184 34 172 Z" fill="#DCE8FB"/><path d="M116 160 C126 150 132 140 130 130 C140 136 146 136 154 130 C152 146 140 160 122 166 Z" fill="#2F4F9E"/><circle cx="44" cy="156" r="2.6" fill="#FFFFFF"/><path d="M62 136 C60 124 54 118 46 116 M62 136 C64 124 70 118 78 116" stroke="#DCE8FB" stroke-width="3" stroke-linecap="round" fill="none"/></g>
+  <path id="sea-front" d="M0 178 C24 170 48 186 72 178 C96 170 120 186 144 178 C160 174 174 180 184 190 L190 200 H0 Z" fill="#6C9BEA"/>
+  <g id="palm" transform="translate(196 30) scale(0.85)"><path d="M58 168 C58 145 62 125 66 108 L71 109 C67 126 64 146 65 168 Z" fill="#8F5F36"/><path d="M68 106 C56 92 38 96 34 114 C46 104 56 105 68 106 Z" fill="#2F8A49"/><path d="M68 106 C64 90 50 82 38 86 C50 90 58 98 68 106 Z" fill="#2F8A49"/><path d="M68 106 C60 94 62 80 68 74 C74 80 76 94 68 106 Z" fill="#3FA45B"/><path d="M68 106 C72 90 86 82 98 86 C86 90 78 98 68 106 Z" fill="#3FA45B"/><path d="M68 106 C80 92 98 96 102 114 C90 104 80 105 68 106 Z" fill="#3FA45B"/></g>
+</svg>

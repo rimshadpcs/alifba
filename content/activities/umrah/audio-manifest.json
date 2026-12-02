@@ -1,0 +1,35 @@
+{
+  "clips": {
+    "intro_lines_0.mp3": {
+      "hash": "fbde0ccedefba8b5",
+      "source": "f7ac20ad1e224f5d",
+      "bytes": 57512
+    },
+    "intro_lines_1.mp3": {
+      "hash": "d5f0237362955bbc",
+      "source": "b13d000928e97851",
+      "bytes": 65662
+    },
+    "intro_lines_2.mp3": {
+      "hash": "33d53ee5bf6e56c8",
+      "source": "020b153cc6cfee1f",
+      "bytes": 149045
+    },
+    "intro_lines_3.mp3": {
+      "hash": "dcc50be0777242d1",
+      "source": "30e01758a0dbe29b",
+      "bytes": 73394
+    },
+    "trim-3_lines_0.mp3": {
+      "hash": "7d688e0a8ec36d64",
+      "source": "9bd2a0232ea32abc",
+      "bytes": 50825
+    },
+    "trim-4_text_0.mp3": {
+      "hash": "bd9be58374029b90",
+      "source": "f64adae49a003c3f",
+      "bytes": 71514
+    }
+  },
+  "voice": "c4b29cbca2cd4ba5b4b840a67765b77e"
+}

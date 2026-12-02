@@ -1,0 +1,269 @@
+{
+  "type": "match-lines",
+  "version": 3,
+  "premium": true,
+  "storagePath": "games/match-prophets/v1/",
+  "cardArt": "match-prophets",
+  "title": "Prophets and their signs",
+  "intro": "Draw a line from each prophet to his sign! If you get stuck, tap the lightbulb for a clue.",
+  "hintAfterSeconds": 10,
+  "rounds": 3,
+  "pairsPerRound": 4,
+  "pick": "random-every-open",
+  "nameCard": "name_card_bg",
+  "pairs": [
+    {
+      "id": "adam",
+      "left": {
+        "text": "Adam",
+        "textAr": "آدم",
+        "colour": "#A8D88A"
+      },
+      "right": {
+        "art": "sticker_tree",
+        "label": "The tree in the garden"
+      },
+      "clue": "The very first prophet lived in a beautiful garden.",
+      "narration": {
+        "clue": {
+          "tts": "The very first prophet lived in a beautiful garden.",
+          "audio": "audio/adam_clue.mp3"
+        }
+      }
+    },
+    {
+      "id": "nuh",
+      "left": {
+        "text": "Nuh",
+        "textAr": "نوح",
+        "colour": "#A8D88A"
+      },
+      "right": {
+        "art": "sticker_ark",
+        "label": "The ark"
+      },
+      "clue": "This prophet built a huge boat to save the animals.",
+      "narration": {
+        "clue": {
+          "tts": "This prophet built a huge boat to save the animals.",
+          "audio": "audio/nuh_clue.mp3"
+        }
+      }
+    },
+    {
+      "id": "salih",
+      "left": {
+        "text": "Salih",
+        "textAr": "صالح",
+        "colour": "#A8D88A"
+      },
+      "right": {
+        "art": "sticker_she_camel",
+        "label": "The she-camel"
+      },
+      "clue": "Allah sent this prophet a special she-camel as a sign.",
+      "narration": {
+        "clue": {
+          "tts": "الله sent this prophet a special she-camel as a sign.",
+          "audio": "audio/salih_clue.mp3"
+        }
+      }
+    },
+    {
+      "id": "ibrahim",
+      "left": {
+        "text": "Ibrahim",
+        "textAr": "إبراهيم",
+        "colour": "#F6E7C1"
+      },
+      "right": {
+        "art": "sticker_cool_fire",
+        "label": "The fire that turned cool"
+      },
+      "clue": "When this prophet was thrown into a fire, Allah made it cool.",
+      "narration": {
+        "clue": {
+          "tts": "When this prophet was thrown into a fire, الله made it cool.",
+          "audio": "audio/ibrahim_clue.mp3"
+        }
+      }
+    },
+    {
+      "id": "ismail",
+      "left": {
+        "text": "Ismail",
+        "textAr": "إسماعيل",
+        "colour": "#F6E7C1"
+      },
+      "right": {
+        "art": "sticker_kaaba",
+        "label": "Building the Kaaba"
+      },
+      "clue": "This prophet helped his father build the Kaaba.",
+      "narration": {
+        "clue": {
+          "tts": "This prophet helped his father build the الكَعْبَة.",
+          "audio": "audio/ismail_clue.mp3"
+        }
+      }
+    },
+    {
+      "id": "yusuf",
+      "left": {
+        "text": "Yusuf",
+        "textAr": "يوسف",
+        "colour": "#F6E7C1"
+      },
+      "right": {
+        "art": "sticker_well",
+        "label": "The well"
+      },
+      "clue": "This prophet's jealous brothers threw him into a well.",
+      "narration": {
+        "clue": {
+          "tts": "This prophet's jealous brothers threw him into a well.",
+          "audio": "audio/yusuf_clue.mp3"
+        }
+      }
+    },
+    {
+      "id": "ayyub",
+      "left": {
+        "text": "Ayyub",
+        "textAr": "أيوب",
+        "colour": "#7FA6EE"
+      },
+      "right": {
+        "art": "sticker_spring",
+        "label": "The healing spring"
+      },
+      "clue": "This patient prophet was healed by a cool spring.",
+      "narration": {
+        "clue": {
+          "tts": "This patient prophet was healed by a cool spring.",
+          "audio": "audio/ayyub_clue.mp3"
+        }
+      }
+    },
+    {
+      "id": "musa",
+      "left": {
+        "text": "Musa",
+        "textAr": "موسى",
+        "colour": "#7FA6EE"
+      },
+      "right": {
+        "art": "sticker_staff",
+        "label": "The staff"
+      },
+      "clue": "This prophet's staff split the sea.",
+      "narration": {
+        "clue": {
+          "tts": "This prophet's staff split the sea.",
+          "audio": "audio/musa_clue.mp3"
+        }
+      }
+    },
+    {
+      "id": "dawud",
+      "left": {
+        "text": "Dawud",
+        "textAr": "داود",
+        "colour": "#7FA6EE"
+      },
+      "right": {
+        "art": "sticker_armour",
+        "label": "The iron armour"
+      },
+      "clue": "Allah made iron soft in this prophet's hands, to make armour.",
+      "narration": {
+        "clue": {
+          "tts": "الله made iron soft in this prophet's hands, to make armour.",
+          "audio": "audio/dawud_clue.mp3"
+        }
+      }
+    },
+    {
+      "id": "sulayman",
+      "left": {
+        "text": "Sulayman",
+        "textAr": "سليمان",
+        "colour": "#7FA6EE"
+      },
+      "right": {
+        "art": "sticker_crown",
+        "label": "The crown"
+      },
+      "clue": "This prophet was a king who could understand the ants.",
+      "narration": {
+        "clue": {
+          "tts": "This prophet was a king who could understand the ants.",
+          "audio": "audio/sulayman_clue.mp3"
+        }
+      }
+    },
+    {
+      "id": "yunus",
+      "left": {
+        "text": "Yunus",
+        "textAr": "يونس",
+        "colour": "#2B7A82"
+      },
+      "right": {
+        "art": "sticker_whale",
+        "label": "The whale"
+      },
+      "clue": "This prophet called to Allah from inside a whale.",
+      "narration": {
+        "clue": {
+          "tts": "This prophet called to الله from inside a whale.",
+          "audio": "audio/yunus_clue.mp3"
+        }
+      }
+    },
+    {
+      "id": "isa",
+      "left": {
+        "text": "'Isa",
+        "textAr": "عيسى",
+        "colour": "#2B7A82"
+      },
+      "right": {
+        "art": "sticker_cradle",
+        "label": "The cradle"
+      },
+      "clue": "This prophet spoke as a baby, from his cradle.",
+      "narration": {
+        "clue": {
+          "tts": "This prophet spoke as a baby, from his cradle.",
+          "audio": "audio/isa_clue.mp3"
+        }
+      }
+    },
+    {
+      "id": "muhammad",
+      "left": {
+        "text": "Muhammad ﷺ",
+        "textAr": "محمد ﷺ",
+        "colour": "#2B7A82"
+      },
+      "right": {
+        "art": "sticker_quran",
+        "label": "The Quran"
+      },
+      "clue": "Allah sent the last prophet the Quran.",
+      "narration": {
+        "clue": {
+          "tts": "الله sent the last prophet the <|phoneme_start|>K UH0 R AA1 N<|phoneme_end|>.",
+          "audio": "audio/muhammad_clue.mp3"
+        }
+      }
+    }
+  ],
+  "narration": {
+    "intro": {
+      "tts": "Draw a line from each prophet to his sign! If you get stuck, tap the lightbulb for a clue.",
+      "audio": "audio/intro.mp3"
+    }
+  }
+}

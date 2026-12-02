@@ -26,6 +26,8 @@ val lightCandyGreen = Color(0xff58c065)
 val lightYellow = Color(0xFFFFB525)
 val darkYellow = Color(0xFFe5a221)
 val lightPurple = Color(0xffbc8afb)
+
+
 val mediumpurple = Color(0xffaa6ffa)
 val darkPurple = Color(0xFF852db0)
 val navyBlue = Color(0xFF526ff6)

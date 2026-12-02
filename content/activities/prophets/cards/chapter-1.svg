@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200">
+  <rect id="sky" x="0" y="0" width="300" height="200" fill="#CFE6F5"/>
+  <g id="sun"><circle cx="54" cy="42" r="28" fill="#F6C445" fill-opacity="0.3"/><circle cx="54" cy="42" r="18" fill="#F6C445"/></g>
+  <g id="cloud"><circle cx="196" cy="40" r="10" fill="#FFFFFF"/><circle cx="211" cy="34" r="13" fill="#FFFFFF"/><circle cx="227" cy="41" r="10" fill="#FFFFFF"/><rect x="188" y="40" width="47" height="11" rx="5.5" fill="#FFFFFF"/></g>
+  <g id="mount-judi"><path d="M150 150 L222 56 L300 132 V150 Z" fill="#8E9BB5"/><path d="M222 56 L244 78 L232 76 L224 88 L214 76 L204 80 Z" fill="#FFFFFF"/><path d="M222 56 L300 132 V150 H236 Z" fill="#7B88A3"/><path d="M96 150 L150 96 L204 150 Z" fill="#A3AEC4"/></g>
+  <path id="sea-back" d="M0 138 C30 130 60 146 90 138 C120 130 150 146 180 138 C210 130 240 146 270 138 C285 134 293 135 300 138 V200 H0 Z" fill="#6C9BEA"/>
+  <g id="ark"><rect x="100" y="92" width="62" height="26" rx="4" fill="#C28A55"/><path d="M94 94 L131 72 L168 94 Z" fill="#8F5F36"/><rect x="112" y="100" width="10" height="10" rx="2" fill="#5A3A1E"/><rect x="140" y="100" width="10" height="10" rx="2" fill="#5A3A1E"/><path d="M62 116 H204 C198 146 180 160 160 160 H104 C82 160 68 146 62 116 Z" fill="#B07A4A"/><rect x="62" y="114" width="142" height="9" rx="4.5" fill="#C28A55"/><path d="M74 136 H194 C191 142 188 146 184 150 H84 C80 146 77 142 74 136 Z" fill="#96603A"/></g>
+  <path id="sea-front" d="M0 160 C25 152 50 168 75 160 C100 152 125 168 150 160 C175 152 200 168 225 160 C250 152 275 168 300 160 V200 H0 Z" fill="#4A7FE0"/>
+  <g id="glints"><rect x="28" y="178" width="26" height="3" rx="1.5" fill="#7FA6EE"/><rect x="128" y="184" width="30" height="3" rx="1.5" fill="#7FA6EE"/><rect x="226" y="176" width="22" height="3" rx="1.5" fill="#7FA6EE"/></g>
+</svg>

@@ -22,3 +22,5 @@ sentry.properties
 keystore.properties
 *.jks
 *.keystore
+scripts/content-seed/previews/
+__pycache__/

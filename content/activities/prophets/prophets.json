@@ -1,0 +1,17 @@
+{
+  "type": "collection",
+  "version": 2,
+  "storagePath": "activities/prophets/v1/",
+  "cardArt": "prophets",
+  "title": "Prophets' trail",
+  "intro": "Walk the trail of the 25 prophets named in the Quran, from Adam to Muhammad ﷺ. This is the order most scholars teach.",
+  "countLabel": "prophets",
+  "unlock": "sequential",
+  "finalBadge": { "id": "prophets_complete", "label": "Stories of the Prophets" },
+  "chapters": [
+    { "id": "prophets-1", "order": 1, "cardArt": "activities/prophets/cards/chapter-1.svg", "title": "The first prophets", "subtitle": "Adam, Idris, Nuh, Hud and Salih", "count": 5, "premium": false, "badge": { "id": "prophets_ch1", "label": "The first prophets" } },
+    { "id": "prophets-2", "order": 2, "cardArt": "activities/prophets/cards/chapter-2.svg", "title": "Ibrahim's family", "subtitle": "Ibrahim, Lut, Ismail, Ishaq, Ya'qub and Yusuf", "count": 6, "premium": true, "badge": { "id": "prophets_ch2", "label": "Ibrahim's family" } },
+    { "id": "prophets-3", "order": 3, "cardArt": "activities/prophets/cards/chapter-3.svg", "title": "Patience and power", "subtitle": "From Ayyub to Sulayman", "count": 7, "premium": true, "badge": { "id": "prophets_ch3", "label": "Patience and power" } },
+    { "id": "prophets-4", "order": 4, "cardArt": "activities/prophets/cards/chapter-4.svg", "title": "The last prophets", "subtitle": "From Ilyas to Muhammad ﷺ", "count": 7, "premium": true, "badge": { "id": "prophets_ch4", "label": "The last prophets" } }
+  ]
+}

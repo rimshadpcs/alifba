@@ -27,7 +27,6 @@ import com.alifba.alifba.presenation.SubscriptionViewModel
 import com.alifba.alifba.presenation.home.HomeViewModel
 import com.alifba.alifba.presenation.home.layout.profile.ProfileScreen
 import com.alifba.alifba.presenation.stories.AudioPlayerViewModel
-import com.alifba.alifba.ui_components.dialogs.ParentGate
 import com.alifba.alifba.presenation.stories.StoriesWithAudioPlayerScreen
 import com.alifba.alifba.ui_components.navigation.BottomNavigationBar
 import com.alifba.alifba.ui_components.navigation.BottomNavDestination
@@ -65,7 +64,6 @@ fun HomeScreenWithNavigation(
     val subscriptionViewModel: SubscriptionViewModel = hiltViewModel()
     val isPremium by subscriptionViewModel.isPremium.collectAsState()
     val expiryTimestamp by subscriptionViewModel.discountExpiryTimestamp.collectAsState()
-    var showParentGate by remember { mutableStateOf(false) }
 
     Box(
         modifier = Modifier.fillMaxSize()
@@ -168,20 +166,10 @@ fun HomeScreenWithNavigation(
             ) {
                 DiscountBanner(
                     expiryTimestamp = expiryTimestamp,
-                    onClick = { showParentGate = true }
+                    // The discount screen shows the parent gate itself
+                    onClick = { navController.navigate("discountPaywall") }
                 )
             }
-        }
-
-        // Parent Gate for the banner
-        if (showParentGate) {
-            ParentGate(
-                onVerified = {
-                    showParentGate = false
-                    navController.navigate("discountPaywall")
-                },
-                onDismiss = { showParentGate = false }
-            )
         }
     }
 }

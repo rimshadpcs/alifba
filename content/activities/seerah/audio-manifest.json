@@ -1,0 +1,620 @@
+{
+  "clips": {
+    "abyssinia-2_lines_0.mp3": {
+      "hash": "856322db179df8a7",
+      "source": "a75ce18a5b7e8480",
+      "bytes": 45391
+    },
+    "abyssinia-2_lines_1.mp3": {
+      "hash": "e949476ccc5a57f2",
+      "source": "2e72673f183b2c66",
+      "bytes": 77783
+    },
+    "abyssinia-3_doneText_0.mp3": {
+      "hash": "d5efcf2da98c8b5f",
+      "source": "eed004deacb0238e",
+      "bytes": 12581
+    },
+    "abyssinia-3_intro_0.mp3": {
+      "hash": "e8d97f956357805b",
+      "source": "d3941c334875ae75",
+      "bytes": 33270
+    },
+    "abyssinia-4_lines_0.mp3": {
+      "hash": "7438e46ea67cb768",
+      "source": "7be5e7ee91f69450",
+      "bytes": 49571
+    },
+    "abyssinia-4_lines_1.mp3": {
+      "hash": "4d925c7dda98370b",
+      "source": "9d11130cc53467e3",
+      "bytes": 54377
+    },
+    "amin-1_intro_0.mp3": {
+      "hash": "a41cc9c0cdab6d33",
+      "source": "d9c5e9c16813b844",
+      "bytes": 15089
+    },
+    "amin-2_lines_0.mp3": {
+      "hash": "598e0a2182f8523b",
+      "source": "0f75c64a2a6a7de0",
+      "bytes": 48317
+    },
+    "amin-2_lines_1.mp3": {
+      "hash": "bc197ee8ba4a9c35",
+      "source": "a1fb27653df117a3",
+      "bytes": 57930
+    },
+    "amin-2_lines_2.mp3": {
+      "hash": "80e441f7c887d823",
+      "source": "53c957a41680d29e",
+      "bytes": 23448
+    },
+    "amin-3_doneText_0.mp3": {
+      "hash": "0816f0d731c2a5b0",
+      "source": "eab435cf4bee0c90",
+      "bytes": 46854
+    },
+    "amin-3_intro_0.mp3": {
+      "hash": "1b567d0dba75f30f",
+      "source": "259709c44ebc9ad2",
+      "bytes": 39540
+    },
+    "birth-1_lines_0.mp3": {
+      "hash": "add667b2f3930bc6",
+      "source": "2d49039a91407c00",
+      "bytes": 36196
+    },
+    "birth-1_lines_1.mp3": {
+      "hash": "906a93d9a82aae22",
+      "source": "d4be95f743b59126",
+      "bytes": 41003
+    },
+    "birth-2_intro_0.mp3": {
+      "hash": "af7dff7454a6967f",
+      "source": "dde0c1bd61f98a70",
+      "bytes": 20523
+    },
+    "birth-2_text_0.mp3": {
+      "hash": "8448d15ef531ee16",
+      "source": "85964c1e537e43f7",
+      "bytes": 44764
+    },
+    "birth-2_text_1.mp3": {
+      "hash": "a6074cfd22dabe44",
+      "source": "c8ab1f31c8390471",
+      "bytes": 81545
+    },
+    "birth-2_text_2.mp3": {
+      "hash": "7d61bc24fd55d73a",
+      "source": "686f80ce9f5642a2",
+      "bytes": 69633
+    },
+    "birth-3_lines_0.mp3": {
+      "hash": "50be1ff8109e2532",
+      "source": "31c743d5b6aa1e41",
+      "bytes": 37241
+    },
+    "dawah-2_lines_0.mp3": {
+      "hash": "7fbd3d293de20d73",
+      "source": "db869b44f4695ed0",
+      "bytes": 37659
+    },
+    "dawah-2_lines_1.mp3": {
+      "hash": "7e0e83e06cbc3a51",
+      "source": "24c477e684f054ad",
+      "bytes": 52705
+    },
+    "dawah-3_intro_0.mp3": {
+      "hash": "8911b7d6dc939d44",
+      "source": "b3694c35bdd095a8",
+      "bytes": 12581
+    },
+    "dawah-3_text_0.mp3": {
+      "hash": "f87655755b344edd",
+      "source": "febd609374b4bbb0",
+      "bytes": 67543
+    },
+    "dawah-3_text_1.mp3": {
+      "hash": "f6d74e7c0b53d731",
+      "source": "d590b79dbaf46db3",
+      "bytes": 51243
+    },
+    "dawah-3_text_2.mp3": {
+      "hash": "40f3c73dd88d97d0",
+      "source": "dba763c81c7f5f76",
+      "bytes": 48526
+    },
+    "dawah-4_lines_0.mp3": {
+      "hash": "50a9a42cefca82a6",
+      "source": "b7366f6e1f53d582",
+      "bytes": 38077
+    },
+    "farewell-2_lines_0.mp3": {
+      "hash": "bbea7bd420e6bbd3",
+      "source": "10961ecefba54834",
+      "bytes": 60020
+    },
+    "farewell-2_lines_1.mp3": {
+      "hash": "7ca079ff81eee175",
+      "source": "e9cbe5f03df7b9cd",
+      "bytes": 35360
+    },
+    "farewell-3_intro_0.mp3": {
+      "hash": "cd0a7a53b8c7608c",
+      "source": "de369b6094c14aa7",
+      "bytes": 18851
+    },
+    "farewell-3_text_0.mp3": {
+      "hash": "cd3e3521a46cc5cb",
+      "source": "6dd3bc3146915da8",
+      "bytes": 56258
+    },
+    "farewell-3_text_1.mp3": {
+      "hash": "7a47892612259f5f",
+      "source": "432ebbeed5f0fbbb",
+      "bytes": 31598
+    },
+    "farewell-3_text_2.mp3": {
+      "hash": "11df801ca497fdef",
+      "source": "1027ff32ba6d3a49",
+      "bytes": 41003
+    },
+    "farewell-4_lines_0.mp3": {
+      "hash": "a8ff281638dfde34",
+      "source": "40b65d9eb04640a6",
+      "bytes": 68797
+    },
+    "farewell-4_lines_1.mp3": {
+      "hash": "7ccf00da03e73d97",
+      "source": "b349eadbfee2baab",
+      "bytes": 51034
+    },
+    "farewell-4_lines_2.mp3": {
+      "hash": "dde1b1cf96099e1c",
+      "source": "524ff5952ee870eb",
+      "bytes": 65871
+    },
+    "farewell-5_arabic_0.mp3": {
+      "hash": "d06f225eaf0242e8",
+      "source": "b50c335fd1936c99",
+      "bytes": 18642
+    },
+    "farewell-5_intro_0.mp3": {
+      "hash": "9ee7b70057a66476",
+      "source": "816c7f45cabf85cf",
+      "bytes": 40585
+    },
+    "farewell-5_meaning_0.mp3": {
+      "hash": "a62a9ca61d3230e2",
+      "source": "11a1d5ad009f2b97",
+      "bytes": 24493
+    },
+    "farewell-6_text_0.mp3": {
+      "hash": "1d75a3253af16fd8",
+      "source": "cd758f99bda72c54",
+      "bytes": 69842
+    },
+    "fath-2_lines_0.mp3": {
+      "hash": "e0d4dbd32b71f68a",
+      "source": "31cfff9fbe8f0219",
+      "bytes": 67543
+    },
+    "fath-2_lines_1.mp3": {
+      "hash": "f499493962856604",
+      "source": "1a0053134ae66888",
+      "bytes": 65244
+    },
+    "fath-3_arabic_0.mp3": {
+      "hash": "f37808b74c4757f2",
+      "source": "90cfdb6fb97b5386",
+      "bytes": 17806
+    },
+    "fath-3_intro_0.mp3": {
+      "hash": "0b30c9e02de2a11b",
+      "source": "c846b65e458ee383",
+      "bytes": 24493
+    },
+    "fath-3_meaning_0.mp3": {
+      "hash": "bd1acc615197f122",
+      "source": "0a4277923954d074",
+      "bytes": 24702
+    },
+    "fath-3_outro_0.mp3": {
+      "hash": "9fc72dae2a0cc883",
+      "source": "43a6ea2ee4b529ef",
+      "bytes": 16343
+    },
+    "fath-4_lines_0.mp3": {
+      "hash": "e2ac19ea21708bae",
+      "source": "b6cfb6dcc5a209f1",
+      "bytes": 38704
+    },
+    "fath-4_lines_1.mp3": {
+      "hash": "59cc6c78f1265941",
+      "source": "ff7da16e723aa72b",
+      "bytes": 32643
+    },
+    "growing-1_intro_0.mp3": {
+      "hash": "d52c3f080f5c91eb",
+      "source": "598a508e063134ba",
+      "bytes": 12999
+    },
+    "growing-2_lines_0.mp3": {
+      "hash": "24c75da57dd693a2",
+      "source": "2d0ea30e967351bd",
+      "bytes": 55213
+    },
+    "growing-2_lines_1.mp3": {
+      "hash": "49fece72fd6cea68",
+      "source": "7f5143f49590135b",
+      "bytes": 62527
+    },
+    "growing-3_doneText_0.mp3": {
+      "hash": "2030a3f883de6a68",
+      "source": "0423e98c6a4d26a1",
+      "bytes": 28673
+    },
+    "growing-3_intro_0.mp3": {
+      "hash": "041a516c89b45cdb",
+      "source": "799b08164a445c2c",
+      "bytes": 35151
+    },
+    "growing-5_lines_0.mp3": {
+      "hash": "88a90b421a823417",
+      "source": "b369c6e6f93ce69c",
+      "bytes": 56467
+    },
+    "growing-5_lines_1.mp3": {
+      "hash": "c1b317feab6141d5",
+      "source": "442e62c1458a62f1",
+      "bytes": 46018
+    },
+    "growing-5_lines_2.mp3": {
+      "hash": "62ddc60c9726c7c5",
+      "source": "5d7e1545c2b0518b",
+      "bytes": 36405
+    },
+    "hijrah-2_lines_0.mp3": {
+      "hash": "303ac039fde4ef3d",
+      "source": "5981e0d97d0f6906",
+      "bytes": 61692
+    },
+    "hijrah-2_lines_1.mp3": {
+      "hash": "a5d5f2d9021cf521",
+      "source": "6ef224d411f5f0cb",
+      "bytes": 47481
+    },
+    "hijrah-3_intro_0.mp3": {
+      "hash": "8911b7d6dc939d44",
+      "source": "b3694c35bdd095a8",
+      "bytes": 13417
+    },
+    "hijrah-3_text_0.mp3": {
+      "hash": "b4079258d0744d5f",
+      "source": "bf8210e8fdc2df1e",
+      "bytes": 36614
+    },
+    "hijrah-3_text_1.mp3": {
+      "hash": "883f46d06dee7a8a",
+      "source": "2c9a24db9542f1fe",
+      "bytes": 53332
+    },
+    "hijrah-3_text_2.mp3": {
+      "hash": "d5f101aaa9f263a4",
+      "source": "8739d169808a61af",
+      "bytes": 35151
+    },
+    "hijrah-4_arabic_0.mp3": {
+      "hash": "72aa8ff01293a9c9",
+      "source": "94be820fba10336a",
+      "bytes": 18851
+    },
+    "hijrah-4_intro_0.mp3": {
+      "hash": "8429435d381175f6",
+      "source": "c34738c8ce554ad8",
+      "bytes": 56467
+    },
+    "hijrah-4_meaning_0.mp3": {
+      "hash": "725ff757a0b60c9b",
+      "source": "dcc84c4fcb80e9e5",
+      "bytes": 23239
+    },
+    "hijrah-4_outro_0.mp3": {
+      "hash": "c9e4945408dfc4b7",
+      "source": "122d70f3a3bf3de3",
+      "bytes": 50407
+    },
+    "hijrah-5_lines_0.mp3": {
+      "hash": "99f0568aaa86939a",
+      "source": "1b11df8be8e3a65d",
+      "bytes": 36614
+    },
+    "hira-2_lines_0.mp3": {
+      "hash": "32a495d51f4de4c4",
+      "source": "8ccd34ce63f0e4d9",
+      "bytes": 53750
+    },
+    "hira-2_lines_1.mp3": {
+      "hash": "f074662fb05ae571",
+      "source": "9d315d1dcfbcaef0",
+      "bytes": 50825
+    },
+    "hira-3_arabic_0.mp3": {
+      "hash": "db2f3ee8fa37a07c",
+      "source": "e581128734a7b91a",
+      "bytes": 16552
+    },
+    "hira-3_intro_0.mp3": {
+      "hash": "53ebb768804a1a6e",
+      "source": "83d3f99689280e35",
+      "bytes": 43301
+    },
+    "hira-3_meaning_0.mp3": {
+      "hash": "67efd643ed91390c",
+      "source": "53ba28f947af75bf",
+      "bytes": 19687
+    },
+    "hira-3_outro_0.mp3": {
+      "hash": "8e3023e2d8758529",
+      "source": "e44fe2795047f0de",
+      "bytes": 59393
+    },
+    "hira-4_lines_0.mp3": {
+      "hash": "c9e00cf9d3f518ed",
+      "source": "f73664ea71d232a9",
+      "bytes": 37868
+    },
+    "hira-4_lines_1.mp3": {
+      "hash": "cea01043d923f008",
+      "source": "95c03928c54f7e37",
+      "bytes": 21776
+    },
+    "intro_lines_0.mp3": {
+      "hash": "0b1205806e0c9a01",
+      "source": "6719a50b2470d413",
+      "bytes": 64617
+    },
+    "intro_lines_1.mp3": {
+      "hash": "b37ee1678c1757e7",
+      "source": "b605581ffd981a8c",
+      "bytes": 58348
+    },
+    "isra-2_lines_0.mp3": {
+      "hash": "14fe08113b4f0c65",
+      "source": "30e3f876ec0dd912",
+      "bytes": 62945
+    },
+    "isra-2_lines_1.mp3": {
+      "hash": "c7cd342186d37f8e",
+      "source": "fa02466d9cfb42c7",
+      "bytes": 68170
+    },
+    "isra-2_lines_2.mp3": {
+      "hash": "e182749070939001",
+      "source": "9bc05f35fde5a073",
+      "bytes": 36405
+    },
+    "isra-3_arabic_0.mp3": {
+      "hash": "e0d363594b5708f2",
+      "source": "fa8b40e33e70bb08",
+      "bytes": 22612
+    },
+    "isra-3_intro_0.mp3": {
+      "hash": "a4dd7743db038573",
+      "source": "6a9efb14651ffff3",
+      "bytes": 27210
+    },
+    "isra-3_meaning_0.mp3": {
+      "hash": "db66e378910d1613",
+      "source": "ccaac23e9f66f3c7",
+      "bytes": 29091
+    },
+    "isra-3_outro_0.mp3": {
+      "hash": "edddb988811ff690",
+      "source": "e48a7e1bf726b796",
+      "bytes": 23866
+    },
+    "isra-4_lines_0.mp3": {
+      "hash": "0706a48c935c9a19",
+      "source": "fd976cd4a80ce58e",
+      "bytes": 48526
+    },
+    "isra-4_lines_1.mp3": {
+      "hash": "4782d16aef23b4de",
+      "source": "29e2c45dddf1d220",
+      "bytes": 36196
+    },
+    "isra-5_doneText_0.mp3": {
+      "hash": "2f93cdad27a56a66",
+      "source": "7b8f57542c9762bd",
+      "bytes": 51869
+    },
+    "isra-5_intro_0.mp3": {
+      "hash": "61f104722372916c",
+      "source": "b32bbd45d6ac6cf0",
+      "bytes": 34524
+    },
+    "khadijah-1_lines_0.mp3": {
+      "hash": "aa9eb34b52f86f1b",
+      "source": "ba7cd0822c2192b3",
+      "bytes": 47272
+    },
+    "khadijah-1_lines_1.mp3": {
+      "hash": "1c1595813936c4bf",
+      "source": "7af5f691683f3131",
+      "bytes": 34942
+    },
+    "khadijah-1_lines_2.mp3": {
+      "hash": "c2d8a197c81ba092",
+      "source": "23d0b11e3da8ba5e",
+      "bytes": 47899
+    },
+    "khadijah-2_doneText_0.mp3": {
+      "hash": "a4befbb7ab81da6b",
+      "source": "940d3f119920cd97",
+      "bytes": 23030
+    },
+    "khadijah-2_intro_0.mp3": {
+      "hash": "07be0aa80aa64998",
+      "source": "0c02dce8f2f1960b",
+      "bytes": 25956
+    },
+    "khadijah-2_tip_0.mp3": {
+      "hash": "fe6f85667be0c9eb",
+      "source": "e4799992b4380974",
+      "bytes": 13835
+    },
+    "khadijah-2_tip_1.mp3": {
+      "hash": "cbfb58867919e62a",
+      "source": "b0876a61e6fb6c9b",
+      "bytes": 16552
+    },
+    "khadijah-2_tip_2.mp3": {
+      "hash": "66e79b9fa3f722b5",
+      "source": "85cc3c5b02c6a635",
+      "bytes": 14044
+    },
+    "khadijah-2_tip_3.mp3": {
+      "hash": "c677368fec53cb15",
+      "source": "9c4f61d6d658b788",
+      "bytes": 21776
+    },
+    "khadijah-2_tip_4.mp3": {
+      "hash": "bf5b4ddf583883e1",
+      "source": "bd9b8e385c8c16bb",
+      "bytes": 13417
+    },
+    "madinah-0_intro_0.mp3": {
+      "hash": "2d7c6a4ef41688fb",
+      "source": "e6ac0633fc5e56c5",
+      "bytes": 30763
+    },
+    "madinah-1_lines_0.mp3": {
+      "hash": "84ebeeeefa17bacf",
+      "source": "27755662437efc7a",
+      "bytes": 43092
+    },
+    "madinah-2_doneText_0.mp3": {
+      "hash": "d934d57b2cc8ddd8",
+      "source": "e7ae2eac882b0087",
+      "bytes": 41003
+    },
+    "madinah-2_intro_0.mp3": {
+      "hash": "dcdbbdce47eca44b",
+      "source": "159738c7e23cd449",
+      "bytes": 67543
+    },
+    "madinah-3_lines_0.mp3": {
+      "hash": "45cb87965167afa2",
+      "source": "5334dabc3bdcbbd3",
+      "bytes": 67961
+    },
+    "madinah-3_lines_1.mp3": {
+      "hash": "26fe3b8455d4b509",
+      "source": "0cf0aa8286207e9b",
+      "bytes": 45182
+    },
+    "madinah-arrive_lines_0.mp3": {
+      "hash": "7050e3aed42b9a7a",
+      "source": "caf1eb46802558be",
+      "bytes": 43301
+    },
+    "madinah-quba_doneText_0.mp3": {
+      "hash": "ee7724aa85ff717d",
+      "source": "b62650c4c8ea580e",
+      "bytes": 34106
+    },
+    "madinah-quba_intro_0.mp3": {
+      "hash": "e6664f5306ae0484",
+      "source": "712c97bdefa79b76",
+      "bytes": 42047
+    },
+    "stone-2_lines_0.mp3": {
+      "hash": "cfab8bd6031028ac",
+      "source": "7c8c317042092c59",
+      "bytes": 36823
+    },
+    "stone-2_lines_1.mp3": {
+      "hash": "00cc62f5bef2f605",
+      "source": "521eb534cb9c0228",
+      "bytes": 56676
+    },
+    "stone-2_lines_2.mp3": {
+      "hash": "d30d60e5f733346b",
+      "source": "a4fc5076e23b17e0",
+      "bytes": 41420
+    },
+    "stone-3_doneText_0.mp3": {
+      "hash": "0b3816d5a1f5032c",
+      "source": "0b168e18574edb17",
+      "bytes": 56676
+    },
+    "stone-3_intro_0.mp3": {
+      "hash": "64e638173bdf6ce5",
+      "source": "3d8fc9f737c7de5a",
+      "bytes": 43301
+    },
+    "taif-2_lines_0.mp3": {
+      "hash": "6151c6b6dba7cb58",
+      "source": "e525165faa61d789",
+      "bytes": 61274
+    },
+    "taif-2_lines_1.mp3": {
+      "hash": "c7ee4b60d148d0e1",
+      "source": "0ca5f66dc401a3ba",
+      "bytes": 26165
+    },
+    "taif-3_lines_0.mp3": {
+      "hash": "dd62b2a39a9caeb3",
+      "source": "e2cc82be73e33792",
+      "bytes": 65035
+    },
+    "taif-3_lines_1.mp3": {
+      "hash": "93e341f56bee915c",
+      "source": "58c0fe9c47fe3f50",
+      "bytes": 29300
+    },
+    "taif-3_lines_2.mp3": {
+      "hash": "bfe40b2b8b135d7a",
+      "source": "3def985299ae6157",
+      "bytes": 37450
+    },
+    "taif-4_doneText_0.mp3": {
+      "hash": "a593f708b2785466",
+      "source": "595eaf1059f96bb7",
+      "bytes": 43928
+    },
+    "taif-4_intro_0.mp3": {
+      "hash": "f04860a394f21080",
+      "source": "159b07860e940c24",
+      "bytes": 26374
+    },
+    "taif-4_tip_0.mp3": {
+      "hash": "6a5318f62a79375b",
+      "source": "2eb99fbfcc86be9a",
+      "bytes": 15089
+    },
+    "taif-4_tip_1.mp3": {
+      "hash": "a0394cd273e9559d",
+      "source": "2aefa0d3a1fd5a04",
+      "bytes": 16134
+    },
+    "taif-4_tip_2.mp3": {
+      "hash": "2d917c220eeed9ec",
+      "source": "f93fe98412339f75",
+      "bytes": 21149
+    },
+    "taif-4_tip_3.mp3": {
+      "hash": "85a19d0a125df31f",
+      "source": "5c8059fce4f60b1f",
+      "bytes": 20940
+    },
+    "taif-4_tip_4.mp3": {
+      "hash": "981e8cede33d9f17",
+      "source": "ab6e2a9d584f118e",
+      "bytes": 19896
+    }
+  },
+  "voice": "c4b29cbca2cd4ba5b4b840a67765b77e"
+}

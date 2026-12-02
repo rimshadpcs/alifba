@@ -1,0 +1,293 @@
+{
+  "type": "journey",
+  "version": 11,
+  "format": 2,
+  "premium": true,
+  "collection": "prophets",
+  "chapter": 2,
+  "storagePath": "activities/prophets-2/v1/",
+  "cardArt": "prophets-2",
+  "theme": "trail",
+  "view": "diorama",
+  "intro": { "narration": {
+      "lines_0": { "tts": "السَّلَامُ عَلَيْكُم! In this chapter we'll meet a very special family of prophets.", "audio": "audio/intro_lines_0.mp3" },
+      "lines_1": { "tts": "It starts with إِبْرَاهِيم, the friend of الله, and then his sons, his grandson and his great-grandson. Let's walk the trail!", "audio": "audio/intro_lines_1.mp3" }
+    },
+    "lines": [
+      "Assalamu alaikum! In this chapter we'll meet a very special family of prophets.",
+      "It starts with Ibrahim, the friend of Allah, and then his sons, his grandson and his great-grandson. Let's walk the trail!"
+    ]
+  },
+  "parts": [ { "id": "ibrahim-family", "order": 1, "title": "Ibrahim's family" } ],
+  "chapterBadge": "prophets_ch2",
+  "stops": [
+    {
+      "id": "ibrahim", "order": 1, "part": "ibrahim-family",
+      "title": "Ibrahim", "subtitle": "The friend of Allah",
+      "sticker": { "id": "ibrahim", "label": "The fire that turned cool", "sprite": "sticker_cool_fire" },
+      "land": "city",
+      "scene": "scenes/ibrahim.webp",
+      "steps": [
+        { "id": "ibrahim-1", "type": "explain", "narration": {
+            "lines_0": { "tts": "إِبْرَاهِيم grew up among people who made statues out of stone and wood, and worshipped them.", "audio": "audio/ibrahim-1_lines_0.mp3" },
+            "lines_1": { "tts": "Even as a young man, إِبْرَاهِيم knew that statues can't hear, see or help anyone.", "audio": "audio/ibrahim-1_lines_1.mp3" }
+          }, "lines": [
+          "Ibrahim grew up among people who made statues out of stone and wood, and worshipped them.",
+          "Even as a young man, Ibrahim knew that statues can't hear, see or help anyone."
+        ]},
+        { "id": "ibrahim-2", "type": "explore", "narration": {
+            "intro_0": { "tts": "One night, إِبْرَاهِيم looked up at the sky to teach his people. Tap each one in order!", "audio": "audio/ibrahim-2_intro_0.mp3" },
+            "text_0": { "tts": "He saw a bright star. But then it set and disappeared. إِبْرَاهِيم said: I don't love things that disappear.", "audio": "audio/ibrahim-2_text_0.mp3" },
+            "text_1": { "tts": "He saw the moon rising. But it set too. Something that disappears can't be God.", "audio": "audio/ibrahim-2_text_1.mp3" },
+            "text_2": { "tts": "He saw the sun, the biggest of all! But at sunset, it went away too. So إِبْرَاهِيم said: I turn to الله, who created the heavens and the earth.", "audio": "audio/ibrahim-2_text_2.mp3" }
+          }, "intro": "One night, Ibrahim looked up at the sky to teach his people. Tap each one in order!", "hotspots": [
+          { "id": "star", "label": "Star", "sprite": "sky_star", "anchor": { "x": 0.28, "y": 0.27 }, "text": "He saw a bright star. But then it set and disappeared. Ibrahim said: I don't love things that disappear." },
+          { "id": "moon", "label": "Moon", "sprite": "moon", "anchor": { "x": 0.5, "y": 0.27 }, "text": "He saw the moon rising. But it set too. Something that disappears can't be God." },
+          { "id": "sun", "label": "Sun", "sprite": "sun", "anchor": { "x": 0.72, "y": 0.27 }, "text": "He saw the sun, the biggest of all! But at sunset, it went away too. So Ibrahim said: I turn to Allah, who created the heavens and the earth." }
+        ]},
+        { "id": "ibrahim-3", "type": "explain", "narration": {
+            "lines_0": { "tts": "One day, while his people were out, إِبْرَاهِيم broke all their statues, except the biggest one.", "audio": "audio/ibrahim-3_lines_0.mp3" },
+            "lines_1": { "tts": "When they came back angry, he said: ask the big one who did it! They knew statues can't speak, but they still didn't want to listen.", "audio": "audio/ibrahim-3_lines_1.mp3" },
+            "lines_2": { "tts": "So they built a huge fire and threw إِبْرَاهِيم into it.", "audio": "audio/ibrahim-3_lines_2.mp3" }
+          }, "lines": [
+          "One day, while his people were out, Ibrahim broke all their statues, except the biggest one.",
+          "When they came back angry, he said: ask the big one who did it! They knew statues can't speak, but they still didn't want to listen.",
+          "So they built a huge fire and threw Ibrahim into it."
+        ]},
+        { "id": "ibrahim-4", "type": "say", "narration": {
+            "intro_0": { "tts": "But الله commanded the fire. Tap to say what الله said.", "audio": "audio/ibrahim-4_intro_0.mp3" },
+            "arabic_0": { "tts": "يَا نَارُ كُونِي بَرْدًا وَسَلَامًا عَلَىٰ إِبْرَاهِيمَ", "audio": "audio/ibrahim-4_arabic_0.mp3" },
+            "meaning_0": { "tts": "O fire, be cool and safe for إِبْرَاهِيم.", "audio": "audio/ibrahim-4_meaning_0.mp3" },
+            "outro_0": { "tts": "The fire couldn't hurt him! الله calls إِبْرَاهِيم His خَلِيل, His close friend.", "audio": "audio/ibrahim-4_outro_0.mp3" }
+          }, "intro": "But Allah commanded the fire. Tap to say what Allah said.",
+          "phrases": [
+            { "arabic": "يَا نَارُ كُونِي بَرْدًا وَسَلَامًا عَلَىٰ إِبْرَاهِيمَ", "transliteration": "Ya naru kuni bardan wa salaman 'ala Ibrahim", "meaning": "O fire, be cool and safe for Ibrahim." }
+          ],
+          "outro": "The fire couldn't hurt him! Allah calls Ibrahim His khalil, His close friend." }
+      ]
+    },
+    {
+      "id": "lut", "order": 2, "part": "ibrahim-family",
+      "title": "Lut", "subtitle": "Doing right when others don't",
+      "sticker": { "id": "lut", "label": "A lantern at night", "sprite": "sticker_lantern" },
+      "land": "dusk",
+      "anchors": [
+        { "id": "town", "label": "The town", "sprite": "makkan_house", "anchor": { "x": 0.15, "y": 0.5 } },
+        { "id": "hills", "label": "The hills", "sprite": "hill_safa", "anchor": { "x": 0.85, "y": 0.45 } }
+      ],
+      "scene": "scenes/lut.webp",
+      "steps": [
+        { "id": "lut-1", "type": "walk", "narration": {
+            "intro_0": { "tts": "Carry the lantern through the night to the next prophet!", "audio": "audio/lut-1_intro_0.mp3" }
+          }, "intro": "Carry the lantern through the night to the next prophet!", "mode": "lantern" },
+        { "id": "lut-2", "type": "explain", "narration": {
+            "lines_0": { "tts": "<|phoneme_start|>L UW1 T<|phoneme_end|> believed in إِبْرَاهِيم's message, and الله made him a prophet too.", "audio": "audio/lut-2_lines_0.mp3" },
+            "lines_1": { "tts": "He was sent to a town where the people did very bad and shameful things, and even hurt travellers on the road.", "audio": "audio/lut-2_lines_1.mp3" },
+            "lines_2": { "tts": "<|phoneme_start|>L UW1 T<|phoneme_end|> told them again and again to stop, but they wouldn't listen.", "audio": "audio/lut-2_lines_2.mp3" }
+          }, "lines": [
+          "Lut believed in Ibrahim's message, and Allah made him a prophet too.",
+          "He was sent to a town where the people did very bad and shameful things, and even hurt travellers on the road.",
+          "Lut told them again and again to stop, but they wouldn't listen."
+        ]},
+        { "id": "lut-3", "type": "trace", "narration": {
+            "intro_0": { "tts": "الله told <|phoneme_start|>L UW1 T<|phoneme_end|> to leave the town at night with the believers, and not look back. Guide the lantern along the path!", "audio": "audio/lut-3_intro_0.mp3" },
+            "doneText_0": { "tts": "They're safe! الله saved <|phoneme_start|>L UW1 T<|phoneme_end|> and those who believed.", "audio": "audio/lut-3_doneText_0.mp3" }
+          }, "path": "line", "from": "town", "to": "hills", "repeat": 1, "marker": "lantern_marker",
+          "intro": "Allah told Lut to leave the town at night with the believers, and not look back. Guide the lantern along the path!",
+          "doneText": "They're safe! Allah saved Lut and those who believed." },
+        { "id": "lut-4", "type": "explain", "narration": {
+            "lines_0": { "tts": "<|phoneme_start|>L UW1 T<|phoneme_end|> kept doing what was right, even when almost everyone around him did wrong.", "audio": "audio/lut-4_lines_0.mp3" },
+            "lines_1": { "tts": "We can be brave like <|phoneme_start|>L UW1 T<|phoneme_end|>, and do the right thing even when others don't.", "audio": "audio/lut-4_lines_1.mp3" }
+          }, "lines": [
+          "Lut kept doing what was right, even when almost everyone around him did wrong.",
+          "We can be brave like Lut, and do the right thing even when others don't."
+        ]}
+      ]
+    },
+    {
+      "id": "ismail", "order": 3, "part": "ibrahim-family",
+      "title": "Ismail", "subtitle": "Patient and true to his word",
+      "sticker": { "id": "ismail", "label": "The Kaaba", "sprite": "sticker_kaaba" },
+      "land": "makkah",
+      "scene": "scenes/ismail.webp",
+      "steps": [
+        { "id": "ismail-1", "type": "walk", "narration": {
+            "intro_0": { "tts": "Travel with the caravan to the valley of مَكَّة!", "audio": "audio/ismail-1_intro_0.mp3" }
+          }, "intro": "Travel with the caravan to the valley of Makkah!", "mode": "caravan" },
+        { "id": "ismail-2", "type": "explain", "narration": {
+            "lines_0": { "tts": "إِسْمَاعِيل was إِبْرَاهِيم's first son. When he was a baby, he and his mother هَاجَر lived in the valley of مَكَّة, where الله gave them the water of زَمْزَم.", "audio": "audio/ismail-2_lines_0.mp3" },
+            "lines_1": { "tts": "When إِسْمَاعِيل grew up, إِبْرَاهِيم saw in a dream that الله was asking him to sacrifice his son.", "audio": "audio/ismail-2_lines_1.mp3" }
+          }, "lines": [
+          "Ismail was Ibrahim's first son. When he was a baby, he and his mother Hajar lived in the valley of Makkah, where Allah gave them the water of Zamzam.",
+          "When Ismail grew up, Ibrahim saw in a dream that Allah was asking him to sacrifice his son."
+        ]},
+        { "id": "ismail-3", "type": "say", "narration": {
+            "intro_0": { "tts": "إِبْرَاهِيم told إِسْمَاعِيل about the dream. إِسْمَاعِيل answered:", "audio": "audio/ismail-3_intro_0.mp3" },
+            "arabic_0": { "tts": "يَا أَبَتِ افْعَلْ مَا تُؤْمَرُ", "audio": "audio/ismail-3_arabic_0.mp3" },
+            "meaning_0": { "tts": "O my father, do what you are commanded.", "audio": "audio/ismail-3_meaning_0.mp3" },
+            "arabic_1": { "tts": "سَتَجِدُنِي إِنْ شَاءَ اللَّهُ مِنَ الصَّابِرِينَ", "audio": "audio/ismail-3_arabic_1.mp3" },
+            "meaning_1": { "tts": "You will find me, if الله wills, among the patient.", "audio": "audio/ismail-3_meaning_1.mp3" },
+            "outro_0": { "tts": "They both obeyed الله. So الله sent a ram instead, and إِسْمَاعِيل was safe. That's why Muslims sacrifice on عِيد الأَضْحَى.", "audio": "audio/ismail-3_outro_0.mp3" }
+          }, "intro": "Ibrahim told Ismail about the dream. Ismail answered:",
+          "phrases": [
+            { "arabic": "يَا أَبَتِ افْعَلْ مَا تُؤْمَرُ", "transliteration": "Ya abati f'al ma tu'mar", "meaning": "O my father, do what you are commanded." },
+            { "arabic": "سَتَجِدُنِي إِنْ شَاءَ اللَّهُ مِنَ الصَّابِرِينَ", "transliteration": "Satajiduni in sha' Allahu minas-sabirin", "meaning": "You will find me, if Allah wills, among the patient." }
+          ],
+          "outro": "They both obeyed Allah. So Allah sent a ram instead, and Ismail was safe. That's why Muslims sacrifice on Eid al-Adha." },
+        { "id": "ismail-4", "type": "drag", "narration": {
+            "intro_0": { "tts": "Later, إِبْرَاهِيم and إِسْمَاعِيل built the <|phoneme_start|>K AA1 B AH0<|phoneme_end|> together! إِسْمَاعِيل passed the stones. Drag them up to build the walls.", "audio": "audio/ismail-4_intro_0.mp3" },
+            "doneText_0": { "tts": "The <|phoneme_start|>K AA1 B AH0<|phoneme_end|> is built! The House of الله, where Muslims still pray towards today.", "audio": "audio/ismail-4_doneText_0.mp3" }
+          }, "backdrop": "kaaba_build", "intro": "Later, Ibrahim and Ismail built the Kaaba together! Ismail passed the stones. Drag them up to build the walls.",
+          "items": [ { "id": "stone", "label": "Stone", "sprite": "kaaba_stone", "count": 8 } ],
+          "targets": [ { "id": "kaaba", "label": "Kaaba", "sprite": "kaaba_frame", "anchor": { "x": 0.5, "y": 0.45 }, "accepts": ["stone"], "needed": 8 } ],
+          "doneText": "The Kaaba is built! The House of Allah, where Muslims still pray towards today." },
+        { "id": "ismail-5", "type": "explain", "narration": {
+            "lines_0": { "tts": "الله tells us that إِسْمَاعِيل always kept his promises.", "audio": "audio/ismail-5_lines_0.mp3" }
+          }, "lines": [
+          "Allah tells us that Ismail always kept his promises."
+        ]}
+      ]
+    },
+    {
+      "id": "ishaq", "order": 4, "part": "ibrahim-family",
+      "title": "Ishaq", "subtitle": "The good news for Ibrahim and Sarah",
+      "sticker": { "id": "ishaq", "label": "A dish for guests", "sprite": "sticker_dish" },
+      "land": "pasture",
+      "scene": "scenes/ishaq.webp",
+      "steps": [
+        { "id": "ishaq-1", "type": "walk" },
+        { "id": "ishaq-2", "type": "explain", "narration": {
+            "lines_0": { "tts": "One day, some guests came to visit إِبْرَاهِيم and his wife سَارَة. إِبْرَاهِيم loved guests, so he quickly prepared a big meal.", "audio": "audio/ishaq-2_lines_0.mp3" }
+          }, "lines": [
+          "One day, some guests came to visit Ibrahim and his wife Sarah. Ibrahim loved guests, so he quickly prepared a big meal."
+        ]},
+        { "id": "ishaq-3", "type": "drag", "narration": {
+            "intro_0": { "tts": "Help إِبْرَاهِيم welcome the guests! Drag the food to the table.", "audio": "audio/ishaq-3_intro_0.mp3" },
+            "doneText_0": { "tts": "What a welcome! Being generous to guests is a <|phoneme_start|>S UW1 N AH0<|phoneme_end|> of إِبْرَاهِيم.", "audio": "audio/ishaq-3_doneText_0.mp3" }
+          }, "intro": "Help Ibrahim welcome the guests! Drag the food to the table.",
+          "items": [
+            { "id": "meat", "label": "Roasted meat", "sprite": "dish_meat" },
+            { "id": "bread", "label": "Bread", "sprite": "dish_bread" },
+            { "id": "water", "label": "Water", "sprite": "dish_water" }
+          ],
+          "targets": [ { "id": "table", "label": "Table", "sprite": "guest_table", "anchor": { "x": 0.5, "y": 0.5 }, "accepts": ["meat", "bread", "water"] } ],
+          "doneText": "What a welcome! Being generous to guests is a Sunnah of Ibrahim." },
+        { "id": "ishaq-4", "type": "explain", "narration": {
+            "lines_0": { "tts": "But the guests didn't eat. They were angels, sent by الله with good news!", "audio": "audio/ishaq-4_lines_0.mp3" },
+            "lines_1": { "tts": "إِبْرَاهِيم and سَارَة were very old, but الله would give them a son named إِسْحَاق, and after him a grandson named يَعْقُوب.", "audio": "audio/ishaq-4_lines_1.mp3" },
+            "lines_2": { "tts": "سَارَة was so surprised! Nothing is too hard for الله.", "audio": "audio/ishaq-4_lines_2.mp3" }
+          }, "lines": [
+          "But the guests didn't eat. They were angels, sent by Allah with good news!",
+          "Ibrahim and Sarah were very old, but Allah would give them a son named Ishaq, and after him a grandson named Ya'qub.",
+          "Sarah was so surprised! Nothing is too hard for Allah."
+        ]}
+      ]
+    },
+    {
+      "id": "yaqub", "order": 5, "part": "ibrahim-family",
+      "title": "Ya'qub", "subtitle": "Passing on the faith",
+      "sticker": { "id": "yaqub", "label": "The family tree", "sprite": "sticker_family_tree" },
+      "scene": "scenes/yaqub.webp",
+      "land": "homestead",
+      "steps": [
+        { "id": "yaqub-1", "type": "walk" },
+        { "id": "yaqub-2", "type": "explain", "narration": {
+            "lines_0": { "tts": "إِسْحَاق's son was يَعْقُوب, also called إِسْرَائِيل. He became a prophet too, and he had twelve sons.", "audio": "audio/yaqub-2_lines_0.mp3" }
+          }, "lines": [
+          "Ishaq's son was Ya'qub, also called Isra'il. He became a prophet too, and he had twelve sons."
+        ]},
+        { "id": "yaqub-3", "type": "drag", "narration": {
+            "intro_0": { "tts": "Let's build the family of prophets! Drag each name to its place on the tree.", "audio": "audio/yaqub-3_intro_0.mp3" },
+            "doneText_0": { "tts": "Five prophets, all from one family! إِسْمَاعِيل's family line later led to our Prophet مُحَمَّد صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم.", "audio": "audio/yaqub-3_doneText_0.mp3" }
+          }, "backdrop": "family_branches", "intro": "Let's build the family of prophets! Drag each name to its place on the tree.",
+          "items": [
+            { "id": "ibrahim", "label": "Ibrahim", "sprite": "leaf_name" },
+            { "id": "ismail", "label": "Ismail", "sprite": "leaf_name" },
+            { "id": "ishaq", "label": "Ishaq", "sprite": "leaf_name" },
+            { "id": "yaqub", "label": "Ya'qub", "sprite": "leaf_name" },
+            { "id": "yusuf", "label": "Yusuf", "sprite": "leaf_name" }
+          ],
+          "targets": [
+            { "id": "t-ibrahim", "label": "The father", "anchor": { "x": 0.34, "y": 0.46 }, "accepts": ["ibrahim"], "needed": 1 },
+            { "id": "t-ismail", "label": "First son", "anchor": { "x": 0.5, "y": 0.34 }, "accepts": ["ismail"], "needed": 1 },
+            { "id": "t-ishaq", "label": "Second son", "anchor": { "x": 0.5, "y": 0.58 }, "accepts": ["ishaq"], "needed": 1 },
+            { "id": "t-yaqub", "label": "Grandson", "anchor": { "x": 0.66, "y": 0.58 }, "accepts": ["yaqub"], "needed": 1 },
+            { "id": "t-yusuf", "label": "Great-grandson", "anchor": { "x": 0.82, "y": 0.58 }, "accepts": ["yusuf"], "needed": 1 }
+          ],
+          "doneText": "Five prophets, all from one family! Ismail's family line later led to our Prophet Muhammad ﷺ." },
+        { "id": "yaqub-4", "type": "explain", "narration": {
+            "lines_0": { "tts": "When يَعْقُوب was old, he gathered his sons and asked: what will you worship after I'm gone?", "audio": "audio/yaqub-4_lines_0.mp3" },
+            "lines_1": { "tts": "They answered: we will worship your God, the God of your fathers إِبْرَاهِيم, إِسْمَاعِيل and إِسْحَاق, the One God.", "audio": "audio/yaqub-4_lines_1.mp3" },
+            "lines_2": { "tts": "يَعْقُوب made sure his children kept their faith. That's the best gift a family can pass on.", "audio": "audio/yaqub-4_lines_2.mp3" }
+          }, "lines": [
+          "When Ya'qub was old, he gathered his sons and asked: what will you worship after I'm gone?",
+          "They answered: we will worship your God, the God of your fathers Ibrahim, Ismail and Ishaq, the One God.",
+          "Ya'qub made sure his children kept their faith. That's the best gift a family can pass on."
+        ]}
+      ]
+    },
+    {
+      "id": "yusuf", "order": 6, "part": "ibrahim-family",
+      "title": "Yusuf", "subtitle": "Patience and forgiveness",
+      "sticker": { "id": "yusuf", "label": "The well", "sprite": "sticker_well" },
+      "land": "nile",
+      "scene": "scenes/yusuf.webp",
+      "steps": [
+        { "id": "yusuf-1", "type": "walk", "narration": {
+            "intro_0": { "tts": "Join the caravan on the road to Egypt!", "audio": "audio/yusuf-1_intro_0.mp3" }
+          }, "intro": "Join the caravan on the road to Egypt!", "mode": "caravan" },
+        { "id": "yusuf-2", "type": "explore", "narration": {
+            "intro_0": { "tts": "When يُوسُف was a boy, he had a special dream. Tap to see it!", "audio": "audio/yusuf-2_intro_0.mp3" },
+            "text_0": { "tts": "He saw eleven stars bowing down to him.", "audio": "audio/yusuf-2_text_0.mp3" },
+            "text_1": { "tts": "And the sun bowed down too.", "audio": "audio/yusuf-2_text_1.mp3" },
+            "text_2": { "tts": "And the moon! His father يَعْقُوب knew it meant يُوسُف would be someone very special.", "audio": "audio/yusuf-2_text_2.mp3" }
+          }, "intro": "When Yusuf was a boy, he had a special dream. Tap to see it!", "hotspots": [
+          { "id": "stars", "label": "Eleven stars", "sprite": "eleven_stars", "anchor": { "x": 0.28, "y": 0.27 }, "text": "He saw eleven stars bowing down to him." },
+          { "id": "sun", "label": "The sun", "sprite": "sun", "anchor": { "x": 0.5, "y": 0.27 }, "text": "And the sun bowed down too." },
+          { "id": "moon", "label": "The moon", "sprite": "moon", "anchor": { "x": 0.72, "y": 0.27 }, "text": "And the moon! His father Ya'qub knew it meant Yusuf would be someone very special." }
+        ]},
+        { "id": "yusuf-3", "type": "explain", "narration": {
+            "lines_0": { "tts": "But يُوسُف's older brothers were jealous. They threw him into a deep well, and told their father a wolf had eaten him.", "audio": "audio/yusuf-3_lines_0.mp3" },
+            "lines_1": { "tts": "يَعْقُوب was heartbroken, but he said: صَبْرٌ جَمِيل, beautiful patience. And he kept trusting الله.", "audio": "audio/yusuf-3_lines_1.mp3" }
+          }, "lines": [
+          "But Yusuf's older brothers were jealous. They threw him into a deep well, and told their father a wolf had eaten him.",
+          "Ya'qub was heartbroken, but he said: sabrun jamil, beautiful patience. And he kept trusting Allah."
+        ]},
+        { "id": "yusuf-4", "type": "explain", "narration": {
+            "lines_0": { "tts": "Travellers found يُوسُف in the well and took him to Egypt. He went through many hard years, but he was always honest and patient.", "audio": "audio/yusuf-4_lines_0.mp3" },
+            "lines_1": { "tts": "Then the king of Egypt had a strange dream, and only يُوسُف could explain it: seven good years of harvest would come, then seven hard years.", "audio": "audio/yusuf-4_lines_1.mp3" }
+          }, "lines": [
+          "Travellers found Yusuf in the well and took him to Egypt. He went through many hard years, but he was always honest and patient.",
+          "Then the king of Egypt had a strange dream, and only Yusuf could explain it: seven good years of harvest would come, then seven hard years."
+        ]},
+        { "id": "yusuf-5", "type": "drag", "narration": {
+            "intro_0": { "tts": "يُوسُف was put in charge of the food. Store the grain during the good years, so no one goes hungry later!", "audio": "audio/yusuf-5_intro_0.mp3" },
+            "doneText_0": { "tts": "The storehouses are full! When the hard years came, there was enough food for everyone.", "audio": "audio/yusuf-5_doneText_0.mp3" }
+          }, "backdrop": "storehouse_fill", "intro": "Yusuf was put in charge of the food. Store the grain during the good years, so no one goes hungry later!",
+          "items": [ { "id": "grain", "label": "Grain sack", "sprite": "grain_sack", "count": 7 } ],
+          "targets": [ { "id": "store", "label": "Storehouse", "sprite": "storehouse", "anchor": { "x": 0.7, "y": 0.5 }, "accepts": ["grain"], "needed": 7 } ],
+          "doneText": "The storehouses are full! When the hard years came, there was enough food for everyone." },
+        { "id": "yusuf-6", "type": "explain", "narration": {
+            "lines_0": { "tts": "During the hard years, يُوسُف's brothers came to Egypt to ask for food. They didn't recognise him!", "audio": "audio/yusuf-6_lines_0.mp3" },
+            "lines_1": { "tts": "When يُوسُف told them who he was, they were afraid and ashamed.", "audio": "audio/yusuf-6_lines_1.mp3" }
+          }, "lines": [
+          "During the hard years, Yusuf's brothers came to Egypt to ask for food. They didn't recognise him!",
+          "When Yusuf told them who he was, they were afraid and ashamed."
+        ]},
+        { "id": "yusuf-7", "type": "say", "narration": {
+            "intro_0": { "tts": "But يُوسُف forgave them. He said:", "audio": "audio/yusuf-7_intro_0.mp3" },
+            "arabic_0": { "tts": "لَا تَثْرِيبَ عَلَيْكُمُ الْيَوْمَ", "audio": "audio/yusuf-7_arabic_0.mp3" },
+            "meaning_0": { "tts": "There is no blame on you today.", "audio": "audio/yusuf-7_meaning_0.mp3" },
+            "outro_0": { "tts": "Then the whole family came to Egypt, and يَعْقُوب hugged his son again. يُوسُف's dream had come true!", "audio": "audio/yusuf-7_outro_0.mp3" }
+          }, "intro": "But Yusuf forgave them. He said:",
+          "phrases": [
+            { "arabic": "لَا تَثْرِيبَ عَلَيْكُمُ الْيَوْمَ", "transliteration": "La tathriba 'alaykumul-yawm", "meaning": "There is no blame on you today." }
+          ],
+          "outro": "Then the whole family came to Egypt, and Ya'qub hugged his son again. Yusuf's dream had come true!" },
+        { "id": "yusuf-8", "type": "stamp", "narration": {
+            "text_0": { "tts": "مَاشَاءَ اللَّه! You've met إِبْرَاهِيم's family: إِبْرَاهِيم, <|phoneme_start|>L UW1 T<|phoneme_end|>, إِسْمَاعِيل, إِسْحَاق, يَعْقُوب and يُوسُف. Next up: Patience and power!", "audio": "audio/yusuf-8_text_0.mp3" }
+          }, "stamp": "prophets_ch2", "text": "Masha'Allah! You've met Ibrahim's family: Ibrahim, Lut, Ismail, Ishaq, Ya'qub and Yusuf. Next up: Patience and power!" }
+      ]
+    }
+  ]
+}

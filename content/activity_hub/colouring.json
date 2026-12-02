@@ -1,0 +1,85 @@
+{
+  "title": "Colouring",
+  "icon": "paintbrush",
+  "order": 4,
+  "visible": true,
+  "style": {
+    "layout": "row",
+    "cardSize": "medium",
+    "headerColor": "#FFFFFF",
+    "accentColor": "#DD5F7D",
+    "bandColor": "#FBE4EA"
+  },
+  "items": [
+    {
+      "id": "holy-places",
+      "title": "Holy places",
+      "subtitle": "Colour the places Muslims love",
+      "countLabel": "10 pages",
+      "tint": "#F7E6B8",
+      "cardArt": "colouring-holy-places",
+      "cardArtRemote": "colouring/holy-places/kaaba-preview.png",
+      "badge": null,
+      "premium": false,
+      "visible": true,
+      "order": 1,
+      "type": "colouring"
+    },
+    {
+      "id": "kind-hearts",
+      "title": "Kind hearts",
+      "subtitle": "Little acts of kindness",
+      "countLabel": "10 pages",
+      "tint": "#FAD9DF",
+      "cardArt": "colouring-kind-hearts",
+      "cardArtRemote": "colouring/kind-hearts/feeding-birds-preview.png",
+      "badge": null,
+      "premium": false,
+      "visible": true,
+      "order": 2,
+      "type": "colouring"
+    },
+    {
+      "id": "patterns",
+      "title": "Patterns and prayer mats",
+      "subtitle": "Calm patterns to colour",
+      "countLabel": "10 pages",
+      "tint": "#E7DEF7",
+      "cardArt": "colouring-patterns",
+      "cardArtRemote": "colouring/patterns/prayer-mat-preview.png",
+      "badge": null,
+      "premium": false,
+      "visible": true,
+      "order": 3,
+      "type": "colouring"
+    },
+    {
+      "id": "nature",
+      "title": "Nature",
+      "subtitle": "Hills, rivers and seas, with little masjids",
+      "countLabel": "10 pages",
+      "tint": "#DCF0D2",
+      "cardArt": "colouring-nature",
+      "cardArtRemote": "colouring/nature/by-the-sea-preview.png",
+      "badge": null,
+      "premium": false,
+      "visible": true,
+      "order": 4,
+      "type": "colouring"
+    },
+    {
+      "id": "ramadan-eid",
+      "title": "Ramadan and Eid",
+      "subtitle": "Crescents, lanterns and Eid joy",
+      "countLabel": "10 pages",
+      "tint": "#D9DDF5",
+      "cardArt": "colouring-ramadan-eid",
+      "cardArtRemote": "colouring/ramadan-eid/ramadan-night-preview.png",
+      "badge": null,
+      "premium": false,
+      "visible": true,
+      "order": 5,
+      "type": "colouring"
+    }
+  ]
+}

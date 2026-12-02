@@ -31,8 +31,11 @@ class JourneyProgressStore(context: Context) {
                 completedStops = o.optJSONArray("completedStops").strings(),
                 lastStop = o.optString("lastStop"),
                 stamps = o.optJSONArray("stamps").strings(),
+                virtues = o.optJSONArray("virtues").strings(),
+                stickers = o.optJSONArray("stickers").strings(),
                 contentVersion = o.optInt("contentVersion", 1),
-                replayStop = o.optString("replayStop")
+                resumeStop = o.optString("resumeStop"),
+                resumeStep = o.optString("resumeStep")
             )
         } catch (e: Exception) {
             Log.w(TAG, "Unreadable saved progress for $activityId, starting fresh", e)
@@ -50,8 +53,11 @@ class JourneyProgressStore(context: Context) {
                 completedStops = (doc.get("completedStops") as? List<*>).orEmpty().filterIsInstance<String>(),
                 lastStop = doc.getString("lastStop").orEmpty(),
                 stamps = (doc.get("stamps") as? List<*>).orEmpty().filterIsInstance<String>(),
+                virtues = (doc.get("virtues") as? List<*>).orEmpty().filterIsInstance<String>(),
+                stickers = (doc.get("stickers") as? List<*>).orEmpty().filterIsInstance<String>(),
                 contentVersion = doc.getLong("contentVersion")?.toInt() ?: 1,
-                replayStop = doc.getString("replayStop").orEmpty()
+                resumeStop = doc.getString("resumeStop").orEmpty(),
+                resumeStep = doc.getString("resumeStep").orEmpty()
             )
         } catch (e: Exception) {
             Log.w(TAG, "Couldn't read synced progress for $activityId", e)
@@ -70,8 +76,11 @@ class JourneyProgressStore(context: Context) {
                     "completedStops" to progress.completedStops,
                     "lastStop" to progress.lastStop,
                     "stamps" to progress.stamps,
+                    "virtues" to progress.virtues,
+                    "stickers" to progress.stickers,
                     "contentVersion" to progress.contentVersion,
-                    "replayStop" to progress.replayStop,
+                    "resumeStop" to progress.resumeStop,
+                    "resumeStep" to progress.resumeStep,
                     "updatedAt" to FieldValue.serverTimestamp()
                 )
             ).await()
@@ -84,8 +93,11 @@ class JourneyProgressStore(context: Context) {
         put("completedStops", JSONArray(progress.completedStops))
         put("lastStop", progress.lastStop)
         put("stamps", JSONArray(progress.stamps))
+        put("virtues", JSONArray(progress.virtues))
+        put("stickers", JSONArray(progress.stickers))
         put("contentVersion", progress.contentVersion)
-        put("replayStop", progress.replayStop)
+        put("resumeStop", progress.resumeStop)
+        put("resumeStep", progress.resumeStep)
     }
 
     private fun JSONArray?.strings(): List<String> =

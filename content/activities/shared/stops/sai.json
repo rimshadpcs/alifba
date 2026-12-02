@@ -1,0 +1,36 @@
+{
+  "id": "sai",
+  "title": "Sa'i", "subtitle": "Walk between Safa and Marwah",
+  "scene": "scenes/sai.webp",
+  "steps": [
+    { "id": "sai-1", "type": "explain", "narration": {
+        "lines_0": { "tts": "When هَاجَر was looking for water, she ran between two hills, الصَّفَا and المَرْوَة, seven times.", "audio": "activities/shared/audio/sai-1_lines_0.mp3" },
+        "lines_1": { "tts": "Pilgrims walk between them too, to remember her trust in الله. This is called سَعِي.", "audio": "activities/shared/audio/sai-1_lines_1.mp3" }
+      }, "lines": [
+      "When Hajar was looking for water, she ran between two hills, Safa and Marwah, seven times.",
+      "Pilgrims walk between them too, to remember her trust in Allah. This is called sa'i."
+    ]},
+    { "id": "sai-2", "type": "explore", "narration": {
+        "intro_0": { "tts": "Tap the lanterns.", "audio": "activities/shared/audio/sai-2_intro_0.mp3" },
+        "text_0": { "tts": "The سَعِي starts here, at the hill of الصَّفَا.", "audio": "activities/shared/audio/sai-2_text_0.mp3" },
+        "text_1": { "tts": "The سَعِي ends here, at the hill of المَرْوَة.", "audio": "activities/shared/audio/sai-2_text_1.mp3" },
+        "text_2": { "tts": "Between the green lights, men walk faster, just like هَاجَر ran.", "audio": "activities/shared/audio/sai-2_text_2.mp3" }
+      }, "intro": "Tap the lanterns.", "hotspots": [
+      { "id": "safa", "label": "Safa", "sprite": "hill_safa", "anchor": { "x": 0.12, "y": 0.5 }, "text": "Sa'i starts here, at the hill of Safa." },
+      { "id": "marwah", "label": "Marwah", "sprite": "hill_marwah", "anchor": { "x": 0.88, "y": 0.5 }, "text": "Sa'i ends here, at the hill of Marwah." },
+      { "id": "green", "label": "Green lights", "sprite": "green_lights", "anchor": { "x": 0.5, "y": 0.3 }, "text": "Between the green lights, men walk faster, just like Hajar ran." }
+    ]},
+    { "id": "sai-3", "type": "say", "narration": {
+        "intro_0": { "tts": "At الصَّفَا, pilgrims recite this verse from the القُرْآن:", "audio": "activities/shared/audio/sai-3_intro_0.mp3" },
+        "arabic_0": { "tts": "إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ", "audio": "activities/shared/audio/sai-3_arabic_0.mp3" },
+        "meaning_0": { "tts": "Safa and Marwah are among the signs of Allah.", "audio": "activities/shared/audio/sai-3_meaning_0.mp3" }
+      }, "intro": "At Safa, pilgrims recite this verse from the Quran:",
+      "phrases": [ { "arabic": "إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ", "transliteration": "Innas-Safa wal-Marwata min sha'a'irillah", "meaning": "Safa and Marwah are among the signs of Allah." } ]},
+    { "id": "sai-4", "type": "trace", "narration": {
+        "intro_0": { "tts": "Walk from الصَّفَا to المَرْوَة. Each way counts as one. Do it seven times!", "audio": "activities/shared/audio/sai-4_intro_0.mp3" },
+        "doneText_0": { "tts": "You finished at المَرْوَة! Just like هَاجَر, never give up and always trust الله.", "audio": "activities/shared/audio/sai-4_doneText_0.mp3" }
+      }, "path": "line", "from": "safa", "to": "marwah", "repeat": 7,
+      "intro": "Walk from Safa to Marwah. Each way counts as one. Do it 7 times!",
+      "doneText": "You finished at Marwah! Just like Hajar, never give up and always trust Allah." }
+  ]
+}

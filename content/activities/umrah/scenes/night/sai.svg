@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1920" width="1920" height="1920">
+  <rect id="hall" width="1920" height="1080" fill="#22305A"/>
+  <g id="lamps"><line x1="160" y1="0" x2="160" y2="120" stroke="#C9CBDA" stroke-width="5"/><circle cx="160" cy="150" r="60" fill="#F6C445" fill-opacity="0.16"/><circle cx="160" cy="150" r="30" fill="#FFD978"/><line x1="480" y1="0" x2="480" y2="120" stroke="#C9CBDA" stroke-width="5"/><circle cx="480" cy="150" r="60" fill="#F6C445" fill-opacity="0.16"/><circle cx="480" cy="150" r="30" fill="#FFD978"/><line x1="800" y1="0" x2="800" y2="120" stroke="#C9CBDA" stroke-width="5"/><circle cx="800" cy="150" r="60" fill="#F6C445" fill-opacity="0.16"/><circle cx="800" cy="150" r="30" fill="#FFD978"/><line x1="1120" y1="0" x2="1120" y2="120" stroke="#C9CBDA" stroke-width="5"/><circle cx="1120" cy="150" r="60" fill="#F6C445" fill-opacity="0.16"/><circle cx="1120" cy="150" r="30" fill="#FFD978"/><line x1="1440" y1="0" x2="1440" y2="120" stroke="#C9CBDA" stroke-width="5"/><circle cx="1440" cy="150" r="60" fill="#F6C445" fill-opacity="0.16"/><circle cx="1440" cy="150" r="30" fill="#FFD978"/><line x1="1760" y1="0" x2="1760" y2="120" stroke="#C9CBDA" stroke-width="5"/><circle cx="1760" cy="150" r="60" fill="#F6C445" fill-opacity="0.16"/><circle cx="1760" cy="150" r="30" fill="#FFD978"/></g>
+  <g id="colonnade">
+  <rect x="0" y="330" width="1920" height="320" fill="#E6E6EE"/>
+  <rect x="-6" y="314" width="1932" height="22" rx="6" fill="#FFFFFF"/>
+  <path d="M24 650 V539 a56 56 0 0 1 112 0 V650 Z" fill="#F6C445"/>
+  <path d="M46 650 V569 a34 34 0 0 1 67 0 V650 Z" fill="#FFD978"/>
+  <path d="M184 650 V539 a56 56 0 0 1 112 0 V650 Z" fill="#F6C445"/>
+  <path d="M206 650 V569 a34 34 0 0 1 67 0 V650 Z" fill="#FFD978"/>
+  <path d="M344 650 V539 a56 56 0 0 1 112 0 V650 Z" fill="#F6C445"/>
+  <path d="M366 650 V569 a34 34 0 0 1 67 0 V650 Z" fill="#FFD978"/>
+  <path d="M504 650 V539 a56 56 0 0 1 112 0 V650 Z" fill="#F6C445"/>
+  <path d="M526 650 V569 a34 34 0 0 1 67 0 V650 Z" fill="#FFD978"/>
+  <path d="M664 650 V539 a56 56 0 0 1 112 0 V650 Z" fill="#F6C445"/>
+  <path d="M686 650 V569 a34 34 0 0 1 67 0 V650 Z" fill="#FFD978"/>
+  <path d="M824 650 V539 a56 56 0 0 1 112 0 V650 Z" fill="#F6C445"/>
+  <path d="M846 650 V569 a34 34 0 0 1 67 0 V650 Z" fill="#FFD978"/>
+  <path d="M984 650 V539 a56 56 0 0 1 112 0 V650 Z" fill="#F6C445"/>
+  <path d="M1006 650 V569 a34 34 0 0 1 67 0 V650 Z" fill="#FFD978"/>
+  <path d="M1144 650 V539 a56 56 0 0 1 112 0 V650 Z" fill="#F6C445"/>
+  <path d="M1166 650 V569 a34 34 0 0 1 67 0 V650 Z" fill="#FFD978"/>
+  <path d="M1304 650 V539 a56 56 0 0 1 112 0 V650 Z" fill="#F6C445"/>
+  <path d="M1326 650 V569 a34 34 0 0 1 67 0 V650 Z" fill="#FFD978"/>
+  <path d="M1464 650 V539 a56 56 0 0 1 112 0 V650 Z" fill="#F6C445"/>
+  <path d="M1486 650 V569 a34 34 0 0 1 67 0 V650 Z" fill="#FFD978"/>
+  <path d="M1624 650 V539 a56 56 0 0 1 112 0 V650 Z" fill="#F6C445"/>
+  <path d="M1646 650 V569 a34 34 0 0 1 67 0 V650 Z" fill="#FFD978"/>
+  <path d="M1784 650 V539 a56 56 0 0 1 112 0 V650 Z" fill="#F6C445"/>
+  <path d="M1806 650 V569 a34 34 0 0 1 67 0 V650 Z" fill="#FFD978"/>
+  </g>
+  <g id="floor"><rect x="0" y="650" width="1920" height="430" fill="#B9BBD0"/>
+  <rect x="0" y="650" width="1920" height="14" fill="#A6A9C2"/>
+  <rect x="0" y="770" width="1920" height="5" fill="#A6A9C2" fill-opacity="0.55"/>
+  <rect x="0" y="910" width="1920" height="5" fill="#A6A9C2" fill-opacity="0.55"/>
+  <ellipse cx="240" cy="696" rx="110" ry="26" fill="#F6C445" fill-opacity="0.28"/>
+  <ellipse cx="720" cy="696" rx="110" ry="26" fill="#F6C445" fill-opacity="0.28"/>
+  <ellipse cx="1200" cy="696" rx="110" ry="26" fill="#F6C445" fill-opacity="0.28"/>
+  <ellipse cx="1680" cy="696" rx="110" ry="26" fill="#F6C445" fill-opacity="0.28"/>
+  </g>
+  <rect x="0" y="232" width="1920" height="84" fill="#3B4C80"/><rect x="0" y="316" width="1920" height="14" fill="#FFFFFF"/>
+</svg>

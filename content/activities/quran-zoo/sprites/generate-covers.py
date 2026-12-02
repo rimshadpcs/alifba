@@ -1,0 +1,44 @@
+import math, sys
+out = sys.argv[1]
+def el(cx, cy, rx, ry, c, rot=0, o=1):
+    t = f' transform="rotate({rot} {cx} {cy})"' if rot else ''
+    return f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="{c}"{t}' + (f' fill-opacity="{o}"' if o < 1 else '') + '/>'
+def ci(cx, cy, r, c, o=1): return el(cx, cy, r, r, c, 0, o)
+def ln(d, c, w): return f'<path d="{d}" stroke="{c}" stroke-width="{w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+def pa(d, c, o=1): return f'<path d="{d}" fill="{c}"' + (f' fill-opacity="{o}"' if o < 1 else '') + '/>'
+def rr(x, y, w, h, r, c): return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{c}"/>'
+def shadow(w=210): return el(256, 470, w, 18, '#000000', 0, .1)
+C = {}
+C['cover_dune'] = shadow(240) + pa('M10 470 Q60 300 190 220 Q300 160 380 250 Q470 340 502 470 Z', '#EBCB8F') + pa('M300 196 Q350 210 380 250 Q470 340 502 470 L330 470 Q380 330 300 196 Z', '#D9AE6C') + ln('M110 400 Q170 372 230 392', '#D9AE6C', 8) + ln('M150 330 Q200 310 250 326', '#D9AE6C', 8)
+C['cover_rock'] = shadow(220) + pa('M40 470 Q20 330 110 240 Q200 150 330 180 Q450 210 476 340 Q490 420 470 470 Z', '#9AA3AE') + pa('M150 230 Q230 170 330 190 Q300 250 210 270 Q170 262 150 230 Z', '#BCC4CE') + pa('M330 180 Q450 210 476 340 Q490 420 470 470 L380 470 Q420 320 330 180 Z', '#808A97') + ln('M120 380 Q160 366 196 384', '#808A97', 8) + el(150, 452, 60, 14, '#7CC46B') + el(380, 456, 50, 12, '#7CC46B')
+def frond(a, c, L=190):
+    x = 256 + L * math.cos(math.radians(a)); y = 170 + L * math.sin(math.radians(a))
+    mx = 256 + L * .55 * math.cos(math.radians(a - 22)); my = 170 + L * .55 * math.sin(math.radians(a - 22))
+    return f'<path d="M256 170 Q{mx:.0f} {my-40:.0f} {x:.0f} {y:.0f} Q{mx:.0f} {my+10:.0f} 256 170 Z" fill="{c}"/>'
+C['cover_palm'] = shadow(120) + ln('M256 470 Q236 330 256 180', '#A9744A', 44) + ''.join(ln(f'M{240-i} {420-i*52} L{274-i} {412-i*52}', '#8F5F36', 7) for i in range(5)) + ''.join(frond(a, c) for a, c in ((200, '#3F9A52'), (340, '#3F9A52'), (160, '#55B866'), (20, '#55B866'), (235, '#55B866'), (305, '#3F9A52'), (270, '#6BCB79'))) + ci(240, 186, 16, '#8A4B1A') + ci(272, 190, 16, '#8A4B1A') + ci(256, 206, 16, '#A8641F')
+C['cover_hay'] = shadow(230) + rr(46, 210, 420, 260, 60, '#E9C56B') + rr(46, 210, 420, 90, 50, '#F4D98A') + ''.join(ln(f'M{90+i*56} {250+(i%2)*14} L{84+i*56} {440}', '#CFA448', 7) for i in range(7)) + rr(46, 318, 420, 22, 8, '#B07A4A') + ln('M120 206 L104 168 M200 204 L210 160 M330 206 L350 166 M400 210 L424 180', '#E9C56B', 9)
+C['cover_fence'] = shadow(240) + rr(20, 250, 472, 40, 14, '#C28A55') + rr(20, 360, 472, 40, 14, '#C28A55') + ''.join(pa(f'M{50+i*112} 470 L{50+i*112} 200 L{84+i*112} 160 L{118+i*112} 200 L{118+i*112} 470 Z', '#A9744A') + ln(f'M{70+i*112} 230 L{70+i*112} 440', '#8F5F36', 6) for i in range(4)) + ''.join(ci(84 + i * 112, 270, 7, '#6E4526') + ci(84 + i * 112, 380, 7, '#6E4526') for i in range(4))
+C['cover_bush'] = shadow(230) + ci(140, 360, 120, '#4E9E4A') + ci(372, 356, 124, '#4E9E4A') + ci(256, 290, 150, '#62B85A') + ci(196, 250, 60, '#7ACC6E') + ci(330, 300, 44, '#7ACC6E') + ''.join(ci(x, y, 13, '#E5484D') + ci(x - 4, y - 4, 4, '#FFFFFF') for x, y in ((150, 330), (300, 240), (380, 350), (240, 380)))
+def flower(cx, cy, r, c, mid='#F7C948'):
+    return ''.join(el(cx + r * .9 * math.cos(math.radians(a)), cy + r * .9 * math.sin(math.radians(a)), r * .62, r * .46, c, a) for a in range(0, 360, 60)) + ci(cx, cy, r * .5, mid) + ci(cx - r * .14, cy - r * .14, r * .14, '#FFFFFF', .7)
+C['cover_flower'] = shadow(170) + ln('M256 470 Q244 380 256 260', '#3F934A', 22) + pa('M254 400 Q150 380 120 300 Q220 300 256 370 Z', '#55B866') + pa('M258 360 Q360 330 396 250 Q300 260 258 330 Z', '#55B866') + flower(256, 190, 120, '#F28FB1') + flower(120, 400, 46, '#F7C948', '#F2A65A') + flower(400, 410, 42, '#B79CE8', '#F7C948')
+def blade(x, h, lean, c, w=44): return pa(f'M{x-w/2} 470 Q{x+lean*.4} {470-h*.6} {x+lean} {470-h} Q{x+lean*.6+w*.4} {470-h*.5} {x+w/2} 470 Z', c)
+C['cover_grass'] = shadow(230) + ''.join(blade(x, h, l, c) for x, h, l, c in ((60, 250, -30, '#4E9E4A'), (130, 330, 20, '#62B85A'), (200, 280, -24, '#4E9E4A'), (270, 360, 30, '#62B85A'), (340, 290, -20, '#4E9E4A'), (410, 330, 26, '#62B85A'), (462, 240, 30, '#4E9E4A'))) + ''.join(blade(x, h, l, '#7ACC6E', 36) for x, h, l in ((96, 190, 16), (236, 220, -14), (376, 200, 18))) + flower(160, 300, 26, '#FFFFFF') + flower(330, 250, 24, '#F7C948', '#F2A65A')
+def leafy(cx, cy, a, c, s=1): return el(cx, cy, 60 * s, 30 * s, c, a) + ln(f'M{cx-40*s*math.cos(math.radians(a))} {cy-40*s*math.sin(math.radians(a))} L{cx+40*s*math.cos(math.radians(a))} {cy+40*s*math.sin(math.radians(a))}', '#3F934A', 4)
+C['cover_branch'] = ln('M10 330 Q200 300 500 250', '#8F5F36', 36) + ln('M260 304 Q300 230 380 190', '#8F5F36', 22) + ln('M130 318 Q150 380 210 410', '#8F5F36', 18) + ''.join(leafy(x, y, a, c, s) for x, y, a, c, s in ((90, 270, -30, '#4E9E4A', 1.1), (190, 250, 20, '#62B85A', 1.2), (300, 200, -40, '#62B85A', 1.1), (400, 150, 10, '#4E9E4A', 1.2), (440, 230, -20, '#7ACC6E', 1.0), (220, 380, 30, '#62B85A', 1.1), (130, 390, -10, '#4E9E4A', 1.0), (340, 290, 30, '#7ACC6E', 1.1), (60, 350, 30, '#62B85A', .9), (470, 300, 40, '#4E9E4A', .9)))
+C['cover_leaf'] = shadow(190) + pa('M256 60 Q470 150 440 340 Q410 450 256 470 Q102 450 72 340 Q42 150 256 60 Z', '#4E9E4A') + pa('M256 90 Q430 170 410 334 Q384 426 256 444 Z', '#62B85A') + ln('M256 100 L256 450', '#3F934A', 10) + ''.join(ln(f'M256 {180+i*64} Q{320+i*8} {160+i*64} {380-i*6} {130+i*70}', '#3F934A', 7) + ln(f'M256 {210+i*64} Q{192-i*8} {190+i*64} {132+i*6} {160+i*70}', '#3F934A', 7) for i in range(4))
+C['cover_cloud'] = el(256, 470, 200, 14, '#000000', 0, .05) + ci(130, 320, 96, '#EEF4FD') + ci(256, 240, 130, '#FFFFFF') + ci(390, 310, 100, '#FFFFFF') + rr(70, 300, 380, 130, 65, '#FFFFFF') + el(256, 420, 170, 20, '#DCE8FA') + ci(210, 220, 30, '#FFFFFF') + el(300, 220, 44, 22, '#EEF4FD')
+C['cover_tree'] = shadow(170) + ln('M256 470 L256 300', '#8F5F36', 56) + ln('M256 360 Q300 330 330 290', '#8F5F36', 22) + ci(150, 250, 110, '#4E9E4A') + ci(362, 250, 112, '#4E9E4A') + ci(256, 170, 140, '#62B85A') + ci(256, 290, 100, '#62B85A') + ci(200, 130, 50, '#7ACC6E') + ''.join(ci(x, y, 15, '#E5484D') + ci(x - 5, y - 5, 4, '#FFFFFF') for x, y in ((160, 250), (320, 180), (370, 290), (240, 300)))
+C['cover_cave'] = shadow(240) + pa('M20 470 Q10 250 150 150 Q256 80 372 150 Q500 250 492 470 Z', '#9AA3AE') + pa('M150 150 Q256 80 372 150 Q330 190 256 180 Q190 186 150 150 Z', '#BCC4CE') + pa('M372 150 Q500 250 492 470 L410 470 Q440 300 372 150 Z', '#808A97') + pa('M130 470 Q130 250 256 240 Q382 250 382 470 Z', '#2B2F3A') + pa('M160 470 Q160 290 256 280 Q300 284 330 310 Q250 300 230 470 Z', '#3F4553') + el(96, 456, 60, 14, '#7CC46B') + el(430, 458, 50, 12, '#7CC46B')
+C['cover_log'] = shadow(230) + rr(30, 260, 420, 190, 95, '#A9744A') + rr(30, 260, 420, 70, 60, '#C28A55') + el(440, 355, 50, 95, '#E3C08E') + el(440, 355, 34, 68, '#D9A86C') + el(440, 355, 16, 34, '#C28A55') + ln('M110 350 Q170 340 230 356', '#8F5F36', 8) + ln('M150 410 Q210 400 280 414', '#8F5F36', 8) + ln('M250 300 Q290 294 330 304', '#8F5F36', 7) + pa('M150 262 Q130 210 170 190 Q176 230 190 262 Z', '#62B85A') + el(100, 452, 50, 12, '#7CC46B')
+C['zoo_trough'] = shadow(220) + pa('M40 240 L472 240 L430 440 L82 440 Z', '#A9744A') + pa('M40 240 L472 240 L462 290 L50 290 Z', '#8F5F36') + pa('M70 252 L442 252 L436 282 L76 282 Z', '#6C9BEA') + ln('M120 262 L210 262', '#B7CEF6', 8) + ln('M120 330 L400 330 M130 386 L390 386', '#8F5F36', 7) + rr(30, 224, 452, 28, 12, '#C28A55')
+C['zoo_letter'] = el(256, 430, 170, 14, '#000000', 0, .1) + rr(70, 150, 372, 250, 22, '#FFF6DC') + pa('M70 172 L256 300 L442 172 L442 160 Q442 150 420 150 L92 150 Q70 150 70 160 Z', '#EBD9A8') + ln('M76 392 L200 280 M436 392 L312 280', '#EBD9A8', 8) + ci(256, 296, 36, '#D9534F') + ci(256, 296, 20, '#B5403C')
+C['zoo_nest'] = shadow(220) + pa('M30 470 Q110 240 256 200 Q402 240 482 470 Z', '#C99A55') + pa('M256 200 Q402 240 482 470 L330 470 Q360 300 256 200 Z', '#B07F40') + el(256, 350, 60, 52, '#3A2A22') + el(256, 366, 40, 30, '#2A1E18') + ''.join(ci(x, y, 9, '#8F5F36') for x, y in ((130, 420), (180, 340), (360, 400), (400, 440), (310, 280))) + el(256, 208, 50, 16, '#D9AE6C')
+for name, body in C.items():
+    open(f'{out}/{name}.svg', 'w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">{body}</svg>')
+names = list(C)
+sheet = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 780" width="1560" height="780"><rect width="1560" height="780" fill="#CFE6C8"/>']
+for i, n in enumerate(names):
+    sheet.append(f'<svg x="{10+(i%6)*258}" y="{10+(i//6)*258}" width="248" height="248" viewBox="0 0 512 512">{C[n]}</svg>')
+open(f'{out}/../covers.svg', 'w').write(''.join(sheet) + '</svg>')
+print(len(C))

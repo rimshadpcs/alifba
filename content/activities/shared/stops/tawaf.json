@@ -1,0 +1,53 @@
+{
+  "id": "tawaf",
+  "title": "Tawaf", "subtitle": "Circle the Kaaba 7 times",
+  "scene": "scenes/tawaf.webp",
+  "steps": [
+    { "id": "tawaf-1", "type": "explain", "narration": {
+        "lines_0": { "tts": "We've reached المَسْجِد الحَرَم in مَكَّة, and there is the كَعْبَة!", "audio": "activities/shared/audio/tawaf-1_lines_0.mp3" },
+        "lines_1": { "tts": "Prophet إِبْرَاهِيم and his son إِسْمَاعِيل built it, so that people would worship الله alone.", "audio": "activities/shared/audio/tawaf-1_lines_1.mp3" }
+      }, "lines": [
+      "We've reached Masjid al-Haram in Makkah, and there is the Kaaba!",
+      "Prophet Ibrahim and his son Ismail built it, so that people would worship Allah alone."
+    ]},
+    { "id": "tawaf-2", "type": "explore", "narration": {
+        "intro_0": { "tts": "Tap the lanterns around the كَعْبَة.", "audio": "activities/shared/audio/tawaf-2_intro_0.mp3" },
+        "text_0": { "tts": "طَوَاف starts at the corner with the Black Stone.", "audio": "activities/shared/audio/tawaf-2_text_0.mp3" },
+        "text_1": { "tts": "The stone Prophet إِبْرَاهِيم stood on while building the كَعْبَة. His footprints are still on it!", "audio": "activities/shared/audio/tawaf-2_text_1.mp3" },
+        "text_2": { "tts": "This low curved wall is part of the كَعْبَة, so pilgrims walk around the outside of it.", "audio": "activities/shared/audio/tawaf-2_text_2.mp3" }
+      }, "view": "top", "intro": "Tap the lanterns around the Kaaba.", "hotspots": [
+      { "id": "black-stone", "label": "Black Stone", "sprite": "black_stone", "anchor": { "x": 0.37, "y": 0.5 }, "text": "Tawaf starts at the corner with the Black Stone." },
+      { "id": "maqam", "label": "Maqam Ibrahim", "sprite": "maqam_ibrahim", "anchor": { "x": 0.5, "y": 0.585 }, "text": "The stone Prophet Ibrahim stood on while building the Kaaba. His footprints are still on it!" },
+      { "id": "hijr", "label": "Hijr Isma'il", "sprite": "hijr_ismail", "anchor": { "x": 0.63, "y": 0.45 }, "text": "This low curved wall is part of the Kaaba, so pilgrims walk around the outside of it." }
+    ]},
+    { "id": "tawaf-3", "type": "say", "narration": {
+        "intro_0": { "tts": "At the Black Stone corner, pilgrims point their right hand towards it and say:", "audio": "activities/shared/audio/tawaf-3_intro_0.mp3" },
+        "arabic_0": { "tts": "بِسْمِ اللَّهِ وَاللَّهُ أَكْبَرُ", "audio": "activities/shared/audio/tawaf-3_arabic_0.mp3" },
+        "meaning_0": { "tts": "In the name of Allah, and Allah is the Greatest.", "audio": "activities/shared/audio/tawaf-3_meaning_0.mp3" },
+        "outro_0": { "tts": "Now طَوَاف begins!", "audio": "activities/shared/audio/tawaf-3_outro_0.mp3" }
+      }, "intro": "At the Black Stone corner, pilgrims point their right hand towards it and say:",
+      "phrases": [ { "arabic": "بِسْمِ اللَّهِ وَاللَّهُ أَكْبَرُ", "transliteration": "Bismillah, wallahu akbar", "meaning": "In the name of Allah, and Allah is the Greatest." } ],
+      "outro": "Now tawaf begins!" },
+    { "id": "tawaf-4", "type": "trace", "narration": {
+        "intro_0": { "tts": "Walk around the كَعْبَة seven times, keeping it on your left. Start at the Black Stone corner.", "audio": "activities/shared/audio/tawaf-4_intro_0.mp3" },
+        "lapText_0": { "tts": "Pilgrims make دُعَاءْ and remember الله as they walk.", "audio": "activities/shared/audio/tawaf-4_lapText_0.mp3" },
+        "doneText_0": { "tts": "Seven rounds, مَاشَاءَ اللَّه!", "audio": "activities/shared/audio/tawaf-4_doneText_0.mp3" }
+      }, "path": "loop", "around": "kaaba", "direction": "anticlockwise", "repeat": 7, "start": "black-stone",
+      "intro": "Walk around the Kaaba 7 times, keeping it on your left. Start at the Black Stone corner.",
+      "lapText": "Pilgrims make dua and remember Allah as they walk.",
+      "doneText": "Seven rounds, masha'Allah!" },
+    { "id": "tawaf-5", "type": "say", "narration": {
+        "intro_0": { "tts": "Between the last corner and the Black Stone, many pilgrims say this دُعَاءْ:", "audio": "activities/shared/audio/tawaf-5_intro_0.mp3" },
+        "arabic_0": { "tts": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ", "audio": "activities/shared/audio/tawaf-5_arabic_0.mp3" },
+        "meaning_0": { "tts": "Our Lord, give us good in this world and good in the next, and protect us from the Fire.", "audio": "activities/shared/audio/tawaf-5_meaning_0.mp3" }
+      }, "intro": "Between the last corner and the Black Stone, many pilgrims say this dua:",
+      "phrases": [
+        { "arabic": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ", "transliteration": "Rabbana atina fid-dunya hasanah, wa fil-akhirati hasanah, wa qina 'adhaban-nar", "meaning": "Our Lord, give us good in this world and good in the next, and protect us from the Fire." }
+      ]},
+    { "id": "tawaf-6", "type": "explain", "narration": {
+        "lines_0": { "tts": "After طَوَاف, pilgrims pray two رَكَعَات behind مَقَام إِبْرَاهِيم, or anywhere in the مَسْجِد if it's crowded.", "audio": "activities/shared/audio/tawaf-6_lines_0.mp3" }
+      }, "lines": [
+      "After tawaf, pilgrims pray two rak'ahs behind Maqam Ibrahim, or anywhere in the masjid if it's crowded."
+    ]}
+  ]
+}

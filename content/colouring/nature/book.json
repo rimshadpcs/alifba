@@ -1,0 +1,19 @@
+{
+  "id": "nature",
+  "title": "Nature",
+  "subtitle": "Hills, rivers and seas, with little masjids",
+  "order": 4,
+  "visible": true,
+  "pages": [
+    { "id": "by-the-sea", "title": "Masjid by the sea", "caption": "A little masjid on the cliffs, looking out at the sea that Allah made.", "premium": false, "order": 1 },
+    { "id": "river-valley", "title": "The river valley", "caption": "Sheep graze by the river, and a kite flies over the masjids.", "premium": true, "order": 2 },
+    { "id": "mountain-lake", "title": "Mountain lake", "caption": "Mountains and lakes are signs of Allah's beautiful creation.", "premium": true, "order": 3 },
+    { "id": "golden-hill", "title": "The golden hill", "caption": "A masjid on a golden hill, with the sheep all around.", "premium": true, "order": 4 },
+    { "id": "sunset-hills", "title": "Sunset hills", "caption": "The sun is setting over the hills. Soon it will be time for Maghrib.", "premium": true, "order": 5 },
+    { "id": "oasis", "title": "The desert oasis", "caption": "Date palms, cool water and resting camels. Allah sends water even to the desert.", "premium": true, "order": 6 },
+    { "id": "flower-meadow", "title": "The flower meadow", "caption": "Giant flowers in every colour, and a little white masjid on the hill.", "premium": true, "order": 7 },
+    { "id": "blossom-masjid", "title": "Blossom time", "caption": "The blossom is out by the village masjid, and the seedlings are growing.", "premium": true, "order": 8 },
+    { "id": "orchard", "title": "The orchard", "caption": "Figs, olives and pomegranates: fruits that Allah tells us about in the Quran.", "premium": true, "order": 9 },
+    { "id": "honey-bees", "title": "The honey bees", "caption": "Allah taught the bees to make honey, a healing for people (Surah An-Nahl).", "premium": true, "order": 10 }
+  ]
+}

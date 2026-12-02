@@ -1,5 +1,6 @@
 package com.alifba.alifba.presenation.home.layout.profile
 
+import com.alifba.alifba.data.models.achievementGroups
 import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -84,6 +85,7 @@ import com.alifba.alifba.ui_components.theme.white
 import com.alifba.alifba.ui_components.widgets.buttons.SoundEffectManager
 import com.alifba.alifba.ui_components.widgets.buttons.CommonButton
 import kotlinx.coroutines.delay
+import com.alifba.alifba.ui_components.widgets.BadgeRays
 
 // Base screen background — warm cream, matching Home and Stories (was plain white).
 private val profileScreenCream = Color(0xFFFFF8ED)
@@ -343,7 +345,6 @@ fun ProfileScreenWithoutTopBar(
                     } else {
                         // Show a small grid of recent badges (more on tablets)
                         val maxBadges = if (isTablet) 8 else 6
-                        val badgesToShow = earnedBadges.take(maxBadges)
                         var selectedBadge by remember { mutableStateOf<com.alifba.alifba.data.models.Badge?>(null) }
 
                         // Show bottom sheet when badge is selected
@@ -366,35 +367,48 @@ fun ProfileScreenWithoutTopBar(
                         val columns = if (isTablet) 4 else 3
                         val spacing = if (isTablet) 8.dp else 4.dp
                         val rowSpacing = if (isTablet) 4.dp else 2.dp
-                        BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
-                            val badgeWidth = (maxWidth - spacing * (columns - 1)) / columns
-                            Column(
-                                modifier = Modifier.fillMaxWidth(),
-                                verticalArrangement = Arrangement.spacedBy(rowSpacing),
-                                horizontalAlignment = Alignment.CenterHorizontally
-                            ) {
-                                badgesToShow.chunked(columns).forEach { rowBadges ->
-                                    Row(horizontalArrangement = Arrangement.spacedBy(spacing)) {
-                                        rowBadges.forEach { badge ->
-                                            val painter = rememberAsyncImagePainter(badge.imageUrl)
-                                            val intrinsic = painter.intrinsicSize
-                                            // Height follows the image's own proportions (iOS
-                                            // scaledToFit); a neutral ratio until it has loaded.
-                                            val ratio = if (intrinsic.isSpecified && intrinsic.height > 0f) {
-                                                intrinsic.width / intrinsic.height
-                                            } else 1f
-                                            Image(
-                                                painter = painter,
-                                                contentDescription = badge.title,
-                                                modifier = Modifier
-                                                    .width(badgeWidth)
-                                                    .aspectRatio(ratio)
-                                                    .clickable {
-                                                        SoundEffectManager.playClickSound()
-                                                        selectedBadge = badge
-                                                    },
-                                                contentScale = ContentScale.Fit
-                                            )
+                        // Stamps (earned in activities) and badges (earned in lessons) each get
+                        // their own heading and grid
+                        achievementGroups(earnedBadges).forEach { (heading, group) ->
+                            val badgesToShow = group.take(maxBadges)
+                            Text(
+                                text = heading,
+                                fontSize = if (isTablet) 18.sp else 16.sp,
+                                fontWeight = FontWeight.Bold,
+                                fontFamily = alifbaFontBold,
+                                color = navyBlue,
+                                modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 4.dp)
+                            )
+                            BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+                                val badgeWidth = (maxWidth - spacing * (columns - 1)) / columns
+                                Column(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    verticalArrangement = Arrangement.spacedBy(rowSpacing),
+                                    horizontalAlignment = Alignment.CenterHorizontally
+                                ) {
+                                    badgesToShow.chunked(columns).forEach { rowBadges ->
+                                        Row(horizontalArrangement = Arrangement.spacedBy(spacing)) {
+                                            rowBadges.forEach { badge ->
+                                                val painter = rememberAsyncImagePainter(badge.imageUrl)
+                                                val intrinsic = painter.intrinsicSize
+                                                // Height follows the image's own proportions (iOS
+                                                // scaledToFit); a neutral ratio until it has loaded.
+                                                val ratio = if (intrinsic.isSpecified && intrinsic.height > 0f) {
+                                                    intrinsic.width / intrinsic.height
+                                                } else 1f
+                                                Image(
+                                                    painter = painter,
+                                                    contentDescription = badge.title,
+                                                    modifier = Modifier
+                                                        .width(badgeWidth)
+                                                        .aspectRatio(ratio)
+                                                        .clickable {
+                                                            SoundEffectManager.playClickSound()
+                                                            selectedBadge = badge
+                                                        },
+                                                    contentScale = ContentScale.Fit
+                                                )
+                                            }
                                         }
                                     }
                                 }
@@ -1049,15 +1063,20 @@ fun BadgeDetailsBottomSheet(
         val windowSize = rememberWindowSizeClass()
         val isTablet = windowSize.widthSizeClass >= WindowWidthSizeClass.Medium
 
-        // Badge Image
-        Image(
-            painter = rememberAsyncImagePainter(badge.imageUrl),
-            contentDescription = badge.title,
-            modifier = Modifier
-                .size(if (isTablet) 140.dp else 120.dp)
-                .padding(bottom = if (isTablet) 20.dp else 16.dp),
-            contentScale = ContentScale.Fit
-        )
+        // Badge Image, with the sun beams turning behind it as on every badge the child earns
+        val badgeSize = if (isTablet) 140.dp else 120.dp
+        Box(
+            Modifier.padding(top = 12.dp, bottom = if (isTablet) 28.dp else 22.dp).size(badgeSize),
+            contentAlignment = Alignment.Center
+        ) {
+            BadgeRays(Modifier.requiredSize(badgeSize * 1.5f))
+            Image(
+                painter = rememberAsyncImagePainter(badge.imageUrl),
+                contentDescription = badge.title,
+                modifier = Modifier.size(badgeSize),
+                contentScale = ContentScale.Fit
+            )
+        }
 
         // Badge Title
         Text(
@@ -1169,7 +1188,7 @@ fun AllBadgesScreen(
             
             // Title
             Text(
-                text = "All Badges",
+                text = "Achievements",
                 fontSize = if (isTablet) 28.sp else 24.sp,
                 fontWeight = FontWeight.Bold,
                 fontFamily = alifbaFont
@@ -1247,24 +1266,37 @@ fun AllBadgesScreen(
                     modifier = Modifier.fillMaxSize(),
                     verticalArrangement = Arrangement.spacedBy(2.dp)
                 ) {
-                    items(rows) { rowIndex ->
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(spacing, Alignment.CenterHorizontally)
-                        ) {
-                            earnedBadges.drop(rowIndex * columns).take(columns).forEach { badge ->
-                                Image(
-                                    painter = rememberAsyncImagePainter(badge.imageUrl),
-                                    contentDescription = badge.title,
-                                    modifier = Modifier
-                                        .width(badgeWidth)
-                                        .aspectRatio(1f)
-                                        .clickable {
-                                            SoundEffectManager.playClickSound()
-                                            selectedBadge = badge
-                                        },
-                                    contentScale = ContentScale.Fit
-                                )
+                    // Stamps and badges, each under its own heading
+                    achievementGroups(earnedBadges).forEach { (heading, group) ->
+                        item {
+                            Text(
+                                text = heading,
+                                fontSize = if (isTablet) 22.sp else 18.sp,
+                                fontWeight = FontWeight.Bold,
+                                fontFamily = alifbaFont,
+                                color = navyBlue,
+                                modifier = Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 6.dp)
+                            )
+                        }
+                        items((group.size + columns - 1) / columns) { rowIndex ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(spacing, Alignment.CenterHorizontally)
+                            ) {
+                                group.drop(rowIndex * columns).take(columns).forEach { badge ->
+                                    Image(
+                                        painter = rememberAsyncImagePainter(badge.imageUrl),
+                                        contentDescription = badge.title,
+                                        modifier = Modifier
+                                            .width(badgeWidth)
+                                            .aspectRatio(1f)
+                                            .clickable {
+                                                SoundEffectManager.playClickSound()
+                                                selectedBadge = badge
+                                            },
+                                        contentScale = ContentScale.Fit
+                                    )
+                                }
                             }
                         }
                     }

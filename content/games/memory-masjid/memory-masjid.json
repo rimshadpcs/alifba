@@ -1,0 +1,92 @@
+{
+  "type": "memory",
+  "version": 2,
+  "premium": false,
+  "storagePath": "games/memory-masjid/v1/",
+  "cardArt": "memory-masjid",
+  "title": "Memory: Masjid treasures",
+  "intro": "Find the pairs! Flip two cards at a time and match the things you find in a masjid.",
+  "cardBack": "card_back_masjid",
+  "shuffle": "every-open",
+  "grid": {
+    "columns": 10,
+    "rows": 2
+  },
+  "stars": {
+    "three": 14,
+    "two": 20
+  },
+  "pairs": [
+    {
+      "id": "lantern",
+      "name": "Lantern",
+      "nameAr": "فانوس",
+      "art": "card_lantern",
+      "fact": "Lanterns light up the masjid, especially in Ramadan."
+    },
+    {
+      "id": "prayer-mat",
+      "name": "Prayer mat",
+      "nameAr": "سجادة",
+      "art": "card_prayer_mat",
+      "fact": "We pray on a clean place, like a prayer mat."
+    },
+    {
+      "id": "tasbih",
+      "name": "Tasbih",
+      "nameAr": "مسبحة",
+      "art": "card_tasbih",
+      "fact": "We can count SubhanAllah, Alhamdulillah and Allahu Akbar on a tasbih."
+    },
+    {
+      "id": "quran-stand",
+      "name": "Quran on its stand",
+      "nameAr": "رحل",
+      "art": "card_quran_stand",
+      "fact": "A rehal keeps the Quran raised up, with respect."
+    },
+    {
+      "id": "minaret",
+      "name": "Minaret",
+      "nameAr": "مئذنة",
+      "art": "card_minaret",
+      "fact": "The adhan is called from the tall minaret, so everyone can hear it."
+    },
+    {
+      "id": "dome",
+      "name": "Dome",
+      "nameAr": "قبة",
+      "art": "card_dome",
+      "fact": "Many masjids have a big round dome on top."
+    },
+    {
+      "id": "mihrab",
+      "name": "Mihrab",
+      "nameAr": "محراب",
+      "art": "card_mihrab",
+      "fact": "The mihrab shows the direction of the qibla, towards the Kaaba."
+    },
+    {
+      "id": "minbar",
+      "name": "Minbar",
+      "nameAr": "منبر",
+      "art": "card_minbar",
+      "fact": "On Jumu'ah, the imam gives the khutbah from the minbar."
+    },
+    {
+      "id": "wudu",
+      "name": "Wudu taps",
+      "nameAr": "مكان الوضوء",
+      "art": "card_wudu",
+      "fact": "We make wudu before we pray."
+    },
+    {
+      "id": "shoe-rack",
+      "name": "Shoe rack",
+      "nameAr": "رف الأحذية",
+      "art": "card_shoe_rack",
+      "fact": "We take our shoes off and step into the masjid with our right foot."
+    }
+  ],
+  "doneText": "Masha'Allah! You found all the masjid treasures!"
+}

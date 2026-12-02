@@ -1,0 +1,403 @@
+{
+  "type": "order-timeline",
+  "version": 6,
+  "premium": true,
+  "storagePath": "games/order-prophets/v1/",
+  "cardArt": "order-prophets",
+  "title": "Prophets in order",
+  "intro": "Who came first? Put the prophets in order along the trail, from the earliest to the latest. If you get stuck, tap the lightbulb.",
+  "hintAfterSeconds": 10,
+  "rounds": 5,
+  "cardsPerRound": 5,
+  "deal": "in-order",
+  "pick": "in order: the 25 prophets from Adam to Muhammad ﷺ, five to a round, each once; only the tray is shuffled",
+  "note": "Each prophet has his own place, in the order the prophets journey teaches. Where scholars are unsure of the exact order (Idris, Ayyub, Shu'ayb, Dhul-Kifl, Ilyas, Al-Yasa', Yunus), this is the order commonly taught to children.",
+  "doneText": "Masha'Allah! You know the order of the prophets, from Adam to Muhammad ﷺ.",
+  "prophets": [
+    {
+      "id": "adam",
+      "name": "Adam",
+      "nameAr": "آدم",
+      "art": "sticker_tree",
+      "era": 1,
+      "colour": "#A8D88A",
+      "hint": "Next comes Adam.",
+      "narration": {
+        "hint": {
+          "tts": "Next comes آدَم.",
+          "audio": "audio/adam_hint.mp3"
+        }
+      }
+    },
+    {
+      "id": "idris",
+      "name": "Idris",
+      "nameAr": "إدريس",
+      "art": "sticker_star_mountain",
+      "era": 2,
+      "colour": "#A8D88A",
+      "hint": "Next comes Idris.",
+      "narration": {
+        "hint": {
+          "tts": "Next comes إِدْرِيس.",
+          "audio": "audio/idris_hint.mp3"
+        }
+      }
+    },
+    {
+      "id": "nuh",
+      "name": "Nuh",
+      "nameAr": "نوح",
+      "art": "sticker_ark",
+      "era": 3,
+      "colour": "#A8D88A",
+      "hint": "Next comes Nuh.",
+      "narration": {
+        "hint": {
+          "tts": "Next comes نُوح.",
+          "audio": "audio/nuh_hint.mp3"
+        }
+      }
+    },
+    {
+      "id": "hud",
+      "name": "Hud",
+      "nameAr": "هود",
+      "art": "sticker_wind",
+      "era": 4,
+      "colour": "#A8D88A",
+      "hint": "Next comes Hud.",
+      "narration": {
+        "hint": {
+          "tts": "Next comes هُود.",
+          "audio": "audio/hud_hint.mp3"
+        }
+      }
+    },
+    {
+      "id": "salih",
+      "name": "Salih",
+      "nameAr": "صالح",
+      "art": "sticker_she_camel",
+      "era": 5,
+      "colour": "#A8D88A",
+      "hint": "Next comes Salih.",
+      "narration": {
+        "hint": {
+          "tts": "Next comes صَالِح.",
+          "audio": "audio/salih_hint.mp3"
+        }
+      }
+    },
+    {
+      "id": "ibrahim",
+      "name": "Ibrahim",
+      "nameAr": "إبراهيم",
+      "art": "sticker_cool_fire",
+      "era": 6,
+      "colour": "#F6E7C1",
+      "hint": "Next comes Ibrahim.",
+      "narration": {
+        "hint": {
+          "tts": "Next comes إِبْرَاهِيم.",
+          "audio": "audio/ibrahim_hint.mp3"
+        }
+      }
+    },
+    {
+      "id": "lut",
+      "name": "Lut",
+      "nameAr": "لوط",
+      "art": "sticker_lantern",
+      "era": 7,
+      "colour": "#F6E7C1",
+      "hint": "Next comes Lut.",
+      "narration": {
+        "hint": {
+          "tts": "Next comes لُوط.",
+          "audio": "audio/lut_hint.mp3"
+        }
+      }
+    },
+    {
+      "id": "ismail",
+      "name": "Ismail",
+      "nameAr": "إسماعيل",
+      "art": "sticker_kaaba",
+      "era": 8,
+      "colour": "#F6E7C1",
+      "hint": "Next comes Ismail.",
+      "narration": {
+        "hint": {
+          "tts": "Next comes إِسْمَاعِيل.",
+          "audio": "audio/ismail_hint.mp3"
+        }
+      }
+    },
+    {
+      "id": "ishaq",
+      "name": "Ishaq",
+      "nameAr": "إسحاق",
+      "art": "sticker_dish",
+      "era": 9,
+      "colour": "#F6E7C1",
+      "hint": "Next comes Ishaq.",
+      "narration": {
+        "hint": {
+          "tts": "Next comes إِسْحَاق.",
+          "audio": "audio/ishaq_hint.mp3"
+        }
+      }
+    },
+    {
+      "id": "yaqub",
+      "name": "Ya'qub",
+      "nameAr": "يعقوب",
+      "art": "sticker_family_tree",
+      "era": 10,
+      "colour": "#F6E7C1",
+      "hint": "Next comes Ya'qub.",
+      "narration": {
+        "hint": {
+          "tts": "Next comes يَعْقُوب.",
+          "audio": "audio/yaqub_hint.mp3"
+        }
+      }
+    },
+    {
+      "id": "yusuf",
+      "name": "Yusuf",
+      "nameAr": "يوسف",
+      "art": "sticker_well",
+      "era": 11,
+      "colour": "#F6E7C1",
+      "hint": "Next comes Yusuf.",
+      "narration": {
+        "hint": {
+          "tts": "Next comes يُوسُف.",
+          "audio": "audio/yusuf_hint.mp3"
+        }
+      }
+    },
+    {
+      "id": "ayyub",
+      "name": "Ayyub",
+      "nameAr": "أيوب",
+      "art": "sticker_spring",
+      "era": 12,
+      "colour": "#7FA6EE",
+      "hint": "Next comes Ayyub.",
+      "narration": {
+        "hint": {
+          "tts": "Next comes <|phoneme_start|>AY0 Y UW1 B<|phoneme_end|>.",
+          "audio": "audio/ayyub_hint.mp3"
+        }
+      }
+    },
+    {
+      "id": "shuayb",
+      "name": "Shu'ayb",
+      "nameAr": "شعيب",
+      "art": "sticker_scales",
+      "era": 13,
+      "colour": "#7FA6EE",
+      "hint": "Next comes Shu'ayb.",
+      "narration": {
+        "hint": {
+          "tts": "Next comes شُعَيْب.",
+          "audio": "audio/shuayb_hint.mp3"
+        }
+      }
+    },
+    {
+      "id": "musa",
+      "name": "Musa",
+      "nameAr": "موسى",
+      "art": "sticker_staff",
+      "era": 14,
+      "colour": "#7FA6EE",
+      "hint": "Next comes Musa.",
+      "narration": {
+        "hint": {
+          "tts": "Next comes مُوسَى.",
+          "audio": "audio/musa_hint.mp3"
+        }
+      }
+    },
+    {
+      "id": "harun",
+      "name": "Harun",
+      "nameAr": "هارون",
+      "art": "sticker_two_stars",
+      "era": 15,
+      "colour": "#7FA6EE",
+      "hint": "Next comes Harun.",
+      "narration": {
+        "hint": {
+          "tts": "Next comes هَارُون.",
+          "audio": "audio/harun_hint.mp3"
+        }
+      }
+    },
+    {
+      "id": "dhul-kifl",
+      "name": "Dhul-Kifl",
+      "nameAr": "ذو الكفل",
+      "art": "sticker_hourglass",
+      "era": 16,
+      "colour": "#7FA6EE",
+      "hint": "Next comes Dhul-Kifl.",
+      "narration": {
+        "hint": {
+          "tts": "Next comes ذُو الكِفْل.",
+          "audio": "audio/dhul_kifl_hint.mp3"
+        }
+      }
+    },
+    {
+      "id": "dawud",
+      "name": "Dawud",
+      "nameAr": "داود",
+      "art": "sticker_armour",
+      "era": 17,
+      "colour": "#7FA6EE",
+      "hint": "Next comes Dawud.",
+      "narration": {
+        "hint": {
+          "tts": "Next comes دَاوُود.",
+          "audio": "audio/dawud_hint.mp3"
+        }
+      }
+    },
+    {
+      "id": "sulayman",
+      "name": "Sulayman",
+      "nameAr": "سليمان",
+      "art": "sticker_crown",
+      "era": 18,
+      "colour": "#7FA6EE",
+      "hint": "Next comes Sulayman.",
+      "narration": {
+        "hint": {
+          "tts": "Next comes سُلَيْمَان.",
+          "audio": "audio/sulayman_hint.mp3"
+        }
+      }
+    },
+    {
+      "id": "ilyas",
+      "name": "Ilyas",
+      "nameAr": "إلياس",
+      "art": "sticker_lamp",
+      "era": 19,
+      "colour": "#2B7A82",
+      "hint": "Next comes Ilyas.",
+      "narration": {
+        "hint": {
+          "tts": "Next comes إِلْيَاس.",
+          "audio": "audio/ilyas_hint.mp3"
+        }
+      }
+    },
+    {
+      "id": "al-yasa",
+      "name": "Al-Yasa'",
+      "nameAr": "اليسع",
+      "art": "sticker_bright_star",
+      "era": 20,
+      "colour": "#2B7A82",
+      "hint": "Next comes Al-Yasa'.",
+      "narration": {
+        "hint": {
+          "tts": "Next comes اليَسَع.",
+          "audio": "audio/al_yasa_hint.mp3"
+        }
+      }
+    },
+    {
+      "id": "yunus",
+      "name": "Yunus",
+      "nameAr": "يونس",
+      "art": "sticker_whale",
+      "era": 21,
+      "colour": "#2B7A82",
+      "hint": "Next comes Yunus.",
+      "narration": {
+        "hint": {
+          "tts": "Next comes يُونُس.",
+          "audio": "audio/yunus_hint.mp3"
+        }
+      }
+    },
+    {
+      "id": "zakariyya",
+      "name": "Zakariyya",
+      "nameAr": "زكريا",
+      "art": "sticker_mihrab",
+      "era": 22,
+      "colour": "#2B7A82",
+      "hint": "Next comes Zakariyya.",
+      "narration": {
+        "hint": {
+          "tts": "Next comes زَكَرِيَّا.",
+          "audio": "audio/zakariyya_hint.mp3"
+        }
+      }
+    },
+    {
+      "id": "yahya",
+      "name": "Yahya",
+      "nameAr": "يحيى",
+      "art": "sticker_scroll",
+      "era": 23,
+      "colour": "#2B7A82",
+      "hint": "Next comes Yahya.",
+      "narration": {
+        "hint": {
+          "tts": "Next comes يَحْيَى.",
+          "audio": "audio/yahya_hint.mp3"
+        }
+      }
+    },
+    {
+      "id": "isa",
+      "name": "'Isa",
+      "nameAr": "عيسى",
+      "art": "sticker_cradle",
+      "era": 24,
+      "colour": "#2B7A82",
+      "hint": "Next comes 'Isa.",
+      "narration": {
+        "hint": {
+          "tts": "Next comes عِيسَى.",
+          "audio": "audio/isa_hint.mp3"
+        }
+      }
+    },
+    {
+      "id": "muhammad",
+      "name": "Muhammad ﷺ",
+      "nameAr": "محمد ﷺ",
+      "art": "sticker_quran",
+      "era": 25,
+      "colour": "#2B7A82",
+      "hint": "Next comes Muhammad ﷺ.",
+      "narration": {
+        "hint": {
+          "tts": "Next comes مُحَمَّد صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم.",
+          "audio": "audio/muhammad_hint.mp3"
+        }
+      }
+    }
+  ],
+  "narration": {
+    "intro": {
+      "tts": "Who came first? Put the prophets in order along the trail, from the earliest to the latest. If you get stuck, tap the lightbulb.",
+      "audio": "audio/intro.mp3"
+    },
+    "done": {
+      "tts": "مَاشَاءَ اللَّه! You know the order of the prophets, from آدَم to مُحَمَّد صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم.",
+      "audio": "audio/done.mp3"
+    }
+  }
+}

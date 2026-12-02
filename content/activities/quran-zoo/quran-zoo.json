@@ -1,0 +1,679 @@
+{
+  "type": "safari",
+  "version": 5,
+  "premium": false,
+  "storagePath": "activities/quran-zoo/v1/",
+  "cardArt": "quran-zoo",
+  "title": "Quran zoo",
+  "intro": {
+    "lines": [
+      "Assalamu alaikum! Welcome to the Quran zoo!",
+      "Allah tells us about many animals in the Quran. Some of them are hiding here. Can you find all 22?"
+    ],
+    "narration": {
+      "lines_0": {
+        "tts": "السَّلَامُ عَلَيْكُم! Welcome to the قُرْآن zoo!",
+        "audio": "audio/intro_lines_0.mp3"
+      },
+      "lines_1": {
+        "tts": "الله tells us about many animals in the قُرْآن. Some of them are hiding here. Can you find all twenty-two?",
+        "audio": "audio/intro_lines_1.mp3"
+      }
+    }
+  },
+  "hintAfterSeconds": 8,
+  "finalBadge": {
+    "id": "quran_zoo_keeper",
+    "label": "Quran zoo keeper"
+  },
+  "habitats": [
+    {
+      "id": "desert",
+      "order": 1,
+      "title": "Desert",
+      "scene": "scenes/desert.webp",
+      "badge": {
+        "id": "zoo_desert",
+        "label": "Desert explorer"
+      }
+    },
+    {
+      "id": "farm",
+      "order": 2,
+      "title": "Farm",
+      "scene": "scenes/farm.webp",
+      "badge": {
+        "id": "zoo_farm",
+        "label": "Farm friend"
+      }
+    },
+    {
+      "id": "garden",
+      "order": 3,
+      "title": "Garden",
+      "scene": "scenes/garden.webp",
+      "badge": {
+        "id": "zoo_garden",
+        "label": "Garden spotter"
+      }
+    },
+    {
+      "id": "sky",
+      "order": 4,
+      "title": "Trees",
+      "scene": "scenes/sky.webp",
+      "badge": {
+        "id": "zoo_sky",
+        "label": "Sky watcher"
+      }
+    },
+    {
+      "id": "hills",
+      "order": 5,
+      "title": "Hills",
+      "scene": "scenes/hills.webp",
+      "badge": {
+        "id": "zoo_hills",
+        "label": "Hill climber"
+      }
+    }
+  ],
+  "animals": [
+    {
+      "id": "camel",
+      "habitat": "desert",
+      "anchor": {
+        "x": 0.15,
+        "y": 0.62
+      },
+      "hidden": "dune",
+      "nameEn": "The camel",
+      "nameAr": "الإِبِل",
+      "surah": "Al-Ghashiyah",
+      "ref": "88:17",
+      "surahNamed": false,
+      "story": [
+        "Allah asks us in the Quran: don't you look at the camel, and see how it was created?",
+        "Camels can walk for days in the hot desert without water. What an amazing creation!"
+      ],
+      "sticker": "sticker_camel",
+      "action": {
+        "type": "water",
+        "prompt": "Give the camel a drink!",
+        "text": "Slurp! Camels can drink a lot of water in just a few minutes."
+      },
+      "narration": {
+        "story": {
+          "tts": "الله asks us in the قُرْآن: don't you look at the camel, and see how it was created? Camels can walk for days in the hot desert without water. What an amazing creation!",
+          "audio": "audio/camel_story.mp3"
+        },
+        "action": {
+          "tts": "Slurp! Camels can drink a lot of water in just a few minutes.",
+          "audio": "audio/camel_action.mp3"
+        }
+      }
+    },
+    {
+      "id": "she-camel",
+      "habitat": "desert",
+      "anchor": {
+        "x": 0.32,
+        "y": 0.58
+      },
+      "hidden": "rock",
+      "nameEn": "Salih's she-camel",
+      "nameAr": "النَّاقَة",
+      "surah": "Ash-Shams",
+      "ref": "91:13",
+      "surahNamed": false,
+      "story": [
+        "Allah sent a special she-camel as a sign to the people of Thamud, in the time of Prophet Salih.",
+        "She had her own day to drink from the well, and no one was allowed to harm her."
+      ],
+      "sticker": "sticker_she_camel_zoo",
+      "narration": {
+        "story": {
+          "tts": "الله sent a special she-camel as a sign to the people of ثَمُود, in the time of Prophet صَالِح. She had her own day to drink from the well, and no one was allowed to harm her.",
+          "audio": "audio/she-camel_story.mp3"
+        }
+      }
+    },
+    {
+      "id": "elephant",
+      "habitat": "desert",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "hidden": "palm",
+      "nameEn": "The elephant",
+      "nameAr": "الفِيل",
+      "surah": "Al-Fil",
+      "ref": "105:1–5",
+      "surahNamed": true,
+      "story": [
+        "A king named Abraha came with elephants to destroy the Kaaba.",
+        "But Allah protected His House by sending flocks of birds. A whole surah is named after the elephant!"
+      ],
+      "sticker": "sticker_elephant",
+      "narration": {
+        "story": {
+          "tts": "A king named أَبْرَهَة came with elephants to destroy the <|phoneme_start|>K AA1 B AH0<|phoneme_end|>. But الله protected His House by sending flocks of birds. A whole soorah is named after the elephant!",
+          "audio": "audio/elephant_story.mp3"
+        }
+      }
+    },
+    {
+      "id": "horse",
+      "habitat": "desert",
+      "anchor": {
+        "x": 0.67,
+        "y": 0.6
+      },
+      "hidden": "dune",
+      "nameEn": "The horse",
+      "nameAr": "الخَيْل",
+      "surah": "Al-'Adiyat",
+      "ref": "100:1–5",
+      "surahNamed": true,
+      "story": [
+        "Surah Al-'Adiyat begins with the horses that charge and gallop, with sparks flying from their hooves.",
+        "Allah also tells us He made horses for us to ride, and as something beautiful."
+      ],
+      "sticker": "sticker_horse",
+      "narration": {
+        "story": {
+          "tts": "soorah العَادِيَات begins with the horses that charge and gallop, with sparks flying from their hooves. الله also tells us He made horses for us to ride, and as something beautiful.",
+          "audio": "audio/horse_story.mp3"
+        }
+      }
+    },
+    {
+      "id": "snake",
+      "habitat": "desert",
+      "anchor": {
+        "x": 0.85,
+        "y": 0.68
+      },
+      "hidden": "rock",
+      "nameEn": "The snake",
+      "nameAr": "الحَيَّة",
+      "surah": "Ta-Ha",
+      "ref": "20:20",
+      "surahNamed": false,
+      "story": [
+        "When Allah spoke to Prophet Musa, He told him to throw down his staff, and it became a moving snake!",
+        "It was a sign from Allah, to show Musa His power."
+      ],
+      "sticker": "sticker_snake",
+      "narration": {
+        "story": {
+          "tts": "When الله spoke to Prophet مُوسَى, He told him to throw down his staff, and it became a moving snake! It was a sign from الله, to show مُوسَى His power.",
+          "audio": "audio/snake_story.mp3"
+        }
+      }
+    },
+    {
+      "id": "cow",
+      "habitat": "farm",
+      "anchor": {
+        "x": 0.15,
+        "y": 0.6
+      },
+      "hidden": "hay",
+      "nameEn": "The cow",
+      "nameAr": "البَقَرَة",
+      "surah": "Al-Baqarah",
+      "ref": "2:67–71",
+      "surahNamed": true,
+      "story": [
+        "Allah told the Children of Isra'il to sacrifice a cow, but they kept asking question after question instead of just obeying.",
+        "The longest surah in the Quran, Al-Baqarah, is named after the cow!"
+      ],
+      "sticker": "sticker_cow",
+      "narration": {
+        "story": {
+          "tts": "الله told the Children of إِسْرَائِيل to sacrifice a cow, but they kept asking question after question instead of just obeying. The longest soorah in the قُرْآن, البَقَرَة, is named after the cow!",
+          "audio": "audio/cow_story.mp3"
+        }
+      }
+    },
+    {
+      "id": "ram",
+      "habitat": "farm",
+      "anchor": {
+        "x": 0.38,
+        "y": 0.66
+      },
+      "hidden": "fence",
+      "nameEn": "The ram",
+      "nameAr": "الكَبْش",
+      "surah": "As-Saffat",
+      "ref": "37:107",
+      "surahNamed": false,
+      "story": [
+        "When Ibrahim and Ismail both obeyed Allah, Allah sent a great sacrifice instead of Ismail. Scholars explain that it was a ram.",
+        "That's why Muslims sacrifice an animal on Eid al-Adha."
+      ],
+      "sticker": "sticker_ram",
+      "narration": {
+        "story": {
+          "tts": "When إِبْرَاهِيم and إِسْمَاعِيل both obeyed الله, الله sent a great sacrifice instead of إِسْمَاعِيل. Scholars explain that it was a ram. That's why Muslims sacrifice an animal on عِيد الأَضْحَى.",
+          "audio": "audio/ram_story.mp3"
+        }
+      }
+    },
+    {
+      "id": "sheep",
+      "habitat": "farm",
+      "anchor": {
+        "x": 0.62,
+        "y": 0.58
+      },
+      "hidden": "bush",
+      "nameEn": "The sheep",
+      "nameAr": "الغَنَم",
+      "surah": "Al-Anbiya",
+      "ref": "21:78–79",
+      "surahNamed": false,
+      "story": [
+        "One night, some sheep wandered into a field and ate all the crops! The owners went to Prophet Dawud and his son Sulayman to decide what was fair.",
+        "Allah helped young Sulayman find the fairest answer."
+      ],
+      "sticker": "sticker_sheep",
+      "narration": {
+        "story": {
+          "tts": "One night, some sheep wandered into a field and ate all the crops! The owners went to Prophet دَاوُود and his son Soolaymaan to decide what was fair. الله helped young Soolaymaan find the fairest answer.",
+          "audio": "audio/sheep_story.mp3"
+        }
+      }
+    },
+    {
+      "id": "donkey",
+      "habitat": "farm",
+      "anchor": {
+        "x": 0.85,
+        "y": 0.62
+      },
+      "hidden": "hay",
+      "nameEn": "The donkey",
+      "nameAr": "الحِمَار",
+      "surah": "Luqman",
+      "ref": "31:19",
+      "surahNamed": false,
+      "story": [
+        "Luqman gave his son some wise advice: walk calmly, and lower your voice.",
+        "He said the loudest, harshest sound is the braying of a donkey. So we speak gently!"
+      ],
+      "sticker": "sticker_donkey",
+      "narration": {
+        "story": {
+          "tts": "لُقْمَان gave his son some wise advice: walk calmly, and lower your voice. He said the loudest, harshest sound is the braying of a donkey. So we speak gently!",
+          "audio": "audio/donkey_story.mp3"
+        }
+      }
+    },
+    {
+      "id": "bee",
+      "habitat": "garden",
+      "anchor": {
+        "x": 0.15,
+        "y": 0.45
+      },
+      "hidden": "flower",
+      "nameEn": "The bee",
+      "nameAr": "النَّحْل",
+      "surah": "An-Nahl",
+      "ref": "16:68–69",
+      "surahNamed": true,
+      "story": [
+        "Allah taught the bee to build its home in mountains and trees, and to eat from all kinds of flowers.",
+        "From its tummy comes honey of different colours, a healing for people. A whole surah is named after the bee!"
+      ],
+      "sticker": "sticker_bee",
+      "narration": {
+        "story": {
+          "tts": "الله taught the bee to build its home in mountains and trees, and to eat from all kinds of flowers. From its tummy comes honey of different colours, a healing for people. A whole soorah is named after the bee!",
+          "audio": "audio/bee_story.mp3"
+        }
+      }
+    },
+    {
+      "id": "ant",
+      "habitat": "garden",
+      "anchor": {
+        "x": 0.28,
+        "y": 0.55
+      },
+      "hidden": "grass",
+      "nameEn": "The ant",
+      "nameAr": "النَّمْل",
+      "surah": "An-Naml",
+      "ref": "27:18",
+      "surahNamed": true,
+      "story": [
+        "When Prophet Sulayman's army was coming, a little ant warned the others: go into your homes so you don't get stepped on!",
+        "Sulayman heard her and smiled. A whole surah is named after the ants!"
+      ],
+      "sticker": "sticker_ant",
+      "action": {
+        "type": "march",
+        "prompt": "Tap to send the ants home!",
+        "text": "All the ants are safe inside their nest."
+      },
+      "narration": {
+        "story": {
+          "tts": "When Prophet Soolaymaan's army was coming, a little ant warned the others: go into your homes so you don't get stepped on! Soolaymaan heard her and smiled. A whole soorah is named after the ants!",
+          "audio": "audio/ant_story.mp3"
+        },
+        "action": {
+          "tts": "All the ants are safe inside their nest.",
+          "audio": "audio/ant_action.mp3"
+        }
+      }
+    },
+    {
+      "id": "spider",
+      "habitat": "garden",
+      "anchor": {
+        "x": 0.43,
+        "y": 0.4
+      },
+      "hidden": "branch",
+      "nameEn": "The spider",
+      "nameAr": "العَنْكَبُوت",
+      "surah": "Al-'Ankabut",
+      "ref": "29:41",
+      "surahNamed": true,
+      "story": [
+        "Allah says the weakest of all homes is the spider's web.",
+        "Anything people rely on instead of Allah is just as weak. A whole surah is named after the spider!"
+      ],
+      "sticker": "sticker_spider",
+      "action": {
+        "type": "web",
+        "prompt": "Watch the spider spin its web!",
+        "text": "So thin! A web looks clever, but it can't protect anyone from wind or rain."
+      },
+      "narration": {
+        "story": {
+          "tts": "الله says the weakest of all homes is the spider's web. Anything people rely on instead of الله is just as weak. A whole soorah is named after the spider!",
+          "audio": "audio/spider_story.mp3"
+        },
+        "action": {
+          "tts": "So thin! A web looks clever, but it can't protect anyone from wind or rain.",
+          "audio": "audio/spider_action.mp3"
+        }
+      }
+    },
+    {
+      "id": "fly",
+      "habitat": "garden",
+      "anchor": {
+        "x": 0.57,
+        "y": 0.52
+      },
+      "hidden": "leaf",
+      "nameEn": "The fly",
+      "nameAr": "الذُّبَاب",
+      "surah": "Al-Hajj",
+      "ref": "22:73",
+      "surahNamed": false,
+      "story": [
+        "Allah says that all the idols people worship couldn't create even one fly, even if they all worked together!",
+        "Small things show us how great Allah is."
+      ],
+      "sticker": "sticker_fly",
+      "narration": {
+        "story": {
+          "tts": "الله says that all the idols people worship couldn't create even one fly, even if they all worked together! Small things show us how great الله is.",
+          "audio": "audio/fly_story.mp3"
+        }
+      }
+    },
+    {
+      "id": "gnat",
+      "habitat": "garden",
+      "anchor": {
+        "x": 0.71,
+        "y": 0.47
+      },
+      "hidden": "flower",
+      "nameEn": "The gnat",
+      "nameAr": "البَعُوضَة",
+      "surah": "Al-Baqarah",
+      "ref": "2:26",
+      "surahNamed": false,
+      "story": [
+        "Allah says He isn't shy to use even a tiny gnat as an example.",
+        "Nothing Allah created is too small to teach us something."
+      ],
+      "sticker": "sticker_gnat",
+      "narration": {
+        "story": {
+          "tts": "الله says He isn't shy to use even a tiny gnat as an example. Nothing الله created is too small to teach us something.",
+          "audio": "audio/gnat_story.mp3"
+        }
+      }
+    },
+    {
+      "id": "locust",
+      "habitat": "garden",
+      "anchor": {
+        "x": 0.85,
+        "y": 0.62
+      },
+      "hidden": "grass",
+      "nameEn": "The locust",
+      "nameAr": "الجَرَاد",
+      "surah": "Al-A'raf",
+      "ref": "7:133",
+      "surahNamed": false,
+      "story": [
+        "Allah sent swarms of locusts as one of the signs to Pharaoh's people, to remind them to listen to Prophet Musa.",
+        "Allah shows people signs again and again, because He wants them to come back to Him."
+      ],
+      "sticker": "sticker_locust",
+      "narration": {
+        "story": {
+          "tts": "الله sent swarms of locusts as one of the signs to فِرْعَوْن's people, to remind them to listen to Prophet مُوسَى. الله shows people signs again and again, because He wants them to come back to Him.",
+          "audio": "audio/locust_story.mp3"
+        }
+      }
+    },
+    {
+      "id": "hoopoe",
+      "habitat": "sky",
+      "anchor": {
+        "x": 0.17,
+        "y": 0.36
+      },
+      "hidden": "branch",
+      "nameEn": "The hoopoe",
+      "nameAr": "الهُدْهُد",
+      "surah": "An-Naml",
+      "ref": "27:20–28",
+      "surahNamed": false,
+      "story": [
+        "Prophet Sulayman noticed the hoopoe was missing. When it came back, it brought big news: a queen in the land of Saba' whose people worshipped the sun.",
+        "Sulayman sent the hoopoe with a letter inviting them to worship Allah, and the queen became Muslim!"
+      ],
+      "sticker": "sticker_hoopoe",
+      "action": {
+        "type": "fly",
+        "prompt": "Send the hoopoe with Sulayman's letter!",
+        "text": "The letter is delivered! A little bird helped bring a whole nation to Allah."
+      },
+      "narration": {
+        "story": {
+          "tts": "Prophet Soolaymaan noticed the hoopoe was missing. When it came back, it brought big news: a queen in the land of سَبَأ whose people worshipped the sun. Soolaymaan sent the hoopoe with a letter inviting them to worship الله, and the queen became Muslim!",
+          "audio": "audio/hoopoe_story.mp3"
+        },
+        "action": {
+          "tts": "The letter is delivered! A little bird helped bring a whole nation to الله.",
+          "audio": "audio/hoopoe_action.mp3"
+        }
+      }
+    },
+    {
+      "id": "crow",
+      "habitat": "sky",
+      "anchor": {
+        "x": 0.4,
+        "y": 0.56
+      },
+      "hidden": "tree",
+      "nameEn": "The crow",
+      "nameAr": "الغُرَاب",
+      "surah": "Al-Ma'idah",
+      "ref": "5:31",
+      "surahNamed": false,
+      "story": [
+        "Long ago, one of Adam's sons didn't know what to do after a terrible mistake.",
+        "Allah sent a crow to dig in the ground and show him. He felt very sorry. A crow became his teacher!"
+      ],
+      "sticker": "sticker_crow",
+      "action": {
+        "type": "dig",
+        "prompt": "Watch the crow dig!",
+        "text": "Even a crow can teach us something, if we pay attention."
+      },
+      "narration": {
+        "story": {
+          "tts": "Long ago, one of آدَم's sons didn't know what to do after a terrible mistake. الله sent a crow to dig in the ground and show him. He felt very sorry. A crow became his teacher!",
+          "audio": "audio/crow_story.mp3"
+        },
+        "action": {
+          "tts": "Even a crow can teach us something, if we pay attention.",
+          "audio": "audio/crow_action.mp3"
+        }
+      }
+    },
+    {
+      "id": "ababil",
+      "habitat": "sky",
+      "anchor": {
+        "x": 0.63,
+        "y": 0.32
+      },
+      "hidden": "branch",
+      "nameEn": "The birds Ababil",
+      "nameAr": "طَيْرًا أَبَابِيل",
+      "surah": "Al-Fil",
+      "ref": "105:3–4",
+      "surahNamed": false,
+      "story": [
+        "When Abraha's army came with elephants to destroy the Kaaba, Allah sent flocks of birds, called Ababil.",
+        "They threw small stones, and the army was stopped. Allah protects His House!"
+      ],
+      "sticker": "sticker_ababil",
+      "narration": {
+        "story": {
+          "tts": "When أَبْرَهَة's army came with elephants to destroy the <|phoneme_start|>K AA1 B AH0<|phoneme_end|>, الله sent flocks of birds, called أَبَابِيل. They threw small stones, and the army was stopped. الله protects His House!",
+          "audio": "audio/ababil_story.mp3"
+        }
+      }
+    },
+    {
+      "id": "quail",
+      "habitat": "sky",
+      "anchor": {
+        "x": 0.86,
+        "y": 0.58
+      },
+      "hidden": "tree",
+      "nameEn": "The quail",
+      "nameAr": "السَّلْوَى",
+      "surah": "Al-Baqarah",
+      "ref": "2:57",
+      "surahNamed": false,
+      "story": [
+        "When the Children of Isra'il were in the desert, Allah sent them food from the sky: mann and salwa.",
+        "Scholars explain that salwa were quail birds. A gift of food from Allah!"
+      ],
+      "sticker": "sticker_quail",
+      "narration": {
+        "story": {
+          "tts": "When the Children of إِسْرَائِيل were in the desert, الله sent them food from the sky: مَنّ and سَلْوَى. Scholars explain that سَلْوَى were quail birds. A gift of food from الله!",
+          "audio": "audio/quail_story.mp3"
+        }
+      }
+    },
+    {
+      "id": "dog",
+      "habitat": "hills",
+      "anchor": {
+        "x": 0.15,
+        "y": 0.6
+      },
+      "hidden": "cave",
+      "nameEn": "The dog of the cave",
+      "nameAr": "الكَلْب",
+      "surah": "Al-Kahf",
+      "ref": "18:18",
+      "surahNamed": false,
+      "story": [
+        "Some young believers hid in a cave to keep their faith safe, and Allah made them sleep for hundreds of years.",
+        "Their dog lay at the cave's entrance with its paws stretched out, keeping watch the whole time!"
+      ],
+      "sticker": "sticker_dog",
+      "narration": {
+        "story": {
+          "tts": "Some young believers hid in a cave to keep their faith safe, and الله made them sleep for hundreds of years. Their dog lay at the cave's entrance with its paws stretched out, keeping watch the whole time!",
+          "audio": "audio/dog_story.mp3"
+        }
+      }
+    },
+    {
+      "id": "wolf",
+      "habitat": "hills",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "hidden": "rock",
+      "nameEn": "The wolf",
+      "nameAr": "الذِّئْب",
+      "surah": "Yusuf",
+      "ref": "12:13–17",
+      "surahNamed": false,
+      "story": [
+        "Yusuf's jealous brothers told their father that a wolf had eaten Yusuf. But it wasn't true!",
+        "The wolf didn't do anything at all. Telling lies always leads to trouble."
+      ],
+      "sticker": "sticker_wolf",
+      "narration": {
+        "story": {
+          "tts": "يُوسُف's jealous brothers told their father that a wolf had eaten يُوسُف. But it wasn't true! The wolf didn't do anything at all. Telling lies always leads to trouble.",
+          "audio": "audio/wolf_story.mp3"
+        }
+      }
+    },
+    {
+      "id": "termite",
+      "habitat": "hills",
+      "anchor": {
+        "x": 0.85,
+        "y": 0.68
+      },
+      "hidden": "log",
+      "nameEn": "The creature of the earth",
+      "nameAr": "دَابَّةُ الأَرْض",
+      "surah": "Saba'",
+      "ref": "34:14",
+      "surahNamed": false,
+      "story": [
+        "Prophet Sulayman passed away while leaning on his staff, and the jinn kept working because they didn't know.",
+        "Then a little creature of the earth, which many scholars say was a termite, ate through his staff. Even the jinn don't know the unseen!"
+      ],
+      "sticker": "sticker_termite",
+      "narration": {
+        "story": {
+          "tts": "Prophet Soolaymaan passed away while leaning on his staff, and the جِنّ kept working because they didn't know. Then a little creature of the earth, which many scholars say was a termite, ate through his staff. Even the جِنّ don't know the unseen!",
+          "audio": "audio/termite_story.mp3"
+        }
+      }
+    }
+  ],
+  "anchorsRelativeTo": "habitat"
+}

@@ -444,6 +444,8 @@ fun OnboardingScreen(
                         childName = state.childName,
                         reminderHour = state.selectedReminderHour,
                         reminderMinute = state.selectedReminderMinute,
+                        // Onboarding ends here and goes straight to sign-up. Why Alifba and the
+                        // paywall come after sign-up, from Home (HomeScreenGate)
                         onRemindMe = {
                             // TODO analytics: onboarding_completed
                             onComplete(state.childName)

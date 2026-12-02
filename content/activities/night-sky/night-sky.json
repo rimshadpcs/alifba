@@ -1,0 +1,442 @@
+{
+  "type": "sky",
+  "version": 2,
+  "premium": false,
+  "storagePath": "activities/night-sky/v1/",
+  "cardArt": "night-sky",
+  "title": "The night sky",
+  "intro": {
+    "lines": [
+      "Assalamu alaikum! The sun has set, and the night sky is waking up.",
+      "Allah filled the sky with amazing things. Drag to look around, and find all nine wonders. Then we'll use the stars to guide a lost caravan home!"
+    ],
+    "narration": {
+      "tts": "السَّلَامُ عَلَيْكُم! The sun has set, and the night sky is waking up. الله filled the sky with amazing things. Drag to look around, and find all nine wonders. Then we'll use the stars to guide a lost caravan home!",
+      "audio": "audio/intro_text.mp3"
+    }
+  },
+  "hintAfterSeconds": 8,
+  "badge": {
+    "id": "star_guide",
+    "label": "Star guide"
+  },
+  "scene": {
+    "panorama": "scenes/night-panorama.webp",
+    "widthScreens": 3,
+    "horizon": "Desert dunes on the left with a small sleeping caravan camp, a little town with lit windows in the middle, and a calm sea with a sailing ship on the right."
+  },
+  "wonders": [
+    {
+      "id": "lamps",
+      "order": 1,
+      "position": 0.12,
+      "title": "Stars like lamps",
+      "text": [
+        "Allah says He decorated the nearest sky with lamps.",
+        "Every star you see is like a tiny lamp, shining in the dark."
+      ],
+      "ayah": {
+        "arabic": "وَلَقَدْ زَيَّنَّا السَّمَاءَ الدُّنْيَا بِمَصَابِيحَ",
+        "transliteration": "Wa laqad zayyannas-sama'ad-dunya bimasabih",
+        "meaning": "And We have decorated the nearest sky with lamps.",
+        "ref": "Al-Mulk 67:5"
+      },
+      "interaction": {
+        "type": "tap-light",
+        "prompt": "Tap the dark sky to light up the stars!",
+        "count": 12
+      },
+      "narration": {
+        "title": {
+          "tts": "Stars like lamps",
+          "audio": "audio/lamps_title.mp3"
+        },
+        "text": {
+          "tts": "الله says He decorated the nearest sky with lamps. Every star you see is like a tiny lamp, shining in the dark.",
+          "audio": "audio/lamps_text.mp3"
+        },
+        "prompt": {
+          "tts": "Tap the dark sky to light up the stars!",
+          "audio": "audio/lamps_prompt.mp3"
+        },
+        "ayahArabic": {
+          "tts": "وَلَقَدْ زَيَّنَّا السَّمَاءَ الدُّنْيَا بِمَصَابِيحَ",
+          "audio": "audio/lamps_ayah_arabic.mp3"
+        },
+        "ayahMeaning": {
+          "tts": "And We have decorated the nearest sky with lamps.",
+          "audio": "audio/lamps_ayah_meaning.mp3"
+        }
+      }
+    },
+    {
+      "id": "moon",
+      "order": 2,
+      "position": 0.25,
+      "title": "The moon's light",
+      "text": [
+        "Allah made the sun a bright lamp, and the moon a gentle light.",
+        "The moon doesn't make its own light. It shines with light from the sun!"
+      ],
+      "ayah": {
+        "arabic": "وَجَعَلَ الْقَمَرَ فِيهِنَّ نُورًا وَجَعَلَ الشَّمْسَ سِرَاجًا",
+        "transliteration": "Wa ja'alal-qamara fihinna nuran wa ja'alash-shamsa siraja",
+        "meaning": "And He made the moon a light in them, and made the sun a lamp.",
+        "ref": "Nuh 71:16"
+      },
+      "interaction": {
+        "type": "reveal-moon",
+        "prompt": "Tap the moon to see where its light comes from!"
+      },
+      "narration": {
+        "title": {
+          "tts": "The moon's light",
+          "audio": "audio/moon_title.mp3"
+        },
+        "text": {
+          "tts": "الله made the sun a bright lamp, and the moon a gentle light. The moon doesn't make its own light. It shines with light from the sun!",
+          "audio": "audio/moon_text.mp3"
+        },
+        "prompt": {
+          "tts": "Tap the moon to see where its light comes from!",
+          "audio": "audio/moon_prompt.mp3"
+        },
+        "ayahArabic": {
+          "tts": "وَجَعَلَ الْقَمَرَ فِيهِنَّ نُورًا وَجَعَلَ الشَّمْسَ سِرَاجًا",
+          "audio": "audio/moon_ayah_arabic.mp3"
+        },
+        "ayahMeaning": {
+          "tts": "And He made the moon a light in them, and made the sun a lamp.",
+          "audio": "audio/moon_ayah_meaning.mp3"
+        }
+      }
+    },
+    {
+      "id": "guidance",
+      "order": 3,
+      "position": 0.38,
+      "title": "Stars to find the way",
+      "text": [
+        "Long ago, there were no maps on phones. Travellers in the desert and sailors at sea used the stars to find their way at night.",
+        "Allah tells us He made the stars to guide us in the darkness of the land and the sea."
+      ],
+      "ayah": {
+        "arabic": "وَهُوَ الَّذِي جَعَلَ لَكُمُ النُّجُومَ لِتَهْتَدُوا بِهَا",
+        "transliteration": "Wa huwal-ladhi ja'ala lakumun-nujuma litahtadu biha",
+        "meaning": "He is the One who made the stars for you, so you can find your way by them.",
+        "ref": "Al-An'am 6:97"
+      },
+      "interaction": {
+        "type": "tap-glow",
+        "prompt": "Tap the ship and the caravan!",
+        "targets": [
+          "ship",
+          "caravan_camp"
+        ]
+      },
+      "narration": {
+        "title": {
+          "tts": "Stars to find the way",
+          "audio": "audio/guidance_title.mp3"
+        },
+        "text": {
+          "tts": "Long ago, there were no maps on phones. Travellers in the desert and sailors at sea used the stars to find their way at night. الله tells us He made the stars to guide us in the darkness of the land and the sea.",
+          "audio": "audio/guidance_text.mp3"
+        },
+        "prompt": {
+          "tts": "Tap the ship and the caravan!",
+          "audio": "audio/guidance_prompt.mp3"
+        },
+        "ayahArabic": {
+          "tts": "وَهُوَ الَّذِي جَعَلَ لَكُمُ النُّجُومَ لِتَهْتَدُوا بِهَا",
+          "audio": "audio/guidance_ayah_arabic.mp3"
+        },
+        "ayahMeaning": {
+          "tts": "He is the One who made the stars for you, so you can find your way by them.",
+          "audio": "audio/guidance_ayah_meaning.mp3"
+        }
+      }
+    },
+    {
+      "id": "pole-star",
+      "order": 4,
+      "position": 0.5,
+      "title": "The star that stays still",
+      "text": [
+        "As the night goes on, the stars slowly move across the sky. But one star, the Pole Star, almost doesn't move at all!",
+        "It always shows the way north, so travellers could always find their direction."
+      ],
+      "interaction": {
+        "type": "time-spin",
+        "prompt": "Drag the clock to make the night pass. Which star stays still?",
+        "find": "pole_star"
+      },
+      "narration": {
+        "title": {
+          "tts": "The star that stays still",
+          "audio": "audio/pole-star_title.mp3"
+        },
+        "text": {
+          "tts": "As the night goes on, the stars slowly move across the sky. But one star, the Pole Star, almost doesn't move at all! It always shows the way north, so travellers could always find their direction.",
+          "audio": "audio/pole-star_text.mp3"
+        },
+        "prompt": {
+          "tts": "Drag the clock to make the night pass. Which star stays still?",
+          "audio": "audio/pole-star_prompt.mp3"
+        }
+      }
+    },
+    {
+      "id": "shapes",
+      "order": 5,
+      "position": 0.6,
+      "title": "Pictures in the stars",
+      "text": [
+        "People joined bright stars into shapes, to remember where they are.",
+        "The Plough looks like a big saucepan, and its two end stars point to the Pole Star!"
+      ],
+      "interaction": {
+        "type": "connect",
+        "prompt": "Connect the stars to make the shapes!",
+        "shapes": [
+          {
+            "id": "plough",
+            "label": "The Plough",
+            "points": 7
+          },
+          {
+            "id": "belt",
+            "label": "Three stars in a row",
+            "points": 3
+          },
+          {
+            "id": "thurayya",
+            "label": "Ath-Thurayya, the little cluster",
+            "points": 6
+          }
+        ]
+      },
+      "narration": {
+        "title": {
+          "tts": "Pictures in the stars",
+          "audio": "audio/shapes_title.mp3"
+        },
+        "text": {
+          "tts": "People joined bright stars into shapes, to remember where they are. The Plough looks like a big saucepan, and its two end stars point to the Pole Star!",
+          "audio": "audio/shapes_text.mp3"
+        },
+        "prompt": {
+          "tts": "Connect the stars to make the shapes!",
+          "audio": "audio/shapes_prompt.mp3"
+        }
+      }
+    },
+    {
+      "id": "arabic-names",
+      "order": 6,
+      "position": 0.7,
+      "title": "Stars with Arabic names",
+      "text": [
+        "Muslim astronomers, like 'Abd al-Rahman al-Sufi, studied the stars very carefully and wrote books about them.",
+        "That's why many stars still have Arabic names today! Altair comes from at-ta'ir, the flyer, and Deneb from dhanab, the tail."
+      ],
+      "interaction": {
+        "type": "tap-label",
+        "prompt": "Tap the bright stars to see their Arabic names!",
+        "stars": [
+          {
+            "name": "Altair",
+            "arabic": "الطائر",
+            "meaning": "the flyer"
+          },
+          {
+            "name": "Deneb",
+            "arabic": "ذنب",
+            "meaning": "the tail"
+          },
+          {
+            "name": "Aldebaran",
+            "arabic": "الدبران",
+            "meaning": "the follower"
+          }
+        ]
+      },
+      "narration": {
+        "title": {
+          "tts": "Stars with Arabic names",
+          "audio": "audio/arabic-names_title.mp3"
+        },
+        "text": {
+          "tts": "Muslim astronomers, like عَبْدُ الرَّحْمٰنِ الصُّوفِيّ, studied the stars very carefully and wrote books about them. That's why many stars still have Arabic names today! Altair comes from الطَّائِر, the flyer, and Deneb from ذَنَب, the tail.",
+          "audio": "audio/arabic-names_text.mp3"
+        },
+        "prompt": {
+          "tts": "Tap the bright stars to see their Arabic names!",
+          "audio": "audio/arabic-names_prompt.mp3"
+        },
+        "star_0": {
+          "tts": "Altair. الطَّائِر, the flyer.",
+          "audio": "audio/arabic-names_star_0.mp3"
+        },
+        "star_1": {
+          "tts": "Deneb. ذَنَب, the tail.",
+          "audio": "audio/arabic-names_star_1.mp3"
+        },
+        "star_2": {
+          "tts": "Aldebaran. الدَّبَرَان, the follower.",
+          "audio": "audio/arabic-names_star_2.mp3"
+        }
+      }
+    },
+    {
+      "id": "planets",
+      "order": 7,
+      "position": 0.8,
+      "title": "Wandering lights",
+      "text": [
+        "Some bright lights in the sky aren't stars at all. They're planets, like our Earth, travelling around the sun.",
+        "Venus is the brightest. Mars looks a little red, and Saturn has beautiful rings!"
+      ],
+      "interaction": {
+        "type": "telescope",
+        "prompt": "Drag the telescope over the bright lights!",
+        "planets": [
+          "venus",
+          "mars",
+          "jupiter",
+          "saturn"
+        ]
+      },
+      "narration": {
+        "title": {
+          "tts": "Wandering lights",
+          "audio": "audio/planets_title.mp3"
+        },
+        "text": {
+          "tts": "Some bright lights in the sky aren't stars at all. They're planets, like our Earth, travelling around the sun. Venus is the brightest. Mars looks a little red, and Saturn has beautiful rings!",
+          "audio": "audio/planets_text.mp3"
+        },
+        "prompt": {
+          "tts": "Drag the telescope over the bright lights!",
+          "audio": "audio/planets_prompt.mp3"
+        }
+      }
+    },
+    {
+      "id": "shooting-star",
+      "order": 8,
+      "position": 0.88,
+      "title": "Shooting stars",
+      "text": [
+        "Sometimes a streak of light zooms across the sky. That's a shooting star! It's really a tiny piece of space rock burning up high above us.",
+        "Some people make a wish on a shooting star. But Muslims know we can ask Allah for anything, at any time!"
+      ],
+      "interaction": {
+        "type": "catch",
+        "prompt": "Watch the sky, and tap a shooting star when it zooms past!"
+      },
+      "narration": {
+        "title": {
+          "tts": "Shooting stars",
+          "audio": "audio/shooting-star_title.mp3"
+        },
+        "text": {
+          "tts": "Sometimes a streak of light zooms across the sky. That's a shooting star! It's really a tiny piece of space rock burning up high above us. Some people make a wish on a shooting star. But Muslims know we can ask الله for anything, at any time!",
+          "audio": "audio/shooting-star_text.mp3"
+        },
+        "prompt": {
+          "tts": "Watch the sky, and tap a shooting star when it zooms past!",
+          "audio": "audio/shooting-star_prompt.mp3"
+        }
+      }
+    },
+    {
+      "id": "milky-way",
+      "order": 9,
+      "position": 0.95,
+      "title": "A river of stars",
+      "text": [
+        "Far from city lights, you can see a soft, glowing band across the sky. It's made of billions of stars, so many they look like milk spilled across the sky!",
+        "Allah tells us He built the sky with great power."
+      ],
+      "ayah": {
+        "arabic": "وَالسَّمَاءَ بَنَيْنَاهَا بِأَيْدٍ",
+        "transliteration": "Was-sama'a banaynaha bi'aydin",
+        "meaning": "And the sky, We built it with great power.",
+        "ref": "Adh-Dhariyat 51:47"
+      },
+      "interaction": {
+        "type": "lights-off",
+        "prompt": "Turn off the town's lights, and see what appears!"
+      },
+      "narration": {
+        "title": {
+          "tts": "A river of stars",
+          "audio": "audio/milky-way_title.mp3"
+        },
+        "text": {
+          "tts": "Far from city lights, you can see a soft, glowing band across the sky. It's made of billions of stars, so many they look like milk spilled across the sky! الله tells us He built the sky with great power.",
+          "audio": "audio/milky-way_text.mp3"
+        },
+        "prompt": {
+          "tts": "Turn off the town's lights, and see what appears!",
+          "audio": "audio/milky-way_prompt.mp3"
+        },
+        "ayahArabic": {
+          "tts": "وَالسَّمَاءَ بَنَيْنَاهَا بِأَيْدٍ",
+          "audio": "audio/milky-way_ayah_arabic.mp3"
+        },
+        "ayahMeaning": {
+          "tts": "And the sky, We built it with great power.",
+          "audio": "audio/milky-way_ayah_meaning.mp3"
+        }
+      }
+    }
+  ],
+  "finale": {
+    "type": "caravan",
+    "intro": "Oh no, a caravan is lost in the desert at night! Let's use the stars to guide it home.",
+    "prompt": "Find the Pole Star, then drag the caravan towards it to reach the town in the north.",
+    "steps": [
+      "find-pole-star",
+      "lead-caravan"
+    ],
+    "doneLines": [
+      "The caravan is home safe, thanks to the stars!",
+      "Look, the sky is getting lighter. The stars are fading as dawn comes. Allah tells us to glorify Him as the stars fade away."
+    ],
+    "say": {
+      "arabic": "سُبْحَانَ اللَّهِ",
+      "transliteration": "SubhanAllah",
+      "meaning": "Glory be to Allah.",
+      "ref": "At-Tur 52:49"
+    },
+    "outro": "Next time you see the night sky, remember: every star is a sign from Allah.",
+    "narration": {
+      "intro": {
+        "tts": "Oh no, a caravan is lost in the desert at night! Let's use the stars to guide it home.",
+        "audio": "audio/finale_intro.mp3"
+      },
+      "prompt": {
+        "tts": "Find the Pole Star, then drag the caravan towards it to reach the town in the north.",
+        "audio": "audio/finale_prompt.mp3"
+      },
+      "done": {
+        "tts": "The caravan is home safe, thanks to the stars! Look, the sky is getting lighter. The stars are fading as dawn comes. الله tells us to glorify Him as the stars fade away.",
+        "audio": "audio/finale_done.mp3"
+      },
+      "sayArabic": {
+        "tts": "سُبْحَانَ اللَّهِ",
+        "audio": "audio/finale_say_arabic.mp3"
+      },
+      "sayMeaning": {
+        "tts": "Glory be to الله.",
+        "audio": "audio/finale_say_meaning.mp3"
+      },
+      "outro": {
+        "tts": "Next time you see the night sky, remember: every star is a sign from الله.",
+        "audio": "audio/finale_outro.mp3"
+      }
+    }
+  }
+}

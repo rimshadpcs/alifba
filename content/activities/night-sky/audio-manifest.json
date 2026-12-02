@@ -1,0 +1,229 @@
+{
+  "clips": {
+    "intro_text": {
+      "hash": "ac114cd18da1d2eb",
+      "source": "dd9c920a6b58052d",
+      "bytes": 122296
+    },
+    "lamps_title": {
+      "hash": "81d8033f875e4ae7",
+      "source": "f0ef1e9c333967b9",
+      "bytes": 11745
+    },
+    "lamps_text": {
+      "hash": "067b50b16541a531",
+      "source": "51ca62aba9f9a9de",
+      "bytes": 58766
+    },
+    "lamps_prompt": {
+      "hash": "51cec2e57cb9ffbd",
+      "source": "1d5dfeaac2d25082",
+      "bytes": 20314
+    },
+    "lamps_ayah_arabic": {
+      "hash": "40e7cf2bb3a9c172",
+      "source": "9dd18f6c80e9f723",
+      "bytes": 24702
+    },
+    "lamps_ayah_meaning": {
+      "hash": "e0272c16fc14c609",
+      "source": "34a2ee08c017094c",
+      "bytes": 23657
+    },
+    "moon_title": {
+      "hash": "66e79a5ee4fb7cb5",
+      "source": "0697a8ab8777d72e",
+      "bytes": 9238
+    },
+    "moon_text": {
+      "hash": "3683611e91dd46ef",
+      "source": "2ac42a0943f1e820",
+      "bytes": 73812
+    },
+    "moon_prompt": {
+      "hash": "a6c027c2222adf3a",
+      "source": "ac58ec4f078526af",
+      "bytes": 20105
+    },
+    "moon_ayah_arabic": {
+      "hash": "7972c6142aa37b95",
+      "source": "eb4b5fde8ccc782b",
+      "bytes": 32852
+    },
+    "moon_ayah_meaning": {
+      "hash": "5d3e67f7ec9de32e",
+      "source": "54d19d31f1f997e4",
+      "bytes": 32434
+    },
+    "guidance_title": {
+      "hash": "38dc33fc9310c698",
+      "source": "7f3cedebff03baed",
+      "bytes": 13835
+    },
+    "guidance_text": {
+      "hash": "7c7d7f32cfc1a912",
+      "source": "3d3674daf2e1ea39",
+      "bytes": 112892
+    },
+    "guidance_prompt": {
+      "hash": "fb84f971ec010d98",
+      "source": "a61d16b66ac4025d",
+      "bytes": 17597
+    },
+    "guidance_ayah_arabic": {
+      "hash": "c9f09a1476e594c0",
+      "source": "e72b4ae0b0e1abc4",
+      "bytes": 32643
+    },
+    "guidance_ayah_meaning": {
+      "hash": "b1469624bd4fd32a",
+      "source": "10cb2d2244795501",
+      "bytes": 37450
+    },
+    "pole-star_title": {
+      "hash": "98774e98c76bb3ef",
+      "source": "5e1365a6ba99e653",
+      "bytes": 14462
+    },
+    "pole-star_text": {
+      "hash": "5a0238b04bd2a88e",
+      "source": "04a0ba1a4b4e26b6",
+      "bytes": 98472
+    },
+    "pole-star_prompt": {
+      "hash": "1947874c975999c6",
+      "source": "589560280a2fb972",
+      "bytes": 33688
+    },
+    "shapes_title": {
+      "hash": "c01f5fdde42bf479",
+      "source": "d136b0a68effeb2a",
+      "bytes": 12790
+    },
+    "shapes_text": {
+      "hash": "cb4e2aecbf3b89f4",
+      "source": "4af119607927a147",
+      "bytes": 74230
+    },
+    "shapes_prompt": {
+      "hash": "e921da631bdaa403",
+      "source": "ae4755d9ad980adf",
+      "bytes": 19060
+    },
+    "arabic-names_title": {
+      "hash": "017766f7afd30e03",
+      "source": "c74c3f09273b7e47",
+      "bytes": 16343
+    },
+    "arabic-names_text": {
+      "hash": "e3a34cc2d849a4b4",
+      "source": "15cd553c567e303e",
+      "bytes": 131282
+    },
+    "arabic-names_prompt": {
+      "hash": "f447e721c26015b2",
+      "source": "7e461cc7273df7a9",
+      "bytes": 28255
+    },
+    "arabic-names_star_0": {
+      "hash": "71434521caf13af6",
+      "source": "cf8df2891526b7b6",
+      "bytes": 26792
+    },
+    "arabic-names_star_1": {
+      "hash": "3e8d2e16a0e95299",
+      "source": "423cf1314735305f",
+      "bytes": 22821
+    },
+    "arabic-names_star_2": {
+      "hash": "fea3bad06936afa3",
+      "source": "1f4d93b1981f92be",
+      "bytes": 30554
+    },
+    "planets_title": {
+      "hash": "9b4f85faf339128a",
+      "source": "495b437eb5a28048",
+      "bytes": 10492
+    },
+    "planets_text": {
+      "hash": "06b9bd351fdc074f",
+      "source": "0a77c49f8cdee967",
+      "bytes": 103069
+    },
+    "planets_prompt": {
+      "hash": "0bf8a4589bca5c7d",
+      "source": "40dcd3a07af97092",
+      "bytes": 20314
+    },
+    "shooting-star_title": {
+      "hash": "1961bb3f4db7d0f9",
+      "source": "bcec192e5f1ec1f4",
+      "bytes": 10700
+    },
+    "shooting-star_text": {
+      "hash": "f5014203165507f1",
+      "source": "14634a78dab00572",
+      "bytes": 140059
+    },
+    "shooting-star_prompt": {
+      "hash": "720b4b231aa53c58",
+      "source": "e9e6805ea968d3a6",
+      "bytes": 34942
+    },
+    "milky-way_title": {
+      "hash": "019e526127879ffb",
+      "source": "584e3a26e913cb27",
+      "bytes": 11536
+    },
+    "milky-way_text": {
+      "hash": "d0adcd9d7e7526a2",
+      "source": "772a17faea77dbab",
+      "bytes": 114981
+    },
+    "milky-way_prompt": {
+      "hash": "43f226ac78fb7473",
+      "source": "a63bbb663b820bc6",
+      "bytes": 27001
+    },
+    "milky-way_ayah_arabic": {
+      "hash": "fbda23e1b09df00a",
+      "source": "ce3760209684e006",
+      "bytes": 20314
+    },
+    "milky-way_ayah_meaning": {
+      "hash": "af6d83f7419bcf9a",
+      "source": "031be5bf52e6aad2",
+      "bytes": 23448
+    },
+    "finale_intro": {
+      "hash": "27c3247516d1783f",
+      "source": "f16d5abb7780d396",
+      "bytes": 46436
+    },
+    "finale_prompt": {
+      "hash": "1b7a29a1bc83364e",
+      "source": "8aa88f7c837e5546",
+      "bytes": 37868
+    },
+    "finale_done": {
+      "hash": "e91146661281548e",
+      "source": "e5f24666f9498c69",
+      "bytes": 99099
+    },
+    "finale_say_arabic": {
+      "hash": "b4506e5226cdbac4",
+      "source": "a795bdbc60b50cd4",
+      "bytes": 9656
+    },
+    "finale_say_meaning": {
+      "hash": "626c053e03eebc90",
+      "source": "ba9f96ce3f921ef9",
+      "bytes": 12372
+    },
+    "finale_outro": {
+      "hash": "6274a28d7afe244a",
+      "source": "85a270814aef0eaa",
+      "bytes": 43719
+    }
+  }
+}

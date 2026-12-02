@@ -11,8 +11,13 @@ import com.posthog.PostHog
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
+
+/** How long a collected virtue's badge stays over the scene */
+private const val VIRTUE_TOAST_MS = 2600L
 
 /** The words the player itself shows. Kept in one place, and the same on iOS (JourneyCopy in JourneyPlayerViewModel.swift). */
 object JourneyCopy {
@@ -20,6 +25,8 @@ object JourneyCopy {
     const val STAMP_EARNED = "Stamp earned!"
     const val COMPLETION_TITLE = "Journey complete!"
     const val COMPLETION_BODY = "You finished every stop."
+    const val COMPLETION_VIRTUES = "You collected every quality:"
+    const val COMPLETION_STICKERS = "You collected every sticker:"
     const val BACK_TO_ACTIVITIES = "Back to activities"
     const val PLAY_AGAIN = "Play again"
     const val RESTART = "Start again"
@@ -27,13 +34,14 @@ object JourneyCopy {
     const val RESTART_BODY = "You'll go back to the very beginning. Your stamps are safe."
     const val RESTART_CANCEL = "Keep playing"
     const val UNAVAILABLE = "This journey isn't ready yet."
+    const val NEEDS_UPDATE = "This journey is new! Please update Alifba to play it."
 }
 
 sealed interface JourneyScreenState {
     data object Loading : JourneyScreenState
 
-    /** No such journey, or it couldn't be loaded. */
-    data object Unavailable : JourneyScreenState
+    /** No such journey, or it couldn't be loaded. [needsUpdate]: it is there, but made for a newer build than this one. */
+    data class Unavailable(val needsUpdate: Boolean = false) : JourneyScreenState
 
     data class Playing(
         val journey: Journey,
@@ -46,10 +54,30 @@ sealed interface JourneyScreenState {
         val scene: String,
         val isStepDone: Boolean,
         val canGoNext: Boolean,
+        val canGoBack: Boolean,
+        /** say: the phrase just tapped is still being spoken, so its card stays up */
+        val speaking: Boolean,
         /** How far through the journey the child is, 0 to 1 */
-        val fraction: Float
+        val fraction: Float,
+        /** The name of the virtue just collected, shown for a moment over the scene; empty for none */
+        val virtueToast: String = "",
+        /** The picture of the sticker just collected, shown with [virtueToast]; empty for a virtue */
+        val toastSprite: String = ""
     ) : JourneyScreenState
 }
+
+/**
+ * A journey made on the device rather than loaded from activities/{id}: a Sunnah kitchen recipe, or
+ * its rules. Its progress goes to [onProgress] instead of the journey store, and [onCompleted] is
+ * called once its last step is done. [key] tells one run from another.
+ */
+class LocalJourneyRun(
+    val key: String,
+    val journey: Journey,
+    val progress: JourneyProgress,
+    val onProgress: (JourneyProgress) -> Unit,
+    val onCompleted: () -> Unit
+)
 
 /**
  * Loads a journey from activities/{activityId}, runs it through [JourneyEngine], and does the
@@ -63,8 +91,12 @@ class JourneyPlayerViewModel(application: Application) : AndroidViewModel(applic
     private val _screen = MutableStateFlow<JourneyScreenState>(JourneyScreenState.Loading)
     val screen: StateFlow<JourneyScreenState> = _screen
 
+    private val achievements = JourneyAchievements(application)
     private var activityId = ""
     private var engine: JourneyEngine? = null
+    /** True once a collection's last chapter has just been finished: the screen closes itself, back to the chapter screen */
+    private val _returnNow = kotlinx.coroutines.flow.MutableStateFlow(false)
+    val returnNow: kotlinx.coroutines.flow.StateFlow<Boolean> = _returnNow
     private var audio: JourneyAudio? = null
 
     /** [startStop] and [startStep] are for debug builds: open straight at that stop (and step). */
@@ -72,18 +104,26 @@ class JourneyPlayerViewModel(application: Application) : AndroidViewModel(applic
         if (this.activityId == activityId && engine != null) return
         this.activityId = activityId
         engine = null
+        local = null
+        _returnNow.value = false
         _screen.value = JourneyScreenState.Loading
 
         viewModelScope.launch {
+            var needsUpdate = false
             val journey = try {
                 val doc = firestore.collection("activities").document(activityId).get().await()
-                doc.data?.let { Journey.fromFirestore(doc.id, it) }
+                // Content made for a newer build is not tried: it would be read wrongly, or not at all
+                needsUpdate = (doc.getLong("format") ?: 1L) > JOURNEY_FORMAT
+                if (needsUpdate) null
+                else doc.data?.let { Journey.fromFirestore(doc.id, it) }.also {
+                    if (it == null) Log.w(TAG, "activities/$activityId is ${if (doc.exists()) "not a journey this build can read (type ${doc.getString("type")})" else "missing"}")
+                }
             } catch (e: Exception) {
                 Log.w(TAG, "Couldn't load activities/$activityId", e)
                 null
             }
             if (journey == null) {
-                _screen.value = JourneyScreenState.Unavailable
+                _screen.value = JourneyScreenState.Unavailable(needsUpdate)
                 return@launch
             }
 
@@ -93,16 +133,74 @@ class JourneyPlayerViewModel(application: Application) : AndroidViewModel(applic
                 remote.await()?.let(local::mergedWith) ?: local
             }
 
-            audio = JourneyAudio(getApplication(), journey.storagePath)
+            audio = JourneyAudio(getApplication(), viewModelScope, journey.storagePath, journey.version) { storageUrl(journey, it) }
             engine = JourneyEngine(journey, progress, startStop, startStep, ::handle)
+            // Stamps earned before, or while there was no profile to keep them in, join the achievements now
+            launch { achievements.award(progress.stamps) }
             publish()
         }
     }
 
+    /** Runs a journey made on the device (see [LocalJourneyRun]). */
+    fun openLocal(run: LocalJourneyRun) {
+        if (activityId == run.key && engine != null) return
+        activityId = run.key
+        local = run
+        _returnNow.value = false
+        audio?.stop()
+        spoken = ""
+        audio = JourneyAudio(getApplication(), viewModelScope, run.journey.storagePath, run.journey.version) { storageUrl(run.journey, it) }
+        engine = JourneyEngine(run.journey, run.progress, null, null, ::handle)
+        publish()
+    }
+
+    /** The run in hand when it is a journey made on the device; null for one loaded from Firestore */
+    private var local: LocalJourneyRun? = null
+
+    fun onCut() = act { it.onCut() }
+    fun onWashStage(stage: Int) = act { it.onWashStage(stage) }
+    fun onFinished() = act { it.onFinished() }
+
+    /** say: the phrases opened from the link under the card ("See the full dua") are read out. */
+    fun onMore() {
+        val engine = engine ?: return
+        val s = engine.step as? JourneyStep.Say ?: return
+        val clips = listOf("moreArabic_0", "moreMeaning_0").mapNotNull { engine.stop.narration[s.id]?.get(it) }
+        if (clips.isNotEmpty()) audio?.play(clips)
+    }
+
     fun onDialogTap() = act { it.onDialogTap() }
     fun onNext() = act { it.onNext() }
+
+    /** Saves the place now, before the child leaves for another activity. */
+    fun saveHere() { engine?.saveHere() }
+    fun onBack() {
+        audio?.stop()
+        spoken = ""
+        act { it.onBack() }
+    }
     fun onHotspot(id: String) = act { it.onHotspot(id) }
     fun onLap() = act { it.onLap() }
+    fun onTapSpot(id: String) = act { it.onTapSpot(id) }
+    fun onHeld() = act { it.onHeld() }
+    fun onSailed() = act { it.onSailed() }
+
+    /** The virtue badge on screen, and the timer that takes it down */
+    private var virtueToast = ""
+    private var toastSprite = ""
+    private var virtueJob: Job? = null
+
+    private fun showVirtue(label: String, sprite: String = "") {
+        if (label.isEmpty()) return
+        virtueToast = label
+        toastSprite = sprite
+        virtueJob?.cancel()
+        virtueJob = viewModelScope.launch {
+            delay(VIRTUE_TOAST_MS)
+            virtueToast = ""
+            publish(speak = false)
+        }
+    }
     fun onStampPressed() = act { it.onStampPressed() }
 
     /** drag: an item was let go over a target (or nothing). True if the target took it. */
@@ -136,18 +234,38 @@ class JourneyPlayerViewModel(application: Application) : AndroidViewModel(applic
     /** Start the journey again from its first stop. */
     fun restart() {
         audio?.stop()
+        spoken = ""
         act { it.restart() }
     }
 
-    /** say: a phrase was tapped. Its recording plays if there is one. */
+    /**
+     * say: a phrase was tapped. Its Arabic is spoken, then its meaning, and then the dialog's new
+     * line if the tap changed it (the outro, after the last phrase).
+     */
     fun onPhrase(index: Int) {
         val engine = engine ?: return
-        val step = engine.step
-        if (step is JourneyStep.Say && !engine.isInIntro && index == engine.state.count) {
-            audio?.playIfCached("audio/${step.id}-${index + 1}.mp3")
+        val counts = engine.step is JourneyStep.Say && !engine.isInIntro && index == engine.state.count
+        val clips = if (counts) engine.phraseClips(index) else emptyList()
+        engine.onPhrase(index)
+        publish(speak = false)
+        if (!counts) return
+        val line = engine.dialog.audio
+        // The card stays on this phrase until its Arabic and meaning have been heard
+        speaking = clips.isNotEmpty()
+        publish(speak = false)
+        audio?.play(if (line != spoken) clips + line else clips, first = clips.size) {
+            speaking = false
+            publish(speak = false)
         }
-        act { it.onPhrase(index) }
+        spoken = line
     }
+
+    /** say: the phrase just tapped is still being spoken */
+    private var speaking = false
+
+    /** The dialog clip last started, so a line is spoken once, when it comes up */
+    private var spoken = ""
+    private var prefetchedStop = ""
 
     private fun act(action: (JourneyEngine) -> Unit) {
         val engine = engine ?: return
@@ -155,18 +273,32 @@ class JourneyPlayerViewModel(application: Application) : AndroidViewModel(applic
         publish()
     }
 
-    private fun publish() {
+    private fun publish(speak: Boolean = true) {
         val engine = engine ?: return
+        val dialog = engine.dialog
+        if (speak && dialog.audio != spoken) {
+            // A new line: say it. A line with no recording stops whatever was being said.
+            spoken = dialog.audio
+            if (dialog.audio.isEmpty()) audio?.stop() else audio?.play(dialog.audio)
+        }
+        if (engine.stop.id != prefetchedStop) {
+            prefetchedStop = engine.stop.id
+            audio?.prefetch(engine.stop.narration.values.flatMap { it.values })
+        }
         _screen.value = JourneyScreenState.Playing(
             journey = engine.journey,
             stop = engine.stop,
             step = if (engine.isInIntro) null else engine.step,
             player = engine.state,
-            dialog = engine.dialog,
+            dialog = dialog,
             scene = engine.scene,
             isStepDone = engine.isStepDone,
             canGoNext = engine.canGoNext,
-            fraction = engine.fraction
+            canGoBack = engine.canGoBack,
+            speaking = speaking,
+            fraction = engine.fraction,
+            virtueToast = virtueToast,
+            toastSprite = toastSprite
         )
     }
 
@@ -178,9 +310,22 @@ class JourneyPlayerViewModel(application: Application) : AndroidViewModel(applic
             is JourneyEvent.StopStarted -> track("stop_started", "stop_id" to event.stopId)
             is JourneyEvent.StepCompleted -> track("step_completed", "stop_id" to event.stopId, "step_id" to event.stepId)
             is JourneyEvent.StopCompleted -> track("stop_completed", "stop_id" to event.stopId)
-            is JourneyEvent.StampEarned -> track("stamp_earned", "stamp" to event.stamp)
-            JourneyEvent.JourneyCompleted -> track("journey_completed")
+            is JourneyEvent.StampEarned -> {
+                track("stamp_earned", "stamp" to event.stamp)
+                viewModelScope.launch { achievements.award(listOf(event.stamp)) }
+            }
+            is JourneyEvent.VirtueEarned -> {
+                track("virtue_earned", "stop_id" to event.stopId, "virtue" to event.virtue)
+                val earnedAt = engine?.journey?.stops?.firstOrNull { it.id == event.stopId }
+                showVirtue(earnedAt?.virtueLabel.orEmpty(), earnedAt?.stickerSprite.orEmpty())
+            }
+            JourneyEvent.JourneyCompleted -> {
+                track("journey_completed")
+                local?.onCompleted?.invoke()
+                if (engine?.journey?.returnToCollection == true) _returnNow.value = true
+            }
             is JourneyEvent.ProgressChanged -> {
+                local?.let { it.onProgress(event.progress); return }
                 val id = activityId
                 viewModelScope.launch { progressStore.save(id, event.progress) }
             }
@@ -192,9 +337,18 @@ class JourneyPlayerViewModel(application: Application) : AndroidViewModel(applic
     }
 
     /** Download address of a file of this journey (a scene image) in the Storage bucket. */
+    /** Download address of a stamp's picture (activities/badges/{stampId}.png in the Storage bucket). */
+    fun stampUrl(stampId: String): String {
+        val bucket = FirebaseApp.getInstance().options.storageBucket ?: "alifba-app.appspot.com"
+        return "https://firebasestorage.googleapis.com/v0/b/$bucket/o/${Uri.encode("activities/badges/$stampId.png")}?alt=media"
+    }
+
     fun storageUrl(journey: Journey, relativePath: String): String {
         val bucket = FirebaseApp.getInstance().options.storageBucket ?: "alifba-app.appspot.com"
-        return "https://firebasestorage.googleapis.com/v0/b/$bucket/o/${Uri.encode(journey.storagePath + relativePath)}?alt=media"
+        // A file shared between journeys is given by its full path in the bucket; a journey's own
+        // is relative to its storage path
+        val path = if (relativePath.startsWith("activities/")) relativePath else journey.storagePath + relativePath
+        return "https://firebasestorage.googleapis.com/v0/b/$bucket/o/${Uri.encode(path)}?alt=media"
     }
 
     override fun onCleared() {
@@ -204,8 +358,11 @@ class JourneyPlayerViewModel(application: Application) : AndroidViewModel(applic
     /** Called when the player is closed, so the next open starts from saved progress again. */
     fun close() {
         audio?.stop()
+        spoken = ""
+        prefetchedStop = ""
         engine = null
         activityId = ""
+        local = null
         _screen.value = JourneyScreenState.Loading
     }
 

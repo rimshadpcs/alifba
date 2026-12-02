@@ -1,0 +1,70 @@
+{
+  "type": "memory",
+  "version": 1,
+  "premium": true,
+  "storagePath": "games/memory-hajj/v1/",
+  "cardArt": "memory-hajj",
+  "title": "Memory: Hajj journey",
+  "cardBack": "card_back_hajj",
+  "shuffle": "every-open",
+  "grid": {
+    "columns": 10,
+    "rows": 2
+  },
+  "stars": {
+    "three": 14,
+    "two": 20
+  },
+  "pairs": [
+    {
+      "id": "kaaba",
+      "name": "Kaaba",
+      "art": "card_kaaba"
+    },
+    {
+      "id": "ihram",
+      "name": "Ihram cloths",
+      "art": "card_ihram"
+    },
+    {
+      "id": "zamzam",
+      "name": "Zamzam cup",
+      "art": "card_zamzam"
+    },
+    {
+      "id": "safa-marwah",
+      "name": "Safa and Marwah",
+      "art": "card_safa_marwah"
+    },
+    {
+      "id": "mina-tents",
+      "name": "Mina tents",
+      "art": "card_mina_tents"
+    },
+    {
+      "id": "arafat",
+      "name": "Mount Arafat",
+      "art": "card_arafat"
+    },
+    {
+      "id": "pebbles",
+      "name": "Pebbles",
+      "art": "card_pebbles"
+    },
+    {
+      "id": "jamarat",
+      "name": "Jamarat",
+      "art": "card_jamarat"
+    },
+    {
+      "id": "sheep",
+      "name": "Sheep",
+      "art": "card_sheep"
+    },
+    {
+      "id": "scissors",
+      "name": "Scissors",
+      "art": "card_scissors"
+    }
+  ]
+}

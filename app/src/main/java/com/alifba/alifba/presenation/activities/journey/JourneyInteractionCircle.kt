@@ -37,10 +37,12 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -51,9 +53,13 @@ import kotlin.math.hypot
 import kotlin.math.sin
 
 /**
- * The "trace" step with path "loop": tawaf. A dotted ellipse around [center], and a footstep
- * marker the child drags round it ANTI-CLOCKWISE (so the Kaaba stays on the child's left). A lap
- * starts and ends on the side of the ellipse facing [start] (the Black Stone corner).
+ * The "trace" step with path "loop": tawaf, seen from above. The whole screen becomes the white
+ * floor round the Kaaba, the Kaaba is a square in the middle, and a dotted circle on the floor
+ * is the path. The child drags a footstep marker round it ANTI-CLOCKWISE (so the Kaaba stays on
+ * their left). A lap starts and ends on the side facing [start] from [center] (the Black Stone
+ * corner). Looking down means the finger moves over the ground, not through the sky.
+ *
+ * The view is drawn here until real art arrives (a top-down scene; see the style guide).
  *
  * How it counts, the same on iOS (JourneyInteractionCircle.swift):
  * - The finger's angle around the centre comes from atan2, measured in the ellipse's own
@@ -74,12 +80,26 @@ private const val DEAD_ZONE = 0.15f
 private const val WRONG_WAY = 0.35f
 private val MARKER = 64.dp
 
+private val matafFloor = Color(0xFFF1EEE6)
+private val matafPaving = Color(0xFFE2DCCF)
+private val matafShadow = Color(0x33000000)
+private val matafSilver = Color(0xFFD5D9E0)
+private val matafTrack = Color(0xFF9A958C)
+private val kaabaBlack = Color(0xFF1F1F24)
+private val kaabaRoof = Color(0xFF2E2E36)
+private val pilgrimHead = Color(0xFFE3C99A)
+/** Other pilgrims on the floor, and the rings they walk on (as shares of the path's radius; the path itself is 1) */
+private const val PILGRIMS = 14
+private val PILGRIM_RINGS = listOf(0.66f, 1.22f, 0.8f, 1.38f)
+
 @Composable
 internal fun TraceLoopStep(
     center: JourneyAnchor,
     start: JourneyAnchor,
     count: Int,
     repeat: Int,
+    topInset: Dp,
+    bottomInset: Dp,
     alifbaFont: FontFamily,
     onLap: () -> Unit
 ) {
@@ -90,6 +110,8 @@ internal fun TraceLoopStep(
         val pop = remember { Pop() }
         /** Anti-clockwise radians covered in the current lap, 0 to 2π */
         var lap by remember { mutableFloatStateOf(0f) }
+        /** All the anti-clockwise turning done in this step, in radians: the other pilgrims walk by it */
+        var turned by remember { mutableFloatStateOf(0f) }
         var wrongWay by remember { mutableStateOf(false) }
         var dragging by remember { mutableStateOf(false) }
         val currentOnStep by rememberUpdatedState(onStep)
@@ -104,11 +126,14 @@ internal fun TraceLoopStep(
 
         InteractionScene { width, height ->
             val frame = SceneFrame(width, height)
-            val cx = frame.x(center)
-            val cy = frame.y(center)
-            // Wide, flat ellipse that fits between the top bar and the dialog on a phone
-            val ry = height * 0.2f
-            val rx = minOf(width * 0.22f, ry * 2.2f)
+            // The path is a circle in the middle of the room left by the top buttons and the
+            // two-line dialog (the title is hidden while tracing, as it is while throwing)
+            val top = topInset + ThrowLayout.TOP_CLEAR
+            val bottom = height - bottomInset - ThrowLayout.BOTTOM_CLEAR
+            val cx = width / 2
+            val cy = (top + bottom) / 2
+            val ry = minOf((bottom - top) / 2 - MARKER / 2 - 4.dp, width * 0.3f).coerceAtLeast(MARKER)
+            val rx = ry
             val density = LocalDensity.current
             val cxPx = with(density) { cx.toPx() }
             val cyPx = with(density) { cy.toPx() }
@@ -116,7 +141,7 @@ internal fun TraceLoopStep(
             val ryPx = with(density) { ry.toPx() }
             // Where a lap starts and ends: the direction of the start place from the centre, in the
             // ellipse's own proportions (angles run clockwise from the right, y down)
-            val START = atan2((frame.y(start) - cy) / ry, (frame.x(start) - cx) / rx)
+            val START = atan2((frame.y(start) - frame.y(center)).value, (frame.x(start) - frame.x(center)).value)
             val done = count >= repeat
             val currentDone by rememberUpdatedState(done)
 
@@ -159,9 +184,10 @@ internal fun TraceLoopStep(
                                     clockwise = 0f
                                     wrongWay = false
                                     lap += -delta
+                                    turned += -delta
                                     while (lap >= TWO_PI) {
                                         lap -= TWO_PI
-                                        feedback.play()
+                                        feedback.play(JourneyEffect.Click)
                                         scope.launch { pop.play() }
                                         currentOnStep()
                                     }
@@ -174,9 +200,20 @@ internal fun TraceLoopStep(
                     }
             ) {
                 Canvas(modifier = Modifier.fillMaxSize()) {
+                    drawMataf(Offset(cxPx, cyPx), rxPx * 0.62f, rxPx * 0.55f, START)
+                    // Other pilgrims, seen from above (white ihram, a head), walking round with the
+                    // child: they only move when the child does, each at a pace of their own
+                    for (i in 0 until PILGRIMS) {
+                        val ring = PILGRIM_RINGS[i % PILGRIM_RINGS.size]
+                        val angle = i * 2.4f - turned * (0.45f + 0.12f * (i % 4))
+                        val at = Offset(cxPx + rxPx * ring * cos(angle), cyPx + ryPx * ring * sin(angle))
+                        drawCircle(matafShadow, 8.dp.toPx(), at + Offset(1.5.dp.toPx(), 1.5.dp.toPx()))
+                        drawCircle(Color.White, 7.dp.toPx(), at)
+                        drawCircle(pilgrimHead, 3.5.dp.toPx(), at)
+                    }
                     // Dotted track
                     drawOval(
-                        color = Color.White,
+                        color = matafTrack,
                         topLeft = Offset(cxPx - rxPx, cyPx - ryPx),
                         size = Size(rxPx * 2, ryPx * 2),
                         style = Stroke(
@@ -261,4 +298,42 @@ internal fun FootstepsSprite() {
         foot(w * 0.14f, h * 0.02f)
         foot(w * 0.56f, h * 0.3f)
     }
+}
+
+/**
+ * The floor round the Kaaba, seen from above, filling the canvas: pale stone with rings of paving,
+ * the Kaaba as a black square of [side] with its gold band, the Black Stone in the corner facing
+ * [start] (an angle; 0 is right, y down), Hijr Isma'il as a low curved wall against the next wall
+ * but one going round anti-clockwise, and Maqam Ibrahim as a small gold dot off the wall between.
+ * Used by the tawaf trace and by a look-around step with view "top". iOS: drawMataf.
+ */
+internal fun DrawScope.drawMataf(centre: Offset, side: Float, ring: Float, start: Float) {
+    drawRect(matafFloor)
+    for (n in 1..7) drawCircle(matafPaving, ring * (1f + 0.82f * n), centre, style = Stroke(2.dp.toPx()))
+    // The corner with the Black Stone, and the two corners after it going anti-clockwise
+    val sx = if (cos(start) < 0f) -1f else 1f
+    val sy = if (sin(start) < 0f) -1f else 1f
+    val c0 = Offset(sx, sy)
+    val c1 = Offset(sy, -sx)
+    val c2 = Offset(-sx, -sy)
+    val doorWall = (c0 + c1) / 2f
+    val hijrWall = (c1 + c2) / 2f
+    // Hijr Isma'il: half a ring, open towards the Kaaba's wall
+    val hijrAt = centre + hijrWall * (side / 2)
+    val facing = Math.toDegrees(atan2(hijrWall.y, hijrWall.x).toDouble()).toFloat()
+    val reach = side * 0.42f
+    drawArc(Color.White, facing - 90f, 180f, false, hijrAt - Offset(reach, reach), Size(reach * 2, reach * 2), style = Stroke(side * 0.09f))
+    // The Kaaba: a black square with its gold band, a little lighter on top
+    val corner = centre - Offset(side / 2, side / 2)
+    drawRect(matafShadow, corner + Offset(side * 0.08f, side * 0.08f), Size(side, side))
+    drawRect(kaabaBlack, corner, Size(side, side))
+    drawRect(interactionGold, corner + Offset(side * 0.1f, side * 0.1f), Size(side * 0.8f, side * 0.8f), style = Stroke(side * 0.07f))
+    drawRect(kaabaRoof, corner + Offset(side * 0.2f, side * 0.2f), Size(side * 0.6f, side * 0.6f))
+    val stoneAt = centre + c0 * (side / 2)
+    drawCircle(matafSilver, side * 0.14f, stoneAt)
+    drawCircle(kaabaBlack, side * 0.08f, stoneAt)
+    // Maqam Ibrahim, a little way off the wall with the door
+    val maqamAt = centre + doorWall * (side / 2 + side * 0.4f) + (c0 - c1) * (side * 0.08f)
+    drawCircle(matafShadow, side * 0.1f, maqamAt + Offset(side * 0.03f, side * 0.03f))
+    drawCircle(interactionGold, side * 0.09f, maqamAt)
 }

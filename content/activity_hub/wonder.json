@@ -1,0 +1,89 @@
+{
+  "title": "Wonders",
+  "icon": "sparkle",
+  "order": 3,
+  "visible": true,
+  "style": {
+    "layout": "row",
+    "cardSize": "medium",
+    "headerColor": "#FFFFFF",
+    "accentColor": "#C98A1B",
+    "bandColor": "#FBF0D6"
+  },
+  "items": [
+    {
+      "id": "signs-in-nature",
+      "type": "playground",
+      "title": "Signs in nature",
+      "subtitle": "Sky, rain, mountains and colours in the Quran",
+      "countLabel": "8 signs",
+      "tint": "#DDF0D0",
+      "cardArt": "signs-in-nature",
+      "cardArtRemote": null,
+      "badge": null,
+      "premium": false,
+      "visible": true,
+      "order": 1
+    },
+    {
+      "id": "amazing-quran",
+      "type": "treasure-room",
+      "title": "Amazing Quran",
+      "subtitle": "Fun facts about Allah's book",
+      "countLabel": "15 facts",
+      "tint": "#F6DDEA",
+      "cardArt": "amazing-quran",
+      "cardArtRemote": "activities/amazing-quran/card.png",
+      "badge": null,
+      "premium": true,
+      "visible": false,
+      "showFrom": 2,
+      "order": 2
+    },
+    {
+      "id": "muslim-discoverers",
+      "type": "workshop",
+      "title": "Muslim discoverers",
+      "subtitle": "Inventors who wondered about Allah's world",
+      "countLabel": "11 discoverers",
+      "tint": "#FCE2CD",
+      "cardArt": "muslim-discoverers",
+      "cardArtRemote": null,
+      "badge": null,
+      "premium": true,
+      "visible": false,
+      "showFrom": 3,
+      "order": 3
+    },
+    {
+      "id": "night-sky",
+      "type": "sky",
+      "title": "The night sky",
+      "subtitle": "Stars, planets and finding the way",
+      "countLabel": "9 wonders",
+      "tint": "#D9DDF5",
+      "cardArt": "night-sky",
+      "cardArtRemote": null,
+      "badge": null,
+      "premium": true,
+      "visible": false,
+      "showFrom": 4,
+      "order": 4
+    },
+    {
+      "id": "my-amazing-body",
+      "type": "body",
+      "title": "My amazing body",
+      "subtitle": "Discover the wonders inside you",
+      "countLabel": "9 wonders",
+      "tint": "#FAD9DF",
+      "cardArt": "my-amazing-body",
+      "cardArtRemote": null,
+      "badge": null,
+      "premium": true,
+      "visible": false,
+      "showFrom": 5,
+      "order": 5
+    }
+  ]
+}

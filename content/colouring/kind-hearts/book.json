@@ -1,0 +1,19 @@
+{
+  "id": "kind-hearts",
+  "title": "Kind hearts",
+  "subtitle": "Little acts of kindness",
+  "order": 2,
+  "visible": true,
+  "pages": [
+    { "id": "feeding-birds", "title": "Feeding the birds", "caption": "There is reward in being kind to every living thing. (Bukhari)", "premium": false, "order": 1 },
+    { "id": "helping-grandma", "title": "Helping grandma", "caption": "Have mercy on the young and respect the elders. (At-Tirmidhi)", "premium": true, "order": 2 },
+    { "id": "smile", "title": "A smile is charity", "caption": "Your smile for your brother is charity. (At-Tirmidhi)", "premium": true, "order": 3 },
+    { "id": "planting", "title": "Planting a tree", "caption": "Whoever plants a tree, every bird or person who eats from it is a charity. (Bukhari)", "premium": true, "order": 4 },
+    { "id": "dua-night", "title": "Dua at night", "caption": "Allah loves it when we ask Him.", "premium": true, "order": 5 },
+    { "id": "water-for-cat", "title": "Water for the cat", "caption": "Giving water to a thirsty animal is rewarded by Allah. (Bukhari)", "premium": true, "order": 6 },
+    { "id": "neighbour", "title": "A plate for next door", "caption": "When you cook a stew, add more water and share it with your neighbours. (Muslim)", "premium": true, "order": 7 },
+    { "id": "salam", "title": "Saying salam", "caption": "Spread salam among yourselves. (Muslim)", "premium": true, "order": 8 },
+    { "id": "clear-the-path", "title": "Clearing the path", "caption": "Removing something harmful from the path is charity. (Muslim)", "premium": true, "order": 9 },
+    { "id": "gift", "title": "A gift for a friend", "caption": "Give gifts to one another and you will love one another. (Al-Adab Al-Mufrad)", "premium": true, "order": 10 }
+  ]
+}

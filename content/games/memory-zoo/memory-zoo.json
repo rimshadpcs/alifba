@@ -1,0 +1,70 @@
+{
+  "type": "memory",
+  "version": 1,
+  "premium": true,
+  "storagePath": "games/memory-zoo/v1/",
+  "cardArt": "memory-zoo",
+  "title": "Memory: Quran zoo",
+  "cardBack": "card_back_zoo",
+  "shuffle": "every-open",
+  "grid": {
+    "columns": 10,
+    "rows": 2
+  },
+  "stars": {
+    "three": 14,
+    "two": 20
+  },
+  "pairs": [
+    {
+      "id": "camel",
+      "name": "Camel",
+      "art": "card_camel"
+    },
+    {
+      "id": "elephant",
+      "name": "Elephant",
+      "art": "card_elephant"
+    },
+    {
+      "id": "horse",
+      "name": "Horse",
+      "art": "card_horse"
+    },
+    {
+      "id": "cow",
+      "name": "Cow",
+      "art": "card_cow"
+    },
+    {
+      "id": "sheep",
+      "name": "Sheep",
+      "art": "card_sheep"
+    },
+    {
+      "id": "bee",
+      "name": "Bee",
+      "art": "card_bee"
+    },
+    {
+      "id": "ant",
+      "name": "Ant",
+      "art": "card_ant"
+    },
+    {
+      "id": "spider",
+      "name": "Spider",
+      "art": "card_spider"
+    },
+    {
+      "id": "hoopoe",
+      "name": "Hoopoe",
+      "art": "card_hoopoe"
+    },
+    {
+      "id": "dog",
+      "name": "Dog",
+      "art": "card_dog"
+    }
+  ]
+}

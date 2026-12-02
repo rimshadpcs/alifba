@@ -1,0 +1,108 @@
+{
+  "id": "ihram",
+  "title": "Ihram", "subtitle": "Get ready at the miqat",
+  "scene": "scenes/ihram.webp",
+  "steps": [
+    { "id": "ihram-1", "type": "explain", "narration": {
+        "lines_0": { "tts": "We've arrived at the مِيقَات. This is the place where pilgrims get ready for <|phoneme_start|>UW1 M R AA0<|phoneme_end|>.", "audio": "activities/shared/audio/ihram-1_lines_0.mp3" },
+        "lines_1": { "tts": "Before going past the مِيقَات, every pilgrim must enter إِحْرَام, a special state for حَجّْ and <|phoneme_start|>UW1 M R AA0<|phoneme_end|>.", "audio": "activities/shared/audio/ihram-1_lines_1.mp3" }
+      }, "lines": [
+      "We've arrived at the miqat. This is the place where pilgrims get ready for Umrah.",
+      "Before going past the miqat, every pilgrim must enter ihram, a special state for Hajj and Umrah."
+    ]},
+    { "id": "ihram-2", "type": "explore", "narration": {
+        "intro_0": { "tts": "Tap the lanterns to look around.", "audio": "activities/shared/audio/ihram-2_intro_0.mp3" },
+        "text_0": { "tts": "The Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم set special places around مَكَّة. Pilgrims enter إِحْرَام before passing them.", "audio": "activities/shared/audio/ihram-2_text_0.mp3" },
+        "text_1": { "tts": "Pilgrims take a bath and get clean before إِحْرَام.", "audio": "activities/shared/audio/ihram-2_text_1.mp3" },
+        "text_2": { "tts": "Many pilgrims pray here before they start.", "audio": "activities/shared/audio/ihram-2_text_2.mp3" }
+      }, "intro": "Tap the lanterns to look around.", "hotspots": [
+      { "id": "sign", "label": "Miqat", "sprite": "miqat_marker", "anchor": { "x": 0.2, "y": 0.4 }, "text": "The Prophet ﷺ set special places around Makkah. Pilgrims enter ihram before passing them." },
+      { "id": "wash", "label": "Washing area", "sprite": "wash_area", "anchor": { "x": 0.5, "y": 0.45 }, "text": "Pilgrims take a bath and get clean before ihram." },
+      { "id": "masjid", "label": "Masjid", "sprite": "masjid_small", "anchor": { "x": 0.8, "y": 0.38 }, "text": "Many pilgrims pray here before they start." }
+    ]},
+    { "id": "ihram-3", "type": "drag", "narration": {
+        "intro_0": { "tts": "First, let's get clean! Drag the water to take a bath, then trim the nails.", "audio": "activities/shared/audio/ihram-3_intro_0.mp3" },
+        "doneText_0": { "tts": "Nice and clean! Now it's time to dress for إِحْرَام.", "audio": "activities/shared/audio/ihram-3_doneText_0.mp3" }
+      }, "intro": "First, let's get clean! Drag the water to take a bath, then trim the nails.",
+      "items": [ { "id": "water", "label": "Water", "sprite": "water_jug" }, { "id": "clippers", "label": "Nail clippers", "sprite": "nail_clippers" } ],
+      "targets": [ { "id": "man", "figure": "man", "anchor": { "x": 0.35, "y": 0.45 }, "accepts": ["water", "clippers"] }, { "id": "woman", "figure": "woman", "anchor": { "x": 0.65, "y": 0.45 }, "accepts": ["water", "clippers"] } ],
+      "doneText": "Nice and clean! Now it's time to dress for ihram." },
+    { "id": "ihram-4", "type": "dress", "narration": {
+        "intro_0": { "tts": "Dress him for إِحْرَام. Men wear two simple white cloths.", "audio": "activities/shared/audio/ihram-4_intro_0.mp3" },
+        "text_0": { "tts": "The إِزَار wraps around the waist.", "audio": "activities/shared/audio/ihram-4_text_0.mp3" },
+        "text_1": { "tts": "The رِدَاء goes over the shoulders.", "audio": "activities/shared/audio/ihram-4_text_1.mp3" },
+        "text_2": { "tts": "Simple sandals that leave the top of the foot uncovered.", "audio": "activities/shared/audio/ihram-4_text_2.mp3" },
+        "doneText_0": { "tts": "He's in his إِحْرَام clothes! Men wear no stitched clothes and keep their heads uncovered. Rich or poor, every man looks the same, because everyone is equal before الله.", "audio": "activities/shared/audio/ihram-4_doneText_0.mp3" }
+      }, "figure": "man", "intro": "Dress him for ihram. Men wear two simple white cloths.",
+      "items": [
+        { "id": "izar", "label": "Izar", "sprite": "izar", "correct": true, "slot": "waist", "text": "The izar wraps around the waist." },
+        { "id": "rida", "label": "Rida", "sprite": "rida", "correct": true, "slot": "shoulders", "text": "The rida goes over the shoulders." },
+        { "id": "sandals", "label": "Sandals", "sprite": "ihram_sandals", "correct": true, "slot": "feet", "text": "Simple sandals that leave the top of the foot uncovered." }
+      ],
+      "doneText": "He's in his ihram clothes! Men wear no stitched clothes and keep their heads uncovered. Rich or poor, every man looks the same, because everyone is equal before Allah." },
+    { "id": "ihram-5", "type": "dress", "narration": {
+        "intro_0": { "tts": "Now dress her for إِحْرَام. Women wear their normal modest clothes.", "audio": "activities/shared/audio/ihram-5_intro_0.mp3" },
+        "text_0": { "tts": "A long, loose, modest dress. It can be any colour.", "audio": "activities/shared/audio/ihram-5_text_0.mp3" },
+        "text_1": { "tts": "Her headscarf covers her hair.", "audio": "activities/shared/audio/ihram-5_text_1.mp3" },
+        "text_2": { "tts": "Comfortable shoes for lots of walking.", "audio": "activities/shared/audio/ihram-5_text_2.mp3" },
+        "doneText_0": { "tts": "She's ready too! Simple and modest, ready to worship الله.", "audio": "activities/shared/audio/ihram-5_doneText_0.mp3" }
+      }, "figure": "woman", "intro": "Now dress her for ihram. Women wear their normal modest clothes.",
+      "items": [
+        { "id": "dress", "label": "Long dress", "sprite": "long_dress", "correct": true, "slot": "body", "text": "A long, loose, modest dress. It can be any colour." },
+        { "id": "scarf", "label": "Headscarf", "sprite": "headscarf", "correct": true, "slot": "head", "text": "Her headscarf covers her hair." },
+        { "id": "shoes", "label": "Shoes", "sprite": "simple_shoes", "correct": true, "slot": "feet", "text": "Comfortable shoes for lots of walking." }
+      ],
+      "doneText": "She's ready too! Simple and modest, ready to worship Allah." },
+    { "id": "ihram-6", "type": "say", "narration": {
+        "intro_0": { "tts": "Now they make the intention for <|phoneme_start|>UW1 M R AA0<|phoneme_end|>. Tap to say it.", "audio": "activities/shared/audio/ihram-6_intro_0.mp3" },
+        "arabic_0": { "tts": "لَبَّيْكَ اللَّهُمَّ عُمْرَةً", "audio": "activities/shared/audio/ihram-6_arabic_0.mp3" },
+        "meaning_0": { "tts": "Here I am, O Allah, for Umrah.", "audio": "activities/shared/audio/ihram-6_meaning_0.mp3" },
+        "outro_0": { "tts": "Now they are in إِحْرَام!", "audio": "activities/shared/audio/ihram-6_outro_0.mp3" }
+      }, "intro": "Now they make the intention for Umrah. Tap to say it.",
+      "phrases": [ { "arabic": "لَبَّيْكَ اللَّهُمَّ عُمْرَةً", "transliteration": "Labbayk Allahumma 'umrah", "meaning": "Here I am, O Allah, for Umrah." } ],
+      "outro": "Now they are in ihram!" },
+    { "id": "ihram-7", "type": "say", "narration": {
+        "intro_0": { "tts": "From now on, pilgrims say the التَّلْبِيَة again and again. Tap each line to say it.", "audio": "activities/shared/audio/ihram-7_intro_0.mp3" },
+        "arabic_0": { "tts": "لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ", "audio": "activities/shared/audio/ihram-7_arabic_0.mp3" },
+        "meaning_0": { "tts": "Here I am, O Allah, here I am.", "audio": "activities/shared/audio/ihram-7_meaning_0.mp3" },
+        "arabic_1": { "tts": "لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ", "audio": "activities/shared/audio/ihram-7_arabic_1.mp3" },
+        "meaning_1": { "tts": "Here I am. You have no partner. Here I am.", "audio": "activities/shared/audio/ihram-7_meaning_1.mp3" },
+        "arabic_2": { "tts": "إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ", "audio": "activities/shared/audio/ihram-7_arabic_2.mp3" },
+        "meaning_2": { "tts": "All praise, all blessings and all power belong to You.", "audio": "activities/shared/audio/ihram-7_meaning_2.mp3" },
+        "arabic_3": { "tts": "لَا شَرِيكَ لَكَ", "audio": "activities/shared/audio/ihram-7_arabic_3.mp3" },
+        "meaning_3": { "tts": "You have no partner.", "audio": "activities/shared/audio/ihram-7_meaning_3.mp3" },
+        "outro_0": { "tts": "Beautiful! Pilgrims keep saying the التَّلْبِيَة all the way to the كَعْبَة.", "audio": "activities/shared/audio/ihram-7_outro_0.mp3" }
+      }, "intro": "From now on, pilgrims say the talbiyah again and again. Tap each line to say it.",
+      "phrases": [
+        { "arabic": "لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ", "transliteration": "Labbayk Allahumma labbayk", "meaning": "Here I am, O Allah, here I am." },
+        { "arabic": "لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ", "transliteration": "Labbayka la sharika laka labbayk", "meaning": "Here I am. You have no partner. Here I am." },
+        { "arabic": "إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ", "transliteration": "Innal-hamda wan-ni'mata laka wal-mulk", "meaning": "All praise, all blessings and all power belong to You." },
+        { "arabic": "لَا شَرِيكَ لَكَ", "transliteration": "La sharika lak", "meaning": "You have no partner." }
+      ],
+      "outro": "Beautiful! Pilgrims keep saying the talbiyah all the way to the Kaaba." },
+    { "id": "ihram-8", "type": "sort", "narration": {
+        "intro_0": { "tts": "In إِحْرَام, some things are not allowed. Sort the cards!", "audio": "activities/shared/audio/ihram-8_intro_0.mp3" },
+        "tip_0": { "tts": "Prayer is always good, in إِحْرَام too!", "audio": "activities/shared/audio/ihram-8_tip_0.mp3" },
+        "tip_1": { "tts": "Pilgrims say the التَّلْبِيَة all through إِحْرَام.", "audio": "activities/shared/audio/ihram-8_tip_1.mp3" },
+        "tip_2": { "tts": "Being kind is always good.", "audio": "activities/shared/audio/ihram-8_tip_2.mp3" },
+        "tip_3": { "tts": "Helping others is always good.", "audio": "activities/shared/audio/ihram-8_tip_3.mp3" },
+        "tip_4": { "tts": "No perfume once you're in إِحْرَام.", "audio": "activities/shared/audio/ihram-8_tip_4.mp3" },
+        "tip_5": { "tts": "No cutting hair or nails in إِحْرَام.", "audio": "activities/shared/audio/ihram-8_tip_5.mp3" },
+        "tip_6": { "tts": "No arguing or fighting in إِحْرَام.", "audio": "activities/shared/audio/ihram-8_tip_6.mp3" },
+        "tip_7": { "tts": "No hurting animals in إِحْرَام.", "audio": "activities/shared/audio/ihram-8_tip_7.mp3" },
+        "doneText_0": { "tts": "Well done! Now we're ready to travel to مَكَّة.", "audio": "activities/shared/audio/ihram-8_doneText_0.mp3" }
+      }, "intro": "In ihram, some things are not allowed. Sort the cards!",
+      "bins": [ { "id": "yes", "label": "Yes, always" }, { "id": "no", "label": "Not in ihram" } ],
+      "cards": [
+        { "id": "pray", "label": "Pray", "bin": "yes", "tip": "Prayer is always good, in ihram too!" },
+        { "id": "talbiyah", "label": "Say the talbiyah", "bin": "yes", "tip": "Pilgrims say the talbiyah all through ihram." },
+        { "id": "kind", "label": "Be kind", "bin": "yes", "tip": "Being kind is always good." },
+        { "id": "help", "label": "Help others", "bin": "yes", "tip": "Helping others is always good." },
+        { "id": "perfume", "label": "Put on perfume", "bin": "no", "tip": "No perfume once you're in ihram." },
+        { "id": "nails", "label": "Cut hair or nails", "bin": "no", "tip": "No cutting hair or nails in ihram." },
+        { "id": "argue", "label": "Argue or fight", "bin": "no", "tip": "No arguing or fighting in ihram." },
+        { "id": "hunt", "label": "Hurt animals", "bin": "no", "tip": "No hurting animals in ihram." }
+      ],
+      "doneText": "Well done! Now we're ready to travel to Makkah." }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "type": "memory",
+  "version": 1,
+  "premium": true,
+  "storagePath": "games/memory-water/v1/",
+  "cardArt": "memory-water",
+  "title": "Memory: Wonders of water",
+  "cardBack": "card_back_water",
+  "shuffle": "every-open",
+  "grid": {
+    "columns": 10,
+    "rows": 2
+  },
+  "stars": {
+    "three": 14,
+    "two": 20
+  },
+  "pairs": [
+    {
+      "id": "water-life",
+      "name": "Water gives life",
+      "art": "card_water_life"
+    },
+    {
+      "id": "ships",
+      "name": "Ships like mountains",
+      "art": "card_ships"
+    },
+    {
+      "id": "ark",
+      "name": "Nuh's ark",
+      "art": "card_ark"
+    },
+    {
+      "id": "sea-split",
+      "name": "The sea that split",
+      "art": "card_sea_split"
+    },
+    {
+      "id": "fish",
+      "name": "Fresh fish",
+      "art": "card_fish"
+    },
+    {
+      "id": "pearls",
+      "name": "Pearls and coral",
+      "art": "card_pearls"
+    },
+    {
+      "id": "two-seas",
+      "name": "Two seas that don't mix",
+      "art": "card_two_seas"
+    },
+    {
+      "id": "whale",
+      "name": "Yunus's whale",
+      "art": "card_whale"
+    },
+    {
+      "id": "deep",
+      "name": "Waves upon waves",
+      "art": "card_deep"
+    },
+    {
+      "id": "sea-ink",
+      "name": "The sea as ink",
+      "art": "card_sea_ink"
+    }
+  ]
+}

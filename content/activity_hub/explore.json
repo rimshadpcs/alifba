@@ -7,7 +7,79 @@
     "layout": "row",
     "cardSize": "medium",
     "headerColor": "#FFFFFF",
-    "accentColor": "#4A7FE0"
+    "accentColor": "#3E9E5C",
+    "bandColor": "#E2F2DA"
   },
-  "items": []
+  "items": [
+    {
+      "id": "sunnah-kitchen",
+      "type": "kitchen",
+      "title": "Sunnah kitchen",
+      "subtitle": "Cook the dishes the Prophet ﷺ loved",
+      "countLabel": "11 recipes",
+      "tint": "#FCE2CD",
+      "cardArt": "sunnah-kitchen",
+      "cardArtRemote": null,
+      "badge": null,
+      "premium": false,
+      "visible": true,
+      "order": 1
+    },
+    {
+      "id": "quran-zoo",
+      "type": "safari",
+      "title": "Quran zoo",
+      "subtitle": "Meet the animals named in the Quran",
+      "countLabel": "22 animals",
+      "tint": "#DCF0D2",
+      "cardArt": "explore_zoo",
+      "cardArtRemote": null,
+      "badge": null,
+      "premium": true,
+      "visible": true,
+      "order": 2
+    },
+    {
+      "id": "sunnah-garden",
+      "type": "garden",
+      "title": "Sunnah garden",
+      "subtitle": "Grow plants from the Quran and Sunnah",
+      "countLabel": "14 plants",
+      "tint": "#D5EBD8",
+      "cardArt": "sunnah-garden",
+      "cardArtRemote": null,
+      "badge": null,
+      "premium": true,
+      "visible": true,
+      "order": 3
+    },
+    {
+      "id": "wonders-of-water",
+      "type": "voyage",
+      "title": "Wonders of water",
+      "subtitle": "Seas, rivers and rain from the Quran",
+      "countLabel": "15 wonders",
+      "tint": "#D3EAF8",
+      "cardArt": "wonders-of-water",
+      "cardArtRemote": null,
+      "badge": null,
+      "premium": true,
+      "visible": true,
+      "order": 4
+    },
+    {
+      "id": "gates-of-jannah",
+      "type": "gates",
+      "title": "Gates of Jannah",
+      "subtitle": "Open the 8 doors",
+      "countLabel": "8 doors",
+      "tint": "#E7DEF7",
+      "cardArt": "gates-of-jannah",
+      "cardArtRemote": null,
+      "badge": null,
+      "premium": true,
+      "visible": true,
+      "order": 5
+    }
+  ]
 }

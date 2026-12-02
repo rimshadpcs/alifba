@@ -1,0 +1,237 @@
+{
+  "clips": {
+    "intro_text": {
+      "hash": "243531649b3fc58f",
+      "source": "f838bfaa7fc2805f",
+      "bytes": 121460,
+      "heard": 38
+    },
+    "abu-bakr_text": {
+      "hash": "990ee5f4167cfc09",
+      "source": "5e8b2a0c1f66e701",
+      "bytes": 118534,
+      "heard": 43
+    },
+    "salah_text": {
+      "hash": "0b5346ab0120f6d6",
+      "source": "c05f925775da65d1",
+      "bytes": 53750,
+      "heard": 22
+    },
+    "salah_deed": {
+      "hash": "e58e73320a1bcd46",
+      "source": "e86eb7ee3bad7a41",
+      "bytes": 11954,
+      "heard": 4
+    },
+    "rayyan_text": {
+      "hash": "c82c2b24a941e2ba",
+      "source": "d703558372fd7436",
+      "bytes": 88650,
+      "heard": 29
+    },
+    "rayyan_deed": {
+      "hash": "96c3d154c80d42b7",
+      "source": "4c9ade8d0dcd5f3a",
+      "bytes": 29300,
+      "heard": 11
+    },
+    "sadaqah_text": {
+      "hash": "341dd8fa7cf19906",
+      "source": "7dba03ec59bd7806",
+      "bytes": 62945,
+      "heard": 22
+    },
+    "sadaqah_deed": {
+      "hash": "6eebf981b24c427f",
+      "source": "6673d133da3eee4f",
+      "bytes": 17806,
+      "heard": 7
+    },
+    "jihad_text": {
+      "hash": "cfb41a682f7e8f9a",
+      "source": "921756e13082cc72",
+      "bytes": 66498,
+      "heard": 24
+    },
+    "jihad_deed": {
+      "hash": "05f1bba066db9c8a",
+      "source": "ffc778824572fbca",
+      "bytes": 30554,
+      "heard": 12
+    },
+    "hajj_text": {
+      "hash": "b4caa2ffb9d57d49",
+      "source": "ead900a54e2982b8",
+      "bytes": 81545,
+      "heard": 24
+    },
+    "hajj_deed": {
+      "hash": "1e277da50dac9a8e",
+      "source": "1fedeb85ee2eb525",
+      "bytes": 34733,
+      "heard": 12
+    },
+    "kazimin_text": {
+      "hash": "30c85e6ffd25b3e9",
+      "source": "ea2f461ac8d2269b",
+      "bytes": 69215,
+      "heard": 25
+    },
+    "kazimin_deed": {
+      "hash": "df58a5a6fba94519",
+      "source": "d5e5b2ead8abe5cd",
+      "bytes": 29091,
+      "heard": 10
+    },
+    "ayman_text": {
+      "hash": "211c65d2419299bc",
+      "source": "a33810b4f58dec50",
+      "bytes": 84470,
+      "heard": 29
+    },
+    "ayman_deed": {
+      "hash": "e2e3de16b2305354",
+      "source": "3aa9168ad3633e8f",
+      "bytes": 25329,
+      "heard": 7
+    },
+    "dhikr_text": {
+      "hash": "43df0be4b7273e00",
+      "source": "41bc89dde47708dd",
+      "bytes": 82589,
+      "heard": 21
+    },
+    "dhikr_deed": {
+      "hash": "051498782286bd97",
+      "source": "0643a34f09337762",
+      "bytes": 26792,
+      "heard": 5
+    },
+    "wudu_text": {
+      "hash": "86d2bdabbefc837d",
+      "source": "a2571a106f5a76e2",
+      "bytes": 110175,
+      "heard": 39
+    },
+    "wudu_intention": {
+      "hash": "9bf4efd18275f015",
+      "source": "3c286aad2b6e99c3",
+      "bytes": 25120,
+      "heard": 6
+    },
+    "wudu_hands": {
+      "hash": "31e2e18f21db2288",
+      "source": "a74354bb2d3e335f",
+      "bytes": 18433,
+      "heard": 5
+    },
+    "wudu_mouth": {
+      "hash": "4836e2e3fef6d059",
+      "source": "05b7a7ebc8017286",
+      "bytes": 19269,
+      "heard": 5
+    },
+    "wudu_nose": {
+      "hash": "cfe62db9ab6337a4",
+      "source": "c3470f6f707fd5be",
+      "bytes": 19687,
+      "heard": 5
+    },
+    "wudu_face": {
+      "hash": "0df09712c4c72bc8",
+      "source": "7ac9768bf1145a30",
+      "bytes": 20314,
+      "heard": 5
+    },
+    "wudu_arms": {
+      "hash": "e7c9beb2ed5ee8f6",
+      "source": "193e41e561644d24",
+      "bytes": 24702,
+      "heard": 9
+    },
+    "wudu_head": {
+      "hash": "1f92a00bcb374cac",
+      "source": "bd991e1ad73eb267",
+      "bytes": 14671,
+      "heard": 5
+    },
+    "wudu_feet": {
+      "hash": "f9359fd22fc0aacf",
+      "source": "62daeb6d7521c772",
+      "bytes": 25538,
+      "heard": 9
+    },
+    "say_1_arabic": {
+      "hash": "3b4c9decda35ecda",
+      "source": "a9e1d29297734202",
+      "bytes": 30136,
+      "heard": 10
+    },
+    "say_1_meaning": {
+      "hash": "6702d4b29528612a",
+      "source": "d2dd4ac0721aaacc",
+      "bytes": 43719,
+      "heard": 14
+    },
+    "say_2_arabic": {
+      "hash": "391b1ea48955dab7",
+      "source": "5e4a273747b6874d",
+      "bytes": 24493,
+      "heard": 5
+    },
+    "say_2_meaning": {
+      "hash": "48cd8e7d749109c0",
+      "source": "eaf38f49c31a1be0",
+      "bytes": 33479,
+      "heard": 11
+    },
+    "outro": {
+      "hash": "1a5477ef0005a7c3",
+      "source": "4a341895ea56905d",
+      "bytes": 45182,
+      "heard": 16
+    },
+    "finale_prompt": {
+      "hash": "f1b417a407eda303",
+      "source": "caa38b0f0606d539",
+      "bytes": 16970
+    },
+    "quiz_1_question": {
+      "hash": "cf80579ba124ed00",
+      "source": "52b645867fd5bbca",
+      "bytes": 16761,
+      "heard": 7
+    },
+    "quiz_1_explain": {
+      "hash": "eed88adb480e6706",
+      "source": "a58171486813faf0",
+      "bytes": 42047,
+      "heard": 12
+    },
+    "quiz_2_question": {
+      "hash": "9f4266bf5c50bbcb",
+      "source": "f682eaeb8ae3958a",
+      "bytes": 19687,
+      "heard": 7
+    },
+    "quiz_2_explain": {
+      "hash": "16e3df17b0f286cd",
+      "source": "f1899dccccc0152e",
+      "bytes": 21776,
+      "heard": 9
+    },
+    "quiz_3_question": {
+      "hash": "b8b60fdfcf2d1677",
+      "source": "13aaf7701c6852b6",
+      "bytes": 17388,
+      "heard": 5
+    },
+    "quiz_3_explain": {
+      "hash": "4d231573b52555e0",
+      "source": "81a519af7271e3a2",
+      "bytes": 37450,
+      "heard": 12
+    }
+  }
+}

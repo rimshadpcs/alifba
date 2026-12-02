@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200">
+  <rect id="sky" x="0" y="0" width="300" height="200" fill="#27376B"/>
+  <rect x="0" y="90" width="300" height="60" fill="#3A4C86"/>
+  <g id="moon"><circle cx="248" cy="40" r="26" fill="#FFF6DC" fill-opacity="0.18"/><circle cx="248" cy="40" r="17" fill="#FFF6DC"/><circle cx="256" cy="35" r="15" fill="#27376B"/></g>
+  <g id="stars" fill="#FFF6DC"><circle cx="34" cy="30" r="2.4"/><circle cx="78" cy="56" r="1.8"/><circle cx="112" cy="24" r="2.2"/><circle cx="160" cy="46" r="1.8"/><circle cx="196" cy="20" r="2.2"/><circle cx="52" cy="80" r="1.6"/><circle cx="276" cy="84" r="1.8"/><circle cx="214" cy="72" r="1.6"/></g>
+  <polygon id="big-star" points="140,62 143,70 151,70 145,75 147,83 140,78 133,83 135,75 129,70 137,70" fill="#F6C445"/>
+  <path id="hills-back" d="M0 140 C30 104 70 96 104 124 C140 92 196 88 232 120 C256 104 284 106 300 120 V200 H0 Z" fill="#8A6F5A"/>
+  <path id="hills-mid" d="M0 156 C50 130 96 136 150 150 C204 136 252 130 300 152 V200 H0 Z" fill="#B8936E"/>
+  <g id="kaaba"><rect x="112" y="96" width="76" height="72" rx="3" fill="#232733"/><path d="M150 96 H185 a3 3 0 0 1 3 3 V165 a3 3 0 0 1 -3 3 H150 Z" fill="#151821"/><rect x="112" y="112" width="76" height="9" fill="#E8B33A"/><rect x="150" y="112" width="38" height="9" fill="#C9962B"/><path d="M158 168 V140 a7 7 0 0 1 14 0 V168 Z" fill="#E8B33A"/></g>
+  <path id="sand" d="M0 172 C60 160 120 166 170 172 C220 178 262 170 300 164 V200 H0 Z" fill="#E3C08E"/>
+  <g id="well"><rect x="44" y="160" width="34" height="18" rx="3" fill="#9AA3B5"/><rect x="41" y="156" width="40" height="7" rx="3.5" fill="#B9C1D0"/><rect x="46" y="138" width="4" height="20" fill="#8F5F36"/><rect x="72" y="138" width="4" height="20" fill="#8F5F36"/><rect x="42" y="134" width="38" height="6" rx="3" fill="#B07A4A"/></g>
+</svg>

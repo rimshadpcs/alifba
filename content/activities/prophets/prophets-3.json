@@ -1,0 +1,340 @@
+{
+  "type": "journey",
+  "version": 10,
+  "format": 2,
+  "premium": true,
+  "collection": "prophets",
+  "chapter": 3,
+  "storagePath": "activities/prophets-3/v1/",
+  "cardArt": "prophets-3",
+  "theme": "trail",
+  "view": "diorama",
+  "intro": { "narration": {
+      "lines_0": { "tts": "السَّلَامُ عَلَيْكُم! In this chapter we'll meet prophets who were very patient, and prophets who were given great power by الله.", "audio": "audio/intro_lines_0.mp3" },
+      "lines_1": { "tts": "But they all knew one thing: everything comes from الله. Let's walk the trail!", "audio": "audio/intro_lines_1.mp3" }
+    },
+    "lines": [
+      "Assalamu alaikum! In this chapter we'll meet prophets who were very patient, and prophets who were given great power by Allah.",
+      "But they all knew one thing: everything comes from Allah. Let's walk the trail!"
+    ]
+  },
+  "parts": [ { "id": "patience-power", "order": 1, "title": "Patience and power" } ],
+  "chapterBadge": "prophets_ch3",
+  "stops": [
+    {
+      "id": "ayyub", "order": 1, "part": "patience-power",
+      "title": "Ayyub", "subtitle": "The most patient",
+      "sticker": { "id": "ayyub", "label": "The healing spring", "sprite": "sticker_spring" },
+      "land": "spring",
+      "scene": "scenes/ayyub.webp",
+      "steps": [
+        { "id": "ayyub-1", "type": "explain", "narration": {
+            "lines_0": { "tts": "Prophet <|phoneme_start|>AY0 Y UW1 B<|phoneme_end|> had a big family, lots of animals and fields, and good health. He always thanked الله.", "audio": "audio/ayyub-1_lines_0.mp3" },
+            "lines_1": { "tts": "Then الله tested him. He lost his wealth, his family and his health, and he was ill for a very long time.", "audio": "audio/ayyub-1_lines_1.mp3" },
+            "lines_2": { "tts": "But <|phoneme_start|>AY0 Y UW1 B<|phoneme_end|> never complained about الله. He stayed patient and kept thanking Him.", "audio": "audio/ayyub-1_lines_2.mp3" }
+          }, "lines": [
+          "Prophet Ayyub had a big family, lots of animals and fields, and good health. He always thanked Allah.",
+          "Then Allah tested him. He lost his wealth, his family and his health, and he was ill for a very long time.",
+          "But Ayyub never complained about Allah. He stayed patient and kept thanking Him."
+        ]},
+        { "id": "ayyub-2", "type": "say", "narration": {
+            "intro_0": { "tts": "<|phoneme_start|>AY0 Y UW1 B<|phoneme_end|> made this gentle دُعَاءْ. Tap to say it.", "audio": "audio/ayyub-2_intro_0.mp3" },
+            "arabic_0": { "tts": "أَنِّي مَسَّنِيَ الضُّرُّ وَأَنْتَ أَرْحَمُ الرَّاحِمِينَ", "audio": "audio/ayyub-2_arabic_0.mp3" },
+            "meaning_0": { "tts": "Hardship has touched me, and You are the Most Merciful of all.", "audio": "audio/ayyub-2_meaning_0.mp3" }
+          }, "intro": "Ayyub made this gentle dua. Tap to say it.",
+          "phrases": [
+            { "arabic": "أَنِّي مَسَّنِيَ الضُّرُّ وَأَنْتَ أَرْحَمُ الرَّاحِمِينَ", "transliteration": "Anni massaniyad-durru wa anta arhamur-rahimin", "meaning": "Hardship has touched me, and You are the Most Merciful of all." }
+          ]},
+        { "id": "ayyub-3", "type": "explore", "narration": {
+            "intro_0": { "tts": "الله answered him! الله told <|phoneme_start|>AY0 Y UW1 B<|phoneme_end|> to strike the ground with his foot. Tap the ground!", "audio": "audio/ayyub-3_intro_0.mp3" },
+            "text_0": { "tts": "Cool, fresh water burst out of the ground, a spring to wash in and to drink.", "audio": "audio/ayyub-3_text_0.mp3" }
+          }, "intro": "Allah answered him! Allah told Ayyub to strike the ground with his foot. Tap the ground!", "hotspots": [
+          { "id": "ground", "label": "The spring", "sprite": "spring", "anchor": { "x": 0.5, "y": 0.55 }, "text": "Cool, fresh water burst out of the ground, a spring to wash in and to drink." }
+        ]},
+        { "id": "ayyub-4", "type": "drag", "narration": {
+            "intro_0": { "tts": "Drag the cup to the spring.", "audio": "audio/ayyub-4_intro_0.mp3" },
+            "doneText_0": { "tts": "<|phoneme_start|>AY0 Y UW1 B<|phoneme_end|> was healed! الله gave him back his family and even more blessings. الله calls him an excellent servant.", "audio": "audio/ayyub-4_doneText_0.mp3" }
+          }, "backdrop": "cup_fill", "intro": "Drag the cup to the spring.",
+          "items": [ { "id": "cup", "label": "Cup", "sprite": "clay_cup" } ],
+          "targets": [ { "id": "spring", "label": "Spring", "sprite": "spring", "anchor": { "x": 0.5, "y": 0.55 }, "accepts": ["cup"] } ],
+          "doneText": "Ayyub was healed! Allah gave him back his family and even more blessings. Allah calls him an excellent servant." }
+      ]
+    },
+    {
+      "id": "shuayb", "order": 2, "part": "patience-power",
+      "title": "Shu'ayb", "subtitle": "Fair and honest",
+      "sticker": { "id": "shuayb", "label": "The fair scales", "sprite": "sticker_scales" },
+      "land": "madyan",
+      "scene": "scenes/shuayb.webp",
+      "steps": [
+        { "id": "shuayb-1", "type": "walk", "narration": {
+            "intro_0": { "tts": "Travel with the traders' caravan to the next prophet!", "audio": "audio/shuayb-1_intro_0.mp3" }
+          }, "intro": "Travel with the traders' caravan to the next prophet!", "mode": "caravan" },
+        { "id": "shuayb-2", "type": "explain", "narration": {
+            "lines_0": { "tts": "Prophet شُعَيْب was sent to the people of مَدْيَن. They were traders, but they cheated.", "audio": "audio/shuayb-2_lines_0.mp3" },
+            "lines_1": { "tts": "When they sold things, they used tricky scales so people got less than they paid for.", "audio": "audio/shuayb-2_lines_1.mp3" }
+          }, "lines": [
+          "Prophet Shu'ayb was sent to the people of Madyan. They were traders, but they cheated.",
+          "When they sold things, they used tricky scales so people got less than they paid for."
+        ]},
+        { "id": "shuayb-3", "type": "drag", "narration": {
+            "intro_0": { "tts": "شُعَيْب told them: give full measure and weight! Balance the scales fairly.", "audio": "audio/shuayb-3_intro_0.mp3" },
+            "tip_1": { "tts": "That's a trick weight! It looks heavy but it's hollow. شُعَيْب says: be fair.", "audio": "audio/shuayb-3_tip_1.mp3" },
+            "doneText_0": { "tts": "Perfectly balanced! Fair and honest, just like شُعَيْب taught.", "audio": "audio/shuayb-3_doneText_0.mp3" }
+          }, "backdrop": "scales", "intro": "Shu'ayb told them: give full measure and weight! Balance the scales fairly.",
+          "items": [
+            { "id": "weight", "label": "Weight", "sprite": "scale_weight", "count": 3 },
+            { "id": "trick", "label": "Trick weight", "sprite": "scale_weight_hollow", "count": 1, "reject": true, "tip": "That's a trick weight! It looks heavy but it's hollow. Shu'ayb says: be fair." }
+          ],
+          "targets": [ { "id": "pan", "label": "Scale", "sprite": "balance_scale", "anchor": { "x": 0.5, "y": 0.5 }, "accepts": ["weight"], "needed": 3 } ],
+          "doneText": "Perfectly balanced! Fair and honest, just like Shu'ayb taught." },
+        { "id": "shuayb-4", "type": "explain", "narration": {
+            "lines_0": { "tts": "Most of the people of مَدْيَن refused to change. But الله saved شُعَيْب and the people who believed.", "audio": "audio/shuayb-4_lines_0.mp3" },
+            "lines_1": { "tts": "Being honest, even in small things, is what الله loves.", "audio": "audio/shuayb-4_lines_1.mp3" }
+          }, "lines": [
+          "Most of the people of Madyan refused to change. But Allah saved Shu'ayb and the people who believed.",
+          "Being honest, even in small things, is what Allah loves."
+        ]}
+      ]
+    },
+    {
+      "id": "musa", "order": 3, "part": "patience-power",
+      "title": "Musa", "subtitle": "The staff and the sea",
+      "sticker": { "id": "musa", "label": "The staff", "sprite": "sticker_staff" },
+      "land": "egypt",
+      "anchors": [
+        { "id": "home", "label": "Home", "sprite": "makkan_house", "anchor": { "x": 0.1, "y": 0.5 } },
+        { "id": "palace", "label": "The palace", "sprite": "palace", "anchor": { "x": 0.85, "y": 0.45 } },
+        { "id": "shore", "label": "The shore", "anchor": { "x": 0.06, "y": 0.5 } },
+        { "id": "far-shore", "label": "The far shore", "anchor": { "x": 0.94, "y": 0.5 } }
+      ],
+      "scene": "scenes/musa.webp",
+      "steps": [
+        { "id": "musa-1", "type": "walk", "narration": {
+            "intro_0": { "tts": "Float down the river to the next prophet!", "audio": "audio/musa-1_intro_0.mp3" }
+          }, "intro": "Float down the river to the next prophet!", "mode": "basket" },
+        { "id": "musa-2", "type": "explain", "narration": {
+            "lines_0": { "tts": "Long ago in Egypt, a cruel king called فِرْعَوْن made the Children of إِسْرَائِيل his slaves, and he ordered that their baby boys be taken.", "audio": "audio/musa-2_lines_0.mp3" },
+            "lines_1": { "tts": "When baby مُوسَى was born, الله told his mother: put him in a basket on the river, and don't be afraid.", "audio": "audio/musa-2_lines_1.mp3" }
+          }, "lines": [
+          "Long ago in Egypt, a cruel king called Pharaoh made the Children of Isra'il his slaves, and he ordered that their baby boys be taken.",
+          "When baby Musa was born, Allah told his mother: put him in a basket on the river, and don't be afraid."
+        ]},
+        { "id": "musa-3", "type": "trace", "narration": {
+            "intro_0": { "tts": "Guide the basket gently down the river!", "audio": "audio/musa-3_intro_0.mp3" },
+            "doneText_0": { "tts": "The basket floated right to فِرْعَوْن's palace! فِرْعَوْن's kind wife, آسِيَة, loved the baby and kept him. And الله even brought him back to his own mother to be fed.", "audio": "audio/musa-3_doneText_0.mp3" }
+          }, "path": "line", "from": "home", "to": "palace", "repeat": 1, "marker": "basket_marker", "backdrop": "river",
+          "intro": "Guide the basket gently down the river!",
+          "doneText": "The basket floated right to Pharaoh's palace! Pharaoh's kind wife, Asiyah, loved the baby and kept him. And Allah even brought him back to his own mother to be fed." },
+        { "id": "musa-4", "type": "explain", "narration": {
+            "lines_0": { "tts": "When مُوسَى grew up, he was travelling near Mount طُور when he saw a fire. There, الله spoke to him and made him a prophet.", "audio": "audio/musa-4_lines_0.mp3" },
+            "lines_1": { "tts": "الله told him to drop his staff, and it turned into a moving snake! It was a sign from الله.", "audio": "audio/musa-4_lines_1.mp3" }
+          }, "lines": [
+          "When Musa grew up, he was travelling near Mount Tur when he saw a fire. There, Allah spoke to him and made him a prophet.",
+          "Allah told him to drop his staff, and it turned into a moving snake! It was a sign from Allah."
+        ]},
+        { "id": "musa-5", "type": "say", "narration": {
+            "intro_0": { "tts": "الله sent مُوسَى to talk to فِرْعَوْن. مُوسَى made this دُعَاءْ. Tap to say it. It's a great دُعَاءْ before anything hard!", "audio": "audio/musa-5_intro_0.mp3" },
+            "arabic_0": { "tts": "رَبِّ اشْرَحْ لِي صَدْرِي", "audio": "audio/musa-5_arabic_0.mp3" },
+            "meaning_0": { "tts": "My Lord, open my heart.", "audio": "audio/musa-5_meaning_0.mp3" },
+            "arabic_1": { "tts": "وَيَسِّرْ لِي أَمْرِي", "audio": "audio/musa-5_arabic_1.mp3" },
+            "meaning_1": { "tts": "And make my task easy for me.", "audio": "audio/musa-5_meaning_1.mp3" },
+            "arabic_2": { "tts": "وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي", "audio": "audio/musa-5_arabic_2.mp3" },
+            "meaning_2": { "tts": "And untie the knot from my tongue,", "audio": "audio/musa-5_meaning_2.mp3" },
+            "arabic_3": { "tts": "يَفْقَهُوا قَوْلِي", "audio": "audio/musa-5_arabic_3.mp3" },
+            "meaning_3": { "tts": "So they understand what I say.", "audio": "audio/musa-5_meaning_3.mp3" }
+          }, "intro": "Allah sent Musa to talk to Pharaoh. Musa made this dua. Tap to say it. It's a great dua before anything hard!",
+          "phrases": [
+            { "arabic": "رَبِّ اشْرَحْ لِي صَدْرِي", "transliteration": "Rabbish-rah li sadri", "meaning": "My Lord, open my heart." },
+            { "arabic": "وَيَسِّرْ لِي أَمْرِي", "transliteration": "Wa yassir li amri", "meaning": "And make my task easy for me." },
+            { "arabic": "وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي", "transliteration": "Wahlul 'uqdatan min lisani", "meaning": "And untie the knot from my tongue," },
+            { "arabic": "يَفْقَهُوا قَوْلِي", "transliteration": "Yafqahu qawli", "meaning": "So they understand what I say." }
+          ]},
+        { "id": "musa-6", "type": "explain", "narration": {
+            "lines_0": { "tts": "فِرْعَوْن refused to listen, even after many signs. So مُوسَى led the Children of إِسْرَائِيل out of Egypt at night.", "audio": "audio/musa-6_lines_0.mp3" },
+            "lines_1": { "tts": "But فِرْعَوْن chased them with his whole army, all the way to the sea. They were trapped!", "audio": "audio/musa-6_lines_1.mp3" }
+          }, "lines": [
+          "Pharaoh refused to listen, even after many signs. So Musa led the Children of Isra'il out of Egypt at night.",
+          "But Pharaoh chased them with his whole army, all the way to the sea. They were trapped!"
+        ]},
+        { "id": "musa-7", "type": "explore", "narration": {
+            "intro_0": { "tts": "الله told مُوسَى to strike the sea with his staff. Tap the staff!", "audio": "audio/musa-7_intro_0.mp3" },
+            "text_0": { "tts": "The sea split in two! The water stood up like two huge mountains, with a dry path in between.", "audio": "audio/musa-7_text_0.mp3" }
+          }, "effect": "sea_split", "intro": "Allah told Musa to strike the sea with his staff. Tap the staff!", "hotspots": [
+          { "id": "staff", "label": "The staff", "sprite": "staff", "anchor": { "x": 0.5, "y": 0.5 }, "text": "The sea split in two! The water stood up like two huge mountains, with a dry path in between." }
+        ]},
+        { "id": "musa-8", "type": "trace", "narration": {
+            "intro_0": { "tts": "Walk the dry path across the sea!", "audio": "audio/musa-8_intro_0.mp3" },
+            "doneText_0": { "tts": "Everyone crossed safely! الله saved مُوسَى and the believers, and فِرْعَوْن's army was stopped by the sea. الله always helps those who trust Him.", "audio": "audio/musa-8_doneText_0.mp3" }
+          }, "path": "line", "from": "shore", "to": "far-shore", "repeat": 1, "marker": "people_marker", "backdrop": "split_sea",
+          "intro": "Walk the dry path across the sea!",
+          "doneText": "Everyone crossed safely! Allah saved Musa and the believers, and Pharaoh's army was stopped by the sea. Allah always helps those who trust Him." }
+      ]
+    },
+    {
+      "id": "harun", "order": 4, "part": "patience-power",
+      "title": "Harun", "subtitle": "Musa's brother and helper",
+      "sticker": { "id": "harun", "label": "Two stars together", "sprite": "sticker_two_stars" },
+      "land": "tur",
+      "scene": "scenes/harun.webp",
+      "steps": [
+        { "id": "harun-1", "type": "walk" },
+        { "id": "harun-2", "type": "explain", "narration": {
+            "lines_0": { "tts": "When الله sent مُوسَى to فِرْعَوْن, مُوسَى asked الله for a helper: his brother هَارُون, who spoke very well.", "audio": "audio/harun-2_lines_0.mp3" },
+            "lines_1": { "tts": "الله made هَارُون a prophet too, and the two brothers worked together.", "audio": "audio/harun-2_lines_1.mp3" }
+          }, "lines": [
+          "When Allah sent Musa to Pharaoh, Musa asked Allah for a helper: his brother Harun, who spoke very well.",
+          "Allah made Harun a prophet too, and the two brothers worked together."
+        ]},
+        { "id": "harun-3", "type": "explain", "narration": {
+            "lines_0": { "tts": "Once, مُوسَى went up Mount طُور for forty nights, and هَارُون looked after the people.", "audio": "audio/harun-3_lines_0.mp3" },
+            "lines_1": { "tts": "Some of them started worshipping a golden calf. هَارُون told them: stop, your Lord is الله, the Most Merciful!", "audio": "audio/harun-3_lines_1.mp3" }
+          }, "lines": [
+          "Once, Musa went up Mount Tur for forty nights, and Harun looked after the people.",
+          "Some of them started worshipping a golden calf. Harun told them: stop, your Lord is Allah, the Most Merciful!"
+        ]},
+        { "id": "harun-4", "type": "sort", "narration": {
+            "intro_0": { "tts": "Being a good helper, like هَارُون. Sort the cards!", "audio": "audio/harun-4_intro_0.mp3" },
+            "tip_0": { "tts": "Sharing is what good helpers do.", "audio": "audio/harun-4_tip_0.mp3" },
+            "tip_1": { "tts": "Helping at home makes the whole family happy.", "audio": "audio/harun-4_tip_1.mp3" },
+            "tip_2": { "tts": "هَارُون spoke up, even when it was hard.", "audio": "audio/harun-4_tip_2.mp3" },
+            "tip_3": { "tts": "Teasing hurts. Brothers and sisters should support each other.", "audio": "audio/harun-4_tip_3.mp3" },
+            "tip_4": { "tts": "Good helpers notice when someone needs them.", "audio": "audio/harun-4_tip_4.mp3" },
+            "doneText_0": { "tts": "مَاشَاءَ اللَّه! Brothers and sisters are stronger together, like مُوسَى and هَارُون.", "audio": "audio/harun-4_doneText_0.mp3" }
+          }, "intro": "Being a good helper, like Harun. Sort the cards!",
+          "bins": [ { "id": "yes", "label": "Good helper" }, { "id": "no", "label": "Not helpful" } ],
+          "cards": [
+            { "id": "share", "label": "Share my toys with my brother or sister", "bin": "yes", "tip": "Sharing is what good helpers do." },
+            { "id": "help", "label": "Help with chores at home", "bin": "yes", "tip": "Helping at home makes the whole family happy." },
+            { "id": "speak", "label": "Say stop when someone does wrong", "bin": "yes", "tip": "Harun spoke up, even when it was hard." },
+            { "id": "tease", "label": "Tease my sibling", "bin": "no", "tip": "Teasing hurts. Brothers and sisters should support each other." },
+            { "id": "ignore", "label": "Ignore someone who needs help", "bin": "no", "tip": "Good helpers notice when someone needs them." }
+          ],
+          "doneText": "Masha'Allah! Brothers and sisters are stronger together, like Musa and Harun." }
+      ]
+    },
+    {
+      "id": "dhul-kifl", "order": 5, "part": "patience-power",
+      "title": "Dhul-Kifl", "subtitle": "Among the patient",
+      "sticker": { "id": "dhul-kifl", "label": "The hourglass", "sprite": "sticker_hourglass" },
+      "land": "steppe",
+      "scene": "scenes/dhul-kifl.webp",
+      "steps": [
+        { "id": "kifl-1", "type": "walk" },
+        { "id": "kifl-2", "type": "explain", "narration": {
+            "lines_0": { "tts": "الله mentions Prophet ذُو الكِفْل in the قُرْآن, together with إِسْمَاعِيل and إِدْرِيس.", "audio": "audio/kifl-2_lines_0.mp3" },
+            "lines_1": { "tts": "الله says they were all among the patient, among the righteous, and among the very best.", "audio": "audio/kifl-2_lines_1.mp3" }
+          }, "lines": [
+          "Allah mentions Prophet Dhul-Kifl in the Quran, together with Ismail and Idris.",
+          "Allah says they were all among the patient, among the righteous, and among the very best."
+        ]},
+        { "id": "kifl-3", "type": "sort", "narration": {
+            "intro_0": { "tts": "How can we be patient? Sort the cards!", "audio": "audio/kifl-3_intro_0.mp3" },
+            "tip_0": { "tts": "Waiting for your turn is patience.", "audio": "audio/kifl-3_tip_0.mp3" },
+            "tip_1": { "tts": "Not giving up is patience too.", "audio": "audio/kifl-3_tip_1.mp3" },
+            "tip_2": { "tts": "Staying calm takes real patience.", "audio": "audio/kifl-3_tip_2.mp3" },
+            "tip_3": { "tts": "Patient people let others go first.", "audio": "audio/kifl-3_tip_3.mp3" },
+            "tip_4": { "tts": "Patience means keep trying.", "audio": "audio/kifl-3_tip_4.mp3" },
+            "doneText_0": { "tts": "الله is with the patient!", "audio": "audio/kifl-3_doneText_0.mp3" }
+          }, "intro": "How can we be patient? Sort the cards!",
+          "bins": [ { "id": "yes", "label": "Patient" }, { "id": "no", "label": "Not patient" } ],
+          "cards": [
+            { "id": "wait", "label": "Waiting for my turn", "bin": "yes", "tip": "Waiting for your turn is patience." },
+            { "id": "try", "label": "Trying again when it's hard", "bin": "yes", "tip": "Not giving up is patience too." },
+            { "id": "calm", "label": "Staying calm when I'm upset", "bin": "yes", "tip": "Staying calm takes real patience." },
+            { "id": "grab", "label": "Grabbing before others", "bin": "no", "tip": "Patient people let others go first." },
+            { "id": "quit", "label": "Giving up straight away", "bin": "no", "tip": "Patience means keep trying." }
+          ],
+          "doneText": "Allah is with the patient!" }
+      ]
+    },
+    {
+      "id": "dawud", "order": 6, "part": "patience-power",
+      "title": "Dawud", "subtitle": "The king with a beautiful voice",
+      "sticker": { "id": "dawud", "label": "The iron armour", "sprite": "sticker_armour" },
+      "land": "highland",
+      "scene": "scenes/dawud.webp",
+      "steps": [
+        { "id": "dawud-1", "type": "walk", "narration": {
+            "intro_0": { "tts": "Fly with the birds to the next prophet!", "audio": "audio/dawud-1_intro_0.mp3" }
+          }, "intro": "Fly with the birds to the next prophet!", "mode": "birds" },
+        { "id": "dawud-2", "type": "explain", "narration": {
+            "lines_0": { "tts": "When دَاوُود was young, a giant named جَالُوت was frightening everyone. With الله's help, young دَاوُود defeated him!", "audio": "audio/dawud-2_lines_0.mp3" },
+            "lines_1": { "tts": "الله later made دَاوُود a prophet and a king, and gave him a holy book called the زَبُور.", "audio": "audio/dawud-2_lines_1.mp3" }
+          }, "lines": [
+          "When Dawud was young, a giant named Jalut was frightening everyone. With Allah's help, young Dawud defeated him!",
+          "Allah later made Dawud a prophet and a king, and gave him a holy book called the Zabur."
+        ]},
+        { "id": "dawud-3", "type": "explore", "narration": {
+            "intro_0": { "tts": "دَاوُود had a beautiful voice. When he praised الله, something amazing happened. Tap to hear!", "audio": "audio/dawud-3_intro_0.mp3" },
+            "text_0": { "tts": "The mountains praised الله together with him!", "audio": "audio/dawud-3_text_0.mp3" },
+            "text_1": { "tts": "And the birds gathered and praised الله with him too: سُبْحَانَ اللَّه!", "audio": "audio/dawud-3_text_1.mp3" }
+          }, "intro": "Dawud had a beautiful voice. When he praised Allah, something amazing happened. Tap to hear!", "hotspots": [
+          { "id": "mountains", "label": "Mountains", "sprite": "mountain", "anchor": { "x": 0.3, "y": 0.35 }, "text": "The mountains praised Allah together with him!" },
+          { "id": "birds", "label": "Birds", "sprite": "bird_flock", "anchor": { "x": 0.7, "y": 0.25 }, "text": "And the birds gathered and praised Allah with him too: SubhanAllah!" }
+        ]},
+        { "id": "dawud-4", "type": "drag", "narration": {
+            "intro_0": { "tts": "الله made iron soft in دَاوُود's hands, so he could make armour to protect people. Link the iron rings together!", "audio": "audio/dawud-4_intro_0.mp3" },
+            "doneText_0": { "tts": "The armour is finished! دَاوُود used his skills to help others.", "audio": "audio/dawud-4_doneText_0.mp3" }
+          }, "backdrop": "chain", "intro": "Allah made iron soft in Dawud's hands, so he could make armour to protect people. Link the iron rings together!",
+          "items": [ { "id": "ring", "label": "Iron ring", "sprite": "iron_ring", "count": 6 } ],
+          "targets": [ { "id": "armour", "label": "Armour", "sprite": "armour_frame", "anchor": { "x": 0.5, "y": 0.5 }, "accepts": ["ring"], "needed": 6 } ],
+          "doneText": "The armour is finished! Dawud used his skills to help others." },
+        { "id": "dawud-5", "type": "explain", "narration": {
+            "lines_0": { "tts": "دَاوُود also fasted every other day. The Prophet مُحَمَّد صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم said that this was the best way of fasting.", "audio": "audio/dawud-5_lines_0.mp3" }
+          }, "lines": [
+          "Dawud also fasted every other day. The Prophet Muhammad ﷺ said that this was the best way of fasting."
+        ]}
+      ]
+    },
+    {
+      "id": "sulayman", "order": 7, "part": "patience-power",
+      "title": "Sulayman", "subtitle": "The king who understood animals",
+      "sticker": { "id": "sulayman", "label": "The crown", "sprite": "sticker_crown" },
+      "land": "antvalley",
+      "scene": "scenes/sulayman.webp",
+      "steps": [
+        { "id": "sulayman-1", "type": "walk", "narration": {
+            "intro_0": { "tts": "Ride the wind to the next prophet!", "audio": "audio/sulayman-1_intro_0.mp3" }
+          }, "intro": "Ride the wind to the next prophet!", "mode": "wind" },
+        { "id": "sulayman-2", "type": "explain", "narration": {
+            "lines_0": { "tts": "دَاوُود's son Soolaymaan became a prophet and a king too. الله gave him amazing gifts.", "audio": "audio/sulayman-2_lines_0.mp3" },
+            "lines_1": { "tts": "He could understand the speech of birds and animals, the wind blew where he commanded, and even the جِنّ worked for him.", "audio": "audio/sulayman-2_lines_1.mp3" }
+          }, "lines": [
+          "Dawud's son Sulayman became a prophet and a king too. Allah gave him amazing gifts.",
+          "He could understand the speech of birds and animals, the wind blew where he commanded, and even the jinn worked for him."
+        ]},
+        { "id": "sulayman-3", "type": "explain", "narration": {
+            "lines_0": { "tts": "One day, Soolaymaan's huge army was marching through a valley full of ants.", "audio": "audio/sulayman-3_lines_0.mp3" },
+            "lines_1": { "tts": "A little ant called out: ants, go into your homes, so Soolaymaan and his army don't step on you without knowing!", "audio": "audio/sulayman-3_lines_1.mp3" }
+          }, "lines": [
+          "One day, Sulayman's huge army was marching through a valley full of ants.",
+          "A little ant called out: ants, go into your homes, so Sulayman and his army don't step on you without knowing!"
+        ]},
+        { "id": "sulayman-4", "type": "drag", "narration": {
+            "intro_0": { "tts": "Help the ants get home safely before the army passes!", "audio": "audio/sulayman-4_intro_0.mp3" },
+            "doneText_0": { "tts": "All safe! Soolaymaan heard the little ant, and he smiled.", "audio": "audio/sulayman-4_doneText_0.mp3" }
+          }, "backdrop": "anthill", "intro": "Help the ants get home safely before the army passes!",
+          "items": [ { "id": "ant", "label": "Ant", "sprite": "ant", "count": 6 } ],
+          "targets": [ { "id": "nest", "label": "Ant home", "sprite": "ant_nest", "anchor": { "x": 0.75, "y": 0.55 }, "accepts": ["ant"], "needed": 6 } ],
+          "doneText": "All safe! Sulayman heard the little ant, and he smiled." },
+        { "id": "sulayman-5", "type": "say", "narration": {
+            "intro_0": { "tts": "Soolaymaan thanked الله for his gifts with this دُعَاءْ. Tap to say it.", "audio": "audio/sulayman-5_intro_0.mp3" },
+            "arabic_0": { "tts": "رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ", "audio": "audio/sulayman-5_arabic_0.mp3" },
+            "meaning_0": { "tts": "My Lord, help me to be thankful for Your blessings,", "audio": "audio/sulayman-5_meaning_0.mp3" },
+            "arabic_1": { "tts": "الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَالِدَيَّ", "audio": "audio/sulayman-5_arabic_1.mp3" },
+            "meaning_1": { "tts": "Which You gave to me and to my parents.", "audio": "audio/sulayman-5_meaning_1.mp3" },
+            "outro_0": { "tts": "Even with all his power, Soolaymaan stayed humble and thankful.", "audio": "audio/sulayman-5_outro_0.mp3" }
+          }, "intro": "Sulayman thanked Allah for his gifts with this dua. Tap to say it.",
+          "phrases": [
+            { "arabic": "رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ", "transliteration": "Rabbi awzi'ni an ashkura ni'matak", "meaning": "My Lord, help me to be thankful for Your blessings," },
+            { "arabic": "الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَالِدَيَّ", "transliteration": "Allati an'amta 'alayya wa 'ala walidayya", "meaning": "Which You gave to me and to my parents." }
+          ],
+          "outro": "Even with all his power, Sulayman stayed humble and thankful." },
+        { "id": "sulayman-6", "type": "stamp", "narration": {
+            "text_0": { "tts": "مَاشَاءَ اللَّه! You've met <|phoneme_start|>AY0 Y UW1 B<|phoneme_end|>, شُعَيْب, مُوسَى, هَارُون, ذُو الكِفْل, دَاوُود and Soolaymaan. Next up: the last prophets!", "audio": "audio/sulayman-6_text_0.mp3" }
+          }, "stamp": "prophets_ch3", "text": "Masha'Allah! You've met Ayyub, Shu'ayb, Musa, Harun, Dhul-Kifl, Dawud and Sulayman. Next up: the last prophets!" }
+      ]
+    }
+  ]
+}

@@ -48,6 +48,8 @@ import com.alifba.alifba.ui_components.theme.lightNavyBlue
 import com.alifba.alifba.ui_components.theme.navyBlue
 import com.alifba.alifba.ui_components.theme.white
 import com.alifba.alifba.ui_components.widgets.buttons.CommonButton
+import com.alifba.alifba.ui_components.widgets.BadgeRays
+import androidx.compose.foundation.layout.requiredSize
 
 @Composable
 fun BadgeEarnedScreen(
@@ -303,16 +305,21 @@ private fun BadgeImage(
     modifier: Modifier = Modifier
 ) {
     val isPreview = LocalInspectionMode.current
-    Image(
-        painter = if (isPreview) {
-            painterResource(R.drawable.alifbaround)
-        } else {
-            rememberAsyncImagePainter(badge.imageUrl)
-        },
-        contentDescription = badge.title,
-        modifier = modifier.size(size),
-        contentScale = ContentScale.Fit
-    )
+    // The sun beams turning behind the badge, as on every badge the child earns; they reach past the badge without
+    // taking more room in the grid
+    Box(modifier.size(size), contentAlignment = Alignment.Center) {
+        BadgeRays(Modifier.requiredSize(size * 1.6f))
+        Image(
+            painter = if (isPreview) {
+                painterResource(R.drawable.alifbaround)
+            } else {
+                rememberAsyncImagePainter(badge.imageUrl)
+            },
+            contentDescription = badge.title,
+            modifier = Modifier.size(size),
+            contentScale = ContentScale.Fit
+        )
+    }
 }
 
 private fun playCheerSound(context: Context) {

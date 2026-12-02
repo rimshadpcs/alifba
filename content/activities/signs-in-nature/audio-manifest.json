@@ -1,0 +1,329 @@
+{
+  "clips": {
+    "sky_title": {
+      "hash": "e866b8f75e01909b",
+      "source": "9a8a727956f45a2f",
+      "bytes": 13626,
+      "heard": 4
+    },
+    "sky_text": {
+      "hash": "a41c43ff3bf0df96",
+      "source": "86a25b2ecc1146da",
+      "bytes": 61274,
+      "heard": 23
+    },
+    "sky_ayah_arabic": {
+      "hash": "bde18d1d3973f14b",
+      "source": "46041bf0c6211da3",
+      "bytes": 32016,
+      "heard": 8
+    },
+    "sky_ayah_meaning": {
+      "hash": "def36f51e839b258",
+      "source": "6c45e1a03ad72564",
+      "bytes": 34942,
+      "heard": 14
+    },
+    "sky_look": {
+      "hash": "ec0fcc9a0b7a7f77",
+      "source": "92269f56ff26ab06",
+      "bytes": 30763,
+      "heard": 13
+    },
+    "sun-moon_title": {
+      "hash": "d30bf9128b6116b4",
+      "source": "39737717605ca1d1",
+      "bytes": 11954,
+      "heard": 5
+    },
+    "sun-moon_text": {
+      "hash": "479c76d7e093f895",
+      "source": "4409fcb52d31c2d2",
+      "bytes": 65453,
+      "heard": 26
+    },
+    "sun-moon_ayah_arabic": {
+      "hash": "4a0b6e6eec72b359",
+      "source": "c25df6e4a033b84c",
+      "bytes": 18433,
+      "heard": 4
+    },
+    "sun-moon_ayah_meaning": {
+      "hash": "2fa2ab4b944ed368",
+      "source": "364ab955f0604df9",
+      "bytes": 23657,
+      "heard": 9
+    },
+    "sun-moon_look": {
+      "hash": "1a02285beb3f4c7e",
+      "source": "603974bccaa58521",
+      "bytes": 43928,
+      "heard": 15
+    },
+    "night-day_title": {
+      "hash": "a0104044da27c3e7",
+      "source": "5d254f32a9c03a59",
+      "bytes": 9238,
+      "heard": 3
+    },
+    "night-day_text": {
+      "hash": "c3581e23249a2aac",
+      "source": "4824c0e4e3de2cba",
+      "bytes": 88441,
+      "heard": 31
+    },
+    "night-day_ayah_arabic": {
+      "hash": "1b7eec707f432aa7",
+      "source": "fab7fe52bcd67d05",
+      "bytes": 42256,
+      "heard": 9
+    },
+    "night-day_ayah_meaning": {
+      "hash": "232bdaf911029aea",
+      "source": "f813133104413643",
+      "bytes": 48526,
+      "heard": 20
+    },
+    "night-day_look": {
+      "hash": "a3caf059ebd645b1",
+      "source": "4e57ea11077e34b6",
+      "bytes": 31598,
+      "heard": 10
+    },
+    "rain_title": {
+      "hash": "3589cd7aa88045a6",
+      "source": "fc29ee95c14e0b07",
+      "bytes": 15716,
+      "heard": 6
+    },
+    "rain_text": {
+      "hash": "0b1cbc42b39b7c41",
+      "source": "9e40b8bf3298f4d3",
+      "bytes": 70469,
+      "heard": 24
+    },
+    "rain_ayah_arabic": {
+      "hash": "50f53e24fbbfbd54",
+      "source": "8f7042df9a8c2dc1",
+      "bytes": 32434,
+      "heard": 6
+    },
+    "rain_ayah_meaning": {
+      "hash": "384bb0f04aaf2938",
+      "source": "0cfdeb4cc94ef44f",
+      "bytes": 33688,
+      "heard": 13
+    },
+    "rain_look": {
+      "hash": "d8096a454ceb5c55",
+      "source": "d5e2423e53c67d6b",
+      "bytes": 30554,
+      "heard": 11
+    },
+    "clouds_title": {
+      "hash": "9b222a007d9d1024",
+      "source": "96564bcef6a0005f",
+      "bytes": 18851,
+      "heard": 4
+    },
+    "clouds_text": {
+      "hash": "ba568cd1498a2772",
+      "source": "c694091ce74da122",
+      "bytes": 97427,
+      "heard": 31
+    },
+    "clouds_ayah_arabic": {
+      "hash": "7c31b571eb247cd6",
+      "source": "c96153784950a6e7",
+      "bytes": 21567,
+      "heard": 7
+    },
+    "clouds_ayah_meaning": {
+      "hash": "edde183b864daa92",
+      "source": "9b209e22bbfa543f",
+      "bytes": 26792,
+      "heard": 10
+    },
+    "clouds_look": {
+      "hash": "769587ab0d94a35f",
+      "source": "806eeb38f1d7e106",
+      "bytes": 38286,
+      "heard": 14
+    },
+    "mountains_title": {
+      "hash": "2eca43fb6c70d75d",
+      "source": "87a5d298cd823b52",
+      "bytes": 11954,
+      "heard": 3
+    },
+    "mountains_text": {
+      "hash": "f4a768c1a5ffabd4",
+      "source": "c812d05405c73390",
+      "bytes": 68170,
+      "heard": 29
+    },
+    "mountains_ayah_arabic": {
+      "hash": "6b2238ba33690437",
+      "source": "e5d4f88d950400da",
+      "bytes": 30763,
+      "heard": 8
+    },
+    "mountains_ayah_meaning": {
+      "hash": "34634a2aa227a47b",
+      "source": "0527d6493ffa9990",
+      "bytes": 34524,
+      "heard": 14
+    },
+    "mountains_look": {
+      "hash": "6eda2751d957f2a7",
+      "source": "bad45d5cd151fae3",
+      "bytes": 40585,
+      "heard": 17
+    },
+    "one-water_title": {
+      "hash": "4bae411873e810bf",
+      "source": "af6f344fc8429e30",
+      "bytes": 18433,
+      "heard": 4
+    },
+    "one-water_text": {
+      "hash": "4571f09321004b76",
+      "source": "c41b2808646e051e",
+      "bytes": 92829,
+      "heard": 26
+    },
+    "one-water_ayah_arabic": {
+      "hash": "82330c1f4652b659",
+      "source": "a2b7ab543517b5ab",
+      "bytes": 14253,
+      "heard": 9
+    },
+    "one-water_ayah_meaning": {
+      "hash": "1e74512a78794edf",
+      "source": "547ace4720b5d073",
+      "bytes": 15925,
+      "heard": 7
+    },
+    "one-water_look": {
+      "hash": "4a1dc22fc413d2c9",
+      "source": "a94eaa02135b25ff",
+      "bytes": 40585,
+      "heard": 13
+    },
+    "colours_title": {
+      "hash": "d5dc5232a51c5cb3",
+      "source": "dd9ec6bfe82f19ea",
+      "bytes": 10492,
+      "heard": 2
+    },
+    "colours_text": {
+      "hash": "f7f3f2cff2701970",
+      "source": "35bdf07bbe3aee3e",
+      "bytes": 84052,
+      "heard": 27
+    },
+    "colours_ayah_arabic": {
+      "hash": "893343f8b4195d33",
+      "source": "ae2c1165a29f10b3",
+      "bytes": 19478,
+      "heard": 3
+    },
+    "colours_ayah_meaning": {
+      "hash": "bc871c411919f683",
+      "source": "aa28f21073aada8e",
+      "bytes": 14462,
+      "heard": 4
+    },
+    "colours_look": {
+      "hash": "c0f4aa1ff7b66594",
+      "source": "daa847b98512c29b",
+      "bytes": 22194,
+      "heard": 9
+    },
+    "intro_text": {
+      "hash": "6f5a1ff9ed95c131",
+      "source": "066ce0dc5bcbf573",
+      "bytes": 94501,
+      "heard": 33
+    },
+    "dua_text": {
+      "hash": "617ef1b1fc13829b",
+      "source": "2624e213bd47ad3d",
+      "bytes": 49989,
+      "heard": 18
+    },
+    "say_1_arabic": {
+      "hash": "b1e714633fe62887",
+      "source": "0e9302f2c3091796",
+      "bytes": 24702,
+      "heard": 6
+    },
+    "say_1_meaning": {
+      "hash": "d4ce1fc31c18fe0f",
+      "source": "6900f95e31439f13",
+      "bytes": 39331,
+      "heard": 14
+    },
+    "outro": {
+      "hash": "0201aaf8d2784bea",
+      "source": "1071ee8846e73927",
+      "bytes": 32016,
+      "heard": 12
+    },
+    "sky_prompt": {
+      "hash": "5bd9041f50bb6e82",
+      "source": "078a08eca330c851",
+      "bytes": 20105
+    },
+    "sun-moon_prompt": {
+      "hash": "fc8be39cf59d820e",
+      "source": "278f1cba878f0d7d",
+      "bytes": 34315
+    },
+    "night-day_prompt": {
+      "hash": "b005a9dacd930173",
+      "source": "7514d30fa5d36ccd",
+      "bytes": 21776
+    },
+    "rain_prompt": {
+      "hash": "e8277b3ec9fedbab",
+      "source": "9d8490b4fffc1eb4",
+      "bytes": 21985
+    },
+    "clouds_prompt": {
+      "hash": "6e54de58f15a87af",
+      "source": "314c73dd42adf6f8",
+      "bytes": 23239
+    },
+    "mountains_prompt": {
+      "hash": "83d6cc7839009997",
+      "source": "0a0c5be439132cd5",
+      "bytes": 18015
+    },
+    "one-water_prompt": {
+      "hash": "2174723c4110002e",
+      "source": "4520a22a5a3e9922",
+      "bytes": 26374
+    },
+    "colours_prompt": {
+      "hash": "31981e71327bcf4f",
+      "source": "9d7663db38b7b6fd",
+      "bytes": 31389
+    },
+    "guide_howto": {
+      "hash": "d452c8572b4d5e6b",
+      "source": "a8d2017ca26b98a5",
+      "bytes": 65035
+    },
+    "guide_space": {
+      "hash": "c286687cde63b894",
+      "source": "c0724f09a36a6699",
+      "bytes": 40376
+    },
+    "guide_spaceback": {
+      "hash": "8019a2f42381f1b6",
+      "source": "1ad1099acdcb1aad",
+      "bytes": 21776
+    }
+  }
+}

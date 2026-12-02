@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Quran zoo's, Sunnah garden's and Sunnah kitchen's pictures are looked up by name (zoo_camel, cover_dune, plant_fig...), which resource
+     shrinking can't see: keep them all. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@drawable/zoo_*,@drawable/cover_*,@drawable/plant_*,@drawable/seed_*,@drawable/sprout_*,@drawable/garden_*,@drawable/harvest_*,@drawable/food_*,@drawable/dish_*,@drawable/recipe_*,@drawable/kitchen_*,@drawable/water_*,@drawable/sticker_*,@drawable/boat_*" />

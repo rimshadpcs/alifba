@@ -1,0 +1,1735 @@
+{
+  "type": "kitchen",
+  "version": 12,
+  "format": 4,
+  "premium": false,
+  "storagePath": "activities/sunnah-kitchen/v1/",
+  "cardArt": "sunnah-kitchen",
+  "title": "Sunnah kitchen",
+  "intro": {
+    "lines": [
+      "Assalamu alaikum! Welcome to the Sunnah kitchen!",
+      "We're going to cook dishes the Prophet ﷺ loved, and foods from the Quran. But first, every good chef learns the kitchen rules!"
+    ],
+    "narration": {
+      "lines_0": {
+        "tts": "السَّلَامُ عَلَيْكُم! Welcome to the <|phoneme_start|>S UW1 N AH0<|phoneme_end|> kitchen!",
+        "audio": "audio/intro_lines_0.mp3"
+      },
+      "lines_1": {
+        "tts": "We're going to cook dishes the Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم loved, and foods from the <|phoneme_start|>K UH0 R AA1 N<|phoneme_end|>. But first, every good chef learns the kitchen rules!",
+        "audio": "audio/intro_lines_1.mp3"
+      }
+    }
+  },
+  "rules": {
+    "id": "kitchen-rules",
+    "type": "sort",
+    "intro": "Sort the cards: what does a Sunnah chef do?",
+    "bins": [
+      {
+        "id": "do",
+        "label": "Do"
+      },
+      {
+        "id": "dont",
+        "label": "Don't"
+      }
+    ],
+    "cards": [
+      {
+        "id": "wash",
+        "label": "Wash my hands",
+        "bin": "do",
+        "tip": "Clean hands before cooking and eating."
+      },
+      {
+        "id": "bismillah",
+        "label": "Say Bismillah",
+        "bin": "do",
+        "tip": "We start every meal with Allah's name."
+      },
+      {
+        "id": "right",
+        "label": "Eat with my right hand",
+        "bin": "do",
+        "tip": "The Prophet ﷺ taught us to eat with the right hand."
+      },
+      {
+        "id": "near",
+        "label": "Eat from what's in front of me",
+        "bin": "do",
+        "tip": "Eat from the side of the dish nearest to you."
+      },
+      {
+        "id": "alhamdulillah",
+        "label": "Say Alhamdulillah after",
+        "bin": "do",
+        "tip": "We thank Allah when we finish."
+      },
+      {
+        "id": "blow",
+        "label": "Blow on my food or drink",
+        "bin": "dont",
+        "tip": "The Prophet ﷺ taught us not to blow into our food or drink. Let it cool instead."
+      },
+      {
+        "id": "waste",
+        "label": "Waste food",
+        "bin": "dont",
+        "tip": "Food is a blessing, so we don't waste it."
+      },
+      {
+        "id": "garlic",
+        "label": "Eat raw garlic before the masjid",
+        "bin": "dont",
+        "tip": "The Prophet ﷺ asked people not to come to the masjid smelling of raw garlic or onion."
+      }
+    ],
+    "doneText": "You know the rules! Now, let's cook.",
+    "narration": {
+      "intro_0": {
+        "tts": "Sort the cards: what does a <|phoneme_start|>S UW1 N AH0<|phoneme_end|> chef do?",
+        "audio": "audio/kitchen-rules_intro_0.mp3"
+      },
+      "tip_0": {
+        "tts": "Clean hands before cooking and eating.",
+        "audio": "audio/kitchen-rules_tip_0.mp3"
+      },
+      "tip_1": {
+        "tts": "We start every meal with الله's name.",
+        "audio": "audio/kitchen-rules_tip_1.mp3"
+      },
+      "tip_2": {
+        "tts": "The Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم taught us to eat with the right hand.",
+        "audio": "audio/kitchen-rules_tip_2.mp3"
+      },
+      "tip_3": {
+        "tts": "Eat from the side of the dish nearest to you.",
+        "audio": "audio/kitchen-rules_tip_3.mp3"
+      },
+      "tip_4": {
+        "tts": "We thank الله when we finish.",
+        "audio": "audio/kitchen-rules_tip_4.mp3"
+      },
+      "tip_5": {
+        "tts": "The Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم taught us not to blow into our food or drink. Let it cool instead.",
+        "audio": "audio/kitchen-rules_tip_5.mp3"
+      },
+      "tip_6": {
+        "tts": "Food is a blessing, so we don't waste it.",
+        "audio": "audio/kitchen-rules_tip_6.mp3"
+      },
+      "tip_7": {
+        "tts": "The Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم asked people not to come to the مَسْجِد smelling of raw garlic or onion.",
+        "audio": "audio/kitchen-rules_tip_7.mp3"
+      },
+      "doneText_0": {
+        "tts": "You know the rules! Now, let's cook.",
+        "audio": "audio/kitchen-rules_doneText_0.mp3"
+      }
+    }
+  },
+  "afterMealDua": {
+    "arabic": "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ",
+    "transliteration": "Alhamdu lillahil-ladhi at'amani hadha wa razaqanihi min ghayri hawlin minni wa la quwwah",
+    "meaning": "All praise is for Allah, who fed me this and gave it to me without any power or strength from me.",
+    "narration": {
+      "arabic_0": {
+        "tts": "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ",
+        "audio": "audio/dua_arabic_0.mp3"
+      },
+      "meaning_0": {
+        "tts": "All praise is for الله, who fed me this and gave it to me without any power or strength from me.",
+        "audio": "audio/dua_meaning_0.mp3"
+      }
+    }
+  },
+  "meal": {
+    "serve": "Your dish is ready! Say Bismillah, then tap it to take a bite with your right hand.",
+    "bite": "Mmm, delicious! Alhamdulillah.",
+    "dua": "When we finish eating, we thank Allah:",
+    "short": "Alhamdulillah!",
+    "narration": {
+      "serve": {
+        "tts": "Your dish is ready! Say بِسْمِلَّاه, then tap it to take a bite with your right hand.",
+        "audio": "audio/meal_serve.mp3"
+      },
+      "bite": {
+        "tts": "Mmm, delicious! الحَمْدُ لِلَّه.",
+        "audio": "audio/meal_bite.mp3"
+      },
+      "dua": {
+        "tts": "When we finish eating, we thank الله:",
+        "audio": "audio/meal_dua.mp3"
+      },
+      "short": {
+        "tts": "الحَمْدُ لِلَّه!",
+        "audio": "audio/meal_short.mp3"
+      }
+    }
+  },
+  "pantry": [
+    {
+      "id": "dates",
+      "label": "Dates",
+      "sprite": "food_dates",
+      "harvest": "dates"
+    },
+    {
+      "id": "cucumber",
+      "label": "Cucumber",
+      "sprite": "food_cucumber",
+      "harvest": "cucumbers"
+    },
+    {
+      "id": "gourd",
+      "label": "Gourd",
+      "sprite": "food_gourd",
+      "harvest": "gourd"
+    },
+    {
+      "id": "olive-oil",
+      "label": "Olive oil",
+      "sprite": "food_olive_oil",
+      "harvest": "olives"
+    },
+    {
+      "id": "barley",
+      "label": "Barley flour",
+      "sprite": "food_barley",
+      "harvest": "wheat"
+    },
+    {
+      "id": "bread",
+      "label": "Bread",
+      "sprite": "food_bread",
+      "harvest": "wheat"
+    },
+    {
+      "id": "milk",
+      "label": "Milk",
+      "sprite": "food_milk"
+    },
+    {
+      "id": "honey",
+      "label": "Honey",
+      "sprite": "food_honey"
+    },
+    {
+      "id": "water",
+      "label": "Water",
+      "sprite": "food_water"
+    },
+    {
+      "id": "broth",
+      "label": "Broth",
+      "sprite": "food_broth"
+    },
+    {
+      "id": "meat",
+      "label": "Meat",
+      "sprite": "food_meat"
+    },
+    {
+      "id": "lentils",
+      "label": "Lentils",
+      "sprite": "food_lentils"
+    },
+    {
+      "id": "onion",
+      "label": "Onion",
+      "sprite": "food_onion"
+    },
+    {
+      "id": "vinegar",
+      "label": "Vinegar",
+      "sprite": "food_vinegar"
+    },
+    {
+      "id": "salt",
+      "label": "Salt",
+      "sprite": "food_salt"
+    },
+    {
+      "id": "candy",
+      "label": "Sweets",
+      "sprite": "food_candy"
+    }
+  ],
+  "badges": [
+    {
+      "id": "little_chef_1",
+      "label": "Little chef",
+      "after": 4
+    },
+    {
+      "id": "little_chef_2",
+      "label": "Kitchen helper",
+      "after": 8
+    },
+    {
+      "id": "sunnah_chef",
+      "label": "Sunnah chef",
+      "after": 11
+    }
+  ],
+  "recipes": [
+    {
+      "id": "iftar-dates",
+      "order": 1,
+      "title": "Iftar dates",
+      "subtitle": "Breaking the fast the Sunnah way",
+      "source": "hadith",
+      "ref": "Abu Dawud · At-Tirmidhi",
+      "card": "recipe_iftar_dates",
+      "dish": "dish_iftar_dates",
+      "place": "fruit",
+      "invite": "Let's start with iftar dates! Tap the fruit basket.",
+      "steps": [
+        {
+          "id": "iftar-1",
+          "type": "explain",
+          "lines": [
+            "When the Prophet ﷺ broke his fast, he ate a few fresh dates. If there were none, he ate dry dates, and if there were none, he had a few sips of water."
+          ],
+          "narration": {
+            "lines_0": {
+              "tts": "When the Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم broke his fast, he ate a few fresh dates. If there were none, he ate dry dates, and if there were none, he had a few sips of water.",
+              "audio": "audio/iftar-1_lines_0.mp3"
+            }
+          }
+        },
+        {
+          "id": "iftar-2",
+          "type": "drag",
+          "intro": "Put three dates on the plate.",
+          "items": [
+            {
+              "id": "dates",
+              "label": "Date",
+              "sprite": "food_date",
+              "count": 3
+            }
+          ],
+          "targets": [
+            {
+              "id": "plate",
+              "label": "Plate",
+              "sprite": "plate",
+              "anchor": {
+                "x": 0.45,
+                "y": 0.55
+              },
+              "accepts": [
+                "dates"
+              ],
+              "needed": 3
+            }
+          ],
+          "narration": {
+            "intro_0": {
+              "tts": "Put three dates on the plate.",
+              "audio": "audio/iftar-2_intro_0.mp3"
+            }
+          }
+        },
+        {
+          "id": "iftar-3",
+          "type": "pour",
+          "from": "water",
+          "to": "cup",
+          "intro": "Pour a cup of water.",
+          "doneText": "Iftar is ready!",
+          "narration": {
+            "intro_0": {
+              "tts": "Pour a cup of water.",
+              "audio": "audio/iftar-3_intro_0.mp3"
+            },
+            "doneText_0": {
+              "tts": "إِفْطَار is ready!",
+              "audio": "audio/iftar-3_doneText_0.mp3"
+            }
+          }
+        },
+        {
+          "id": "iftar-4",
+          "type": "say",
+          "intro": "When the Prophet ﷺ broke his fast, he said:",
+          "phrases": [
+            {
+              "arabic": "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ",
+              "transliteration": "Dhahabaz-zama'u wabtallatil-'uruqu wa thabatal-ajru in sha' Allah",
+              "meaning": "The thirst has gone, the veins are moist, and the reward is certain, if Allah wills."
+            }
+          ],
+          "narration": {
+            "intro_0": {
+              "tts": "When the Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم broke his fast, he said:",
+              "audio": "audio/iftar-4_intro_0.mp3"
+            },
+            "arabic_0": {
+              "tts": "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ",
+              "audio": "audio/iftar-4_arabic_0.mp3"
+            },
+            "meaning_0": {
+              "tts": "The thirst has gone, the veins are moist, and the reward is certain, if الله wills.",
+              "audio": "audio/iftar-4_meaning_0.mp3"
+            }
+          }
+        }
+      ],
+      "narration": {
+        "invite_0": {
+          "tts": "Let's start with إِفْطَار dates! Tap the fruit basket.",
+          "audio": "audio/iftar-dates_invite_0.mp3"
+        }
+      }
+    },
+    {
+      "id": "dates-cucumber",
+      "order": 2,
+      "title": "Dates with cucumber",
+      "subtitle": "Sweet and crunchy",
+      "source": "hadith",
+      "ref": "Sahih al-Bukhari",
+      "card": "recipe_dates_cucumber",
+      "dish": "dish_dates_cucumber",
+      "place": "fruit",
+      "invite": "Next, dates with cucumber. Tap the fruit basket.",
+      "steps": [
+        {
+          "id": "dc-1",
+          "type": "explain",
+          "lines": [
+            "The Prophet ﷺ liked to eat fresh dates together with cucumber."
+          ],
+          "narration": {
+            "lines_0": {
+              "tts": "The Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم liked to eat fresh dates together with cucumber.",
+              "audio": "audio/dc-1_lines_0.mp3"
+            }
+          }
+        },
+        {
+          "id": "dc-2",
+          "type": "wash",
+          "item": "cucumber",
+          "intro": "First, wash the cucumber. Turn on the tap!",
+          "scrubText": "Hold the cucumber under the water and rub it clean.",
+          "offText": "Squeaky clean! Now turn off the tap, so no water is wasted.",
+          "doneText": "Well done! We only use the water we need.",
+          "narration": {
+            "intro_0": {
+              "tts": "First, wash the cucumber. Turn on the tap!",
+              "audio": "audio/dc-2_intro_0.mp3"
+            },
+            "scrubText_0": {
+              "tts": "Hold the cucumber under the water and rub it clean.",
+              "audio": "audio/dc-2_scrubText_0.mp3"
+            },
+            "offText_0": {
+              "tts": "Squeaky clean! Now turn off the tap, so no water is wasted.",
+              "audio": "audio/dc-2_offText_0.mp3"
+            },
+            "doneText_0": {
+              "tts": "Well done! We only use the water we need.",
+              "audio": "audio/dc-2_doneText_0.mp3"
+            }
+          }
+        },
+        {
+          "id": "dc-3",
+          "type": "chop",
+          "item": "cucumber",
+          "cuts": 8,
+          "intro": "Swipe to slice the cucumber into eight thin slices.",
+          "doneText": "Perfect slices!",
+          "narration": {
+            "intro_0": {
+              "tts": "Swipe to slice the cucumber into eight thin slices.",
+              "audio": "audio/dc-3_intro_0.mp3"
+            },
+            "doneText_0": {
+              "tts": "Perfect slices!",
+              "audio": "audio/dc-3_doneText_0.mp3"
+            }
+          }
+        },
+        {
+          "id": "dc-4",
+          "type": "drag",
+          "intro": "Put the cucumber and dates on the plate.",
+          "items": [
+            {
+              "id": "cucumber",
+              "label": "Cucumber slices",
+              "sprite": "food_cucumber_slices"
+            },
+            {
+              "id": "dates",
+              "label": "Dates",
+              "sprite": "food_dates"
+            }
+          ],
+          "targets": [
+            {
+              "id": "plate",
+              "label": "Plate",
+              "sprite": "plate",
+              "anchor": {
+                "x": 0.5,
+                "y": 0.55
+              },
+              "accepts": [
+                "cucumber",
+                "dates"
+              ]
+            }
+          ],
+          "doneText": "Sweet dates and cool cucumber, just like the Prophet ﷺ ate.",
+          "narration": {
+            "intro_0": {
+              "tts": "Put the cucumber and dates on the plate.",
+              "audio": "audio/dc-4_intro_0.mp3"
+            },
+            "doneText_0": {
+              "tts": "Sweet dates and cool cucumber, just like the Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم ate.",
+              "audio": "audio/dc-4_doneText_0.mp3"
+            }
+          }
+        }
+      ],
+      "narration": {
+        "invite_0": {
+          "tts": "Next, dates with cucumber. Tap the fruit basket.",
+          "audio": "audio/dates-cucumber_invite_0.mp3"
+        }
+      }
+    },
+    {
+      "id": "talbina",
+      "order": 3,
+      "title": "Talbina",
+      "subtitle": "A porridge to comfort the heart",
+      "source": "hadith",
+      "ref": "Sahih al-Bukhari",
+      "card": "recipe_talbina",
+      "dish": "dish_talbina",
+      "place": "stove",
+      "invite": "Tap the stove to start.",
+      "knock": "Knock knock! Grandma isn't feeling well. Shall we make her some warm talbina?",
+      "steps": [
+        {
+          "id": "talbina-1",
+          "type": "explain",
+          "lines": [
+            "Talbina is a soft porridge made from barley and milk, sweetened with honey.",
+            "The Prophet ﷺ said it comforts the heart of someone who is ill, and takes away some of their sadness."
+          ],
+          "narration": {
+            "lines_0": {
+              "tts": "تَلْبِينَة is a soft porridge made from barley and milk, sweetened with honey.",
+              "audio": "audio/talbina-1_lines_0.mp3"
+            },
+            "lines_1": {
+              "tts": "The Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم said it comforts the heart of someone who is ill, and takes away some of their sadness.",
+              "audio": "audio/talbina-1_lines_1.mp3"
+            }
+          }
+        },
+        {
+          "id": "talbina-2",
+          "type": "drag",
+          "intro": "Pick the right ingredients from the pantry!",
+          "items": [
+            {
+              "id": "barley",
+              "label": "Barley flour",
+              "sprite": "food_barley"
+            },
+            {
+              "id": "milk",
+              "label": "Milk",
+              "sprite": "food_milk"
+            },
+            {
+              "id": "honey",
+              "label": "Honey",
+              "sprite": "food_honey"
+            },
+            {
+              "id": "salt",
+              "label": "Salt",
+              "sprite": "food_salt",
+              "reject": true,
+              "tip": "Talbina is sweet, not salty!"
+            },
+            {
+              "id": "candy",
+              "label": "Sweets",
+              "sprite": "food_candy",
+              "reject": true,
+              "tip": "We sweeten talbina with honey."
+            }
+          ],
+          "targets": [
+            {
+              "id": "pot",
+              "label": "Pot",
+              "sprite": "pot",
+              "anchor": {
+                "x": 0.5,
+                "y": 0.55
+              },
+              "accepts": [
+                "barley",
+                "milk",
+                "honey"
+              ]
+            }
+          ],
+          "narration": {
+            "intro_0": {
+              "tts": "Pick the right ingredients from the pantry!",
+              "audio": "audio/talbina-2_intro_0.mp3"
+            },
+            "tip_3": {
+              "tts": "تَلْبِينَة is sweet, not salty!",
+              "audio": "audio/talbina-2_tip_3.mp3"
+            },
+            "tip_4": {
+              "tts": "We sweeten تَلْبِينَة with honey.",
+              "audio": "audio/talbina-2_tip_4.mp3"
+            }
+          }
+        },
+        {
+          "id": "talbina-3",
+          "type": "trace",
+          "path": "loop",
+          "around": "pot",
+          "direction": "any",
+          "repeat": 3,
+          "marker": "spoon_marker",
+          "intro": "Stir the pot three times.",
+          "doneText": "Smooth and creamy!",
+          "narration": {
+            "intro_0": {
+              "tts": "Stir the pot three times.",
+              "audio": "audio/talbina-3_intro_0.mp3"
+            },
+            "doneText_0": {
+              "tts": "Smooth and creamy!",
+              "audio": "audio/talbina-3_doneText_0.mp3"
+            }
+          }
+        },
+        {
+          "id": "talbina-4",
+          "type": "cook",
+          "seconds": 3,
+          "intro": "Let it cook gently.",
+          "doneText": "The talbina is ready.",
+          "narration": {
+            "intro_0": {
+              "tts": "Let it cook gently.",
+              "audio": "audio/talbina-4_intro_0.mp3"
+            },
+            "doneText_0": {
+              "tts": "The تَلْبِينَة is ready.",
+              "audio": "audio/talbina-4_doneText_0.mp3"
+            }
+          }
+        },
+        {
+          "id": "talbina-bowl",
+          "type": "pour",
+          "from": "pot",
+          "to": "bowl",
+          "intro": "Pour the talbina into a bowl.",
+          "doneText": "A warm bowl of talbina, just right.",
+          "narration": {
+            "intro_0": {
+              "tts": "Pour the تَلْبِينَة into a bowl.",
+              "audio": "audio/talbina-bowl_intro_0.mp3"
+            },
+            "doneText_0": {
+              "tts": "A warm bowl of تَلْبِينَة, just right.",
+              "audio": "audio/talbina-bowl_doneText_0.mp3"
+            }
+          }
+        },
+        {
+          "id": "talbina-5",
+          "type": "drag",
+          "intro": "Someone in the family isn't feeling well. Take them a bowl.",
+          "items": [
+            {
+              "id": "bowl",
+              "label": "Bowl of talbina",
+              "sprite": "dish_talbina"
+            }
+          ],
+          "targets": [
+            {
+              "id": "grandma",
+              "label": "Grandma's table",
+              "anchor": {
+                "x": 0.6,
+                "y": 0.55
+              },
+              "accepts": [
+                "bowl"
+              ]
+            }
+          ],
+          "doneText": "What a kind thing to do. Caring for someone who's ill is loved by Allah.",
+          "narration": {
+            "intro_0": {
+              "tts": "Someone in the family isn't feeling well. Take them a bowl.",
+              "audio": "audio/talbina-5_intro_0.mp3"
+            },
+            "doneText_0": {
+              "tts": "What a kind thing to do. Caring for someone who's ill is loved by الله.",
+              "audio": "audio/talbina-5_doneText_0.mp3"
+            }
+          },
+          "scene": "scenes/grandma-room.webp"
+        }
+      ],
+      "narration": {
+        "knock_0": {
+          "tts": "Knock knock! Grandma isn't feeling well. Shall we make her some warm تَلْبِينَة?",
+          "audio": "audio/talbina_knock_0.mp3"
+        },
+        "invite_0": {
+          "tts": "Tap the stove to start.",
+          "audio": "audio/talbina_invite_0.mp3"
+        }
+      }
+    },
+    {
+      "id": "tharid",
+      "order": 4,
+      "title": "Tharid",
+      "subtitle": "Bread soaked in broth",
+      "source": "hadith",
+      "ref": "Sahih al-Bukhari",
+      "card": "recipe_tharid",
+      "dish": "dish_tharid",
+      "place": "bread",
+      "invite": "Now let's make tharid. Tap the bread basket.",
+      "steps": [
+        {
+          "id": "tharid-1",
+          "type": "explain",
+          "lines": [
+            "Tharid is pieces of bread soaked in warm broth. The Prophet ﷺ described it as among the best of foods."
+          ],
+          "narration": {
+            "lines_0": {
+              "tts": "ثَرِيد is pieces of bread soaked in warm broth. The Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم described it as among the best of foods.",
+              "audio": "audio/tharid-1_lines_0.mp3"
+            }
+          }
+        },
+        {
+          "id": "tharid-2",
+          "type": "chop",
+          "item": "bread",
+          "cuts": 4,
+          "intro": "Swipe to tear the bread into pieces.",
+          "doneText": "Little pieces of bread!",
+          "narration": {
+            "intro_0": {
+              "tts": "Swipe to tear the bread into pieces.",
+              "audio": "audio/tharid-2_intro_0.mp3"
+            },
+            "doneText_0": {
+              "tts": "Little pieces of bread!",
+              "audio": "audio/tharid-2_doneText_0.mp3"
+            }
+          }
+        },
+        {
+          "id": "tharid-3",
+          "type": "drag",
+          "intro": "Drop the bread into the bowl.",
+          "items": [
+            {
+              "id": "bread",
+              "label": "Bread pieces",
+              "sprite": "food_bread_pieces",
+              "count": 4
+            }
+          ],
+          "targets": [
+            {
+              "id": "bowl",
+              "label": "Bowl",
+              "sprite": "bowl",
+              "anchor": {
+                "x": 0.5,
+                "y": 0.55
+              },
+              "accepts": [
+                "bread"
+              ],
+              "needed": 4
+            }
+          ],
+          "narration": {
+            "intro_0": {
+              "tts": "Drop the bread into the bowl.",
+              "audio": "audio/tharid-3_intro_0.mp3"
+            }
+          }
+        },
+        {
+          "id": "tharid-4",
+          "type": "pour",
+          "from": "broth",
+          "to": "bowl",
+          "intro": "Pour the warm broth over the bread.",
+          "doneText": "Tharid is ready! Remember: eat from the side nearest to you.",
+          "narration": {
+            "intro_0": {
+              "tts": "Pour the warm broth over the bread.",
+              "audio": "audio/tharid-4_intro_0.mp3"
+            },
+            "doneText_0": {
+              "tts": "ثَرِيد is ready! Remember: eat from the side nearest to you.",
+              "audio": "audio/tharid-4_doneText_0.mp3"
+            }
+          }
+        }
+      ],
+      "narration": {
+        "invite_0": {
+          "tts": "Now let's make ثَرِيد. Tap the bread basket.",
+          "audio": "audio/tharid_invite_0.mp3"
+        }
+      }
+    },
+    {
+      "id": "gourd-stew",
+      "order": 5,
+      "title": "Gourd stew",
+      "subtitle": "A dish the Prophet ﷺ loved",
+      "source": "hadith",
+      "ref": "Sahih al-Bukhari · Sahih Muslim",
+      "card": "recipe_gourd_stew",
+      "dish": "dish_gourd_stew",
+      "place": "stove",
+      "invite": "The Prophet ﷺ loved gourd! Let's make gourd stew. Tap the stove.",
+      "steps": [
+        {
+          "id": "gourd-1",
+          "type": "explain",
+          "lines": [
+            "A companion named Anas saw the Prophet ﷺ picking out the pieces of gourd from a dish, because he loved it.",
+            "Anas said: from that day on, I always loved gourd too!"
+          ],
+          "narration": {
+            "lines_0": {
+              "tts": "A companion named أَنَس saw the Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم picking out the pieces of gourd from a dish, because he loved it.",
+              "audio": "audio/gourd-1_lines_0.mp3"
+            },
+            "lines_1": {
+              "tts": "أَنَس said: from that day on, I always loved gourd too!",
+              "audio": "audio/gourd-1_lines_1.mp3"
+            }
+          }
+        },
+        {
+          "id": "gourd-wash",
+          "type": "wash",
+          "item": "gourd",
+          "intro": "First, wash the gourd. Turn on the tap!",
+          "scrubText": "Rub the gourd under the water until it's clean.",
+          "offText": "All clean! Turn off the tap so no water is wasted.",
+          "doneText": "Nice and clean. Now let's chop it!",
+          "narration": {
+            "intro_0": {
+              "tts": "First, wash the gourd. Turn on the tap!",
+              "audio": "audio/gourd-wash_intro_0.mp3"
+            },
+            "scrubText_0": {
+              "tts": "Rub the gourd under the water until it's clean.",
+              "audio": "audio/gourd-wash_scrubText_0.mp3"
+            },
+            "offText_0": {
+              "tts": "All clean! Turn off the tap so no water is wasted.",
+              "audio": "audio/gourd-wash_offText_0.mp3"
+            },
+            "doneText_0": {
+              "tts": "Nice and clean. Now let's chop it!",
+              "audio": "audio/gourd-wash_doneText_0.mp3"
+            }
+          }
+        },
+        {
+          "id": "gourd-2",
+          "type": "chop",
+          "item": "gourd",
+          "cuts": 5,
+          "intro": "Swipe to chop the gourd.",
+          "doneText": "Chopped!",
+          "narration": {
+            "intro_0": {
+              "tts": "Swipe to chop the gourd.",
+              "audio": "audio/gourd-2_intro_0.mp3"
+            },
+            "doneText_0": {
+              "tts": "Chopped!",
+              "audio": "audio/gourd-2_doneText_0.mp3"
+            }
+          }
+        },
+        {
+          "id": "gourd-3",
+          "type": "drag",
+          "intro": "Put the gourd and meat into the pot.",
+          "items": [
+            {
+              "id": "gourd",
+              "label": "Gourd pieces",
+              "sprite": "food_gourd_pieces"
+            },
+            {
+              "id": "meat",
+              "label": "Meat",
+              "sprite": "food_meat"
+            }
+          ],
+          "targets": [
+            {
+              "id": "pot",
+              "label": "Pot",
+              "sprite": "pot",
+              "anchor": {
+                "x": 0.5,
+                "y": 0.55
+              },
+              "accepts": [
+                "gourd",
+                "meat"
+              ]
+            }
+          ],
+          "narration": {
+            "intro_0": {
+              "tts": "Put the gourd and meat into the pot.",
+              "audio": "audio/gourd-3_intro_0.mp3"
+            }
+          }
+        },
+        {
+          "id": "gourd-4",
+          "type": "pour",
+          "from": "broth",
+          "to": "pot",
+          "intro": "Add the broth.",
+          "narration": {
+            "intro_0": {
+              "tts": "Add the broth.",
+              "audio": "audio/gourd-4_intro_0.mp3"
+            }
+          }
+        },
+        {
+          "id": "gourd-5",
+          "type": "trace",
+          "path": "loop",
+          "around": "pot",
+          "direction": "any",
+          "repeat": 3,
+          "marker": "spoon_marker",
+          "intro": "Stir it three times.",
+          "doneText": "Mmm, it smells delicious!",
+          "narration": {
+            "intro_0": {
+              "tts": "Stir it three times.",
+              "audio": "audio/gourd-5_intro_0.mp3"
+            },
+            "doneText_0": {
+              "tts": "Mmm, it smells delicious!",
+              "audio": "audio/gourd-5_doneText_0.mp3"
+            }
+          }
+        },
+        {
+          "id": "gourd-6",
+          "type": "cook",
+          "seconds": 3,
+          "intro": "Let it bubble.",
+          "doneText": "Gourd stew is ready! Loving what the Prophet ﷺ loved is a beautiful thing.",
+          "narration": {
+            "intro_0": {
+              "tts": "Let it bubble.",
+              "audio": "audio/gourd-6_intro_0.mp3"
+            },
+            "doneText_0": {
+              "tts": "Gourd stew is ready! Loving what the Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم loved is a beautiful thing.",
+              "audio": "audio/gourd-6_doneText_0.mp3"
+            }
+          }
+        },
+        {
+          "id": "gourd-bowl",
+          "type": "pour",
+          "from": "pot",
+          "to": "bowl",
+          "intro": "Pour the stew into a bowl.",
+          "doneText": "Mmm, a bowl of gourd stew!",
+          "narration": {
+            "intro_0": {
+              "tts": "Pour the stew into a bowl.",
+              "audio": "audio/gourd-bowl_intro_0.mp3"
+            },
+            "doneText_0": {
+              "tts": "Mmm, a bowl of gourd stew!",
+              "audio": "audio/gourd-bowl_doneText_0.mp3"
+            }
+          }
+        }
+      ],
+      "narration": {
+        "invite_0": {
+          "tts": "The Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم loved gourd! Let's make gourd stew. Tap the stove.",
+          "audio": "audio/gourd-stew_invite_0.mp3"
+        }
+      }
+    },
+    {
+      "id": "oil-vinegar",
+      "order": 6,
+      "title": "Bread, olive oil and vinegar",
+      "subtitle": "Simple and blessed",
+      "source": "hadith",
+      "ref": "Sahih Muslim · At-Tirmidhi",
+      "card": "recipe_oil_vinegar",
+      "dish": "dish_oil_vinegar",
+      "place": "bread",
+      "invite": "Let's make bread with olive oil and vinegar. Tap the bread basket.",
+      "steps": [
+        {
+          "id": "ov-1",
+          "type": "explain",
+          "lines": [
+            "Once, the Prophet ﷺ asked his family for something to eat with bread, and all they had was vinegar.",
+            "He ate it happily and said: what a good food to eat with bread vinegar is! He was always thankful, even for simple food."
+          ],
+          "narration": {
+            "lines_0": {
+              "tts": "Once, the Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم asked his family for something to eat with bread, and all they had was vinegar.",
+              "audio": "audio/ov-1_lines_0.mp3"
+            },
+            "lines_1": {
+              "tts": "He ate it happily and said: what a good food to eat with bread vinegar is! He was always thankful, even for simple food.",
+              "audio": "audio/ov-1_lines_1.mp3"
+            }
+          }
+        },
+        {
+          "id": "ov-2",
+          "type": "pour",
+          "from": "olive-oil",
+          "to": "dish",
+          "intro": "Pour olive oil into the dish. It comes from a blessed tree!",
+          "narration": {
+            "intro_0": {
+              "tts": "Pour olive oil into the dish. It comes from a blessed tree!",
+              "audio": "audio/ov-2_intro_0.mp3"
+            }
+          }
+        },
+        {
+          "id": "ov-3",
+          "type": "pour",
+          "from": "vinegar",
+          "to": "dish",
+          "intro": "Add a little vinegar.",
+          "narration": {
+            "intro_0": {
+              "tts": "Add a little vinegar.",
+              "audio": "audio/ov-3_intro_0.mp3"
+            }
+          }
+        },
+        {
+          "id": "ov-4",
+          "type": "drag",
+          "intro": "Dip the bread!",
+          "items": [
+            {
+              "id": "bread",
+              "label": "Bread",
+              "sprite": "food_bread",
+              "count": 3
+            }
+          ],
+          "targets": [
+            {
+              "id": "dish",
+              "label": "Dish",
+              "sprite": "small_dish",
+              "anchor": {
+                "x": 0.5,
+                "y": 0.55
+              },
+              "accepts": [
+                "bread"
+              ],
+              "needed": 3
+            }
+          ],
+          "doneText": "Simple food is a blessing too. Alhamdulillah!",
+          "narration": {
+            "intro_0": {
+              "tts": "Dip the bread!",
+              "audio": "audio/ov-4_intro_0.mp3"
+            },
+            "doneText_0": {
+              "tts": "Simple food is a blessing too. الحَمْدُ لِلَّه!",
+              "audio": "audio/ov-4_doneText_0.mp3"
+            }
+          }
+        }
+      ],
+      "narration": {
+        "invite_0": {
+          "tts": "Let's make bread with olive oil and vinegar. Tap the bread basket.",
+          "audio": "audio/oil-vinegar_invite_0.mp3"
+        }
+      }
+    },
+    {
+      "id": "milk",
+      "order": 7,
+      "title": "A cup of milk",
+      "subtitle": "The natural choice",
+      "source": "hadith",
+      "ref": "Sahih al-Bukhari · At-Tirmidhi",
+      "card": "recipe_milk",
+      "dish": "dish_milk",
+      "place": "cupboard",
+      "invite": "Time for a cup of milk. Tap the cupboard.",
+      "steps": [
+        {
+          "id": "milk-1",
+          "type": "explain",
+          "lines": [
+            "On the night journey of the Isra, the Prophet ﷺ was offered a cup of milk and another drink.",
+            "He chose the milk, and the angel Jibril told him: you have chosen the natural, pure choice."
+          ],
+          "narration": {
+            "lines_0": {
+              "tts": "On the night journey of the إِسْرَاء, the Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم was offered a cup of milk and another drink.",
+              "audio": "audio/milk-1_lines_0.mp3"
+            },
+            "lines_1": {
+              "tts": "He chose the milk, and the angel <|phoneme_start|>JH IH0 B R IY1 L<|phoneme_end|> told him: you have chosen the natural, pure choice.",
+              "audio": "audio/milk-1_lines_1.mp3"
+            }
+          }
+        },
+        {
+          "id": "milk-2",
+          "type": "pour",
+          "from": "milk",
+          "to": "cup",
+          "intro": "Pour a cup of milk.",
+          "doneText": "A cup of fresh milk.",
+          "narration": {
+            "intro_0": {
+              "tts": "Pour a cup of milk.",
+              "audio": "audio/milk-2_intro_0.mp3"
+            },
+            "doneText_0": {
+              "tts": "A cup of fresh milk.",
+              "audio": "audio/milk-2_doneText_0.mp3"
+            }
+          }
+        },
+        {
+          "id": "milk-3",
+          "type": "say",
+          "intro": "When the Prophet ﷺ drank milk, he made this dua:",
+          "phrases": [
+            {
+              "arabic": "اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَزِدْنَا مِنْهُ",
+              "transliteration": "Allahumma barik lana fihi wa zidna minhu",
+              "meaning": "O Allah, bless it for us and give us more of it."
+            }
+          ],
+          "outro": "Remember: sit down, say Bismillah, and drink in three sips.",
+          "narration": {
+            "intro_0": {
+              "tts": "When the Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم drank milk, he made this دُعَاءْ:",
+              "audio": "audio/milk-3_intro_0.mp3"
+            },
+            "arabic_0": {
+              "tts": "اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَزِدْنَا مِنْهُ",
+              "audio": "audio/milk-3_arabic_0.mp3"
+            },
+            "meaning_0": {
+              "tts": "O الله, bless it for us and give us more of it.",
+              "audio": "audio/milk-3_meaning_0.mp3"
+            },
+            "outro_0": {
+              "tts": "Remember: sit down, say بِسْمِلَّاه, and drink in three sips.",
+              "audio": "audio/milk-3_outro_0.mp3"
+            }
+          }
+        }
+      ],
+      "narration": {
+        "invite_0": {
+          "tts": "Time for a cup of milk. Tap the cupboard.",
+          "audio": "audio/milk_invite_0.mp3"
+        }
+      }
+    },
+    {
+      "id": "honey",
+      "order": 8,
+      "title": "Honey",
+      "subtitle": "Sweet and healing",
+      "source": "hadith",
+      "ref": "Sahih al-Bukhari · An-Nahl 16:69",
+      "card": "recipe_honey",
+      "dish": "dish_honey",
+      "place": "cupboard",
+      "invite": "Let's have some honey. Tap the cupboard.",
+      "steps": [
+        {
+          "id": "honey-1",
+          "type": "explain",
+          "lines": [
+            "The Prophet ﷺ loved sweet things and honey.",
+            "And Allah tells us in Surah An-Nahl that honey, made by the bee, is a healing for people."
+          ],
+          "narration": {
+            "lines_0": {
+              "tts": "The Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم loved sweet things and honey.",
+              "audio": "audio/honey-1_lines_0.mp3"
+            },
+            "lines_1": {
+              "tts": "And الله tells us in soorah النَّحْل that honey, made by the bee, is a healing for people.",
+              "audio": "audio/honey-1_lines_1.mp3"
+            }
+          }
+        },
+        {
+          "id": "honey-2",
+          "type": "drag",
+          "intro": "Dip the honey dipper into the jar.",
+          "items": [
+            {
+              "id": "dipper",
+              "label": "Honey dipper",
+              "sprite": "honey_dipper"
+            }
+          ],
+          "targets": [
+            {
+              "id": "jar",
+              "label": "Honey jar",
+              "sprite": "food_honey",
+              "anchor": {
+                "x": 0.4,
+                "y": 0.55
+              },
+              "accepts": [
+                "dipper"
+              ]
+            }
+          ],
+          "narration": {
+            "intro_0": {
+              "tts": "Dip the honey dipper into the jar.",
+              "audio": "audio/honey-2_intro_0.mp3"
+            }
+          }
+        },
+        {
+          "id": "honey-3",
+          "type": "pour",
+          "from": "honey",
+          "to": "bread",
+          "intro": "Drizzle the honey over the bread.",
+          "doneText": "Sweet, golden honey. Alhamdulillah for the bees!",
+          "narration": {
+            "intro_0": {
+              "tts": "Drizzle the honey over the bread.",
+              "audio": "audio/honey-3_intro_0.mp3"
+            },
+            "doneText_0": {
+              "tts": "Sweet, golden honey. الحَمْدُ لِلَّه for the bees!",
+              "audio": "audio/honey-3_doneText_0.mp3"
+            }
+          }
+        }
+      ],
+      "narration": {
+        "invite_0": {
+          "tts": "Let's have some honey. Tap the cupboard.",
+          "audio": "audio/honey_invite_0.mp3"
+        }
+      }
+    },
+    {
+      "id": "guest-meal",
+      "order": 9,
+      "title": "A meal for guests",
+      "subtitle": "Ibrahim's hospitality",
+      "source": "quran",
+      "ref": "Hud 11:69 · Adh-Dhariyat 51:26",
+      "card": "recipe_guest_meal",
+      "dish": "dish_guest_meal",
+      "place": "oven",
+      "invite": "Tap the oven to start.",
+      "knock": "Knock knock! Guests are coming to visit. Let's cook them a meal!",
+      "steps": [
+        {
+          "id": "guest-1",
+          "type": "explain",
+          "lines": [
+            "When guests came to Prophet Ibrahim, he hurried to bring them the best food he had: a roasted calf.",
+            "The Prophet ﷺ said: whoever believes in Allah and the Last Day should honour their guest."
+          ],
+          "narration": {
+            "lines_0": {
+              "tts": "When guests came to Prophet إِبْرَاهِيم, he hurried to bring them the best food he had: a roasted calf.",
+              "audio": "audio/guest-1_lines_0.mp3"
+            },
+            "lines_1": {
+              "tts": "The Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم said: whoever believes in الله and the Last Day should honour their guest.",
+              "audio": "audio/guest-1_lines_1.mp3"
+            }
+          }
+        },
+        {
+          "id": "guest-2",
+          "type": "drag",
+          "intro": "Put the meat in the oven.",
+          "items": [
+            {
+              "id": "meat",
+              "label": "Meat",
+              "sprite": "food_meat"
+            }
+          ],
+          "targets": [
+            {
+              "id": "oven",
+              "label": "Oven",
+              "sprite": "oven",
+              "anchor": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "accepts": [
+                "meat"
+              ]
+            }
+          ],
+          "narration": {
+            "intro_0": {
+              "tts": "Put the meat in the oven.",
+              "audio": "audio/guest-2_intro_0.mp3"
+            }
+          }
+        },
+        {
+          "id": "guest-3",
+          "type": "cook",
+          "seconds": 3,
+          "intro": "Roast it until it's golden.",
+          "doneText": "Perfectly roasted!",
+          "narration": {
+            "intro_0": {
+              "tts": "Roast it until it's golden.",
+              "audio": "audio/guest-3_intro_0.mp3"
+            },
+            "doneText_0": {
+              "tts": "Perfectly roasted!",
+              "audio": "audio/guest-3_doneText_0.mp3"
+            }
+          }
+        },
+        {
+          "id": "guest-4",
+          "type": "drag",
+          "intro": "Quick, the guests are here! Set the table.",
+          "items": [
+            {
+              "id": "roast",
+              "label": "Roast",
+              "sprite": "dish_guest_meal"
+            },
+            {
+              "id": "bread",
+              "label": "Bread",
+              "sprite": "food_bread"
+            },
+            {
+              "id": "water",
+              "label": "Water",
+              "sprite": "food_water"
+            }
+          ],
+          "targets": [
+            {
+              "id": "table",
+              "label": "Table",
+              "sprite": "guest_table",
+              "anchor": {
+                "x": 0.5,
+                "y": 0.55
+              },
+              "accepts": [
+                "roast",
+                "bread",
+                "water"
+              ]
+            }
+          ],
+          "doneText": "What a welcome! Giving guests our best is the way of Ibrahim.",
+          "narration": {
+            "intro_0": {
+              "tts": "Quick, the guests are here! Set the table.",
+              "audio": "audio/guest-4_intro_0.mp3"
+            },
+            "doneText_0": {
+              "tts": "What a welcome! Giving guests our best is the way of إِبْرَاهِيم.",
+              "audio": "audio/guest-4_doneText_0.mp3"
+            }
+          }
+        }
+      ],
+      "narration": {
+        "knock_0": {
+          "tts": "Knock knock! Guests are coming to visit. Let's cook them a meal!",
+          "audio": "audio/guest-meal_knock_0.mp3"
+        },
+        "invite_0": {
+          "tts": "Tap the oven to start.",
+          "audio": "audio/guest-meal_invite_0.mp3"
+        }
+      }
+    },
+    {
+      "id": "lentil-soup",
+      "order": 10,
+      "title": "Lentil soup",
+      "subtitle": "Thankful for every meal",
+      "source": "quran",
+      "ref": "Al-Baqarah 2:61",
+      "card": "recipe_lentil_soup",
+      "dish": "dish_lentil_soup",
+      "place": "stove",
+      "invite": "Let's make lentil soup. Tap the stove.",
+      "steps": [
+        {
+          "id": "lentil-1",
+          "type": "explain",
+          "lines": [
+            "In the desert, Allah gave the Children of Isra'il special food from the sky every day.",
+            "But they complained, and asked for vegetables instead: cucumbers, garlic, lentils and onions. Allah wants us to be thankful for what He gives."
+          ],
+          "narration": {
+            "lines_0": {
+              "tts": "In the desert, الله gave the بَنِي إِسْرَائِيل special food from the sky every day.",
+              "audio": "audio/lentil-1_lines_0.mp3"
+            },
+            "lines_1": {
+              "tts": "But they complained, and asked for vegetables instead: cucumbers, garlic, lentils and onions. الله wants us to be thankful for what He gives.",
+              "audio": "audio/lentil-1_lines_1.mp3"
+            }
+          }
+        },
+        {
+          "id": "lentil-2",
+          "type": "chop",
+          "item": "onion",
+          "cuts": 3,
+          "intro": "Swipe to chop the onion.",
+          "doneText": "Chopped! No tears, masha'Allah!",
+          "narration": {
+            "intro_0": {
+              "tts": "Swipe to chop the onion.",
+              "audio": "audio/lentil-2_intro_0.mp3"
+            },
+            "doneText_0": {
+              "tts": "Chopped! No tears, مَاشَاءَ اللَّه!",
+              "audio": "audio/lentil-2_doneText_0.mp3"
+            }
+          }
+        },
+        {
+          "id": "lentil-3",
+          "type": "drag",
+          "intro": "Put the lentils and onion into the pot.",
+          "items": [
+            {
+              "id": "lentils",
+              "label": "Lentils",
+              "sprite": "food_lentils"
+            },
+            {
+              "id": "onion",
+              "label": "Onion",
+              "sprite": "food_onion_chopped"
+            }
+          ],
+          "targets": [
+            {
+              "id": "pot",
+              "label": "Pot",
+              "sprite": "pot",
+              "anchor": {
+                "x": 0.5,
+                "y": 0.55
+              },
+              "accepts": [
+                "lentils",
+                "onion"
+              ]
+            }
+          ],
+          "narration": {
+            "intro_0": {
+              "tts": "Put the lentils and onion into the pot.",
+              "audio": "audio/lentil-3_intro_0.mp3"
+            }
+          }
+        },
+        {
+          "id": "lentil-4",
+          "type": "pour",
+          "from": "water",
+          "to": "pot",
+          "intro": "Add water.",
+          "narration": {
+            "intro_0": {
+              "tts": "Add water.",
+              "audio": "audio/lentil-4_intro_0.mp3"
+            }
+          }
+        },
+        {
+          "id": "lentil-5",
+          "type": "trace",
+          "path": "loop",
+          "around": "pot",
+          "direction": "any",
+          "repeat": 3,
+          "marker": "spoon_marker",
+          "intro": "Stir three times.",
+          "doneText": "Warm lentil soup is ready. Alhamdulillah for every meal, big or small!",
+          "narration": {
+            "intro_0": {
+              "tts": "Stir three times.",
+              "audio": "audio/lentil-5_intro_0.mp3"
+            },
+            "doneText_0": {
+              "tts": "Warm lentil soup is ready. الحَمْدُ لِلَّه for every meal, big or small!",
+              "audio": "audio/lentil-5_doneText_0.mp3"
+            }
+          }
+        },
+        {
+          "id": "lentil-bowl",
+          "type": "pour",
+          "from": "pot",
+          "to": "bowl",
+          "intro": "Pour the soup into a bowl.",
+          "doneText": "A warm bowl of lentil soup!",
+          "narration": {
+            "intro_0": {
+              "tts": "Pour the soup into a bowl.",
+              "audio": "audio/lentil-bowl_intro_0.mp3"
+            },
+            "doneText_0": {
+              "tts": "A warm bowl of lentil soup!",
+              "audio": "audio/lentil-bowl_doneText_0.mp3"
+            }
+          }
+        }
+      ],
+      "narration": {
+        "invite_0": {
+          "tts": "Let's make lentil soup. Tap the stove.",
+          "audio": "audio/lentil-soup_invite_0.mp3"
+        }
+      }
+    },
+    {
+      "id": "neighbour-broth",
+      "order": 11,
+      "title": "Broth for the neighbours",
+      "subtitle": "Add more water and share",
+      "source": "hadith",
+      "ref": "Sahih Muslim",
+      "card": "recipe_neighbour_broth",
+      "dish": "dish_broth",
+      "place": "door",
+      "invite": "Last one! Tap the door to start.",
+      "knock": "Knock knock! Let's make a pot of broth and share it with the neighbours.",
+      "steps": [
+        {
+          "id": "neighbour-1",
+          "type": "explain",
+          "lines": [
+            "The Prophet ﷺ told his companion Abu Dharr: when you cook broth, add more water to it, and share some with your neighbours."
+          ],
+          "narration": {
+            "lines_0": {
+              "tts": "The Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم told his companion أَبُو ذَرّ: when you cook broth, add more water to it, and share some with your neighbours.",
+              "audio": "audio/neighbour-1_lines_0.mp3"
+            }
+          }
+        },
+        {
+          "id": "neighbour-2",
+          "type": "pour",
+          "from": "broth",
+          "to": "pot",
+          "intro": "Pour the broth into the pot.",
+          "narration": {
+            "intro_0": {
+              "tts": "Pour the broth into the pot.",
+              "audio": "audio/neighbour-2_intro_0.mp3"
+            }
+          }
+        },
+        {
+          "id": "neighbour-3",
+          "type": "pour",
+          "from": "water",
+          "to": "pot",
+          "intro": "Now add more water, so there's enough to share!",
+          "narration": {
+            "intro_0": {
+              "tts": "Now add more water, so there's enough to share!",
+              "audio": "audio/neighbour-3_intro_0.mp3"
+            }
+          }
+        },
+        {
+          "id": "neighbour-4",
+          "type": "trace",
+          "path": "loop",
+          "around": "pot",
+          "direction": "any",
+          "repeat": 3,
+          "marker": "spoon_marker",
+          "intro": "Stir it three times.",
+          "narration": {
+            "intro_0": {
+              "tts": "Stir it three times.",
+              "audio": "audio/neighbour-4_intro_0.mp3"
+            }
+          }
+        },
+        {
+          "id": "neighbour-bowl",
+          "type": "pour",
+          "from": "pot",
+          "to": "bowl",
+          "intro": "Pour the broth into bowls for the neighbours.",
+          "doneText": "Ready to share!",
+          "narration": {
+            "intro_0": {
+              "tts": "Pour the broth into bowls for the neighbours.",
+              "audio": "audio/neighbour-bowl_intro_0.mp3"
+            },
+            "doneText_0": {
+              "tts": "Ready to share!",
+              "audio": "audio/neighbour-bowl_doneText_0.mp3"
+            }
+          }
+        },
+        {
+          "id": "neighbour-5",
+          "type": "drag",
+          "intro": "Take a bowl to each neighbour's door.",
+          "items": [
+            {
+              "id": "bowl",
+              "label": "Bowl of broth",
+              "sprite": "dish_broth",
+              "count": 3
+            }
+          ],
+          "targets": [
+            {
+              "id": "door-1",
+              "label": "Neighbour",
+              "sprite": "door_blue",
+              "anchor": {
+                "x": 0.2,
+                "y": 0.5
+              },
+              "accepts": [
+                "bowl"
+              ],
+              "needed": 1
+            },
+            {
+              "id": "door-2",
+              "label": "Neighbour",
+              "sprite": "door_green",
+              "anchor": {
+                "x": 0.5,
+                "y": 0.45
+              },
+              "accepts": [
+                "bowl"
+              ],
+              "needed": 1
+            },
+            {
+              "id": "door-3",
+              "label": "Neighbour",
+              "sprite": "door_red",
+              "anchor": {
+                "x": 0.8,
+                "y": 0.5
+              },
+              "accepts": [
+                "bowl"
+              ],
+              "needed": 1
+            }
+          ],
+          "doneText": "Every neighbour got a warm bowl! Sharing food makes hearts closer.",
+          "narration": {
+            "intro_0": {
+              "tts": "Take a bowl to each neighbour's door.",
+              "audio": "audio/neighbour-5_intro_0.mp3"
+            },
+            "doneText_0": {
+              "tts": "Every neighbour got a warm bowl! Sharing food makes hearts closer.",
+              "audio": "audio/neighbour-5_doneText_0.mp3"
+            }
+          },
+          "scene": "scenes/street.webp"
+        }
+      ],
+      "narration": {
+        "knock_0": {
+          "tts": "Knock knock! Let's make a pot of broth and share it with the neighbours.",
+          "audio": "audio/neighbour-broth_knock_0.mp3"
+        },
+        "invite_0": {
+          "tts": "Last one! Tap the door to start.",
+          "audio": "audio/neighbour-broth_invite_0.mp3"
+        }
+      }
+    }
+  ]
+}

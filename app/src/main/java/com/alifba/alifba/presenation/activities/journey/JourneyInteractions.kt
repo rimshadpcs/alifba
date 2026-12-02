@@ -65,18 +65,23 @@ internal const val IDLE_HINT_MS = 6_000L
 /** How long before a hint that gives the answer away may show ([IdleHint.long]) */
 internal const val LONG_IDLE_MS = 12_000L
 
-/** Haptic tap and a small sound: played on every successful step. */
+/** Haptic tap and the action's sound: played on every step that counts (and, softly, on a "not this one"). */
 fun interface StepFeedback {
-    fun play()
+    fun play(effect: JourneyEffect)
+
+    fun play() = play(JourneyEffect.Click)
 }
 
 @Composable
 internal fun rememberStepFeedback(): StepFeedback {
     val haptics = LocalHapticFeedback.current
+    val context = androidx.compose.ui.platform.LocalContext.current
     return remember(haptics) {
-        StepFeedback {
-            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-            SoundEffectManager.playClickSound()
+        JourneySounds.load(context)
+        StepFeedback { effect ->
+            // A "not this one" gets the lightest tap; everything else the usual one
+            haptics.performHapticFeedback(if (effect == JourneyEffect.Thud) HapticFeedbackType.TextHandleMove else HapticFeedbackType.LongPress)
+            JourneySounds.play(effect)
         }
     }
 }

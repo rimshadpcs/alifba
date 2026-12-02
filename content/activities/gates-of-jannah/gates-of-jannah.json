@@ -1,0 +1,516 @@
+{
+  "type": "gates",
+  "version": 5,
+  "premium": true,
+  "storagePath": "activities/gates-of-jannah/v2/",
+  "cardArt": "gates-of-jannah",
+  "title": "Gates of Jannah",
+  "hintAfterSeconds": 8,
+  "scene": "art/garden-path.webp",
+  "finaleArch": "art/finale-arch.webp",
+  "star": "art/deed-star.webp",
+  "intro": [
+    {
+      "id": "intro",
+      "lines": [
+        "Jannah is the most beautiful place Allah has made.",
+        "Allah says it has things no eye has ever seen, and no heart has ever imagined.",
+        "And the Prophet ﷺ told us that Jannah has eight gates!"
+      ],
+      "narration": {
+        "tts": "الجَنَّة is the most beautiful place الله has made. الله says it has things no eye has ever seen, and no heart has ever imagined. And the Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم told us that الجَنَّة has eight gates!",
+        "audio": "audio/intro_text.mp3",
+        "words": "audio/intro_text.words.json"
+      }
+    },
+    {
+      "id": "abu-bakr",
+      "lines": [
+        "Each gate is for people who loved a special good deed.",
+        "One day, Abu Bakr asked: will anyone be called from all of the gates?",
+        "The Prophet ﷺ smiled and said: yes, and I hope you will be one of them!"
+      ],
+      "source": "Sahih al-Bukhari",
+      "narration": {
+        "tts": "Each gate is for people who loved a special good deed. One day, أَبُو بَكْر asked: will anyone be called from all of the gates? The Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم smiled and said: yes, and I hope you will be one of them!",
+        "audio": "audio/abu-bakr_text.mp3",
+        "words": "audio/abu-bakr_text.words.json"
+      }
+    }
+  ],
+  "gates": [
+    {
+      "id": "salah",
+      "gateName": "Bab as-Salah",
+      "gateNameAr": "بَابُ الصَّلَاة",
+      "nameSource": "hadith",
+      "text": [
+        "The gate of prayer is for people who loved their salah.",
+        "They prayed on time, and they prayed with all their heart."
+      ],
+      "deed": "Pray on time today.",
+      "art": "art/gate-salah.webp",
+      "artOpen": "art/gate-salah-open.webp",
+      "door": {
+        "x": 0.3083,
+        "y": 0.25,
+        "w": 0.3833,
+        "h": 0.5833
+      },
+      "symbol": "art/symbols/salah.webp",
+      "narration": {
+        "text": {
+          "tts": "The gate of prayer is for people who loved their صَلَاة. They prayed on time, and they prayed with all their heart.",
+          "audio": "audio/salah_text.mp3",
+          "words": "audio/salah_text.words.json"
+        },
+        "deed": {
+          "tts": "Pray on time today.",
+          "audio": "audio/salah_deed.mp3",
+          "words": "audio/salah_deed.words.json"
+        }
+      }
+    },
+    {
+      "id": "rayyan",
+      "gateName": "Ar-Rayyan",
+      "gateNameAr": "الرَّيَّان",
+      "nameSource": "hadith",
+      "text": [
+        "Ar-Rayyan is the gate for people who fasted.",
+        "The Prophet ﷺ said that only people who fast will go through it. When they've entered, it will close!"
+      ],
+      "deed": "Help prepare iftar, or try a little fast with your family.",
+      "art": "art/gate-rayyan.webp",
+      "artOpen": "art/gate-rayyan-open.webp",
+      "door": {
+        "x": 0.3083,
+        "y": 0.25,
+        "w": 0.3833,
+        "h": 0.5833
+      },
+      "symbol": "art/symbols/rayyan.webp",
+      "narration": {
+        "text": {
+          "tts": "الرَّيَّان is the gate for people who fasted. The Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم said that only people who fast will go through it. When they've entered, it will close!",
+          "audio": "audio/rayyan_text.mp3",
+          "words": "audio/rayyan_text.words.json"
+        },
+        "deed": {
+          "tts": "Help prepare إِفْطَار, or try a little fast with your family.",
+          "audio": "audio/rayyan_deed.mp3",
+          "words": "audio/rayyan_deed.words.json"
+        }
+      }
+    },
+    {
+      "id": "sadaqah",
+      "gateName": "Bab as-Sadaqah",
+      "gateNameAr": "بَابُ الصَّدَقَة",
+      "nameSource": "hadith",
+      "text": [
+        "The gate of charity is for people who loved to give.",
+        "They gave money, food, time and kindness, to make others happy."
+      ],
+      "deed": "Give something you love to someone else.",
+      "art": "art/gate-sadaqah.webp",
+      "artOpen": "art/gate-sadaqah-open.webp",
+      "door": {
+        "x": 0.3083,
+        "y": 0.25,
+        "w": 0.3833,
+        "h": 0.5833
+      },
+      "symbol": "art/symbols/sadaqah.webp",
+      "narration": {
+        "text": {
+          "tts": "The gate of charity is for people who loved to give. They gave money, food, time and kindness, to make others happy.",
+          "audio": "audio/sadaqah_text.mp3",
+          "words": "audio/sadaqah_text.words.json"
+        },
+        "deed": {
+          "tts": "Give something you love to someone else.",
+          "audio": "audio/sadaqah_deed.mp3",
+          "words": "audio/sadaqah_deed.words.json"
+        }
+      }
+    },
+    {
+      "id": "jihad",
+      "gateName": "Bab al-Jihad",
+      "gateNameAr": "بَابُ الْجِهَاد",
+      "nameSource": "hadith",
+      "text": [
+        "This gate is for people who strove hard for Allah.",
+        "Striving means trying your very best to do what's right, even when it's hard."
+      ],
+      "deed": "Keep going when something is hard, and do your best for Allah.",
+      "art": "art/gate-jihad.webp",
+      "artOpen": "art/gate-jihad-open.webp",
+      "door": {
+        "x": 0.3083,
+        "y": 0.25,
+        "w": 0.3833,
+        "h": 0.5833
+      },
+      "symbol": "art/symbols/jihad.webp",
+      "narration": {
+        "text": {
+          "tts": "This gate is for people who strove hard for الله. Striving means trying your very best to do what's right, even when it's hard.",
+          "audio": "audio/jihad_text.mp3",
+          "words": "audio/jihad_text.words.json"
+        },
+        "deed": {
+          "tts": "Keep going when something is hard, and do your best for الله.",
+          "audio": "audio/jihad_deed.mp3",
+          "words": "audio/jihad_deed.words.json"
+        }
+      }
+    },
+    {
+      "id": "hajj",
+      "gateName": "Bab al-Hajj",
+      "gateNameAr": "بَابُ الْحَجّ",
+      "nameSource": "scholars",
+      "text": [
+        "Scholars mention a gate for people who made Hajj, the journey to Allah's House in Makkah.",
+        "They answered Allah's call: Labbayk Allahumma labbayk!"
+      ],
+      "deed": "Learn the talbiyah, and make dua to visit the Kaaba one day.",
+      "art": "art/gate-hajj.webp",
+      "artOpen": "art/gate-hajj-open.webp",
+      "door": {
+        "x": 0.3083,
+        "y": 0.25,
+        "w": 0.3833,
+        "h": 0.5833
+      },
+      "symbol": "art/symbols/hajj.webp",
+      "narration": {
+        "text": {
+          "tts": "Scholars mention a gate for people who made الحَجّ, the journey to الله's House in مَكَّة. They answered الله's call: لَبَّيْكَ اللَّهُمَّ لَبَّيْك!",
+          "audio": "audio/hajj_text.mp3",
+          "words": "audio/hajj_text.words.json"
+        },
+        "deed": {
+          "tts": "Learn the تَلْبِيَة, and make دُعَاءْ to visit the <|phoneme_start|>K AA1 B AH0<|phoneme_end|> one day.",
+          "audio": "audio/hajj_deed.mp3",
+          "words": "audio/hajj_deed.words.json"
+        }
+      }
+    },
+    {
+      "id": "kazimin",
+      "gateName": "Bab al-Kazimin al-Ghaiz",
+      "gateNameAr": "بَابُ الْكَاظِمِينَ الْغَيْظ",
+      "nameSource": "scholars",
+      "text": [
+        "Scholars mention a gate for people who held back their anger and forgave others.",
+        "Allah says He loves people who swallow their anger and forgive."
+      ],
+      "deed": "If someone upsets you today, stay calm and forgive them.",
+      "art": "art/gate-kazimin.webp",
+      "artOpen": "art/gate-kazimin-open.webp",
+      "door": {
+        "x": 0.3083,
+        "y": 0.25,
+        "w": 0.3833,
+        "h": 0.5833
+      },
+      "symbol": "art/symbols/kazimin.webp",
+      "narration": {
+        "text": {
+          "tts": "Scholars mention a gate for people who held back their anger and forgave others. الله says He loves people who swallow their anger and forgive.",
+          "audio": "audio/kazimin_text.mp3",
+          "words": "audio/kazimin_text.words.json"
+        },
+        "deed": {
+          "tts": "If someone upsets you today, stay calm and forgive them.",
+          "audio": "audio/kazimin_deed.mp3",
+          "words": "audio/kazimin_deed.words.json"
+        }
+      }
+    },
+    {
+      "id": "ayman",
+      "gateName": "Al-Bab al-Ayman",
+      "gateNameAr": "الْبَابُ الْأَيْمَن",
+      "nameSource": "hadith",
+      "text": [
+        "The right-hand gate is a special gate.",
+        "The Prophet ﷺ said it's for people from his Ummah who enter Jannah without being questioned at all!"
+      ],
+      "deed": "Say Bismillah before everything you do today.",
+      "art": "art/gate-ayman.webp",
+      "artOpen": "art/gate-ayman-open.webp",
+      "door": {
+        "x": 0.3083,
+        "y": 0.25,
+        "w": 0.3833,
+        "h": 0.5833
+      },
+      "symbol": "art/symbols/ayman.webp",
+      "narration": {
+        "text": {
+          "tts": "The right-hand gate is a special gate. The Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم said it's for people from his أُمَّة who enter الجَنَّة without being questioned at all!",
+          "audio": "audio/ayman_text.mp3",
+          "words": "audio/ayman_text.words.json"
+        },
+        "deed": {
+          "tts": "Say بِسْمِلَّاه before everything you do today.",
+          "audio": "audio/ayman_deed.mp3",
+          "words": "audio/ayman_deed.words.json"
+        }
+      }
+    },
+    {
+      "id": "dhikr",
+      "gateName": "Bab adh-Dhikr",
+      "gateNameAr": "بَابُ الذِّكْر",
+      "nameSource": "scholars",
+      "text": [
+        "Scholars mention a gate for people who remembered Allah a lot.",
+        "They said SubhanAllah, Alhamdulillah and Allahu Akbar, morning and night."
+      ],
+      "deed": "Say SubhanAllah 33 times today.",
+      "art": "art/gate-dhikr.webp",
+      "artOpen": "art/gate-dhikr-open.webp",
+      "door": {
+        "x": 0.3083,
+        "y": 0.25,
+        "w": 0.3833,
+        "h": 0.5833
+      },
+      "symbol": "art/symbols/dhikr.webp",
+      "narration": {
+        "text": {
+          "tts": "Scholars mention a gate for people who remembered الله a lot. They said سُبْحَانَ اللَّه, الحَمْدُ لِلَّه and اللَّهُ أَكْبَر, morning and night.",
+          "audio": "audio/dhikr_text.mp3",
+          "words": "audio/dhikr_text.words.json"
+        },
+        "deed": {
+          "tts": "Say سُبْحَانَ اللَّه thirty-three times today.",
+          "audio": "audio/dhikr_deed.mp3",
+          "words": "audio/dhikr_deed.words.json"
+        }
+      }
+    }
+  ],
+  "finale": {
+    "text": [
+      "Here's a beautiful secret the Prophet ﷺ taught us.",
+      "If you make wudu carefully, then say the shahadah, all eight gates of Jannah are opened for you, and you can enter from any one you like!"
+    ],
+    "source": "Sahih Muslim",
+    "prompt": "Tap through the steps of wudu.",
+    "wuduSteps": [
+      {
+        "id": "intention",
+        "label": "Make the intention and say Bismillah"
+      },
+      {
+        "id": "hands",
+        "label": "Wash your hands, three times"
+      },
+      {
+        "id": "mouth",
+        "label": "Rinse your mouth, three times"
+      },
+      {
+        "id": "nose",
+        "label": "Rinse your nose, three times"
+      },
+      {
+        "id": "face",
+        "label": "Wash your face, three times"
+      },
+      {
+        "id": "arms",
+        "label": "Wash your arms up to the elbows, three times"
+      },
+      {
+        "id": "head",
+        "label": "Wipe your head and ears"
+      },
+      {
+        "id": "feet",
+        "label": "Wash your feet up to the ankles, three times"
+      }
+    ],
+    "say": [
+      {
+        "arabic": "أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ",
+        "transliteration": "Ashhadu an la ilaha illallahu wahdahu la sharika lah",
+        "meaning": "I bear witness that there is no god but Allah, alone, with no partner."
+      },
+      {
+        "arabic": "وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
+        "transliteration": "Wa ashhadu anna Muhammadan 'abduhu wa rasuluh",
+        "meaning": "And I bear witness that Muhammad is His servant and Messenger."
+      }
+    ],
+    "outro": "All eight gates are open! Every good deed you do is a step towards Jannah.",
+    "badge": {
+      "id": "jannah_wudu",
+      "label": "Wudu ready"
+    },
+    "narration": {
+      "text": {
+        "tts": "Here's a beautiful secret the Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم taught us. If you make وُضُوء carefully, then say the شَهَادَة, all eight gates of الجَنَّة are opened for you, and you can enter from any one you like!",
+        "audio": "audio/wudu_text.mp3",
+        "words": "audio/wudu_text.words.json"
+      },
+      "wudu_intention": {
+        "tts": "Make the intention and say بِسْمِلَّاه",
+        "audio": "audio/wudu_intention.mp3",
+        "words": "audio/wudu_intention.words.json"
+      },
+      "wudu_hands": {
+        "tts": "Wash your hands, three times",
+        "audio": "audio/wudu_hands.mp3",
+        "words": "audio/wudu_hands.words.json"
+      },
+      "wudu_mouth": {
+        "tts": "Rinse your mouth, three times",
+        "audio": "audio/wudu_mouth.mp3",
+        "words": "audio/wudu_mouth.words.json"
+      },
+      "wudu_nose": {
+        "tts": "Rinse your nose, three times",
+        "audio": "audio/wudu_nose.mp3",
+        "words": "audio/wudu_nose.words.json"
+      },
+      "wudu_face": {
+        "tts": "Wash your face, three times",
+        "audio": "audio/wudu_face.mp3",
+        "words": "audio/wudu_face.words.json"
+      },
+      "wudu_arms": {
+        "tts": "Wash your arms up to the elbows, three times",
+        "audio": "audio/wudu_arms.mp3",
+        "words": "audio/wudu_arms.words.json"
+      },
+      "wudu_head": {
+        "tts": "Wipe your head and ears",
+        "audio": "audio/wudu_head.mp3",
+        "words": "audio/wudu_head.words.json"
+      },
+      "wudu_feet": {
+        "tts": "Wash your feet up to the ankles, three times",
+        "audio": "audio/wudu_feet.mp3",
+        "words": "audio/wudu_feet.words.json"
+      },
+      "say_1_arabic": {
+        "tts": "أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ",
+        "audio": "audio/say_1_arabic.mp3",
+        "words": "audio/say_1_arabic.words.json"
+      },
+      "say_1_meaning": {
+        "tts": "I bear witness that there is no god but الله, alone, with no partner.",
+        "audio": "audio/say_1_meaning.mp3",
+        "words": "audio/say_1_meaning.words.json"
+      },
+      "say_2_arabic": {
+        "tts": "وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
+        "audio": "audio/say_2_arabic.mp3",
+        "words": "audio/say_2_arabic.words.json"
+      },
+      "say_2_meaning": {
+        "tts": "And I bear witness that مُحَمَّد is His servant and Messenger.",
+        "audio": "audio/say_2_meaning.mp3",
+        "words": "audio/say_2_meaning.words.json"
+      },
+      "outro": {
+        "tts": "All eight gates are open! Every good deed you do is a step towards الجَنَّة.",
+        "audio": "audio/outro.mp3",
+        "words": "audio/outro.words.json"
+      },
+      "prompt": {
+        "tts": "Tap through the steps of وُضُوء.",
+        "audio": "audio/finale_prompt.mp3"
+      }
+    }
+  },
+  "quiz": {
+    "gate": {
+      "id": "quiz",
+      "art": "art/gate-quiz.webp",
+      "artOpen": "art/gate-quiz-open.webp",
+      "door": {
+        "x": 0.3083,
+        "y": 0.25,
+        "w": 0.3833,
+        "h": 0.5833
+      },
+      "symbol": "art/symbols/quiz.webp"
+    },
+    "questions": [
+      {
+        "question": "How many gates does Jannah have?",
+        "options": [
+          "8",
+          "3",
+          "100"
+        ],
+        "answer": 0,
+        "explain": "The Prophet ﷺ told us Jannah has eight gates."
+      },
+      {
+        "question": "Which gate is for people who fast?",
+        "options": [
+          "Ar-Rayyan",
+          "Bab as-Salah",
+          "Bab adh-Dhikr"
+        ],
+        "answer": 0,
+        "explain": "Ar-Rayyan is the gate for those who fast."
+      },
+      {
+        "question": "What opens all eight gates?",
+        "options": [
+          "Wudu, then the shahadah",
+          "Running very fast",
+          "Saying goodbye"
+        ],
+        "answer": 0,
+        "explain": "Making wudu carefully and then saying the shahadah opens all eight gates."
+      }
+    ],
+    "narration": {
+      "quiz_1_question": {
+        "tts": "How many gates does الجَنَّة have?",
+        "audio": "audio/quiz_1_question.mp3",
+        "words": "audio/quiz_1_question.words.json"
+      },
+      "quiz_1_explain": {
+        "tts": "The Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم told us الجَنَّة has eight gates.",
+        "audio": "audio/quiz_1_explain.mp3",
+        "words": "audio/quiz_1_explain.words.json"
+      },
+      "quiz_2_question": {
+        "tts": "Which gate is for people who fast?",
+        "audio": "audio/quiz_2_question.mp3",
+        "words": "audio/quiz_2_question.words.json"
+      },
+      "quiz_2_explain": {
+        "tts": "الرَّيَّان is the gate for those who fast.",
+        "audio": "audio/quiz_2_explain.mp3",
+        "words": "audio/quiz_2_explain.words.json"
+      },
+      "quiz_3_question": {
+        "tts": "What opens all eight gates?",
+        "audio": "audio/quiz_3_question.mp3",
+        "words": "audio/quiz_3_question.words.json"
+      },
+      "quiz_3_explain": {
+        "tts": "Making وُضُوء carefully and then saying the شَهَادَة opens all eight gates.",
+        "audio": "audio/quiz_3_explain.mp3",
+        "words": "audio/quiz_3_explain.words.json"
+      }
+    }
+  },
+  "badge": {
+    "id": "book_jannah_gates",
+    "label": "Gate opener"
+  }
+}

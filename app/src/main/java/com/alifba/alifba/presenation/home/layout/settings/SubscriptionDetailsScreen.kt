@@ -48,7 +48,8 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.alifba.alifba.R
 import com.alifba.alifba.presenation.SubscriptionViewModel
-import com.alifba.alifba.presenation.stories.RevenueCatPaywall
+import com.alifba.alifba.presenation.paywall.Paywall
+import com.alifba.alifba.presenation.paywall.PaywallVariant
 import com.alifba.alifba.ui_components.widgets.AuthTheme
 import com.alifba.alifba.ui_components.widgets.LessonCircleButton
 import com.alifba.alifba.ui_components.widgets.LessonPrimaryButton
@@ -174,10 +175,11 @@ fun SubscriptionDetailsScreen(
         }
 
         if (showPaywall && showUpgrade) {
-            RevenueCatPaywall(
-                onClose = { showPaywall = false },
-                requireParentGate = false,
-                source = "settings"
+            Paywall(
+                variant = PaywallVariant.Onboarding,
+                legacySource = "settings",
+                onPurchased = { showPaywall = false },
+                onDismiss = { showPaywall = false }
             )
         }
     }

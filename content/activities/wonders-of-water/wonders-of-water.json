@@ -1,0 +1,575 @@
+{
+  "type": "voyage",
+  "version": 3,
+  "premium": false,
+  "storagePath": "activities/wonders-of-water/v1/",
+  "cardArt": "wonders-of-water",
+  "title": "Wonders of water",
+  "intro": {
+    "lines": [
+      "Assalamu alaikum! Hop in the boat, we're going on a voyage!",
+      "Allah tells us about so many wonders of water in the Quran: rain, springs, rivers and the deep blue sea. Let's find all 15!"
+    ],
+    "narration": {
+      "lines_0": {
+        "tts": "السَّلَامُ عَلَيْكُم! Hop in the boat, we're going on a voyage!",
+        "audio": "audio/intro_lines_0.mp3"
+      },
+      "lines_1": {
+        "tts": "الله tells us about so many wonders of water in the قُرْآن: rain, springs, rivers and the deep blue sea. Let's find all fifteen!",
+        "audio": "audio/intro_lines_1.mp3"
+      }
+    }
+  },
+  "boat": {
+    "sprite": "boat_fisherman",
+    "note": "A small wooden boat with a relaxed, faceless fisherman sitting with his rod resting over the side. He never catches anything."
+  },
+  "hintAfterSeconds": 8,
+  "finalBadge": {
+    "id": "water_explorer",
+    "label": "Water explorer"
+  },
+  "zones": [
+    {
+      "id": "coast",
+      "order": 1,
+      "title": "The coast",
+      "badge": {
+        "id": "water_coast",
+        "label": "Coast explorer"
+      }
+    },
+    {
+      "id": "surface",
+      "order": 2,
+      "title": "Open sea",
+      "badge": {
+        "id": "water_surface",
+        "label": "Sea sailor"
+      }
+    },
+    {
+      "id": "underwater",
+      "order": 3,
+      "title": "Under the sea",
+      "badge": {
+        "id": "water_underwater",
+        "label": "Reef spotter"
+      }
+    },
+    {
+      "id": "deep",
+      "order": 4,
+      "title": "The deep",
+      "badge": {
+        "id": "water_deep",
+        "label": "Deep sea diver"
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "shore",
+      "order": 1,
+      "title": "Green shore, morning",
+      "scene": "scenes/shore.webp"
+    },
+    {
+      "id": "cliffs",
+      "order": 2,
+      "title": "Rocky coast",
+      "scene": "scenes/cliffs.webp"
+    },
+    {
+      "id": "open-sea",
+      "order": 3,
+      "title": "Open sea",
+      "scene": "scenes/open-sea.webp"
+    },
+    {
+      "id": "reef",
+      "order": 4,
+      "title": "Coral reef",
+      "scene": "scenes/reef.webp"
+    },
+    {
+      "id": "deep",
+      "order": 5,
+      "title": "The deep",
+      "scene": "scenes/deep.webp",
+      "dark": true
+    },
+    {
+      "id": "sunset",
+      "order": 6,
+      "title": "Sunset",
+      "scene": "scenes/sunset.webp"
+    }
+  ],
+  "wonders": [
+    {
+      "id": "water-life",
+      "zone": "coast",
+      "segment": "shore",
+      "position": 0.03,
+      "layer": "shore",
+      "title": "Water gives life",
+      "surah": "Al-Anbiya",
+      "ref": "21:30",
+      "story": [
+        "Allah tells us that He made every living thing from water.",
+        "Plants, animals, birds and people: none of us could live without it!"
+      ],
+      "action": {
+        "type": "tap-bloom",
+        "prompt": "Tap the water and watch the shore come alive!",
+        "text": "Flowers, trees and animals, all because of water."
+      },
+      "sticker": "sticker_water_life",
+      "narration": {
+        "story": {
+          "tts": "الله tells us that He made every living thing from water. Plants, animals, birds and people: none of us could live without it!",
+          "audio": "audio/water-life_story.mp3"
+        },
+        "action": {
+          "tts": "Flowers, trees and animals, all because of water.",
+          "audio": "audio/water-life_action.mp3"
+        }
+      }
+    },
+    {
+      "id": "rain",
+      "zone": "coast",
+      "segment": "shore",
+      "position": 0.08,
+      "layer": "sky",
+      "title": "Blessed rain",
+      "surah": "Qaf",
+      "ref": "50:9–11",
+      "story": [
+        "Allah sends down blessed rain from the sky.",
+        "With it He grows gardens, grain to harvest, and tall palm trees full of dates."
+      ],
+      "action": {
+        "type": "rain",
+        "prompt": "Tap the clouds to make it rain!",
+        "text": "Look, the dry land is turning green. Alhamdulillah for the rain!"
+      },
+      "sticker": "sticker_rain",
+      "narration": {
+        "story": {
+          "tts": "الله sends down blessed rain from the sky. With it He grows gardens, grain to harvest, and tall palm trees full of dates.",
+          "audio": "audio/rain_story.mp3"
+        },
+        "action": {
+          "tts": "Look, the dry land is turning green. الحَمْدُ لِلَّه for the rain!",
+          "audio": "audio/rain_action.mp3"
+        }
+      }
+    },
+    {
+      "id": "twelve-springs",
+      "zone": "coast",
+      "segment": "cliffs",
+      "position": 0.14,
+      "layer": "shore",
+      "title": "Twelve springs from a rock",
+      "surah": "Al-Baqarah",
+      "ref": "2:60",
+      "story": [
+        "When Musa's people were thirsty in the desert, Allah told him to strike a rock with his staff.",
+        "Twelve springs gushed out, one for each tribe, so everyone knew where to drink."
+      ],
+      "action": {
+        "type": "springs",
+        "prompt": "Tap the rock with the staff!",
+        "text": "Twelve springs! Enough water for everyone."
+      },
+      "sticker": "sticker_twelve_springs",
+      "narration": {
+        "story": {
+          "tts": "When مُوسَى's people were thirsty in the desert, الله told him to strike a rock with his staff. Twelve springs gushed out, one for each tribe, so everyone knew where to drink.",
+          "audio": "audio/twelve-springs_story.mp3"
+        },
+        "action": {
+          "tts": "Twelve springs! Enough water for everyone.",
+          "audio": "audio/twelve-springs_action.mp3"
+        }
+      }
+    },
+    {
+      "id": "maryam-stream",
+      "zone": "coast",
+      "segment": "cliffs",
+      "position": 0.19,
+      "layer": "shore",
+      "title": "The stream for Maryam",
+      "surah": "Maryam",
+      "ref": "19:24",
+      "story": [
+        "When Maryam was alone and worried, Allah comforted her: don't be sad, your Lord has placed a stream below you.",
+        "A little stream of fresh water, with a date palm above it full of dates."
+      ],
+      "action": {
+        "type": "tap-flow",
+        "prompt": "Tap the ground under the palm tree!",
+        "text": "A fresh little stream, a gift from Allah."
+      },
+      "sticker": "sticker_maryam_stream",
+      "narration": {
+        "story": {
+          "tts": "When مَرْيَم was alone and worried, الله comforted her: don't be sad, your Lord has placed a stream below you. A little stream of fresh water, with a date palm above it full of dates.",
+          "audio": "audio/maryam-stream_story.mp3"
+        },
+        "action": {
+          "tts": "A fresh little stream, a gift from الله.",
+          "audio": "audio/maryam-stream_action.mp3"
+        }
+      }
+    },
+    {
+      "id": "ayyub-spring",
+      "zone": "coast",
+      "segment": "cliffs",
+      "position": 0.24,
+      "layer": "shore",
+      "title": "Ayyub's healing spring",
+      "surah": "Sad",
+      "ref": "38:42",
+      "story": [
+        "After many years of being patient through illness, Allah told Ayyub to strike the ground with his foot.",
+        "Cool water came up, to wash in and to drink, and Allah healed him."
+      ],
+      "action": {
+        "type": "tap-flow",
+        "prompt": "Tap the ground!",
+        "text": "A cool, healing spring. Allah rewards those who are patient."
+      },
+      "sticker": "sticker_ayyub_spring",
+      "narration": {
+        "story": {
+          "tts": "After many years of being patient through illness, الله told <|phoneme_start|>AY0 Y UW1 B<|phoneme_end|> to strike the ground with his foot. Cool water came up, to wash in and to drink, and الله healed him.",
+          "audio": "audio/ayyub-spring_story.mp3"
+        },
+        "action": {
+          "tts": "A cool, healing spring. الله rewards those who are patient.",
+          "audio": "audio/ayyub-spring_action.mp3"
+        }
+      }
+    },
+    {
+      "id": "ships",
+      "zone": "surface",
+      "segment": "open-sea",
+      "position": 0.32,
+      "layer": "surface",
+      "title": "Ships like mountains",
+      "surah": "Ar-Rahman",
+      "ref": "55:24",
+      "story": [
+        "Allah shows us the great ships sailing on the sea, as tall as mountains.",
+        "He sends the wind that carries them. If He wished, the wind would stop and they would stay still."
+      ],
+      "action": {
+        "type": "wind",
+        "prompt": "Swipe to blow wind into the sails!",
+        "text": "Whoosh! Off they go, carried by the wind Allah sends."
+      },
+      "sticker": "sticker_ships",
+      "narration": {
+        "story": {
+          "tts": "الله shows us the great ships sailing on the sea, as tall as mountains. He sends the wind that carries them. If He wished, the wind would stop and they would stay still.",
+          "audio": "audio/ships_story.mp3"
+        },
+        "action": {
+          "tts": "Whoosh! Off they go, carried by the wind الله sends.",
+          "audio": "audio/ships_action.mp3"
+        }
+      }
+    },
+    {
+      "id": "ark",
+      "zone": "surface",
+      "segment": "open-sea",
+      "position": 0.38,
+      "layer": "far-shore",
+      "title": "Nuh's ark",
+      "surah": "Hud",
+      "ref": "11:42–44",
+      "story": [
+        "In the great flood, Nuh's ark sailed through waves as big as mountains.",
+        "When the water went down, the ark came to rest on a mountain called Judi. It's right over there!"
+      ],
+      "action": {
+        "type": "tap",
+        "prompt": "Tap the ark on the mountain!",
+        "text": "Safe at last on Mount Judi."
+      },
+      "sticker": "sticker_ark_judi",
+      "narration": {
+        "story": {
+          "tts": "In the great flood, نُوح's ark sailed through waves as big as mountains. When the water went down, the ark came to rest on a mountain called الجُودِيّ. It's right over there!",
+          "audio": "audio/ark_story.mp3"
+        },
+        "action": {
+          "tts": "Safe at last on Mount الجُودِيّ.",
+          "audio": "audio/ark_action.mp3"
+        }
+      }
+    },
+    {
+      "id": "sea-split",
+      "zone": "surface",
+      "segment": "open-sea",
+      "position": 0.44,
+      "layer": "horizon",
+      "title": "The sea that split",
+      "surah": "Ash-Shu'ara",
+      "ref": "26:63",
+      "story": [
+        "When Musa and the believers were trapped by the sea, Allah told Musa to strike it with his staff.",
+        "The sea split in two, and each side stood up like a huge mountain, with a dry path in between!"
+      ],
+      "action": {
+        "type": "split",
+        "prompt": "Swipe the sea apart!",
+        "text": "Two walls of water, and a dry path. Nothing is impossible for Allah."
+      },
+      "sticker": "sticker_sea_split",
+      "narration": {
+        "story": {
+          "tts": "When مُوسَى and the believers were trapped by the sea, الله told مُوسَى to strike it with his staff. The sea split in two, and each side stood up like a huge mountain, with a dry path in between!",
+          "audio": "audio/sea-split_story.mp3"
+        },
+        "action": {
+          "tts": "Two walls of water, and a dry path. Nothing is impossible for الله.",
+          "audio": "audio/sea-split_action.mp3"
+        }
+      }
+    },
+    {
+      "id": "fresh-fish",
+      "zone": "underwater",
+      "segment": "reef",
+      "position": 0.52,
+      "layer": "underwater",
+      "title": "Fresh fish",
+      "surah": "An-Nahl",
+      "ref": "16:14",
+      "story": [
+        "Allah made the sea for us, so we can eat fresh fish from it, find treasures in it, and sail on it.",
+        "Look at all the colours of the fish swimming below!"
+      ],
+      "action": {
+        "type": "tap",
+        "prompt": "Tap the fish!",
+        "text": "Look at them all! So many shapes and colours."
+      },
+      "sticker": "sticker_fish",
+      "narration": {
+        "story": {
+          "tts": "الله made the sea for us, so we can eat fresh fish from it, find treasures in it, and sail on it. Look at all the colours of the fish swimming below!",
+          "audio": "audio/fresh-fish_story.mp3"
+        },
+        "action": {
+          "tts": "Look at them all! So many shapes and colours.",
+          "audio": "audio/fresh-fish_action.mp3"
+        }
+      }
+    },
+    {
+      "id": "pearls",
+      "zone": "underwater",
+      "segment": "reef",
+      "position": 0.57,
+      "layer": "seabed",
+      "title": "Pearls and coral",
+      "surah": "Ar-Rahman",
+      "ref": "55:22",
+      "story": [
+        "Allah tells us that pearls and coral come from the sea.",
+        "Pearls grow slowly inside shells, and coral reefs are home to many sea creatures."
+      ],
+      "action": {
+        "type": "open-shells",
+        "prompt": "Tap the shells to open them!",
+        "text": "Shiny pearls! Treasures from the sea."
+      },
+      "sticker": "sticker_pearls",
+      "narration": {
+        "story": {
+          "tts": "الله tells us that pearls and coral come from the sea. Pearls grow slowly inside shells, and coral reefs are home to many sea creatures.",
+          "audio": "audio/pearls_story.mp3"
+        },
+        "action": {
+          "tts": "Shiny pearls! Treasures from the sea.",
+          "audio": "audio/pearls_action.mp3"
+        }
+      }
+    },
+    {
+      "id": "two-seas",
+      "zone": "underwater",
+      "segment": "reef",
+      "position": 0.63,
+      "layer": "underwater",
+      "title": "Two seas that don't mix",
+      "surah": "Ar-Rahman",
+      "ref": "55:19–20",
+      "story": [
+        "Allah let two seas meet, one sweet and one salty, with a barrier between them that they don't cross.",
+        "It's one of the signs of Allah's power."
+      ],
+      "action": {
+        "type": "two-seas",
+        "prompt": "Tap to pour in the sweet water and the salty water!",
+        "text": "They meet, but they stay apart. Subhanallah!"
+      },
+      "sticker": "sticker_two_seas",
+      "narration": {
+        "story": {
+          "tts": "الله let two seas meet, one sweet and one salty, with a barrier between them that they don't cross. It's one of the signs of الله's power.",
+          "audio": "audio/two-seas_story.mp3"
+        },
+        "action": {
+          "tts": "They meet, but they stay apart. سُبْحَانَ اللَّه!",
+          "audio": "audio/two-seas_action.mp3"
+        }
+      }
+    },
+    {
+      "id": "musa-fish",
+      "zone": "underwater",
+      "segment": "reef",
+      "position": 0.69,
+      "layer": "underwater",
+      "title": "The fish that slipped away",
+      "surah": "Al-Kahf",
+      "ref": "18:61–63",
+      "story": [
+        "Musa went on a journey to meet a wise servant of Allah named Khidr. Allah told him: where you lose the fish, that's the place.",
+        "At the meeting of two seas, their fish slipped into the water and swam away. That was the sign!"
+      ],
+      "action": {
+        "type": "follow",
+        "prompt": "Follow the fish with your finger!",
+        "text": "This is where they met Khidr, and learned that Allah's wisdom is greater than ours."
+      },
+      "sticker": "sticker_musa_fish",
+      "narration": {
+        "story": {
+          "tts": "مُوسَى went on a journey to meet a wise servant of الله named الخَضِر. الله told him: where you lose the fish, that's the place. At the meeting of two seas, their fish slipped into the water and swam away. That was the sign!",
+          "audio": "audio/musa-fish_story.mp3"
+        },
+        "action": {
+          "tts": "This is where they met الخَضِر, and learned that الله's wisdom is greater than ours.",
+          "audio": "audio/musa-fish_action.mp3"
+        }
+      }
+    },
+    {
+      "id": "whale",
+      "zone": "underwater",
+      "segment": "reef",
+      "position": 0.75,
+      "layer": "underwater",
+      "title": "Yunus's whale",
+      "surah": "As-Saffat",
+      "ref": "37:142–145",
+      "story": [
+        "Prophet Yunus was swallowed by a huge whale. In the darkness, he called out to Allah and said sorry.",
+        "Allah heard him, and the whale brought him safely to the shore."
+      ],
+      "say": {
+        "arabic": "لَا إِلَٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",
+        "transliteration": "La ilaha illa anta subhanaka inni kuntu minaz-zalimin",
+        "meaning": "There is no god but You. Glory be to You. I have done wrong."
+      },
+      "action": {
+        "type": "tap",
+        "prompt": "Tap the whale, then say Yunus's dua!",
+        "text": "We can say this dua whenever we're in trouble."
+      },
+      "sticker": "sticker_whale_water",
+      "narration": {
+        "story": {
+          "tts": "Prophet يُونُس was swallowed by a huge whale. In the darkness, he called out to الله and said sorry. الله heard him, and the whale brought him safely to the shore.",
+          "audio": "audio/whale_story.mp3"
+        },
+        "action": {
+          "tts": "We can say this دُعَاءْ whenever we're in trouble.",
+          "audio": "audio/whale_action.mp3"
+        },
+        "sayArabic": {
+          "tts": "لَا إِلَٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",
+          "audio": "audio/whale_say_arabic.mp3"
+        },
+        "sayMeaning": {
+          "tts": "There is no god but You. Glory be to You. I have done wrong.",
+          "audio": "audio/whale_say_meaning.mp3"
+        }
+      }
+    },
+    {
+      "id": "deep-dark",
+      "zone": "deep",
+      "segment": "deep",
+      "position": 0.84,
+      "layer": "deep",
+      "title": "Waves upon waves",
+      "surah": "An-Nur",
+      "ref": "24:40",
+      "story": [
+        "Allah describes the deepest sea: dark, with waves on top of waves and clouds above them.",
+        "Darkness on darkness, so dark you can hardly see your own hand. Only Allah's light can guide us."
+      ],
+      "action": {
+        "type": "lantern",
+        "prompt": "Lower the lantern and move it to see in the dark!",
+        "text": "Without light, we can't see anything. Allah is the One who gives us light."
+      },
+      "sticker": "sticker_deep",
+      "narration": {
+        "story": {
+          "tts": "الله describes the deepest sea: dark, with waves on top of waves and clouds above them. Darkness on darkness, so dark you can hardly see your own hand. Only الله's light can guide us.",
+          "audio": "audio/deep-dark_story.mp3"
+        },
+        "action": {
+          "tts": "Without light, we can't see anything. الله is the One who gives us light.",
+          "audio": "audio/deep-dark_action.mp3"
+        }
+      }
+    },
+    {
+      "id": "sea-ink",
+      "zone": "deep",
+      "segment": "sunset",
+      "position": 0.96,
+      "layer": "sky",
+      "title": "The sea as ink",
+      "surah": "Al-Kahf",
+      "ref": "18:109",
+      "story": [
+        "Allah says: if the whole sea were ink to write the words of my Lord, the sea would run out before His words did, even if We brought another sea like it!",
+        "We've sailed across the whole ocean, and it's still tiny compared to Allah's knowledge."
+      ],
+      "action": {
+        "type": "ink",
+        "prompt": "Tap the pen to dip it in the sea!",
+        "text": "The sea ran out, but Allah's words never do. Subhanallah!"
+      },
+      "sticker": "sticker_sea_ink",
+      "narration": {
+        "story": {
+          "tts": "الله says: if the whole sea were ink to write the words of my Lord, the sea would run out before His words did, even if We brought another sea like it! We've sailed across the whole ocean, and it's still tiny compared to الله's knowledge.",
+          "audio": "audio/sea-ink_story.mp3"
+        },
+        "action": {
+          "tts": "The sea ran out, but الله's words never do. سُبْحَانَ اللَّه!",
+          "audio": "audio/sea-ink_action.mp3"
+        }
+      }
+    }
+  ]
+}

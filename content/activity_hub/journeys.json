@@ -7,7 +7,8 @@
     "layout": "row",
     "cardSize": "medium",
     "headerColor": "#FFFFFF",
-    "accentColor": "#4A7FE0"
+    "accentColor": "#4A7FE0",
+    "bandColor": "#E3EFFC"
   },
   "items": [
     {
@@ -15,12 +16,53 @@
       "title": "Hajj walk-through",
       "subtitle": "Walk the steps of Hajj",
       "countLabel": "14 stops",
+      "tint": "#F7E6B8",
       "cardArt": "hajj",
       "cardArtRemote": "activities/hajj/card.svg",
-      "badge": "new",
+      "badge": null,
       "premium": false,
       "visible": true,
       "order": 1
+    },
+    {
+      "id": "umrah",
+      "title": "Umrah walk-through",
+      "subtitle": "The journey you can make any time",
+      "countLabel": "5 stops",
+      "tint": "#CDEEEA",
+      "cardArt": "umrah",
+      "cardArtRemote": "activities/umrah/card.svg",
+      "badge": null,
+      "premium": true,
+      "visible": true,
+      "order": 2
+    },
+    {
+      "id": "seerah",
+      "title": "Seerah river",
+      "subtitle": "Sail through the life of the Prophet ﷺ",
+      "countLabel": "14 stops",
+      "tint": "#D4E8F8",
+      "cardArt": "seerah",
+      "cardArtRemote": "activities/seerah/card.svg",
+      "badge": null,
+      "premium": true,
+      "visible": true,
+      "order": 3
+    },
+    {
+      "id": "prophets",
+      "type": "collection",
+      "title": "Prophets' trail",
+      "subtitle": "From Adam to Muhammad ﷺ",
+      "countLabel": "25 prophets",
+      "tint": "#DDF0D0",
+      "cardArt": "prophets",
+      "cardArtRemote": null,
+      "badge": null,
+      "premium": true,
+      "visible": true,
+      "order": 4
     }
   ]
 }

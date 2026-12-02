@@ -1,0 +1,622 @@
+{
+  "type": "treasure-room",
+  "version": 8,
+  "premium": false,
+  "storagePath": "activities/amazing-quran/v1/",
+  "cardArt": "amazing-quran",
+  "title": "Amazing Quran",
+  "intro": {
+    "lines": [
+      "Assalamu alaikum! Welcome to the Quran treasure room.",
+      "The Quran is Allah's words, and it's full of amazing things. Each glowing gem holds a fact. Can you find all 15?"
+    ],
+    "narration": {
+      "tts": "السَّلَامُ عَلَيْكُم! Welcome to the <|phoneme_start|>K UH0 R AA1 N<|phoneme_end|> treasure room. The <|phoneme_start|>K UH0 R AA1 N<|phoneme_end|> is الله's words, and it's full of amazing things. Each glowing gem holds a fact. Can you find all fifteen?",
+      "audio": "audio/intro_text.mp3"
+    }
+  },
+  "hintAfterSeconds": 8,
+  "badge": {
+    "id": "quran_facts",
+    "label": "Quran treasure keeper"
+  },
+  "gems": [
+    {
+      "id": "iqra",
+      "order": 1,
+      "spot": "shelf-left-1",
+      "title": "The very first word",
+      "fact": [
+        "The first word of the Quran ever revealed was Iqra, which means Read!",
+        "The angel Jibril brought it to the Prophet ﷺ in the cave of Hira."
+      ],
+      "ref": "Al-'Alaq 96:1",
+      "say": {
+        "arabic": "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ",
+        "transliteration": "Iqra' bismi rabbikal-ladhi khalaq",
+        "meaning": "Read in the name of your Lord who created."
+      },
+      "interaction": {
+        "type": "tap-glow",
+        "prompt": "Tap the cave!",
+        "target": "cave_hira",
+        "reveal": "word_iqra"
+      },
+      "narration": {
+        "title": {
+          "tts": "The very first word",
+          "audio": "audio/iqra_title.mp3"
+        },
+        "fact": {
+          "audio": "audio/iqra_fact.mp3",
+          "tts": "The first word of the <|phoneme_start|>K UH0 R AA1 N<|phoneme_end|> ever revealed was <|phoneme_start|>IH1 K R AA0<|phoneme_end|>, which means Read! The angel <|phoneme_start|>JH IH0 B R IY1 L<|phoneme_end|> brought it to the Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم in the cave of <|phoneme_start|>HH IH1 R AA0<|phoneme_end|>."
+        },
+        "prompt": {
+          "tts": "Tap the cave!",
+          "audio": "audio/iqra_prompt.mp3"
+        },
+        "sayArabic": {
+          "tts": "إِقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقْ",
+          "audio": "audio/iqra_say_arabic.mp3"
+        },
+        "sayMeaning": {
+          "tts": "Read in the name of your Lord who created.",
+          "audio": "audio/iqra_say_meaning.mp3"
+        }
+      }
+    },
+    {
+      "id": "ramadan",
+      "order": 2,
+      "spot": "window",
+      "title": "A special night",
+      "fact": [
+        "The Quran was first revealed in the month of Ramadan, on a blessed night called Laylat al-Qadr.",
+        "Allah says that night is better than a thousand months!"
+      ],
+      "ref": "Al-Qadr 97:1",
+      "say": {
+        "arabic": "إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ",
+        "transliteration": "Inna anzalnahu fi laylatil-qadr",
+        "meaning": "We sent it down on the Night of Power."
+      },
+      "interaction": {
+        "type": "tap-glow",
+        "prompt": "Tap the night sky!",
+        "target": "night_sky",
+        "reveal": "bright_star"
+      },
+      "narration": {
+        "title": {
+          "tts": "A special night",
+          "audio": "audio/ramadan_title.mp3"
+        },
+        "fact": {
+          "audio": "audio/ramadan_fact.mp3",
+          "tts": "The <|phoneme_start|>K UH0 R AA1 N<|phoneme_end|> was first revealed in the month of Ramadan, on a blessed night called Lailatul Qadhr. الله says that night is better than a thousand months!"
+        },
+        "prompt": {
+          "tts": "Tap the night sky!",
+          "audio": "audio/ramadan_prompt.mp3"
+        },
+        "sayArabic": {
+          "tts": "إِنَّا أَنْزَلْنَاهُ فِي Lailatil Qadhr",
+          "audio": "audio/ramadan_say_arabic.mp3"
+        },
+        "sayMeaning": {
+          "tts": "We sent it down on the Night of Power.",
+          "audio": "audio/ramadan_say_meaning.mp3"
+        }
+      }
+    },
+    {
+      "id": "23-years",
+      "order": 3,
+      "spot": "floor-left",
+      "title": "Little by little",
+      "fact": [
+        "The Quran wasn't sent all at once. It came down little by little, over 23 years.",
+        "Some verses came in Makkah, and some in Madinah."
+      ],
+      "interaction": {
+        "type": "timeline",
+        "prompt": "Drag along the path from Makkah to Madinah!",
+        "from": "Makkah",
+        "to": "Madinah",
+        "countTo": 23,
+        "unit": "years"
+      },
+      "narration": {
+        "title": {
+          "tts": "Little by little",
+          "audio": "audio/23-years_title.mp3"
+        },
+        "fact": {
+          "tts": "The <|phoneme_start|>K UH0 R AA1 N<|phoneme_end|> wasn't sent all at once. It came down little by little, over twenty-three years. Some verses came in مَكَّة, and some in المَدِينَة.",
+          "audio": "audio/23-years_fact.mp3"
+        },
+        "prompt": {
+          "tts": "Drag along the path from مَكَّة to المَدِينَة!",
+          "audio": "audio/23-years_prompt.mp3"
+        }
+      }
+    },
+    {
+      "id": "114",
+      "order": 4,
+      "spot": "shelf-left-2",
+      "title": "114 surahs",
+      "fact": [
+        "The Quran has 114 surahs, or chapters.",
+        "Some are very long, and some are just a few lines."
+      ],
+      "interaction": {
+        "type": "counter",
+        "prompt": "Tap to fill the shelf!",
+        "visual": "shelf_books",
+        "countTo": 114
+      },
+      "narration": {
+        "title": {
+          "audio": "audio/114_title.mp3",
+          "tts": "One hundred and fourteen soorahs"
+        },
+        "fact": {
+          "audio": "audio/114_fact.mp3",
+          "tts": "The <|phoneme_start|>K UH0 R AA1 N<|phoneme_end|> has one hundred and fourteen soorahs, or chapters. Some are very long, and some are just a few lines."
+        },
+        "prompt": {
+          "tts": "Tap to fill the shelf!",
+          "audio": "audio/114_prompt.mp3"
+        }
+      }
+    },
+    {
+      "id": "30-juz",
+      "order": 5,
+      "spot": "table",
+      "title": "30 parts",
+      "fact": [
+        "The Quran is divided into 30 equal parts, each called a juz.",
+        "If you read one juz a day, you can finish the whole Quran in a month, just like many people do in Ramadan!"
+      ],
+      "interaction": {
+        "type": "slice",
+        "prompt": "Swipe to cut the circle into 30 parts!",
+        "slices": 30
+      },
+      "narration": {
+        "title": {
+          "tts": "Thirty parts",
+          "audio": "audio/30-juz_title.mp3"
+        },
+        "fact": {
+          "tts": "The <|phoneme_start|>K UH0 R AA1 N<|phoneme_end|> is divided into thirty equal parts, each called a جُزْء. If you read one جُزْء a day, you can finish the whole <|phoneme_start|>K UH0 R AA1 N<|phoneme_end|> in a month, just like many people do in Ramadan!",
+          "audio": "audio/30-juz_fact.mp3"
+        },
+        "prompt": {
+          "tts": "Swipe to cut the circle into thirty parts!",
+          "audio": "audio/30-juz_prompt.mp3"
+        }
+      }
+    },
+    {
+      "id": "verses",
+      "order": 6,
+      "spot": "ceiling",
+      "title": "So many verses",
+      "fact": [
+        "The Quran has more than six thousand two hundred verses, called ayat.",
+        "Ayah also means sign: every verse is a sign from Allah."
+      ],
+      "interaction": {
+        "type": "counter",
+        "prompt": "Tap to fill the sky with stars!",
+        "visual": "stars",
+        "countTo": 6236,
+        "displayText": "more than 6,200"
+      },
+      "narration": {
+        "title": {
+          "tts": "So many verses",
+          "audio": "audio/verses_title.mp3"
+        },
+        "fact": {
+          "tts": "The <|phoneme_start|>K UH0 R AA1 N<|phoneme_end|> has more than six thousand two hundred verses, called آيَات. آيَة also means sign: every verse is a sign from الله.",
+          "audio": "audio/verses_fact.mp3"
+        },
+        "prompt": {
+          "tts": "Tap to fill the sky with stars!",
+          "audio": "audio/verses_prompt.mp3"
+        }
+      }
+    },
+    {
+      "id": "long-short",
+      "order": 7,
+      "spot": "shelf-right-1",
+      "title": "Longest and shortest",
+      "fact": [
+        "The longest surah is Al-Baqarah, with 286 verses.",
+        "The shortest is Al-Kawthar, with just 3 verses. You can learn it today!"
+      ],
+      "interaction": {
+        "type": "compare",
+        "prompt": "Pull open both scrolls!",
+        "items": [
+          {
+            "label": "Al-Baqarah",
+            "value": 286
+          },
+          {
+            "label": "Al-Kawthar",
+            "value": 3
+          }
+        ]
+      },
+      "narration": {
+        "title": {
+          "tts": "Longest and shortest",
+          "audio": "audio/long-short_title.mp3"
+        },
+        "fact": {
+          "audio": "audio/long-short_fact.mp3",
+          "tts": "The longest soorah is البَقَرَة, with two hundred and eighty-six verses. The shortest is <|phoneme_start|>AH0 L K AW1 S AA0 R<|phoneme_end|>, with just three verses. You can learn it today!"
+        },
+        "prompt": {
+          "tts": "Pull open both scrolls!",
+          "audio": "audio/long-short_prompt.mp3"
+        }
+      }
+    },
+    {
+      "id": "fatihah",
+      "order": 8,
+      "spot": "prayer-mat",
+      "title": "The Mother of the Book",
+      "fact": [
+        "Surah Al-Fatihah is called the Mother of the Book. We recite it in every rak'ah of every prayer.",
+        "In the five daily fard prayers, that's 17 times a day!"
+      ],
+      "interaction": {
+        "type": "counter",
+        "prompt": "Tap each prayer to count the rak'ahs!",
+        "visual": "five_prayers",
+        "steps": [
+          {
+            "label": "Fajr",
+            "add": 2
+          },
+          {
+            "label": "Dhuhr",
+            "add": 4
+          },
+          {
+            "label": "Asr",
+            "add": 4
+          },
+          {
+            "label": "Maghrib",
+            "add": 3
+          },
+          {
+            "label": "Isha",
+            "add": 4
+          }
+        ],
+        "countTo": 17
+      },
+      "narration": {
+        "title": {
+          "tts": "The Mother of the Book",
+          "audio": "audio/fatihah_title.mp3"
+        },
+        "fact": {
+          "audio": "audio/fatihah_fact.mp3",
+          "tts": "soorah الفَاتِحَة is called the Mother of the Book. We recite it in every رَكْعَة of every prayer. In the five daily فَرْض prayers, that's seventeen times a day!"
+        },
+        "prompt": {
+          "tts": "Tap each prayer to count the رَكَعَات!",
+          "audio": "audio/fatihah_prompt.mp3"
+        }
+      }
+    },
+    {
+      "id": "ikhlas",
+      "order": 9,
+      "spot": "shelf-right-2",
+      "title": "A third of the Quran",
+      "fact": [
+        "The Prophet ﷺ said that Surah Al-Ikhlas is equal to a third of the Quran!",
+        "So reciting it three times is like the reward of reciting the whole Quran."
+      ],
+      "ref": "Sahih al-Bukhari",
+      "say": {
+        "arabic": "قُلْ هُوَ اللَّهُ أَحَدٌ",
+        "transliteration": "Qul huwallahu ahad",
+        "meaning": "Say: He is Allah, the One."
+      },
+      "interaction": {
+        "type": "fill",
+        "prompt": "Tap three times to fill the jar!",
+        "visual": "light_jar",
+        "taps": 3
+      },
+      "narration": {
+        "title": {
+          "tts": "A third of the <|phoneme_start|>K UH0 R AA1 N<|phoneme_end|>",
+          "audio": "audio/ikhlas_title.mp3"
+        },
+        "fact": {
+          "audio": "audio/ikhlas_fact.mp3",
+          "tts": "The Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم said that soorah الإِخْلَاص is equal to a third of the <|phoneme_start|>K UH0 R AA1 N<|phoneme_end|>! So reciting it three times is like the reward of reciting the whole <|phoneme_start|>K UH0 R AA1 N<|phoneme_end|>."
+        },
+        "prompt": {
+          "tts": "Tap three times to fill the jar!",
+          "audio": "audio/ikhlas_prompt.mp3"
+        },
+        "sayArabic": {
+          "tts": "قُلْ هُوَ اللَّهُ أَحَدٌ",
+          "audio": "audio/ikhlas_say_arabic.mp3"
+        },
+        "sayMeaning": {
+          "tts": "Say: He is الله, the One.",
+          "audio": "audio/ikhlas_say_meaning.mp3"
+        }
+      }
+    },
+    {
+      "id": "kursi",
+      "order": 10,
+      "spot": "lamp",
+      "title": "The greatest verse",
+      "fact": [
+        "The Prophet ﷺ said that Ayat al-Kursi is the greatest verse in the Quran.",
+        "It tells us about Allah's knowledge and power over everything."
+      ],
+      "ref": "Sahih Muslim · Al-Baqarah 2:255",
+      "say": {
+        "arabic": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ",
+        "transliteration": "Allahu la ilaha illa huwal-hayyul-qayyum",
+        "meaning": "Allah: there is no god but Him, the Ever-Living, the Sustainer of all."
+      },
+      "interaction": {
+        "type": "tap-glow",
+        "prompt": "Tap the lamp!",
+        "target": "lamp",
+        "reveal": "soft_light"
+      },
+      "narration": {
+        "title": {
+          "tts": "The greatest verse",
+          "audio": "audio/kursi_title.mp3"
+        },
+        "fact": {
+          "tts": "The Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم said that آيَةُ الكُرْسِيّ is the greatest verse in the <|phoneme_start|>K UH0 R AA1 N<|phoneme_end|>. It tells us about الله's knowledge and power over everything.",
+          "audio": "audio/kursi_fact.mp3"
+        },
+        "prompt": {
+          "tts": "Tap the lamp!",
+          "audio": "audio/kursi_prompt.mp3"
+        },
+        "sayArabic": {
+          "tts": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ",
+          "audio": "audio/kursi_say_arabic.mp3"
+        },
+        "sayMeaning": {
+          "tts": "الله: there is no god but Him, the Ever-Living, the Sustainer of all.",
+          "audio": "audio/kursi_say_meaning.mp3"
+        }
+      }
+    },
+    {
+      "id": "tawbah",
+      "order": 11,
+      "spot": "drawer",
+      "title": "No Bismillah",
+      "fact": [
+        "Every surah begins with Bismillah, except one: Surah At-Tawbah.",
+        "It's the only surah that starts without it."
+      ],
+      "interaction": {
+        "type": "find-card",
+        "prompt": "Find the card without Bismillah!",
+        "cards": 5,
+        "odd": 1
+      },
+      "narration": {
+        "title": {
+          "tts": "No بِسْمِلَّاه",
+          "audio": "audio/tawbah_title.mp3"
+        },
+        "fact": {
+          "audio": "audio/tawbah_fact.mp3",
+          "tts": "Every soorah begins with بِسْمِلَّاه, except one: soorah التَّوْبَة. It's the only soorah that starts without it."
+        },
+        "prompt": {
+          "tts": "Find the card without بِسْمِلَّاه!",
+          "audio": "audio/tawbah_prompt.mp3"
+        }
+      }
+    },
+    {
+      "id": "naml",
+      "order": 12,
+      "spot": "scroll-case",
+      "title": "Two Bismillahs",
+      "fact": [
+        "Surah An-Naml has Bismillah twice! Once at the start, and once in the middle.",
+        "The second one is in a letter Prophet Sulayman sent to the Queen of Saba'."
+      ],
+      "ref": "An-Naml 27:30",
+      "say": {
+        "arabic": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+        "transliteration": "Bismillahir-Rahmanir-Rahim",
+        "meaning": "In the name of Allah, the Most Merciful, the Most Kind."
+      },
+      "interaction": {
+        "type": "find-hidden",
+        "prompt": "Open the letter and find the hidden Bismillah!",
+        "visual": "letter_seal"
+      },
+      "narration": {
+        "title": {
+          "tts": "Two بِسْمِلَّاه",
+          "audio": "audio/naml_title.mp3"
+        },
+        "fact": {
+          "audio": "audio/naml_fact.mp3",
+          "tts": "soorah النَّمْل has بِسْمِلَّاه twice! Once at the start, and once in the middle. The second one is in a letter Prophet Soolaymaan sent to the Queen of سَبَأ."
+        },
+        "prompt": {
+          "tts": "Open the letter and find the hidden بِسْمِلَّاه!",
+          "audio": "audio/naml_prompt.mp3"
+        },
+        "sayArabic": {
+          "tts": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+          "audio": "audio/naml_say_arabic.mp3"
+        },
+        "sayMeaning": {
+          "tts": "In the name of الله, the Most Merciful, the Most Kind.",
+          "audio": "audio/naml_say_meaning.mp3"
+        }
+      }
+    },
+    {
+      "id": "maryam",
+      "order": 13,
+      "spot": "vase",
+      "title": "One woman named",
+      "fact": [
+        "Maryam, the mother of Prophet 'Isa, is the only woman mentioned by name in the Quran.",
+        "And a whole surah is named after her: Surah Maryam!"
+      ],
+      "ref": "Maryam 19",
+      "interaction": {
+        "type": "tap-glow",
+        "prompt": "Tap the flower!",
+        "target": "rose",
+        "reveal": "petals_open"
+      },
+      "narration": {
+        "title": {
+          "tts": "One woman named",
+          "audio": "audio/maryam_title.mp3"
+        },
+        "fact": {
+          "audio": "audio/maryam_fact.mp3",
+          "tts": "مَرْيَم, the mother of Prophet Eesa, is the only woman mentioned by name in the <|phoneme_start|>K UH0 R AA1 N<|phoneme_end|>. And a whole soorah is named after her: soorah مَرْيَم!"
+        },
+        "prompt": {
+          "tts": "Tap the flower!",
+          "audio": "audio/maryam_prompt.mp3"
+        }
+      }
+    },
+    {
+      "id": "musa",
+      "order": 14,
+      "spot": "shelf-left-3",
+      "title": "The most mentioned prophet",
+      "fact": [
+        "Prophet Musa is mentioned in the Quran more than any other prophet, more than 130 times!",
+        "Allah tells his story in many surahs, from baby Musa in the river to the sea splitting."
+      ],
+      "interaction": {
+        "type": "counter",
+        "prompt": "Tap the staff to count!",
+        "visual": "staff_sparkles",
+        "countTo": 136,
+        "displayText": "more than 130"
+      },
+      "narration": {
+        "title": {
+          "tts": "The most mentioned prophet",
+          "audio": "audio/musa_title.mp3"
+        },
+        "fact": {
+          "audio": "audio/musa_fact.mp3",
+          "tts": "Prophet مُوسَى is mentioned in the <|phoneme_start|>K UH0 R AA1 N<|phoneme_end|> more than any other prophet, more than one hundred and thirty times! الله tells his story in many soorahs, from baby مُوسَى in the river to the sea splitting."
+        },
+        "prompt": {
+          "tts": "Tap the staff to count!",
+          "audio": "audio/musa_prompt.mp3"
+        }
+      }
+    },
+    {
+      "id": "protected",
+      "order": 15,
+      "spot": "globe",
+      "title": "Protected by Allah",
+      "fact": [
+        "Allah promised to protect the Quran. Its words are exactly the same today as when it was revealed, more than 1,400 years ago.",
+        "And millions of people all over the world know the whole Quran by heart!"
+      ],
+      "ref": "Al-Hijr 15:9",
+      "say": {
+        "arabic": "إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ",
+        "transliteration": "Inna nahnu nazzalnadh-dhikra wa inna lahu lahafizun",
+        "meaning": "We sent down the Quran, and We will surely protect it."
+      },
+      "interaction": {
+        "type": "world-lights",
+        "prompt": "Spin the globe!",
+        "visual": "globe_lights"
+      },
+      "narration": {
+        "title": {
+          "tts": "Protected by الله",
+          "audio": "audio/protected_title.mp3"
+        },
+        "fact": {
+          "tts": "الله promised to protect the <|phoneme_start|>K UH0 R AA1 N<|phoneme_end|>. Its words are exactly the same today as when it was revealed, more than one thousand four hundred years ago. And millions of people all over the world know the whole <|phoneme_start|>K UH0 R AA1 N<|phoneme_end|> by heart!",
+          "audio": "audio/protected_fact.mp3"
+        },
+        "prompt": {
+          "tts": "Spin the globe!",
+          "audio": "audio/protected_prompt.mp3"
+        },
+        "sayArabic": {
+          "tts": "إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ",
+          "audio": "audio/protected_say_arabic.mp3"
+        },
+        "sayMeaning": {
+          "tts": "We sent down the <|phoneme_start|>K UH0 R AA1 N<|phoneme_end|>, and We will surely protect it.",
+          "audio": "audio/protected_say_meaning.mp3"
+        }
+      }
+    }
+  ],
+  "finale": {
+    "lines": [
+      "Masha'Allah! You found all 15 treasures of the Quran.",
+      "The best treasure of all is learning it. Let's make the dua the Quran teaches us for more knowledge."
+    ],
+    "say": {
+      "arabic": "رَبِّ زِدْنِي عِلْمًا",
+      "transliteration": "Rabbi zidni 'ilma",
+      "meaning": "My Lord, increase me in knowledge.",
+      "ref": "Ta-Ha 20:114"
+    },
+    "outro": "Ameen! Keep reading, a little every day.",
+    "narration": {
+      "text": {
+        "tts": "مَاشَاءَ اللَّه! You found all fifteen treasures of the <|phoneme_start|>K UH0 R AA1 N<|phoneme_end|>. The best treasure of all is learning it. Let's make the دُعَاءْ the <|phoneme_start|>K UH0 R AA1 N<|phoneme_end|> teaches us for more knowledge.",
+        "audio": "audio/finale_text.mp3"
+      },
+      "sayArabic": {
+        "tts": "رَبِّ زِدْنِي عِلْمًا",
+        "audio": "audio/finale_say_arabic.mp3"
+      },
+      "sayMeaning": {
+        "tts": "My Lord, increase me in knowledge.",
+        "audio": "audio/finale_say_meaning.mp3"
+      },
+      "outro": {
+        "tts": "آمِينَ! Keep reading, a little every day.",
+        "audio": "audio/finale_outro.mp3"
+      }
+    }
+  }
+}

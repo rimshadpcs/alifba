@@ -39,6 +39,10 @@ class JourneyEngineTest {
     )
 
     private val events = mutableListOf<JourneyEvent>()
+
+    /** Progress without the saved place, for checks that are about what was earned. */
+    private fun JourneyProgress.earned() = copy(resumeStop = "", resumeStep = "")
+    private fun List<JourneyEvent>.earned() = map { if (it is JourneyEvent.ProgressChanged) JourneyEvent.ProgressChanged(it.progress.earned()) else it }
     private fun engine(progress: JourneyProgress = JourneyProgress()) = JourneyEngine(journey, progress, onEvent = { events += it })
 
     /** Reads the two intro lines. */
@@ -57,7 +61,8 @@ class JourneyEngineTest {
         e.onNext()
         assertNull(e.state.introLine)
         assertEquals(JourneyDialog(text = "Line 1", waiting = true), e.dialog)
-        assertEquals(listOf(JourneyEvent.JourneyOpened("a", false), JourneyEvent.StopStarted("a")), events)
+        assertEquals(listOf(JourneyEvent.JourneyOpened("a", false), JourneyEvent.StopStarted("a")), events.filter { it !is JourneyEvent.ProgressChanged })
+        assertEquals("the place is saved once the first stop starts", "a", e.state.progress.resumeStop)
     }
 
     @Test
@@ -139,14 +144,15 @@ class JourneyEngineTest {
         val stamped = JourneyProgress(stamps = listOf("stamp_one"), contentVersion = 3)
         assertEquals(
             listOf(JourneyEvent.StepCompleted("a", "a-5"), JourneyEvent.StampEarned("stamp_one"), JourneyEvent.ProgressChanged(stamped)),
-            events
+            events.earned()
         )
         assertTrue(e.canGoNext)
 
         events.clear()
         e.onNext()
         val done = stamped.copy(completedStops = listOf("a"), lastStop = "a")
-        assertEquals(listOf(JourneyEvent.StopCompleted("a"), JourneyEvent.ProgressChanged(done), JourneyEvent.StopStarted("b")), events)
+        assertEquals(listOf(JourneyEvent.StopCompleted("a"), JourneyEvent.ProgressChanged(done), JourneyEvent.StopStarted("b")), events.earned())
+        assertEquals("the place to carry on from is the next stop", "b", e.state.progress.resumeStop)
         assertEquals(1, e.state.stopIndex)
         assertEquals(0, e.state.stepIndex)
     }
@@ -211,7 +217,7 @@ class JourneyEngineTest {
         e.onNext()
         // Only where the replay has got to is saved; nothing is earned or completed again
         assertEquals(listOf<JourneyEvent>(JourneyEvent.StopStarted("b")), events.filter { it !is JourneyEvent.ProgressChanged })
-        assertTrue(events.filterIsInstance<JourneyEvent.ProgressChanged>().all { it.progress.copy(replayStop = "") == e.state.progress.copy(replayStop = "") })
+        assertTrue(events.filterIsInstance<JourneyEvent.ProgressChanged>().all { it.progress.earned() == all.copy(contentVersion = 3) })
     }
 
     @Test
@@ -240,7 +246,7 @@ class JourneyEngineTest {
         assertEquals(listOf("Hello"), j.introLines)
         assertEquals("the stop without steps is dropped", listOf("tawaf"), j.stops.map { it.id })
         val steps = j.stops[0].steps
-        assertEquals(JourneyStep.TraceLoop("t-2", "kaaba", "black-stone", 7, "", "Walk", "", "Done"), steps[1])
+        assertEquals(JourneyStep.TraceLoop("t-2", "kaaba", "black-stone", 7, "", "Walk", "", "Done", direction = "anticlockwise"), steps[1])
         assertEquals(JourneyStep.TraceLine("t-3", "safa", "marwah", 7, "", "Walk the line", "Done"), steps[2])
         assertEquals(JourneyStep.NotBuilt("t-4", "dance", "Dance"), steps[3])
         assertEquals("", (steps[4] as JourneyStep.Say).outro)
@@ -506,7 +512,7 @@ class JourneyEngineTest {
             e.onNext()
         }
         val saved = (events.last { it is JourneyEvent.ProgressChanged } as JourneyEvent.ProgressChanged).progress
-        assertEquals(journey.stops[1].id, saved.replayStop)
+        assertEquals(journey.stops[1].id, saved.resumeStop)
         assertEquals(all, saved.completedStops)
 
         val reopened = engine(saved)
@@ -514,8 +520,44 @@ class JourneyEngineTest {
         assertNull(reopened.state.introLine)
         assertTrue(reopened.state.isReplay)
 
-        // A journey still being played for the first time ignores it
-        assertEquals(0, engine(JourneyProgress(replayStop = journey.stops[1].id)).state.stopIndex)
+    }
+
+    @Test
+    fun `leaving and coming back carries on from the same stop and step`() {
+        val e = engine()
+        e.passIntro()
+        assertEquals("a" to journey.stops[0].steps[0].id, e.state.progress.resumeStop to e.state.progress.resumeStep)
+        e.onNext(); e.onNext()   // through the first step's lines, onto the second step
+        assertEquals(1, e.state.stepIndex)
+        val saved = (events.last { it is JourneyEvent.ProgressChanged } as JourneyEvent.ProgressChanged).progress
+        assertEquals(journey.stops[0].steps[1].id, saved.resumeStep)
+        assertTrue("nothing is finished yet", saved.completedStops.isEmpty())
+
+        val back = engine(saved)
+        assertNull("no intro when carrying on", back.state.introLine)
+        assertEquals(0, back.state.stopIndex)
+        assertEquals(1, back.state.stepIndex)
+        assertEquals("the step itself starts afresh", 0, back.state.count)
+
+        // A place that no longer exists falls back to the first unfinished stop
+        val gone = engine(JourneyProgress(completedStops = listOf("a"), resumeStop = "removed", resumeStep = "x"))
+        assertEquals(1, gone.state.stopIndex)
+        // A step that no longer exists falls back to its stop's first step
+        assertEquals(0, engine(JourneyProgress(resumeStop = "b", resumeStep = "removed")).state.stepIndex)
+    }
+
+    @Test
+    fun `nothing is carried on from after the journey is finished or started again`() {
+        val e = single(JourneyStep.Explain("x", listOf("One")), JourneyStep.Explain("y", listOf("Two")))
+        e.onNext()
+        assertEquals("y", e.state.progress.resumeStep)
+        e.onNext()
+        assertTrue(e.state.showCompletion)
+        assertEquals("" to "", e.state.progress.resumeStop to e.state.progress.resumeStep)
+        val again = engine()
+        again.passIntro()
+        again.restart()
+        assertEquals("", again.state.progress.resumeStop)
     }
 
     @Test
@@ -528,5 +570,370 @@ class JourneyEngineTest {
         val unknown = JourneyEngine(journey, JourneyProgress(), "nowhere", null) { events += it }
         assertEquals(0, unknown.state.stopIndex)
         assertEquals(0, unknown.state.introLine)
+    }
+
+    @Test
+    fun `back goes one line or one step back, across stops and into the intro, and changes nothing saved`() {
+        val e = engine()
+        assertFalse("nothing before the first intro line", e.canGoBack)
+        e.onNext()
+        assertTrue(e.canGoBack)
+        e.onBack()
+        assertEquals(0, e.state.introLine)
+        e.passIntro()
+        assertEquals(0, e.state.stepIndex)
+        e.onBack()
+        assertEquals("from the first step, back to the last intro line", journey.introLines.lastIndex, e.state.introLine)
+        e.onNext()
+
+        // Through the whole first stop, then back into it
+        while (e.state.stopIndex == 0) {
+            when (val s = e.step) {
+                is JourneyStep.Explore -> s.hotspots.forEach { e.onHotspot(it.id) }
+                is JourneyStep.Say -> s.phrases.indices.forEach { e.onPhrase(it) }
+                is JourneyStep.Stamp -> e.onStampPressed()
+                else -> Unit
+            }
+            e.onNext()
+        }
+        val saved = e.state.progress
+        events.clear()
+        e.onBack()
+        assertEquals(0, e.state.stopIndex)
+        assertEquals(journey.stops[0].steps.lastIndex, e.state.stepIndex)
+        assertEquals("the step starts afresh", 0, e.state.count)
+        assertEquals(saved.earned(), e.state.progress.earned())
+        assertEquals("only the place is saved", journey.stops[0].steps.last().id, e.state.progress.resumeStep)
+        assertTrue(events.all { it is JourneyEvent.ProgressChanged })
+    }
+
+    @Test
+    fun `back inside an explain step reads the line before`() {
+        val e = single(JourneyStep.Explain("x", listOf("One", "Two")), JourneyStep.Explain("y", listOf("Three")))
+        e.onNext()
+        assertEquals("Two", e.dialog.text)
+        e.onBack()
+        assertEquals("One", e.dialog.text)
+        e.onNext(); e.onNext()
+        assertEquals("Three", e.dialog.text)
+        e.onBack()
+        assertEquals("One", e.dialog.text)
+        e.onBack()
+        assertEquals("no intro and no step before: stays put", "One", e.dialog.text)
+    }
+
+    @Test
+    fun `tap - each spot counts once and the step is done when all have been tapped`() {
+        val tap = JourneyStep.Tap("t", "Tap the tents", "tent", listOf(JourneyTapSpot("one", JourneyAnchor(0.2f, 0.5f)), JourneyTapSpot("two", JourneyAnchor(0.6f, 0.5f))), "All up")
+        val e = single(tap)
+        e.onTapSpot("nowhere")
+        e.onTapSpot("one"); e.onTapSpot("one")
+        assertEquals(listOf("one"), e.state.seen)
+        assertEquals("Tap the tents", e.dialog.text)
+        assertFalse(e.canGoNext)
+        e.onTapSpot("two")
+        assertEquals("All up", e.dialog.text)
+        assertTrue(e.canGoNext)
+        assertEquals(1, events.count { it == JourneyEvent.StepCompleted("only", "t") })
+    }
+
+    @Test
+    fun `hold - done once the cup has been held long enough`() {
+        val e = single(JourneyStep.Hold("h", "Hold to fill", "fill", "zamzam_cup", JourneyAnchor(0.5f, 0.45f), "Full"))
+        assertEquals("Hold to fill", e.dialog.text)
+        assertFalse(e.canGoNext)
+        e.onHeld(); e.onHeld()
+        assertEquals("Full", e.dialog.text)
+        assertTrue(e.canGoNext)
+        assertEquals(1, events.count { it is JourneyEvent.StepCompleted })
+    }
+
+    @Test
+    fun `narration - each dialog line carries its clip, and a phrase has its Arabic and meaning`() {
+        val doc = mapOf(
+            "type" to "journey", "version" to 7L, "premium" to false, "storagePath" to "activities/x/v1/",
+            "intro" to mapOf("lines" to listOf("Hello"), "narration" to mapOf("lines_0" to mapOf("tts" to "Hello", "audio" to "audio/intro_lines_0.mp3"))),
+            "parts" to listOf(mapOf("id" to "p", "order" to 1L, "title" to "P", "stamp" to "s")),
+            "stops" to listOf(mapOf(
+                "id" to "one", "order" to 1L, "part" to "p", "scene" to "scenes/one.webp", "title" to "One", "subtitle" to "",
+                "steps" to listOf(
+                    mapOf("id" to "o-1", "type" to "explain", "lines" to listOf("A", "B"), "narration" to mapOf(
+                        "lines_0" to mapOf("tts" to "A", "audio" to "audio/o-1_lines_0.mp3"),
+                        "lines_1" to mapOf("tts" to "B")   // text made, clip not generated yet
+                    )),
+                    mapOf("id" to "o-2", "type" to "say", "intro" to "Say", "outro" to "Said",
+                        "phrases" to listOf(mapOf("arabic" to "ا", "transliteration" to "a", "meaning" to "m")),
+                        "narration" to mapOf(
+                            "intro_0" to mapOf("tts" to "Say", "audio" to "audio/o-2_intro_0.mp3"),
+                            "arabic_0" to mapOf("tts" to "ا", "audio" to "audio/o-2_arabic_0.mp3"),
+                            "meaning_0" to mapOf("tts" to "m", "audio" to "audio/o-2_meaning_0.mp3"),
+                            "outro_0" to mapOf("tts" to "Said", "audio" to "audio/o-2_outro_0.mp3")
+                        )),
+                    mapOf("id" to "o-3", "type" to "sort", "intro" to "Sort", "doneText" to "Sorted",
+                        "bins" to listOf(mapOf("id" to "yes", "label" to "Yes"), mapOf("id" to "no", "label" to "No")),
+                        "cards" to listOf(mapOf("id" to "c", "label" to "C", "bin" to "yes", "tip" to "Not there")),
+                        "narration" to mapOf("tip_0" to mapOf("tts" to "Not there", "audio" to "audio/o-3_tip_0.mp3")))
+                )
+            ))
+        )
+        val e = JourneyEngine(Journey.fromFirestore("x", doc)!!, JourneyProgress()) { events += it }
+        assertEquals("audio/intro_lines_0.mp3", e.dialog.audio)
+        e.onNext()
+        assertEquals("audio/o-1_lines_0.mp3", e.dialog.audio)
+        e.onNext()
+        assertEquals("a line with no clip yet has none", "", e.dialog.audio)
+        e.onNext()
+        assertEquals("audio/o-2_intro_0.mp3", e.dialog.audio)
+        assertEquals(listOf("audio/o-2_arabic_0.mp3", "audio/o-2_meaning_0.mp3"), e.phraseClips(0))
+        e.onPhrase(0)
+        assertEquals("audio/o-2_outro_0.mp3", e.dialog.audio)
+        e.onNext()
+        assertEquals("", e.dialog.audio)
+        assertFalse(e.onSort("c", "no"))
+        assertEquals(JourneyDialog(text = "Not there", audio = "audio/o-3_tip_0.mp3"), e.dialog)
+        assertTrue(e.onSort("c", "yes"))
+        assertEquals("Sorted", e.dialog.text)
+    }
+
+    @Test
+    fun `a sail step is done when the boat arrives, and a finished stop gives its virtue once`() {
+        val doc = mapOf(
+            "type" to "journey", "version" to 1, "storagePath" to "activities/r/v1/", "theme" to "river", "finalStamp" to "river_done",
+            "intro" to mapOf("lines" to emptyList<String>()),
+            "parts" to listOf(mapOf("id" to "p", "order" to 1, "title" to "P")),
+            "stops" to listOf(
+                mapOf("id" to "one", "order" to 1, "part" to "p", "scene" to "scenes/one.webp", "title" to "One", "subtitle" to "", "age" to 4,
+                    "virtue" to mapOf("id" to "patience", "label" to "Patience"),
+                    "steps" to listOf(
+                        mapOf("id" to "one-1", "type" to "sail", "fromAge" to 0, "toAge" to 4, "intro" to "Set sail!"),
+                        mapOf("id" to "one-2", "type" to "sail", "fromAge" to 4, "toAge" to 8)
+                    )),
+                mapOf("id" to "two", "order" to 2, "part" to "p", "scene" to "scenes/two.webp", "title" to "Two", "subtitle" to "",
+                    "virtue" to mapOf("id" to "honesty", "label" to "Honesty"),
+                    "steps" to listOf(mapOf("id" to "two-1", "type" to "stamp", "stamp" to "river_done", "text" to "Done!")))
+            )
+        )
+        val river = Journey.fromFirestore("r", doc)!!
+        assertEquals("river", river.theme)
+        assertEquals(listOf("Patience", "Honesty"), river.virtueStops.map { it.virtueLabel })
+        assertEquals(4, river.stops[0].age)
+
+        val e = JourneyEngine(river, JourneyProgress()) { events += it }
+        assertEquals(JourneyStep.Sail("one-1", 0, 4, "Set sail!"), e.step)
+        assertEquals("Set sail!", e.dialog.text)
+        assertFalse(e.canGoNext)
+        e.onSailed()
+        assertTrue(e.canGoNext)
+        e.onSailed()
+        assertEquals("arriving twice counts once", 1, events.count { it == JourneyEvent.StepCompleted("one", "one-1") })
+        e.onNext()
+        assertTrue("a sail step with no intro still says what to do", e.dialog.text.isNotEmpty())
+        e.onSailed()
+        e.onNext()
+        assertEquals(listOf("patience"), e.state.progress.virtues)
+        assertTrue(JourneyEvent.VirtueEarned("one", "patience") in events)
+
+        e.onStampPressed()
+        e.onNext()
+        assertTrue(e.state.showCompletion)
+        assertEquals(listOf("patience", "honesty"), e.state.progress.virtues)
+        assertEquals(listOf("river_done"), e.state.progress.stamps)
+
+        // Starting again clears the finished stops but keeps what was collected; the virtue is
+        // shown again when its stop is finished again, and is not saved twice
+        e.restart()
+        assertEquals(emptyList<String>(), e.state.progress.completedStops)
+        assertEquals(listOf("patience", "honesty"), e.state.progress.virtues)
+        events.clear()
+        e.onSailed(); e.onNext(); e.onSailed(); e.onNext()
+        assertTrue(JourneyEvent.VirtueEarned("one", "patience") in events)
+        assertEquals(listOf("patience", "honesty"), e.state.progress.virtues)
+        assertEquals(listOf("patience", "honesty"), JourneyProgress(virtues = listOf("patience")).mergedWith(JourneyProgress(virtues = listOf("patience", "honesty"))).virtues)
+    }
+
+    @Test
+    fun `a walk step is done on arriving, a finished stop gives its sticker, and the last stamp is the chapter badge`() {
+        val doc = mapOf(
+            "type" to "journey", "version" to 1, "storagePath" to "activities/t-1/v1/", "theme" to "trail",
+            "collection" to "t", "chapter" to 1, "chapterBadge" to "t_ch1",
+            "intro" to mapOf("lines" to emptyList<String>()),
+            "parts" to listOf(mapOf("id" to "p", "order" to 1, "title" to "P")),
+            "stops" to listOf(
+                mapOf("id" to "one", "order" to 1, "part" to "p", "scene" to "scenes/one.webp", "title" to "One", "subtitle" to "",
+                    "sticker" to mapOf("id" to "one", "label" to "The tree", "sprite" to "sticker_tree"),
+                    "steps" to listOf(mapOf("id" to "one-1", "type" to "walk", "intro" to "Off we go!"), mapOf("id" to "one-2", "type" to "walk"))),
+                mapOf("id" to "two", "order" to 2, "part" to "p", "scene" to "scenes/two.webp", "title" to "Two", "subtitle" to "",
+                    "sticker" to mapOf("id" to "two", "label" to "The ark", "sprite" to "sticker_ark"),
+                    "steps" to listOf(mapOf("id" to "two-1", "type" to "stamp", "stamp" to "t_ch1", "text" to "Done!")))
+            )
+        )
+        val trail = Journey.fromFirestore("t-1", doc)!!
+        assertTrue(trail.isTrail)
+        assertTrue(trail.hasWay)
+        assertTrue(trail.hasStickers)
+        assertEquals(listOf("The tree", "The ark"), trail.virtueStops.map { it.virtueLabel })
+        assertEquals("sticker_tree", trail.stops[0].stickerSprite)
+
+        val e = JourneyEngine(trail, JourneyProgress()) { events += it }
+        assertEquals(JourneyStep.Walk("one-1", "Off we go!"), e.step)
+        assertEquals("Off we go!", e.dialog.text)
+        assertFalse(e.canGoNext)
+        e.onSailed()
+        assertTrue(e.canGoNext)
+        e.onNext()
+        assertTrue("a walk step with no intro still says what to do", e.dialog.text.isNotEmpty())
+        e.onSailed()
+        e.onNext()
+        assertEquals(listOf("one"), e.state.progress.stickers)
+        assertEquals("a sticker is not a virtue", emptyList<String>(), e.state.progress.virtues)
+        assertTrue(JourneyEvent.VirtueEarned("one", "one") in events)
+
+        e.onStampPressed()
+        e.onNext()
+        assertTrue(e.state.showCompletion)
+        assertEquals(listOf("one", "two"), e.state.progress.stickers)
+        assertEquals(listOf("t_ch1"), e.state.progress.stamps)
+
+        e.restart()
+        assertEquals(listOf("one", "two"), e.state.progress.stickers)
+        assertEquals(listOf("one", "two"), JourneyProgress(stickers = listOf("one")).mergedWith(JourneyProgress(stickers = listOf("one", "two"))).stickers)
+    }
+
+    @Test
+    fun `a stop's anchors place a trace line's ends, and the line can carry a marker`() {
+        val doc = mapOf(
+            "type" to "journey", "version" to 1, "storagePath" to "activities/t-2/v1/", "theme" to "trail", "chapterBadge" to "t_ch2",
+            "intro" to mapOf("lines" to emptyList<String>()),
+            "parts" to listOf(mapOf("id" to "a-family", "order" to 1, "title" to "P")),
+            "stops" to listOf(
+                mapOf("id" to "lut", "order" to 1, "part" to "a-family", "scene" to "scenes/lut.webp", "title" to "Lut", "subtitle" to "",
+                    "anchors" to listOf(
+                        mapOf("id" to "town", "label" to "The town", "sprite" to "makkan_house", "anchor" to mapOf("x" to 0.15, "y" to 0.5)),
+                        mapOf("id" to "hills", "label" to "The hills", "anchor" to mapOf("x" to 0.85, "y" to 0.45))
+                    ),
+                    "steps" to listOf(
+                        mapOf("id" to "lut-1", "type" to "trace", "path" to "line", "from" to "town", "to" to "hills", "repeat" to 1,
+                            "marker" to "lantern_marker", "intro" to "Go!", "doneText" to "Safe!"),
+                        mapOf("id" to "lut-2", "type" to "stamp", "stamp" to "t_ch2", "text" to "Done!")
+                    ))
+            )
+        )
+        val journey = Journey.fromFirestore("t-2", doc)!!
+        val stop = journey.stops[0]
+        assertEquals(JourneyAnchor(0.15f, 0.5f), stop.place("town"))
+        assertEquals(JourneyAnchor(0.85f, 0.45f), stop.place("hills"))
+        assertEquals("The town", stop.placeLabel("town"))
+        assertEquals("makkan_house", stop.placeSprite("town"))
+        assertEquals("", stop.placeSprite("hills"))
+        assertEquals("lantern_marker", (stop.steps[0] as JourneyStep.TraceLine).marker)
+
+        val e = JourneyEngine(journey, JourneyProgress()) { events += it }
+        assertFalse(e.canGoNext)
+        e.onLap()
+        assertTrue(e.canGoNext)
+    }
+
+    @Test
+    fun `a trace line can run along a backdrop, and a look-around step can carry the sea effect`() {
+        val doc = mapOf(
+            "type" to "journey", "version" to 1, "storagePath" to "activities/t-3/v1/", "theme" to "trail", "chapterBadge" to "t_ch3",
+            "intro" to mapOf("lines" to emptyList<String>()),
+            "parts" to listOf(mapOf("id" to "p", "order" to 1, "title" to "P")),
+            "stops" to listOf(
+                mapOf("id" to "musa", "order" to 1, "part" to "p", "scene" to "scenes/musa.webp", "title" to "Musa", "subtitle" to "",
+                    "anchors" to listOf(
+                        mapOf("id" to "shore", "label" to "The shore", "anchor" to mapOf("x" to 0.1, "y" to 0.55)),
+                        mapOf("id" to "far-shore", "label" to "The far shore", "anchor" to mapOf("x" to 0.9, "y" to 0.55))
+                    ),
+                    "steps" to listOf(
+                        mapOf("id" to "musa-1", "type" to "explore", "effect" to "sea_split", "intro" to "Tap!",
+                            "hotspots" to listOf(mapOf("id" to "staff", "label" to "The staff", "sprite" to "staff", "anchor" to mapOf("x" to 0.5, "y" to 0.6), "text" to "It split!"))),
+                        mapOf("id" to "musa-2", "type" to "trace", "path" to "line", "from" to "shore", "to" to "far-shore", "repeat" to 1,
+                            "backdrop" to "split_sea", "intro" to "Walk!", "doneText" to "Safe!"),
+                        mapOf("id" to "musa-3", "type" to "stamp", "stamp" to "t_ch3", "text" to "Done!")
+                    ))
+            )
+        )
+        val journey = Journey.fromFirestore("t-3", doc)!!
+        val stop = journey.stops[0]
+        assertEquals("sea_split", (stop.steps[0] as JourneyStep.Explore).effect)
+        val line = stop.steps[1] as JourneyStep.TraceLine
+        assertEquals("split_sea", line.backdrop)
+        assertEquals("a line across the sea keeps the footsteps", "", line.marker)
+        assertEquals(JourneyAnchor(0.9f, 0.55f), stop.place("far-shore"))
+
+        val e = JourneyEngine(journey, JourneyProgress()) { events += it }
+        assertFalse(e.canGoNext)
+        e.onHotspot("staff")
+        assertTrue(e.canGoNext)
+        e.onNext()
+        assertFalse(e.canGoNext)
+        e.onLap()
+        assertTrue(e.canGoNext)
+    }
+
+    @Test
+    fun `an explain step can link to another activity, and a last chapter says to return to its collection`() {
+        val doc = mapOf(
+            "type" to "journey", "version" to 1, "storagePath" to "activities/t-4/v1/", "theme" to "trail", "chapterBadge" to "t_ch4",
+            "returnToCollection" to true,
+            "intro" to mapOf("lines" to emptyList<String>()),
+            "parts" to listOf(mapOf("id" to "p", "order" to 1, "title" to "P")),
+            "stops" to listOf(
+                mapOf("id" to "last", "order" to 1, "part" to "p", "scene" to "scenes/last.webp", "title" to "Last", "subtitle" to "",
+                    "steps" to listOf(
+                        mapOf("id" to "last-1", "type" to "explain", "lines" to listOf("One.", "Two."),
+                            "link" to mapOf("activity" to "seerah", "label" to "Open the Seerah river")),
+                        mapOf("id" to "last-2", "type" to "explore", "intro" to "Tap!",
+                            "hotspots" to listOf(mapOf("id" to "whale", "label" to "The whale", "sprite" to "whale", "shown" to true, "anchor" to mapOf("x" to 0.5, "y" to 0.5), "text" to "Safe!"))),
+                        mapOf("id" to "last-3", "type" to "stamp", "stamp" to "t_ch4", "text" to "Done!")
+                    ))
+            )
+        )
+        val journey = Journey.fromFirestore("t-4", doc)!!
+        assertTrue(journey.returnToCollection)
+        val explain = journey.stops[0].steps[0] as JourneyStep.Explain
+        assertEquals("seerah", explain.linkActivity)
+        assertEquals("Open the Seerah river", explain.linkLabel)
+        assertTrue((journey.stops[0].steps[1] as JourneyStep.Explore).hotspots[0].shown)
+
+        val e = JourneyEngine(journey, JourneyProgress()) { events += it }
+        e.onDialogTap()
+        assertTrue("the link never blocks the arrow", e.canGoNext)
+        events.clear()
+        e.saveHere()
+        e.onNext()
+        assertTrue(events.any { it is JourneyEvent.ProgressChanged && it.progress.resumeStep == "last-2" })
+        e.onHotspot("whale")
+        e.onNext()
+        e.onStampPressed()
+        e.onNext()
+        assertTrue(e.state.showCompletion)
+        assertTrue(JourneyEvent.JourneyCompleted in events)
+    }
+
+    @Test
+    fun `wash goes tap on, clean, tap off, each stage in order with its own line`() {
+        val wash = JourneyStep.Wash("w-1", "cucumber", "food_cucumber", "Turn it on", "Rub it", "Turn it off", "Well done")
+        val sink = Journey(
+            id = "sink", version = 1, premium = false, storagePath = "activities/sink/v1/", introLines = emptyList(),
+            parts = listOf(JourneyPart("one", 1, "Part one", "")),
+            stops = listOf(JourneyStop("s", 1, "one", "scenes/s.webp", "S", "Sink", listOf(wash, JourneyStep.Explain("s-2", listOf("After")))))
+        )
+        val e = JourneyEngine(sink, JourneyProgress(), onEvent = { events += it })
+        assertEquals("Turn it on", e.dialog.text)
+        e.onWashStage(2)
+        assertEquals("a stage can't be skipped", 0, e.state.count)
+        e.onWashStage(1)
+        assertEquals("Rub it", e.dialog.text)
+        e.onWashStage(1)
+        assertEquals("a stage counts once", 1, e.state.count)
+        e.onWashStage(2)
+        assertEquals("Turn it off", e.dialog.text)
+        assertFalse(e.isStepDone)
+        e.onWashStage(3)
+        assertTrue(e.isStepDone)
+        assertEquals("Well done", e.dialog.text)
+        assertTrue(JourneyEvent.StepCompleted("s", "w-1") in events)
     }
 }

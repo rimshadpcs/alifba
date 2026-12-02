@@ -1,0 +1,149 @@
+{
+  "clips": {
+    "intro_lines_0": {
+      "hash": "58dfe8531ef2ea54",
+      "source": "ec6f8ca5c96b2f64",
+      "bytes": 27628
+    },
+    "intro_lines_1": {
+      "hash": "c08e532dbab254c1",
+      "source": "038d94d1e9f917fe",
+      "bytes": 61274
+    },
+    "camel_story": {
+      "hash": "76cb608f12c02785",
+      "source": "48ca8fc2bb540b26",
+      "bytes": 86351
+    },
+    "camel_action": {
+      "hash": "0754de6e7a94a7da",
+      "source": "30fe878bf6e610bc",
+      "bytes": 34315
+    },
+    "she-camel_story": {
+      "hash": "f4ae2b22e584c79f",
+      "source": "5ab75da99de03f0a",
+      "bytes": 92412
+    },
+    "elephant_story": {
+      "hash": "53c3c8dc4001e17c",
+      "source": "4431f2c12f2b8bb2",
+      "bytes": 90531
+    },
+    "horse_story": {
+      "hash": "3f12540f2acfff54",
+      "source": "86a33f203e010c06",
+      "bytes": 96173
+    },
+    "snake_story": {
+      "hash": "a1d71e3942737ef5",
+      "source": "8329bfc4f19a4b5e",
+      "bytes": 82798
+    },
+    "cow_story": {
+      "hash": "6e67760d595dea22",
+      "source": "e358f0384cee3e7c",
+      "bytes": 112683
+    },
+    "ram_story": {
+      "hash": "511f69e3dcaefb31",
+      "source": "73457e35581df08c",
+      "bytes": 103905
+    },
+    "sheep_story": {
+      "hash": "ee3a783635c463bd",
+      "source": "da238243e1a607c6",
+      "bytes": 115399
+    },
+    "donkey_story": {
+      "hash": "9b589248b6f71ec3",
+      "source": "3d40a76d5bb87ab1",
+      "bytes": 88232
+    },
+    "bee_story": {
+      "hash": "91432e21a09e08ae",
+      "source": "fcf78fbf39424baa",
+      "bytes": 105786
+    },
+    "ant_story": {
+      "hash": "df05ee2ae51db981",
+      "source": "5f287037be5d7a08",
+      "bytes": 104323
+    },
+    "ant_action": {
+      "hash": "4c3179b1bd41755e",
+      "source": "3d8be335a0fcd2d9",
+      "bytes": 18851
+    },
+    "spider_story": {
+      "hash": "f4935e82b078c816",
+      "source": "dcf9e83025637741",
+      "bytes": 84888
+    },
+    "spider_action": {
+      "hash": "f1480e40a86a466c",
+      "source": "f89d171d225a0f48",
+      "bytes": 48317
+    },
+    "fly_story": {
+      "hash": "677bfc9b7105ba81",
+      "source": "dae6db0b3a7e6124",
+      "bytes": 86142
+    },
+    "gnat_story": {
+      "hash": "17c1d90db054722e",
+      "source": "5defdb7e4c72e373",
+      "bytes": 68170
+    },
+    "locust_story": {
+      "hash": "7f84afa34dc7c85f",
+      "source": "3bcfc196d2fa56e0",
+      "bytes": 98681
+    },
+    "hoopoe_story": {
+      "hash": "5e07fd114e89b49e",
+      "source": "2da526b8c0563290",
+      "bytes": 122505
+    },
+    "hoopoe_action": {
+      "hash": "6ed8336a73f7385c",
+      "source": "425f1043df021fea",
+      "bytes": 38077
+    },
+    "crow_story": {
+      "hash": "1ba8b0e6a0f9044b",
+      "source": "b96dbe4b7f18e447",
+      "bytes": 98054
+    },
+    "crow_action": {
+      "hash": "c39117e3e11d9b3e",
+      "source": "da271baa6f0774b1",
+      "bytes": 28464
+    },
+    "ababil_story": {
+      "hash": "5bff50ddbb43b14b",
+      "source": "502149bc86638c5a",
+      "bytes": 106204
+    },
+    "quail_story": {
+      "hash": "41b0cb1de0a6c2d1",
+      "source": "c9149818448eb086",
+      "bytes": 99099
+    },
+    "dog_story": {
+      "hash": "4515838be7ac8f3f",
+      "source": "4adddb86ae7bf189",
+      "bytes": 97636
+    },
+    "wolf_story": {
+      "hash": "d1e8fabb104b3942",
+      "source": "7f2ce29994c1c5d9",
+      "bytes": 87814
+    },
+    "termite_story": {
+      "hash": "e9fabbba4d08ef3a",
+      "source": "5182010a2b159ae3",
+      "bytes": 115190
+    }
+  }
+}

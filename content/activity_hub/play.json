@@ -1,13 +1,114 @@
 {
   "title": "Play: memory & matching",
   "icon": "cards",
-  "order": 4,
+  "order": 5,
   "visible": true,
   "style": {
     "layout": "row",
     "cardSize": "medium",
     "headerColor": "#FFFFFF",
-    "accentColor": "#4A7FE0"
+    "accentColor": "#7F63C9",
+    "bandColor": "#ECE5F8"
   },
-  "items": []
+  "items": [
+    {
+      "id": "memory-masjid",
+      "title": "Memory: Masjid treasures",
+      "subtitle": "Lanterns, mats, domes and more",
+      "countLabel": "20 cards",
+      "tint": "#F7E6B8",
+      "cardArt": "memory-masjid",
+      "cardArtRemote": "activities/memory-masjid/card.svg",
+      "badge": null,
+      "premium": false,
+      "visible": true,
+      "order": 1,
+      "type": "memory"
+    },
+    {
+      "id": "match-prophets",
+      "title": "Prophets and their signs",
+      "subtitle": "Match each prophet to his story",
+      "countLabel": "12 pairs",
+      "tint": "#CDEEEA",
+      "cardArt": "match-prophets",
+      "cardArtRemote": "activities/match-prophets/card.svg",
+      "badge": null,
+      "premium": true,
+      "visible": true,
+      "order": 2,
+      "type": "match-lines"
+    },
+    {
+      "id": "order-prophets",
+      "title": "Prophets in order",
+      "subtitle": "Who came first?",
+      "countLabel": "25 prophets",
+      "tint": "#DEDBF6",
+      "cardArt": "order-prophets",
+      "cardArtRemote": "activities/order-prophets/card.svg",
+      "badge": null,
+      "premium": true,
+      "visible": false,
+      "order": 3,
+      "type": "order-timeline",
+      "showFrom": 9
+    },
+    {
+      "id": "memory-hajj",
+      "title": "Memory: Hajj journey",
+      "subtitle": "Kaaba, Zamzam, tents and pebbles",
+      "countLabel": "20 cards",
+      "tint": "#EFE1CE",
+      "cardArt": "memory-hajj",
+      "cardArtRemote": "activities/memory-hajj/card.svg",
+      "badge": null,
+      "premium": true,
+      "visible": true,
+      "order": 4,
+      "type": "memory"
+    },
+    {
+      "id": "memory-zoo",
+      "title": "Memory: Quran zoo",
+      "subtitle": "Find the animal pairs",
+      "countLabel": "20 cards",
+      "tint": "#DCF0D2",
+      "cardArt": "memory-zoo",
+      "cardArtRemote": "activities/memory-zoo/card.svg",
+      "badge": null,
+      "premium": true,
+      "visible": true,
+      "order": 5,
+      "type": "memory"
+    },
+    {
+      "id": "memory-water",
+      "title": "Memory: Wonders of water",
+      "subtitle": "Whales, pearls, ships and fish",
+      "countLabel": "20 cards",
+      "tint": "#D3EAF8",
+      "cardArt": "memory-water",
+      "cardArtRemote": "activities/memory-water/card.svg",
+      "badge": null,
+      "premium": true,
+      "visible": true,
+      "order": 6,
+      "type": "memory"
+    },
+    {
+      "id": "memory-ramadan",
+      "title": "Memory: Ramadan nights",
+      "subtitle": "Crescents, lanterns and dates",
+      "countLabel": "20 cards",
+      "tint": "#D9DDF5",
+      "cardArt": "memory-ramadan",
+      "cardArtRemote": "activities/memory-ramadan/card.svg",
+      "badge": null,
+      "premium": true,
+      "visible": true,
+      "order": 7,
+      "type": "memory"
+    }
+  ]
 }

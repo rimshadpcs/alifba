@@ -1,0 +1,409 @@
+{
+  "clips": {
+    "intro_text": {
+      "hash": "9426e405f0cedd56",
+      "source": "e0ddd67b371d833f",
+      "bytes": 122714
+    },
+    "ibn-al-haytham_prompt": {
+      "hash": "3f4b42b3b789d337",
+      "source": "5782588a0dafa908",
+      "bytes": 41629
+    },
+    "ibn-al-haytham_story": {
+      "hash": "f54edfbebf23b6d3",
+      "source": "dcbb929eb4f991b9",
+      "bytes": 146537
+    },
+    "ibn-al-haytham_today": {
+      "hash": "c9750e356c9aa0cb",
+      "source": "21ff4f0527eb5319",
+      "bytes": 34315
+    },
+    "ibn-al-haytham_try_title": {
+      "hash": "b5b8e602bf512c7d",
+      "source": "ab44545799d1086d",
+      "bytes": 11954
+    },
+    "ibn-al-haytham_try_steps": {
+      "hash": "ba38cd90fedf3ce3",
+      "source": "75ea457e9f8380ac",
+      "bytes": 104741
+    },
+    "ibn-al-haytham_try_safety": {
+      "hash": "ca934ac501615f2f",
+      "source": "a6ca1aefaca9a6f4",
+      "bytes": 23030
+    },
+    "al-jazari_prompt": {
+      "hash": "5a633bac3ee195c1",
+      "source": "5e3b624409059f38",
+      "bytes": 34942
+    },
+    "al-jazari_story": {
+      "hash": "0ac2a139150f268b",
+      "source": "d92290cd9c16c019",
+      "bytes": 125012
+    },
+    "al-jazari_today": {
+      "hash": "e4a3d0feb0ed2b07",
+      "source": "17aa6cc6a2f63467",
+      "bytes": 46227
+    },
+    "al-jazari_try_title": {
+      "hash": "7cad218180633f95",
+      "source": "6057b6b1f2846c00",
+      "bytes": 11954
+    },
+    "al-jazari_try_steps": {
+      "hash": "f35ffde22efea2f2",
+      "source": "bbaad0c318604752",
+      "bytes": 80918
+    },
+    "al-jazari_try_safety": {
+      "hash": "83227fc36ade039b",
+      "source": "68f5a8d9406003fe",
+      "bytes": 15716
+    },
+    "abbas-ibn-firnas_prompt": {
+      "hash": "dacbe24d15bfdafc",
+      "source": "25d649d533f3b477",
+      "bytes": 41838
+    },
+    "abbas-ibn-firnas_story": {
+      "hash": "0fab5b19eb3969a2",
+      "source": "5a8809a7a6efa350",
+      "bytes": 157195
+    },
+    "abbas-ibn-firnas_today": {
+      "hash": "c55fbf89a23d8307",
+      "source": "02c691a3916b734d",
+      "bytes": 34106
+    },
+    "abbas-ibn-firnas_try_title": {
+      "hash": "dd2003c2a8fd967f",
+      "source": "4eff7d82e2123f3f",
+      "bytes": 12581
+    },
+    "abbas-ibn-firnas_try_steps": {
+      "hash": "c4415548b807863e",
+      "source": "844f967c6c2d6f4c",
+      "bytes": 86560
+    },
+    "abbas-ibn-firnas_try_safety": {
+      "hash": "52a3e942b24baf69",
+      "source": "25d69652f94601cc",
+      "bytes": 18433
+    },
+    "fatima-al-fihri_prompt": {
+      "hash": "ea89fe0ac2c3857b",
+      "source": "75f660f187695df7",
+      "bytes": 33061
+    },
+    "fatima-al-fihri_story": {
+      "hash": "d5b0aa919ddc6893",
+      "source": "2585eba33faf7e96",
+      "bytes": 122087
+    },
+    "fatima-al-fihri_today": {
+      "hash": "59c160d714eb738e",
+      "source": "1c4b556157da8d06",
+      "bytes": 46018
+    },
+    "fatima-al-fihri_try_title": {
+      "hash": "eaf892e0d8e933a2",
+      "source": "1b63a750d702dfd2",
+      "bytes": 12790
+    },
+    "fatima-al-fihri_try_steps": {
+      "hash": "79966432471ebb4e",
+      "source": "bf4050c96bbcd819",
+      "bytes": 79873
+    },
+    "ibn-battuta_prompt": {
+      "hash": "5e9795dc8dec51d1",
+      "source": "b70f2028596ae119",
+      "bytes": 49989
+    },
+    "ibn-battuta_story": {
+      "hash": "b0ec3c5b3273da23",
+      "source": "d921ee9d4b24962b",
+      "bytes": 136506
+    },
+    "ibn-battuta_today": {
+      "hash": "724a4476feab8e21",
+      "source": "fa2207ba23ff2f52",
+      "bytes": 34106
+    },
+    "ibn-battuta_try_title": {
+      "hash": "16e2ecb0937d8227",
+      "source": "e4514c776f4264f9",
+      "bytes": 9447
+    },
+    "ibn-battuta_try_steps": {
+      "hash": "a5cb9636c2d4200d",
+      "source": "be7b0d52b5d419f8",
+      "bytes": 82589
+    },
+    "al-khwarizmi_prompt": {
+      "hash": "6a9e8504f6273890",
+      "source": "a66546dd769d5d92",
+      "bytes": 60647
+    },
+    "al-khwarizmi_story": {
+      "hash": "cb4b6079915de157",
+      "source": "7e96a86a6e2ba9cc",
+      "bytes": 121460
+    },
+    "al-khwarizmi_today": {
+      "hash": "54fb9bb030e54da6",
+      "source": "bfce8fbf4d2a400b",
+      "bytes": 57094
+    },
+    "al-khwarizmi_try_title": {
+      "hash": "3d1c60d88e6e2665",
+      "source": "59f3580817db0f75",
+      "bytes": 13626
+    },
+    "al-khwarizmi_try_steps": {
+      "hash": "1a19efc6a58c15fa",
+      "source": "0a630a7f717105cc",
+      "bytes": 75484
+    },
+    "al-khwarizmi_try_safety": {
+      "hash": "33569156cf82cfef",
+      "source": "20e1b0fd7977b72b",
+      "bytes": 18224
+    },
+    "jabir-ibn-hayyan_prompt": {
+      "hash": "965bb1682e788aca",
+      "source": "6a8ac8a960d25630",
+      "bytes": 30763
+    },
+    "jabir-ibn-hayyan_story": {
+      "hash": "db6e7b0ff22c6ce6",
+      "source": "5e65be7f78e717a4",
+      "bytes": 136715
+    },
+    "jabir-ibn-hayyan_today": {
+      "hash": "c8cda23ed7d6de0a",
+      "source": "7e3d63229bda76b9",
+      "bytes": 28882
+    },
+    "jabir-ibn-hayyan_try_title": {
+      "hash": "d6d4b103ee5bdb05",
+      "source": "bcc8c5aff8ebc8a9",
+      "bytes": 12372
+    },
+    "jabir-ibn-hayyan_try_steps": {
+      "hash": "7f985c5e0da2ada4",
+      "source": "f05ef6ae8e584838",
+      "bytes": 84679
+    },
+    "jabir-ibn-hayyan_try_safety": {
+      "hash": "0f9dcc9a557086c6",
+      "source": "f52a5eb3fa83f60c",
+      "bytes": 20314
+    },
+    "al-razi_prompt": {
+      "hash": "1c79f188d978be31",
+      "source": "f52c436562e71b05",
+      "bytes": 45809
+    },
+    "al-razi_story": {
+      "hash": "64d6fd965d7204a5",
+      "source": "199d3d9e2f227ba5",
+      "bytes": 171197
+    },
+    "al-razi_today": {
+      "hash": "67b044209150d757",
+      "source": "b36c1331d1324225",
+      "bytes": 35360
+    },
+    "al-razi_try_title": {
+      "hash": "6477d98bf32bedc6",
+      "source": "36083ca5836a7494",
+      "bytes": 9865
+    },
+    "al-razi_try_steps": {
+      "hash": "2779583499e0a87a",
+      "source": "d2ccecd2061b2880",
+      "bytes": 71096
+    },
+    "al-razi_try_safety": {
+      "hash": "a33fa88d064af543",
+      "source": "3f4bbd79b11c754a",
+      "bytes": 39540
+    },
+    "ibn-sina_prompt": {
+      "hash": "706e319fd46f50f0",
+      "source": "c8b470e12b7a0b52",
+      "bytes": 30763
+    },
+    "ibn-sina_story": {
+      "hash": "17f0d5dba6882c7a",
+      "source": "4a043bbd66e12af9",
+      "bytes": 102025
+    },
+    "ibn-sina_today": {
+      "hash": "d246b1e01fa53886",
+      "source": "ad146f2c39f655b5",
+      "bytes": 56467
+    },
+    "ibn-sina_try_title": {
+      "hash": "259aa10741231a97",
+      "source": "28d36bef8127b33c",
+      "bytes": 12163
+    },
+    "ibn-sina_try_steps": {
+      "hash": "5a44e74bce327b08",
+      "source": "9b5838aa23f3914b",
+      "bytes": 79873
+    },
+    "al-tusi_prompt": {
+      "hash": "a04743d0a0548e92",
+      "source": "cb3e04bc81878f63",
+      "bytes": 35360
+    },
+    "al-tusi_story": {
+      "hash": "92113efd1e30b011",
+      "source": "ae018ca90fad27f7",
+      "bytes": 146119
+    },
+    "al-tusi_today": {
+      "hash": "e3b638f4504120f1",
+      "source": "18813707bb9ec1f9",
+      "bytes": 61274
+    },
+    "al-tusi_try_title": {
+      "hash": "f2febfced5ee00c4",
+      "source": "359d9b7f91a81c58",
+      "bytes": 9238
+    },
+    "al-tusi_try_steps": {
+      "hash": "d5d71adfbf0be7e0",
+      "source": "ae82eba68e9171a9",
+      "bytes": 58975
+    },
+    "al-tusi_try_safety": {
+      "hash": "7a21a40f4f862f44",
+      "source": "6dbe3ba8ceb53c99",
+      "bytes": 20314
+    },
+    "mariam-al-astrulabiya_prompt": {
+      "hash": "f0da4aa5b2842c28",
+      "source": "a57c0b2bbff5d967",
+      "bytes": 32434
+    },
+    "mariam-al-astrulabiya_story": {
+      "hash": "3a9be043a6508a92",
+      "source": "3d7d0ee6193e4011",
+      "bytes": 132118
+    },
+    "mariam-al-astrulabiya_today": {
+      "hash": "f2537ec5c402e7b6",
+      "source": "f61f179836f13de9",
+      "bytes": 36614
+    },
+    "mariam-al-astrulabiya_try_title": {
+      "hash": "1c19fbafdc5a5bf6",
+      "source": "8a465c5e8936f60b",
+      "bytes": 13208
+    },
+    "mariam-al-astrulabiya_try_steps": {
+      "hash": "0379c1ac5b0a1770",
+      "source": "5c48af3ff2a9200c",
+      "bytes": 84261
+    },
+    "mariam-al-astrulabiya_try_safety": {
+      "hash": "7a21a40f4f862f44",
+      "source": "6dbe3ba8ceb53c99",
+      "bytes": 20940
+    },
+    "workshop_finale_prompt": {
+      "hash": "2804f13727ee0939",
+      "source": "0be9caad896f98fc",
+      "bytes": 30136
+    },
+    "workshop_finale_outro": {
+      "hash": "6b3121bbfd050487",
+      "source": "8ba70a53bfac58b0",
+      "bytes": 40167
+    },
+    "lab_finale_prompt": {
+      "hash": "2804f13727ee0939",
+      "source": "0be9caad896f98fc",
+      "bytes": 29509
+    },
+    "lab_finale_outro": {
+      "hash": "1ef35735eb56ca44",
+      "source": "7101c3f4b2ddca03",
+      "bytes": 55840
+    },
+    "ibn-al-haytham_ask": {
+      "hash": "20920956c27cdf7e",
+      "source": "9e795e4a3b84f304",
+      "bytes": 12372
+    },
+    "al-jazari_ask": {
+      "hash": "362bab4d919db1fe",
+      "source": "d656ae2fa206aa17",
+      "bytes": 13626
+    },
+    "abbas-ibn-firnas_ask": {
+      "hash": "3ca1e4711832e84e",
+      "source": "11b8545917332513",
+      "bytes": 12999
+    },
+    "fatima-al-fihri_ask": {
+      "hash": "f76db7b9061cf34d",
+      "source": "4d590d6939a844a2",
+      "bytes": 14253
+    },
+    "ibn-battuta_ask": {
+      "hash": "aa22839dcbf96889",
+      "source": "6a47bc6bd7e6b178",
+      "bytes": 14253
+    },
+    "al-khwarizmi_ask": {
+      "hash": "5629a56cb9005f77",
+      "source": "ef86abf2840c1692",
+      "bytes": 12999
+    },
+    "jabir-ibn-hayyan_ask": {
+      "hash": "6c121b5b2f673fe0",
+      "source": "e18b6645293fbb6d",
+      "bytes": 13417
+    },
+    "al-razi_ask": {
+      "hash": "0362a9e7aa076297",
+      "source": "66fe99d065083dcf",
+      "bytes": 10074
+    },
+    "ibn-sina_ask": {
+      "hash": "f449602c0b3424dd",
+      "source": "7eeacf137da111ed",
+      "bytes": 14044
+    },
+    "al-tusi_ask": {
+      "hash": "5681daf9a1379732",
+      "source": "5a4dd8bc1921daca",
+      "bytes": 13626
+    },
+    "mariam-al-astrulabiya_ask": {
+      "hash": "6ef849a822654b68",
+      "source": "9fe1379d64c7df6e",
+      "bytes": 15925
+    },
+    "finale_prompt": {
+      "hash": "3f0716ae131e6942",
+      "source": "05afffdd398e0cb6",
+      "bytes": 44764
+    },
+    "finale_outro": {
+      "hash": "60d7aa0b52ea46e9",
+      "source": "76f6b2069044e624",
+      "bytes": 71723
+    }
+  }
+}

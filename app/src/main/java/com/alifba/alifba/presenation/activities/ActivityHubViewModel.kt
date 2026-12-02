@@ -68,7 +68,7 @@ class ActivityHubViewModel : ViewModel() {
         sectionDocs.map { doc ->
             async {
                 val items = doc.reference.collection("items").get().await().documents
-                    .filter { it.getBoolean("visible") != false }
+                    .filter { it.getBoolean("visible") != false || (it.getLong("showFrom") ?: Long.MAX_VALUE) <= HUB_FORMAT }
                     .mapNotNull(::parseItem)
                     .sortedBy { it.order }
                 parseSection(doc, items)
@@ -95,7 +95,8 @@ class ActivityHubViewModel : ViewModel() {
                     else -> HubCardSize.Medium
                 },
                 headerColor = parseColor(style?.get("headerColor")) ?: Color.White,
-                accentColor = parseColor(style?.get("accentColor")) ?: Color(0xFF4A7FE0)
+                accentColor = parseColor(style?.get("accentColor")) ?: Color(0xFF4A7FE0),
+                bandColor = parseColor(style?.get("bandColor"))
             ),
             items = items,
             // Two lines if any title is long, so a long title is never cut off
@@ -120,7 +121,9 @@ class ActivityHubViewModel : ViewModel() {
             },
             isNew = doc.getString("badge") == "new",
             premium = doc.getBoolean("premium") == true,
-            order = doc.getLong("order")?.toInt() ?: Int.MAX_VALUE
+            order = doc.getLong("order")?.toInt() ?: Int.MAX_VALUE,
+            type = doc.getString("type").orEmpty(),
+            tint = parseColor(doc.getString("tint"))
         )
     }
 
@@ -140,6 +143,21 @@ class ActivityHubViewModel : ViewModel() {
     private companion object {
         const val TAG = "ActivityHub"
         const val COLLECTION = "activity_hub"
+
+        /**
+         * Which hub cards this build can open. A card can be hidden from older builds with
+         * `visible: false` and still shown here with `showFrom: <this number or lower>`, so a new
+         * activity goes live for new builds only. Raise it (here and in iOS) with each new card type.
+         * 2: "treasure-room" (Amazing Quran).
+         * 3: "workshop" (Muslim discoverers).
+         * 4: "sky" (The night sky).
+         * 5: "body" (My amazing body).
+         * 6: "memory" (the Play section's memory games).
+         * 7: "match-lines" (the Play section's draw-the-line games).
+         * 8: "order-timeline" (the Play section's put-in-order games).
+         * 9: "deal": "in-order" in put-in-order games (Prophets in order, all 25).
+         */
+        const val HUB_FORMAT = 9L
         const val DEFAULT_BUCKET = "alifba-app.appspot.com"
         const val LONG_TITLE = 18
     }

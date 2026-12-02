@@ -1,5 +1,7 @@
 package com.alifba.alifba.presenation.home.layout
 
+import com.alifba.alifba.presenation.stories.loadPaywallChildName
+import com.alifba.alifba.presenation.paywall.WhyAlifbaScreen
 import android.content.Context
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -90,7 +92,8 @@ import com.alifba.alifba.utils.QaMode
 import kotlinx.coroutines.launch
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.alifba.alifba.presenation.SubscriptionViewModel
-import com.alifba.alifba.presenation.stories.RevenueCatPaywall
+import com.alifba.alifba.presenation.paywall.Paywall
+import com.alifba.alifba.presenation.paywall.PaywallVariant
 import com.alifba.alifba.utils.ReviewPromptManager
 
 // TEMP-DEV: set back to false before shipping — disables the paywall (HomeScreenGate),
@@ -104,6 +107,16 @@ fun HomeScreenBackground(modifier: Modifier = Modifier) {
 }
 
 const val DEV_DISABLE_PAYWALL_AND_GATE = false
+
+/** What Why Alifba leads to when it opens by itself on launch */
+private enum class WhyAlifbaNext {
+    /** First Home visit after sign-up: the paywall; a skip queues the gift for the next launch */
+    PostSignupPaywall,
+    /** The launch after that skip: the 20% gift */
+    Gift,
+    /** Every 3rd app open: the paywall (the gift instead while the 24 hours run) */
+    Paywall
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -121,12 +134,22 @@ fun HomeScreenGate(
     val lastPaywallOpenCount by viewModel.lastPaywallOpenCount.collectAsState()
     val hasShownHomePaywall by viewModel.hasShownHomePaywall.collectAsState()
     var showPaywall by remember { mutableStateOf<Boolean?>(null) }
-    // Set by RevenueCatPaywall's onPurchased — NOT read from isPremium.value in onClose below,
+    // Set by the paywall's onPurchased — NOT read from isPremium.value in onDismiss below,
     // since setPremium() writes to DataStore asynchronously and onClose() fires essentially
     // immediately after, before that value has propagated (same reasoning as MainActivity's
     // onboardingPaywall). Without this, a user who just bought could be shown the discount
     // downsell right after paying full price.
     var justPurchased by remember { mutableStateOf(false) }
+    // Every paywall that opens by itself on launch has Why Alifba in front of it: "See plan"
+    // (after its parent gate) opens the paywall or gift; "Not now" goes Home, a skip counted.
+    // whyAlifbaNext is what it leads to this time; non-null while it shows.
+    var whyAlifbaNext by remember { mutableStateOf<WhyAlifbaNext?>(null) }
+    // Which Why Alifba the open paywall came from, so its skip follows that flow's rules
+    var paywallFlow by remember { mutableStateOf<WhyAlifbaNext?>(null) }
+    var whyAlifbaChildName by remember { mutableStateOf<String?>(null) }
+    // Whether this launch opens the gift queued by a post-sign-up skip; null until checked
+    var giftThisLaunch by remember { mutableStateOf<Boolean?>(null) }
+    val context = LocalContext.current
 
     // TEMP-DEV: paywall disabled for dev/testing convenience — REMEMBER TO SET false BACK
     // BEFORE SHIPPING. Short-circuits the whole gating LaunchedEffect below so showPaywall
@@ -144,43 +167,108 @@ fun HomeScreenGate(
             return@LaunchedEffect
         }
 
+        suspend fun openWhyAlifba(next: WhyAlifbaNext) {
+            whyAlifbaChildName = loadPaywallChildName(context)
+            whyAlifbaNext = next
+            showPaywall = false
+        }
+
+        // The launch after a post-sign-up skip: the 20% gift, instead of any other paywall
+        if (giftThisLaunch == null) giftThisLaunch = subscriptionViewModel.takeGiftForThisLaunch()
+        if (giftThisLaunch == true) {
+            if (showPaywall == null) openWhyAlifba(WhyAlifbaNext.Gift)
+            return@LaunchedEffect
+        }
+
+        // Something is already showing
+        if (whyAlifbaNext != null || showPaywall == true) return@LaunchedEffect
+
         val shouldShowInitial = !hasShownHomePaywall
         val shouldShowEveryThird =
             appOpenCount > 0 && appOpenCount % 3 == 0 && lastPaywallOpenCount != appOpenCount
 
-        if (shouldShowInitial || shouldShowEveryThird) {
-            if (showPaywall != true) {
-                showPaywall = true
-                if (shouldShowInitial) {
-                    viewModel.markHomePaywallShown()
-                }
-                if (shouldShowEveryThird) {
-                    viewModel.markPaywallShownForOpen(appOpenCount)
-                }
+        when {
+            // Once to each parent, after sign-up
+            shouldShowInitial -> {
+                viewModel.markHomePaywallShown()
+                if (shouldShowEveryThird) viewModel.markPaywallShownForOpen(appOpenCount)
+                openWhyAlifba(WhyAlifbaNext.PostSignupPaywall)
             }
-        } else if (showPaywall != true) {
-            showPaywall = false
+            // Every 3rd app open
+            shouldShowEveryThird -> {
+                viewModel.markPaywallShownForOpen(appOpenCount)
+                openWhyAlifba(WhyAlifbaNext.Paywall)
+            }
+            else -> showPaywall = false
         }
     }
 
-    LaunchedEffect(showPaywall) {
-        onPaywallVisibilityChanged(showPaywall == true)
+    LaunchedEffect(showPaywall, whyAlifbaNext) {
+        onPaywallVisibilityChanged(showPaywall == true || whyAlifbaNext != null)
+    }
+
+    whyAlifbaNext?.let { next ->
+        WhyAlifbaScreen(
+            childName = whyAlifbaChildName,
+            // Runs after Why Alifba's own parent gate is passed, so what follows doesn't ask again
+            onSeePlan = {
+                whyAlifbaNext = null
+                if (next == WhyAlifbaNext.Gift) {
+                    showPaywall = false
+                    navController.navigate("discountPaywall?gated=true")
+                } else {
+                    paywallFlow = next
+                    showPaywall = true
+                }
+            },
+            // Counts as a skip
+            onNotNow = {
+                whyAlifbaNext = null
+                showPaywall = false
+                when (next) {
+                    // Home on the free plan, and the 20% gift queued for the next launch
+                    WhyAlifbaNext.PostSignupPaywall -> subscriptionViewModel.recordPostSignupSkip()
+                    WhyAlifbaNext.Gift -> subscriptionViewModel.incrementStandardSkipCount()
+                    // Same as closing the paywall: the usual discount-after-skip rules
+                    WhyAlifbaNext.Paywall -> if (subscriptionViewModel.recordStandardPaywallSkip()) {
+                        navController.navigate("discountPaywall")
+                    }
+                }
+            }
+        )
+        return
     }
 
     when (showPaywall) {
         null -> Box(modifier = Modifier.fillMaxSize())
-        true -> RevenueCatPaywall(
-            onPurchased = { justPurchased = true },
-            onClose = {
+        true -> Paywall(
+            variant = PaywallVariant.Onboarding,
+            legacySource = "home_entry",
+            // Why Alifba's "See plan" has just passed the parent gate
+            alreadyGated = paywallFlow != null,
+            // Backing out of the gate isn't a skip: just close
+            onGateCancelled = {
                 showPaywall = false
-
-                // Discount-after-skip: one shared rule (see recordStandardPaywallSkip)
-                if (!justPurchased && subscriptionViewModel.recordStandardPaywallSkip()) {
+                paywallFlow = null
+            },
+            onPurchased = {
+                justPurchased = true
+                showPaywall = false
+            },
+            onDismiss = {
+                showPaywall = false
+                val flow = paywallFlow
+                paywallFlow = null
+                if (flow == WhyAlifbaNext.PostSignupPaywall) {
+                    // The paywall after sign-up: Home on the free plan, the skip counted,
+                    // and the 20% gift queued for the next launch
+                    if (!justPurchased) subscriptionViewModel.recordPostSignupSkip()
+                } else if (!justPurchased && subscriptionViewModel.recordStandardPaywallSkip()) {
+                    // Discount-after-skip: one shared rule (see recordStandardPaywallSkip)
                     navController.navigate("discountPaywall")
                 }
                 justPurchased = false
-            },
-            source = "home_entry"
+            }
         )
         false -> HomeScreen(
             viewModel = viewModel,
@@ -271,9 +359,8 @@ fun HomeScreen(
     var selectedChapter by remember { mutableStateOf<Chapter?>(null) }
     var showPremiumUnlock by remember { mutableStateOf(false) }
     var showDailyLimitDialog by remember { mutableStateOf(false) }
-    // Same race-free purchase signal as HomeScreenGate above — isPremium.value isn't reliable
-    // at onClose time since setPremium() writes to DataStore asynchronously.
-    var justPurchasedFromChapterGate by remember { mutableStateOf(false) }
+    // The locked lesson the child tapped, opened after a purchase
+    var lockedChapter by remember { mutableStateOf<Chapter?>(null) }
 
     LaunchedEffect(showPremiumUnlock) {
         onPaywallVisibilityChanged(showPremiumUnlock)
@@ -357,6 +444,7 @@ fun HomeScreen(
                             // Gate access beyond first three when not premium (index-based)
                             val isBeyondFreeLimit = index > 2
                             if (!isPremium && isBeyondFreeLimit) {
+                                lockedChapter = chapter
                                 showPremiumUnlock = true
                             } else if (chapter.isUnlocked || chapter.isCompleted) {
                                 coroutineScope.launch {
@@ -390,16 +478,29 @@ fun HomeScreen(
 
     // Show Premium Unlock overlay when gated
     if (showPremiumUnlock) {
-        RevenueCatPaywall(
-            onPurchased = { justPurchasedFromChapterGate = true },
-            onClose = {
+        Paywall(
+            variant = PaywallVariant.Lessons,
+            legacySource = "chapter",
+            onPurchased = {
                 showPremiumUnlock = false
-                if (!justPurchasedFromChapterGate && subscriptionViewModel.recordStandardPaywallSkip()) {
+                // Open the lesson they tapped, now that it's unlocked
+                lockedChapter?.takeIf { it.isUnlocked || it.isCompleted }?.let { chapter ->
+                    selectedChapter = chapter
+                    coroutineScope.launch { sheetState.show() }
+                }
+                lockedChapter = null
+            },
+            onDismiss = {
+                showPremiumUnlock = false
+                lockedChapter = null
+                if (subscriptionViewModel.recordStandardPaywallSkip()) {
                     navController.navigate("discountPaywall")
                 }
-                justPurchasedFromChapterGate = false
             },
-            source = "chapter"
+            onGateCancelled = {
+                showPremiumUnlock = false
+                lockedChapter = null
+            }
         )
     }
 

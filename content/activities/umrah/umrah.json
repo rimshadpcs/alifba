@@ -1,0 +1,97 @@
+{
+  "type": "journey",
+  "version": 9,
+  "premium": false,
+  "storagePath": "activities/umrah/v1/",
+  "cardArt": "umrah",
+  "sceneVariant": "night",
+  "sceneFolder": "night2",
+  "intro": {
+    "narration": {
+      "lines_0": {
+        "tts": "السَّلَامُ عَلَيْكُم! Today we're going on <|phoneme_start|>UW1 M R AA0<|phoneme_end|>, a special journey to the كَعْبَة in مَكَّة.",
+        "audio": "audio/intro_lines_0.mp3"
+      },
+      "lines_1": {
+        "tts": "You might have heard of الحَجّ too. الحَجّ is one of the five pillars of Islam. Muslims who are able must do it once in their life.",
+        "audio": "audio/intro_lines_1.mp3"
+      },
+      "lines_2": {
+        "tts": "الحَجّ happens only once a year, in the month of ذُلْحِجَّة, and takes about five days at many places like مِنًى and عَرَفَات. <|phoneme_start|>UW1 M R AA0<|phoneme_end|> can be done at any time of the year, even at night, takes just a few hours, and happens at the كَعْبَة and between الصَّفَا and المَرْوَة.",
+        "audio": "audio/intro_lines_2.mp3"
+      },
+      "lines_3": {
+        "tts": "Both start with إِحْرَام, and both have طَوَاف and سَعِي. Tonight, we're going for <|phoneme_start|>UW1 M R AA0<|phoneme_end|> under the stars. Let's get ready!",
+        "audio": "audio/intro_lines_3.mp3"
+      }
+    },
+    "lines": [
+      "Assalamu alaikum! Today we're going on Umrah, a special journey to the Kaaba in Makkah.",
+      "You might have heard of Hajj too. Hajj is one of the five pillars of Islam. Muslims who are able must do it once in their life.",
+      "Hajj happens only once a year, in the month of Dhul Hijjah, and takes about five days at many places like Mina and Arafat. Umrah can be done at any time of the year, even at night, takes just a few hours, and happens at the Kaaba and between Safa and Marwah.",
+      "Both start with ihram, and both have tawaf and sa'i. Tonight, we're going for Umrah under the stars. Let's get ready!"
+    ]
+  },
+  "parts": [
+    {
+      "id": "umrah",
+      "order": 1,
+      "title": "Umrah",
+      "stamp": "umrah_done"
+    }
+  ],
+  "stops": [
+    {
+      "ref": "shared/ihram",
+      "order": 1,
+      "part": "umrah"
+    },
+    {
+      "ref": "shared/tawaf",
+      "order": 2,
+      "part": "umrah"
+    },
+    {
+      "ref": "shared/zamzam",
+      "order": 3,
+      "part": "umrah"
+    },
+    {
+      "ref": "shared/sai",
+      "order": 4,
+      "part": "umrah"
+    },
+    {
+      "ref": "shared/trim-umrah",
+      "order": 5,
+      "part": "umrah",
+      "overrides": [
+        {
+          "id": "trim-3",
+          "type": "explain",
+          "narration": {
+            "lines_0": {
+              "tts": "<|phoneme_start|>UW1 M R AA0<|phoneme_end|> is complete! Pilgrims come out of إِحْرَام, and they can wear their normal clothes again.",
+              "audio": "audio/trim-3_lines_0.mp3"
+            }
+          },
+          "lines": [
+            "Umrah is complete! Pilgrims come out of ihram, and they can wear their normal clothes again."
+          ]
+        },
+        {
+          "id": "trim-4",
+          "type": "stamp",
+          "narration": {
+            "text_0": {
+              "tts": "You've completed <|phoneme_start|>UW1 M R AA0<|phoneme_end|>! May الله let you visit His House one day. And one day, إِنْ شَاءَ اللَّه, you can go for الحَجّ too!",
+              "audio": "audio/trim-4_text_0.mp3"
+            }
+          },
+          "stamp": "umrah_done",
+          "text": "You've completed Umrah! May Allah let you visit His House one day. And one day, in sha' Allah, you can go for Hajj too!"
+        }
+      ]
+    }
+  ]
+}

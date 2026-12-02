@@ -1,0 +1,129 @@
+{
+  "clips": {
+    "intro_lines_0": {
+      "hash": "466a1067d875018a",
+      "source": "957210a30a9be83e",
+      "bytes": 26792
+    },
+    "intro_lines_1": {
+      "hash": "6121593b0f1a14da",
+      "source": "f0bf6b953aec6202",
+      "bytes": 83425
+    },
+    "step_seed": {
+      "hash": "2a23a0d0a53e2241",
+      "source": "a246586c44d0aa27",
+      "bytes": 15925
+    },
+    "step_water": {
+      "hash": "63a12a261b1b7524",
+      "source": "f38627f6d5e0884d",
+      "bytes": 18851
+    },
+    "step_sun": {
+      "hash": "280464c629d2fcc7",
+      "source": "e32580dfe6384f07",
+      "bytes": 15716
+    },
+    "date-palm_story": {
+      "hash": "688fc74bcd7a887a",
+      "source": "5ab3ed6bb10567bd",
+      "bytes": 86560
+    },
+    "date-palm_tip": {
+      "hash": "988d845ec5977c9d",
+      "source": "1d142acff5edd5df",
+      "bytes": 79664
+    },
+    "olive_story": {
+      "hash": "d49370a02186644f",
+      "source": "e9762999c70353f5",
+      "bytes": 61483
+    },
+    "olive_tip": {
+      "hash": "bec859fbf6088a7a",
+      "source": "dda44665e275543f",
+      "bytes": 64408
+    },
+    "fig_story": {
+      "hash": "c83a72dadebd6fc0",
+      "source": "3ba420e50c70ce58",
+      "bytes": 79246
+    },
+    "pomegranate_story": {
+      "hash": "c96423e5e5d8ed9b",
+      "source": "6aacc0130d20c55c",
+      "bytes": 97636
+    },
+    "lote-tree_story": {
+      "hash": "c6a47936f2caed5e",
+      "source": "9cc37c0e01b7cc29",
+      "bytes": 100144
+    },
+    "grapes_story": {
+      "hash": "b43a93084ac73520",
+      "source": "1ad601d7adb409a4",
+      "bytes": 80918
+    },
+    "gourd_story": {
+      "hash": "c7ff979f33ccb58d",
+      "source": "cae93726881209d5",
+      "bytes": 84888
+    },
+    "gourd_tip": {
+      "hash": "33bbb0e68644bbb4",
+      "source": "85f1bffb843ff412",
+      "bytes": 75275
+    },
+    "cucumber_story": {
+      "hash": "d1472fcb8dfc5478",
+      "source": "e1bd729044b91e25",
+      "bytes": 93247
+    },
+    "cucumber_tip": {
+      "hash": "bfd3d472c3575000",
+      "source": "f66a32e9044857e5",
+      "bytes": 63990
+    },
+    "black-seed_story": {
+      "hash": "3840613783c1d660",
+      "source": "503775d522bc4d39",
+      "bytes": 89695
+    },
+    "mustard_story": {
+      "hash": "90acaffdca219de0",
+      "source": "0ef8c36c64fb1c27",
+      "bytes": 116444
+    },
+    "ginger_story": {
+      "hash": "08f6593de79689a7",
+      "source": "88479572ce70beb8",
+      "bytes": 86769
+    },
+    "basil_story": {
+      "hash": "85c8df713dea2458",
+      "source": "3440ff0f4a0cc97b",
+      "bytes": 82172
+    },
+    "arak_story": {
+      "hash": "bd49e8697a18a2a8",
+      "source": "00af47b7daeab9ed",
+      "bytes": 117071
+    },
+    "arak_tip": {
+      "hash": "f499a646465acfa2",
+      "source": "a96211e6215ca64b",
+      "bytes": 34942
+    },
+    "wheat_story": {
+      "hash": "af13b64b2eabc121",
+      "source": "05e3fa08ffdbccfc",
+      "bytes": 89695
+    },
+    "wheat_action": {
+      "hash": "5bfa5a089f21fda8",
+      "source": "ca6451a0bd5b12fa",
+      "bytes": 39958
+    }
+  }
+}

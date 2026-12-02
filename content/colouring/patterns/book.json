@@ -1,0 +1,19 @@
+{
+  "id": "patterns",
+  "title": "Patterns and prayer mats",
+  "subtitle": "Calm patterns to colour",
+  "order": 3,
+  "visible": true,
+  "pages": [
+    { "id": "prayer-mat", "title": "My prayer mat", "caption": "Design your own prayer mat!", "premium": false, "order": 1 },
+    { "id": "star-tile", "title": "Star tile", "caption": "Muslim artists made beautiful patterns like this.", "premium": true, "order": 2 },
+    { "id": "the-arch", "title": "The arch", "caption": "Arches like this are in masjids all over the world.", "premium": true, "order": 3 },
+    { "id": "lantern", "title": "Lantern", "caption": "Lanterns light up the masjid at night.", "premium": true, "order": 4 },
+    { "id": "fountain", "title": "The fountain", "caption": "Many masjids have a fountain for making wudu.", "premium": true, "order": 5 },
+    { "id": "cordoba-arches", "title": "Arches of Cordoba", "caption": "Red and cream arches stand in rows in the old masjid of Cordoba.", "premium": true, "order": 6 },
+    { "id": "mosaic-wheel", "title": "Mosaic wheel", "caption": "Artists in Morocco fit tiny tiles together to make stars like this.", "premium": true, "order": 7 },
+    { "id": "mashrabiya", "title": "The lattice window", "caption": "A carved wooden window lets in the breeze and keeps out the sun.", "premium": true, "order": 8 },
+    { "id": "iznik-tile", "title": "Tulip tiles", "caption": "Tulips and carnations bloom on these tiles from Iznik.", "premium": true, "order": 9 },
+    { "id": "dome-ceiling", "title": "Look up!", "caption": "Look up inside a dome and you'll see a big round pattern.", "premium": true, "order": 10 }
+  ]
+}

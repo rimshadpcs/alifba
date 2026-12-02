@@ -1,0 +1,535 @@
+{
+  "type": "garden",
+  "version": 5,
+  "premium": false,
+  "storagePath": "activities/sunnah-garden/v1/",
+  "cardArt": "sunnah-garden",
+  "title": "Sunnah garden",
+  "intro": {
+    "lines": [
+      "Assalamu alaikum! Welcome to the Sunnah garden!",
+      "Allah tells us about many plants and fruits in the Quran, and our Prophet ﷺ loved some of them too. Let's plant all 14 and watch them grow!"
+    ],
+    "narration": {
+      "lines_0": {
+        "tts": "السَّلَامُ عَلَيْكُم! Welcome to the <|phoneme_start|>S UW1 N AH0<|phoneme_end|> garden!",
+        "audio": "audio/intro_lines_0.mp3"
+      },
+      "lines_1": {
+        "tts": "الله tells us about many plants and fruits in the قُرْآن, and our Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم loved some of them too. Let's plant all fourteen and watch them grow!",
+        "audio": "audio/intro_lines_1.mp3"
+      }
+    }
+  },
+  "growSteps": [
+    {
+      "id": "seed",
+      "prompt": "Drag the seeds into the soil.",
+      "narration": {
+        "tts": "Drag the seeds into the soil.",
+        "audio": "audio/step_seed.mp3"
+      }
+    },
+    {
+      "id": "water",
+      "prompt": "Now water it with the watering can.",
+      "narration": {
+        "tts": "Now water it with the watering can.",
+        "audio": "audio/step_water.mp3"
+      }
+    },
+    {
+      "id": "sun",
+      "prompt": "Tap the sun to help it grow!",
+      "narration": {
+        "tts": "Tap the sun to help it grow!",
+        "audio": "audio/step_sun.mp3"
+      }
+    }
+  ],
+  "hintAfterSeconds": 8,
+  "anchorsRelativeTo": "bed",
+  "finalBadge": {
+    "id": "sunnah_gardener",
+    "label": "Sunnah gardener"
+  },
+  "beds": [
+    {
+      "id": "trees",
+      "order": 1,
+      "title": "Fruit trees",
+      "scene": "scenes/trees.webp",
+      "badge": {
+        "id": "garden_trees",
+        "label": "Tree planter"
+      }
+    },
+    {
+      "id": "vines",
+      "order": 2,
+      "title": "Vines and vegetables",
+      "scene": "scenes/vines.webp",
+      "badge": {
+        "id": "garden_vines",
+        "label": "Vine grower"
+      }
+    },
+    {
+      "id": "herbs",
+      "order": 3,
+      "title": "Herbs and seeds",
+      "scene": "scenes/herbs.webp",
+      "badge": {
+        "id": "garden_herbs",
+        "label": "Herb keeper"
+      }
+    },
+    {
+      "id": "field",
+      "order": 4,
+      "title": "The field",
+      "scene": "scenes/field.webp",
+      "badge": {
+        "id": "garden_field",
+        "label": "Field farmer"
+      }
+    }
+  ],
+  "plants": [
+    {
+      "id": "date-palm",
+      "bed": "trees",
+      "anchor": {
+        "x": 0.15,
+        "y": 0.6
+      },
+      "nameEn": "Date palm",
+      "nameAr": "النَّخْلَة",
+      "source": "quran",
+      "ref": "Maryam 19:25 · Ar-Rahman 55:11",
+      "story": [
+        "When Maryam was about to have baby 'Isa, Allah told her to shake the trunk of a date palm, and fresh ripe dates fell down for her.",
+        "Date palms are mentioned many times in the Quran."
+      ],
+      "sunnahTip": "The Prophet ﷺ broke his fast with fresh dates, or dry dates if there were none. (Abu Dawud, At-Tirmidhi)",
+      "sprites": {
+        "seed": "seed_date",
+        "sprout": "sprout_palm",
+        "grown": "plant_date_palm"
+      },
+      "harvest": "dates",
+      "sticker": "sticker_date_palm",
+      "narration": {
+        "story": {
+          "tts": "When مَرْيَم was about to have baby Eesa, الله told her to shake the trunk of a date palm, and fresh ripe dates fell down for her. Date palms are mentioned many times in the قُرْآن.",
+          "audio": "audio/date-palm_story.mp3"
+        },
+        "tip": {
+          "tts": "The Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم broke his fast with fresh dates, or dry dates if there were none. (أَبُو دَاوُد, التِّرْمِذِيّ)",
+          "audio": "audio/date-palm_tip.mp3"
+        }
+      }
+    },
+    {
+      "id": "olive",
+      "bed": "trees",
+      "anchor": {
+        "x": 0.32,
+        "y": 0.6
+      },
+      "nameEn": "Olive tree",
+      "nameAr": "الزَّيْتُون",
+      "source": "quran",
+      "ref": "At-Tin 95:1 · An-Nur 24:35",
+      "story": [
+        "Allah calls the olive tree a blessed tree.",
+        "In Surah At-Tin, Allah even swears by the fig and the olive!"
+      ],
+      "sunnahTip": "The Prophet ﷺ said: eat olive oil and put it on your skin, for it comes from a blessed tree. (At-Tirmidhi)",
+      "sprites": {
+        "seed": "seed_olive",
+        "sprout": "sprout_tree",
+        "grown": "plant_olive"
+      },
+      "harvest": "olives",
+      "sticker": "sticker_olive",
+      "narration": {
+        "story": {
+          "tts": "الله calls the olive tree a blessed tree. In soorah التِّين, الله even swears by the fig and the olive!",
+          "audio": "audio/olive_story.mp3"
+        },
+        "tip": {
+          "tts": "The Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم said: eat olive oil and put it on your skin, for it comes from a blessed tree. (التِّرْمِذِيّ)",
+          "audio": "audio/olive_tip.mp3"
+        }
+      }
+    },
+    {
+      "id": "fig",
+      "bed": "trees",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.6
+      },
+      "nameEn": "Fig tree",
+      "nameAr": "التِّين",
+      "source": "quran",
+      "ref": "At-Tin 95:1",
+      "story": [
+        "A whole surah is named after the fig: Surah At-Tin!",
+        "It begins with Allah swearing by the fig and the olive, two special fruits."
+      ],
+      "sprites": {
+        "seed": "seed_fig",
+        "sprout": "sprout_tree",
+        "grown": "plant_fig"
+      },
+      "harvest": "figs",
+      "sticker": "sticker_fig",
+      "narration": {
+        "story": {
+          "tts": "A whole soorah is named after the fig: soorah التِّين! It begins with الله swearing by the fig and the olive, two special fruits.",
+          "audio": "audio/fig_story.mp3"
+        }
+      }
+    },
+    {
+      "id": "pomegranate",
+      "bed": "trees",
+      "anchor": {
+        "x": 0.68,
+        "y": 0.6
+      },
+      "nameEn": "Pomegranate",
+      "nameAr": "الرُّمَّان",
+      "source": "quran",
+      "ref": "Al-An'am 6:99 · Ar-Rahman 55:68",
+      "story": [
+        "Allah tells us there are pomegranates in Jannah, together with fruits and date palms.",
+        "Each pomegranate is full of hundreds of shiny red seeds. Look at how Allah packed them so neatly!"
+      ],
+      "sprites": {
+        "seed": "seed_pomegranate",
+        "sprout": "sprout_tree",
+        "grown": "plant_pomegranate"
+      },
+      "harvest": "pomegranates",
+      "sticker": "sticker_pomegranate",
+      "narration": {
+        "story": {
+          "tts": "الله tells us there are pomegranates in الجَنَّة, together with fruits and date palms. Each pomegranate is full of hundreds of shiny red seeds. Look at how الله packed them so neatly!",
+          "audio": "audio/pomegranate_story.mp3"
+        }
+      }
+    },
+    {
+      "id": "lote-tree",
+      "bed": "trees",
+      "anchor": {
+        "x": 0.85,
+        "y": 0.6
+      },
+      "nameEn": "Lote tree",
+      "nameAr": "السِّدْر",
+      "source": "quran",
+      "ref": "Al-Waqi'ah 56:28 · An-Najm 53:14",
+      "story": [
+        "In Jannah, there are lote trees with no thorns at all.",
+        "And at the highest heaven is a special one called Sidrat al-Muntaha, which the Prophet ﷺ saw on the night of the Mi'raj."
+      ],
+      "sprites": {
+        "seed": "seed_lote",
+        "sprout": "sprout_tree",
+        "grown": "plant_lote"
+      },
+      "sticker": "sticker_lote",
+      "narration": {
+        "story": {
+          "tts": "In الجَنَّة, there are lote trees with no thorns at all. And at the highest heaven is a special one called سِدْرَةُ المُنْتَهَى, which the Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم saw on the night of the مِعْرَاج.",
+          "audio": "audio/lote-tree_story.mp3"
+        }
+      }
+    },
+    {
+      "id": "grapes",
+      "bed": "vines",
+      "anchor": {
+        "x": 0.2,
+        "y": 0.55
+      },
+      "nameEn": "Grapes",
+      "nameAr": "العِنَب",
+      "source": "quran",
+      "ref": "Al-An'am 6:99 · 'Abasa 80:28",
+      "story": [
+        "Allah sends down rain, and from the same water He grows grapes, dates, olives and pomegranates.",
+        "One water, so many different fruits and tastes!"
+      ],
+      "sprites": {
+        "seed": "seed_grape",
+        "sprout": "sprout_vine",
+        "grown": "plant_grapes"
+      },
+      "harvest": "grapes",
+      "sticker": "sticker_grapes",
+      "narration": {
+        "story": {
+          "tts": "الله sends down rain, and from the same water He grows grapes, dates, olives and pomegranates. One water, so many different fruits and tastes!",
+          "audio": "audio/grapes_story.mp3"
+        }
+      }
+    },
+    {
+      "id": "gourd",
+      "bed": "vines",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.6
+      },
+      "nameEn": "Gourd",
+      "nameAr": "اليَقْطِين",
+      "source": "quran",
+      "ref": "As-Saffat 37:146",
+      "story": [
+        "When Prophet Yunus came out of the whale, weak and tired, Allah made a gourd plant grow over him to give him shade.",
+        "Gourds and pumpkins grow on big leafy vines."
+      ],
+      "sunnahTip": "The Prophet ﷺ loved gourd, and would pick out the pieces from the dish. (Bukhari, Muslim)",
+      "sprites": {
+        "seed": "seed_gourd",
+        "sprout": "sprout_vine",
+        "grown": "plant_gourd"
+      },
+      "harvest": "gourd",
+      "sticker": "sticker_gourd",
+      "narration": {
+        "story": {
+          "tts": "When Prophet يُونُس came out of the whale, weak and tired, الله made a gourd plant grow over him to give him shade. Gourds and pumpkins grow on big leafy vines.",
+          "audio": "audio/gourd_story.mp3"
+        },
+        "tip": {
+          "tts": "The Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم loved gourd, and would pick out the pieces from the dish. (البُخَارِيّ, Muslim)",
+          "audio": "audio/gourd_tip.mp3"
+        }
+      }
+    },
+    {
+      "id": "cucumber",
+      "bed": "vines",
+      "anchor": {
+        "x": 0.8,
+        "y": 0.58
+      },
+      "nameEn": "Cucumber",
+      "nameAr": "القِثَّاء",
+      "source": "quran",
+      "ref": "Al-Baqarah 2:61",
+      "story": [
+        "The Children of Isra'il asked Musa for vegetables from the earth, like cucumbers, garlic, lentils and onions.",
+        "Cucumbers are cool, crunchy and full of water."
+      ],
+      "sunnahTip": "The Prophet ﷺ ate cucumber together with fresh dates. (Bukhari)",
+      "sprites": {
+        "seed": "seed_cucumber",
+        "sprout": "sprout_vine",
+        "grown": "plant_cucumber"
+      },
+      "harvest": "cucumbers",
+      "sticker": "sticker_cucumber",
+      "narration": {
+        "story": {
+          "tts": "The Children of إِسْرَائِيل asked مُوسَى for vegetables from the earth, like cucumbers, garlic, lentils and onions. Cucumbers are cool, crunchy and full of water.",
+          "audio": "audio/cucumber_story.mp3"
+        },
+        "tip": {
+          "tts": "The Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم ate cucumber together with fresh dates. (البُخَارِيّ)",
+          "audio": "audio/cucumber_tip.mp3"
+        }
+      }
+    },
+    {
+      "id": "black-seed",
+      "bed": "herbs",
+      "anchor": {
+        "x": 0.1,
+        "y": 0.62
+      },
+      "nameEn": "Black seed",
+      "nameAr": "الحَبَّةُ السَّوْدَاء",
+      "source": "hadith",
+      "ref": "Sahih al-Bukhari",
+      "story": [
+        "These tiny black seeds grow on a plant with pretty pale blue flowers.",
+        "The Prophet ﷺ said black seed is a healing for every illness, except death."
+      ],
+      "sprites": {
+        "seed": "seed_black",
+        "sprout": "sprout_herb",
+        "grown": "plant_black_seed"
+      },
+      "sticker": "sticker_black_seed",
+      "narration": {
+        "story": {
+          "tts": "These tiny black seeds grow on a plant with pretty pale blue flowers. The Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم said black seed is a healing for every illness, except death.",
+          "audio": "audio/black-seed_story.mp3"
+        }
+      }
+    },
+    {
+      "id": "mustard",
+      "bed": "herbs",
+      "anchor": {
+        "x": 0.28,
+        "y": 0.62
+      },
+      "nameEn": "Mustard seed",
+      "nameAr": "الخَرْدَل",
+      "source": "quran",
+      "ref": "Luqman 31:16",
+      "story": [
+        "Luqman told his son: even if something is as small as a mustard seed, hidden in a rock or in the sky or deep in the earth, Allah will bring it out.",
+        "Allah knows and sees everything, even the tiniest good deed."
+      ],
+      "sprites": {
+        "seed": "seed_mustard",
+        "sprout": "sprout_herb",
+        "grown": "plant_mustard"
+      },
+      "sticker": "sticker_mustard",
+      "narration": {
+        "story": {
+          "tts": "لُقْمَان told his son: even if something is as small as a mustard seed, hidden in a rock or in the sky or deep in the earth, الله will bring it out. الله knows and sees everything, even the tiniest good deed.",
+          "audio": "audio/mustard_story.mp3"
+        }
+      }
+    },
+    {
+      "id": "ginger",
+      "bed": "herbs",
+      "anchor": {
+        "x": 0.66,
+        "y": 0.62
+      },
+      "nameEn": "Ginger",
+      "nameAr": "الزَّنْجَبِيل",
+      "source": "quran",
+      "ref": "Al-Insan 76:17",
+      "story": [
+        "Allah tells us that the people of Jannah will be given a delicious drink mixed with ginger.",
+        "Ginger grows underground, as a knobbly root with a warm, spicy taste."
+      ],
+      "sprites": {
+        "seed": "seed_ginger",
+        "sprout": "sprout_herb",
+        "grown": "plant_ginger"
+      },
+      "harvest": "ginger",
+      "sticker": "sticker_ginger",
+      "narration": {
+        "story": {
+          "tts": "الله tells us that the people of الجَنَّة will be given a delicious drink mixed with ginger. Ginger grows underground, as a knobbly root with a warm, spicy taste.",
+          "audio": "audio/ginger_story.mp3"
+        }
+      }
+    },
+    {
+      "id": "basil",
+      "bed": "herbs",
+      "anchor": {
+        "x": 0.86,
+        "y": 0.62
+      },
+      "nameEn": "Sweet basil",
+      "nameAr": "الرَّيْحَان",
+      "source": "quran",
+      "ref": "Ar-Rahman 55:12",
+      "story": [
+        "In Surah Ar-Rahman, Allah reminds us of the grain in the fields and the sweet-smelling plants.",
+        "Then He asks: which of the favours of your Lord would you deny?"
+      ],
+      "sprites": {
+        "seed": "seed_basil",
+        "sprout": "sprout_herb",
+        "grown": "plant_basil"
+      },
+      "sticker": "sticker_basil",
+      "narration": {
+        "story": {
+          "tts": "In soorah الرَّحْمٰن, الله reminds us of the grain in the fields and the sweet-smelling plants. Then He asks: which of the favours of your Lord would you deny?",
+          "audio": "audio/basil_story.mp3"
+        }
+      }
+    },
+    {
+      "id": "arak",
+      "bed": "herbs",
+      "anchor": {
+        "x": 0.46,
+        "y": 0.62
+      },
+      "nameEn": "Arak tree (miswak)",
+      "nameAr": "الأَرَاك",
+      "source": "hadith",
+      "ref": "Sahih al-Bukhari",
+      "story": [
+        "Miswak sticks, used for cleaning teeth, often come from the twigs of the arak tree.",
+        "The Prophet ﷺ said that if it wouldn't be too hard for his Ummah, he would have told them to use the miswak before every prayer."
+      ],
+      "sunnahTip": "Use the miswak, especially before praying and when you wake up.",
+      "sprites": {
+        "seed": "seed_arak",
+        "sprout": "sprout_tree",
+        "grown": "plant_arak"
+      },
+      "sticker": "sticker_arak",
+      "narration": {
+        "story": {
+          "tts": "مِسْوَاك sticks, used for cleaning teeth, often come from the twigs of the arak tree. The Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم said that if it wouldn't be too hard for his أُمَّة, he would have told them to use the مِسْوَاك before every prayer.",
+          "audio": "audio/arak_story.mp3"
+        },
+        "tip": {
+          "tts": "Use the مِسْوَاك, especially before praying and when you wake up.",
+          "audio": "audio/arak_tip.mp3"
+        }
+      }
+    },
+    {
+      "id": "wheat",
+      "bed": "field",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.6
+      },
+      "nameEn": "Wheat",
+      "nameAr": "القَمْح",
+      "source": "quran",
+      "ref": "Al-Baqarah 2:261",
+      "story": [
+        "Allah says that giving in charity is like planting one grain that grows seven ears, and each ear has a hundred grains!",
+        "That's how Allah multiplies every good thing we give."
+      ],
+      "action": {
+        "type": "multiply",
+        "prompt": "Tap the grain and watch it multiply!",
+        "text": "One grain became seven hundred! That's what Allah does with your sadaqah."
+      },
+      "sprites": {
+        "seed": "seed_wheat",
+        "sprout": "sprout_grass",
+        "grown": "plant_wheat"
+      },
+      "harvest": "wheat",
+      "sticker": "sticker_wheat",
+      "narration": {
+        "story": {
+          "tts": "الله says that giving in charity is like planting one grain that grows seven ears, and each ear has a hundred grains! That's how الله multiplies every good thing we give.",
+          "audio": "audio/wheat_story.mp3"
+        },
+        "action": {
+          "tts": "One grain became seven hundred! That's what الله does with your صَدَقَة.",
+          "audio": "audio/wheat_action.mp3"
+        }
+      }
+    }
+  ]
+}

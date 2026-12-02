@@ -1,0 +1,315 @@
+{
+  "type": "journey",
+  "version": 6,
+  "format": 2,
+  "premium": true,
+  "returnToCollection": true,
+  "collection": "prophets",
+  "chapter": 4,
+  "storagePath": "activities/prophets-4/v1/",
+  "cardArt": "prophets-4",
+  "theme": "trail",
+  "view": "diorama",
+  "intro": { "narration": {
+      "lines_0": { "tts": "السَّلَامُ عَلَيْكُم! This is the last part of our trail.", "audio": "audio/intro_lines_0.mp3" },
+      "lines_1": { "tts": "We'll meet the final prophets, all the way to the very last one, our beloved Prophet مُحَمَّد صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم. Let's walk!", "audio": "audio/intro_lines_1.mp3" }
+    },
+    "lines": [
+      "Assalamu alaikum! This is the last part of our trail.",
+      "We'll meet the final prophets, all the way to the very last one, our beloved Prophet Muhammad ﷺ. Let's walk!"
+    ]
+  },
+  "parts": [ { "id": "last", "order": 1, "title": "The last prophets" } ],
+  "chapterBadge": "prophets_ch4",
+  "stops": [
+    {
+      "id": "ilyas", "order": 1, "part": "last",
+      "title": "Ilyas", "subtitle": "Worship Allah alone",
+      "sticker": { "id": "ilyas", "label": "A lit lamp", "sprite": "sticker_lamp" },
+      "land": "ridge",
+      "scene": "scenes/ilyas.webp",
+      "steps": [
+        { "id": "ilyas-1", "type": "explain", "narration": {
+            "lines_0": { "tts": "Prophet إِلْيَاس was sent to a people who worshipped an idol called بَعْل.", "audio": "audio/ilyas-1_lines_0.mp3" },
+            "lines_1": { "tts": "إِلْيَاس asked them: why do you pray to an idol, and leave الله, the best of creators?", "audio": "audio/ilyas-1_lines_1.mp3" }
+          }, "lines": [
+          "Prophet Ilyas was sent to a people who worshipped an idol called Ba'l.",
+          "Ilyas asked them: why do you pray to an idol, and leave Allah, the best of creators?"
+        ]},
+        { "id": "ilyas-2", "type": "say", "narration": {
+            "intro_0": { "tts": "إِلْيَاس reminded them who their real Lord is. Tap to say it.", "audio": "audio/ilyas-2_intro_0.mp3" },
+            "arabic_0": { "tts": "اللَّهَ رَبَّكُمْ وَرَبَّ آبَائِكُمُ الْأَوَّلِينَ", "audio": "audio/ilyas-2_arabic_0.mp3" },
+            "meaning_0": { "tts": "الله, your Lord, and the Lord of your forefathers.", "audio": "audio/ilyas-2_meaning_0.mp3" }
+          }, "intro": "Ilyas reminded them who their real Lord is. Tap to say it.",
+          "phrases": [
+            { "arabic": "اللَّهَ رَبَّكُمْ وَرَبَّ آبَائِكُمُ الْأَوَّلِينَ", "transliteration": "Allaha rabbakum wa rabba aba'ikumul-awwalin", "meaning": "Allah, your Lord, and the Lord of your forefathers." }
+          ]},
+        { "id": "ilyas-3", "type": "explain", "narration": {
+            "lines_0": { "tts": "Most people didn't listen, but الله saved those who were sincere.", "audio": "audio/ilyas-3_lines_0.mp3" },
+            "lines_1": { "tts": "And الله says in the قُرْآن: peace be upon إِلْيَاس!", "audio": "audio/ilyas-3_lines_1.mp3" }
+          }, "lines": [
+          "Most people didn't listen, but Allah saved those who were sincere.",
+          "And Allah says in the Quran: peace be upon Ilyas!"
+        ]}
+      ]
+    },
+    {
+      "id": "al-yasa", "order": 2, "part": "last",
+      "title": "Al-Yasa'", "subtitle": "Among the very best",
+      "sticker": { "id": "al-yasa", "label": "A bright star", "sprite": "sticker_bright_star" },
+      "land": "starfield",
+      "scene": "scenes/al-yasa.webp",
+      "steps": [
+        { "id": "yasa-1", "type": "walk", "narration": {
+            "intro_0": { "tts": "Follow the star to the next prophet!", "audio": "audio/yasa-1_intro_0.mp3" }
+          }, "intro": "Follow the star to the next prophet!", "mode": "star" },
+        { "id": "yasa-2", "type": "explain", "narration": {
+            "lines_0": { "tts": "الله mentions Prophet اليَسَع twice in the قُرْآن.", "audio": "audio/yasa-2_lines_0.mp3" },
+            "lines_1": { "tts": "الله says he was favoured above the people of his time, and was one of the very best.", "audio": "audio/yasa-2_lines_1.mp3" }
+          }, "lines": [
+          "Allah mentions Prophet Al-Yasa' twice in the Quran.",
+          "Allah says he was favoured above the people of his time, and was one of the very best."
+        ]},
+        { "id": "yasa-3", "type": "drag", "narration": {
+            "intro_0": { "tts": "الله lists اليَسَع among the best. Place his star in the sky with the others!", "audio": "audio/yasa-3_intro_0.mp3" },
+            "doneText_0": { "tts": "Shining bright! We don't know much about his life, but الله tells us he was among the best.", "audio": "audio/yasa-3_doneText_0.mp3" }
+          }, "backdrop": "star_rise", "intro": "Allah lists Al-Yasa' among the best. Place his star in the sky with the others!",
+          "items": [ { "id": "star", "label": "Star", "sprite": "star_piece" } ],
+          "targets": [ { "id": "sky", "label": "Sky", "sprite": "eleven_stars", "anchor": { "x": 0.6, "y": 0.2 }, "accepts": ["star"] } ],
+          "doneText": "Shining bright! We don't know much about his life, but Allah tells us he was among the best." }
+      ]
+    },
+    {
+      "id": "yunus", "order": 3, "part": "last",
+      "title": "Yunus", "subtitle": "The dua from inside the whale",
+      "sticker": { "id": "yunus", "label": "The whale", "sprite": "sticker_whale" },
+      "land": "coast",
+      "scene": "scenes/yunus.webp",
+      "steps": [
+        { "id": "yunus-1", "type": "walk", "narration": {
+            "intro_0": { "tts": "Swim across the sea to the next prophet!", "audio": "audio/yunus-1_intro_0.mp3" }
+          }, "intro": "Swim across the sea to the next prophet!", "mode": "whale" },
+        { "id": "yunus-2", "type": "explain", "narration": {
+            "lines_0": { "tts": "Prophet يُونُس was sent to a big city with more than a hundred thousand people. But they wouldn't listen to him.", "audio": "audio/yunus-2_lines_0.mp3" },
+            "lines_1": { "tts": "يُونُس became upset and left the city on a ship, before الله told him to go.", "audio": "audio/yunus-2_lines_1.mp3" }
+          }, "lines": [
+          "Prophet Yunus was sent to a big city with more than a hundred thousand people. But they wouldn't listen to him.",
+          "Yunus became upset and left the city on a ship, before Allah told him to go."
+        ]},
+        { "id": "yunus-3", "type": "explain", "narration": {
+            "lines_0": { "tts": "A storm came, and the ship was too heavy. يُونُس went into the sea, and a huge whale swallowed him!", "audio": "audio/yunus-3_lines_0.mp3" },
+            "lines_1": { "tts": "Inside the whale, in the darkness of the sea, يُونُس realised his mistake and called out to الله.", "audio": "audio/yunus-3_lines_1.mp3" }
+          }, "lines": [
+          "A storm came, and the ship was too heavy. Yunus went into the sea, and a huge whale swallowed him!",
+          "Inside the whale, in the darkness of the sea, Yunus realised his mistake and called out to Allah."
+        ]},
+        { "id": "yunus-4", "type": "say", "narration": {
+            "intro_0": { "tts": "This is the دُعَاءْ يُونُس made from inside the whale. Tap to say it. We can say it whenever we're in trouble!", "audio": "audio/yunus-4_intro_0.mp3" },
+            "arabic_0": { "tts": "لَا إِلَٰهَ إِلَّا أَنْتَ سُبْحَانَكَ", "audio": "audio/yunus-4_arabic_0.mp3" },
+            "meaning_0": { "tts": "There is no god but You. Glory be to You.", "audio": "audio/yunus-4_meaning_0.mp3" },
+            "arabic_1": { "tts": "إِنِّي كُنْتُ مِنَ الظَّالِمِينَ", "audio": "audio/yunus-4_arabic_1.mp3" },
+            "meaning_1": { "tts": "I have done wrong.", "audio": "audio/yunus-4_meaning_1.mp3" }
+          }, "intro": "This is the dua Yunus made from inside the whale. Tap to say it. We can say it whenever we're in trouble!",
+          "phrases": [
+            { "arabic": "لَا إِلَٰهَ إِلَّا أَنْتَ سُبْحَانَكَ", "transliteration": "La ilaha illa anta subhanak", "meaning": "There is no god but You. Glory be to You." },
+            { "arabic": "إِنِّي كُنْتُ مِنَ الظَّالِمِينَ", "transliteration": "Inni kuntu minaz-zalimin", "meaning": "I have done wrong." }
+          ]},
+        { "id": "yunus-5", "type": "explore", "narration": {
+            "intro_0": { "tts": "الله heard him! Tap the whale.", "audio": "audio/yunus-5_intro_0.mp3" },
+            "text_0": { "tts": "The whale brought يُونُس safely to the shore. He was weak, so الله made a gourd plant grow over him for shade.", "audio": "audio/yunus-5_text_0.mp3" }
+          }, "intro": "Allah heard him! Tap the whale.", "hotspots": [
+          { "id": "whale", "label": "The whale", "sprite": "whale", "shown": true, "anchor": { "x": 0.5, "y": 0.55 }, "text": "The whale brought Yunus safely to the shore. He was weak, so Allah made a gourd plant grow over him for shade." }
+        ]},
+        { "id": "yunus-6", "type": "explain", "narration": {
+            "lines_0": { "tts": "Then يُونُس went back to his people, and this time, they all believed!", "audio": "audio/yunus-6_lines_0.mp3" },
+            "lines_1": { "tts": "No matter what mistake we make, we can always turn back to الله.", "audio": "audio/yunus-6_lines_1.mp3" }
+          }, "lines": [
+          "Then Yunus went back to his people, and this time, they all believed!",
+          "No matter what mistake we make, we can always turn back to Allah."
+        ]}
+      ]
+    },
+    {
+      "id": "zakariyya", "order": 4, "part": "last",
+      "title": "Zakariyya", "subtitle": "Never stop making dua",
+      "sticker": { "id": "zakariyya", "label": "The mihrab", "sprite": "sticker_mihrab" },
+      "land": "courtyard",
+      "scene": "scenes/zakariyya.webp",
+      "steps": [
+        { "id": "zakariyya-1", "type": "walk" },
+        { "id": "zakariyya-2", "type": "explain", "narration": {
+            "lines_0": { "tts": "Prophet زَكَرِيَّا looked after a special girl named مَرْيَم, who spent her days worshipping الله in a prayer room called the مِحْرَاب.", "audio": "audio/zakariyya-2_lines_0.mp3" }
+          }, "lines": [
+          "Prophet Zakariyya looked after a special girl named Maryam, who spent her days worshipping Allah in a prayer room called the mihrab."
+        ]},
+        { "id": "zakariyya-3", "type": "explore", "narration": {
+            "intro_0": { "tts": "Every time زَكَرِيَّا visited the مِحْرَاب, he found something surprising. Tap to see!", "audio": "audio/zakariyya-3_intro_0.mp3" },
+            "text_0": { "tts": "There was always food there! زَكَرِيَّا asked: مَرْيَم, where did this come from? She said: it's from الله. الله gives to whoever He wills.", "audio": "audio/zakariyya-3_text_0.mp3" }
+          }, "intro": "Every time Zakariyya visited the mihrab, he found something surprising. Tap to see!", "hotspots": [
+          { "id": "food", "label": "Food", "sprite": "dish_bread", "anchor": { "x": 0.5, "y": 0.5 }, "text": "There was always food there! Zakariyya asked: Maryam, where did this come from? She said: it's from Allah. Allah gives to whoever He wills." }
+        ]},
+        { "id": "zakariyya-4", "type": "explain", "narration": {
+            "lines_0": { "tts": "زَكَرِيَّا was very old, and he and his wife had no children. But seeing الله's gifts to مَرْيَم, he made a دُعَاءْ right there.", "audio": "audio/zakariyya-4_lines_0.mp3" }
+          }, "lines": [
+          "Zakariyya was very old, and he and his wife had no children. But seeing Allah's gifts to Maryam, he made a dua right there."
+        ]},
+        { "id": "zakariyya-5", "type": "say", "narration": {
+            "intro_0": { "tts": "Tap to say زَكَرِيَّا's دُعَاءْ.", "audio": "audio/zakariyya-5_intro_0.mp3" },
+            "arabic_0": { "tts": "رَبِّ هَبْ لِي مِنْ لَدُنْكَ ذُرِّيَّةً طَيِّبَةً", "audio": "audio/zakariyya-5_arabic_0.mp3" },
+            "meaning_0": { "tts": "My Lord, give me good children from You.", "audio": "audio/zakariyya-5_meaning_0.mp3" },
+            "arabic_1": { "tts": "إِنَّكَ سَمِيعُ الدُّعَاءِ", "audio": "audio/zakariyya-5_arabic_1.mp3" },
+            "meaning_1": { "tts": "You hear every دُعَاءْ.", "audio": "audio/zakariyya-5_meaning_1.mp3" },
+            "outro_0": { "tts": "الله answered! The angels brought good news: زَكَرِيَّا would have a son named يَحْيَى. It's never too late to ask الله.", "audio": "audio/zakariyya-5_outro_0.mp3" }
+          }, "intro": "Tap to say Zakariyya's dua.",
+          "phrases": [
+            { "arabic": "رَبِّ هَبْ لِي مِنْ لَدُنْكَ ذُرِّيَّةً طَيِّبَةً", "transliteration": "Rabbi hab li min ladunka dhurriyyatan tayyibah", "meaning": "My Lord, give me good children from You." },
+            { "arabic": "إِنَّكَ سَمِيعُ الدُّعَاءِ", "transliteration": "Innaka sami'ud-du'a'", "meaning": "You hear every dua." }
+          ],
+          "outro": "Allah answered! The angels brought good news: Zakariyya would have a son named Yahya. It's never too late to ask Allah." }
+      ]
+    },
+    {
+      "id": "yahya", "order": 5, "part": "last",
+      "title": "Yahya", "subtitle": "Kind to his parents",
+      "sticker": { "id": "yahya", "label": "The scroll", "sprite": "sticker_scroll" },
+      "land": "olive",
+      "scene": "scenes/yahya.webp",
+      "steps": [
+        { "id": "yahya-1", "type": "walk" },
+        { "id": "yahya-2", "type": "explain", "narration": {
+            "lines_0": { "tts": "يَحْيَى was زَكَرِيَّا's son, the answer to his دُعَاءْ. الله gave him wisdom even when he was a child!", "audio": "audio/yahya-2_lines_0.mp3" },
+            "lines_1": { "tts": "الله told him: hold on to the Book with strength.", "audio": "audio/yahya-2_lines_1.mp3" }
+          }, "lines": [
+          "Yahya was Zakariyya's son, the answer to his dua. Allah gave him wisdom even when he was a child!",
+          "Allah told him: hold on to the Book with strength."
+        ]},
+        { "id": "yahya-3", "type": "explain", "narration": {
+            "lines_0": { "tts": "الله describes يَحْيَى as gentle, pure, and kind to his parents. He was never proud and never disobedient.", "audio": "audio/yahya-3_lines_0.mp3" },
+            "lines_1": { "tts": "And الله says: peace be upon him the day he was born, the day he dies, and the day he is raised again.", "audio": "audio/yahya-3_lines_1.mp3" }
+          }, "lines": [
+          "Allah describes Yahya as gentle, pure, and kind to his parents. He was never proud and never disobedient.",
+          "And Allah says: peace be upon him the day he was born, the day he dies, and the day he is raised again."
+        ]},
+        { "id": "yahya-4", "type": "sort", "narration": {
+            "intro_0": { "tts": "Being kind to parents, like يَحْيَى. Sort the cards!", "audio": "audio/yahya-4_intro_0.mp3" },
+            "tip_0": { "tts": "يَحْيَى always listened to his parents.", "audio": "audio/yahya-4_tip_0.mp3" },
+            "tip_1": { "tts": "Helping parents is a big good deed.", "audio": "audio/yahya-4_tip_1.mp3" },
+            "tip_2": { "tts": "Making دُعَاءْ for parents is the best gift.", "audio": "audio/yahya-4_tip_2.mp3" },
+            "tip_3": { "tts": "الله tells us to speak gently to our parents.", "audio": "audio/yahya-4_tip_3.mp3" },
+            "tip_4": { "tts": "يَحْيَى was never proud.", "audio": "audio/yahya-4_tip_4.mp3" },
+            "doneText_0": { "tts": "مَاشَاءَ اللَّه! Being kind to parents is one of the deeds الله loves most.", "audio": "audio/yahya-4_doneText_0.mp3" }
+          }, "intro": "Being kind to parents, like Yahya. Sort the cards!",
+          "bins": [ { "id": "yes", "label": "Like Yahya" }, { "id": "no", "label": "Not like Yahya" } ],
+          "cards": [
+            { "id": "listen", "label": "Listening to my parents", "bin": "yes", "tip": "Yahya always listened to his parents." },
+            { "id": "help", "label": "Helping my mum and dad", "bin": "yes", "tip": "Helping parents is a big good deed." },
+            { "id": "dua", "label": "Making dua for my parents", "bin": "yes", "tip": "Making dua for parents is the best gift." },
+            { "id": "rude", "label": "Talking back rudely", "bin": "no", "tip": "Allah tells us to speak gently to our parents." },
+            { "id": "proud", "label": "Showing off", "bin": "no", "tip": "Yahya was never proud." }
+          ],
+          "doneText": "Masha'Allah! Being kind to parents is one of the deeds Allah loves most." }
+      ]
+    },
+    {
+      "id": "isa", "order": 6, "part": "last",
+      "title": "'Isa", "subtitle": "The son of Maryam",
+      "sticker": { "id": "isa", "label": "The cradle", "sprite": "sticker_cradle" },
+      "land": "palmgrove",
+      "scene": "scenes/isa.webp",
+      "steps": [
+        { "id": "isa-1", "type": "walk" },
+        { "id": "isa-2", "type": "explain", "narration": {
+            "lines_0": { "tts": "الله chose مَرْيَم above all the women of the world. An angel brought her amazing news: she would have a baby, even though she had no husband.", "audio": "audio/isa-2_lines_0.mp3" },
+            "lines_1": { "tts": "Nothing is hard for الله. He only says: Be! And it is.", "audio": "audio/isa-2_lines_1.mp3" }
+          }, "lines": [
+          "Allah chose Maryam above all the women of the world. An angel brought her amazing news: she would have a baby, even though she had no husband.",
+          "Nothing is hard for Allah. He only says: Be! And it is."
+        ]},
+        { "id": "isa-3", "type": "explain", "narration": {
+            "lines_0": { "tts": "Baby Eesa was born under a date palm. الله gave مَرْيَم fresh dates from the palm and a little stream of water to drink.", "audio": "audio/isa-3_lines_0.mp3" }
+          }, "lines": [
+          "Baby 'Isa was born under a date palm. Allah gave Maryam fresh dates from the palm and a little stream of water to drink."
+        ]},
+        { "id": "isa-4", "type": "explore", "narration": {
+            "intro_0": { "tts": "When مَرْيَم brought baby Eesa home, people asked questions. Tap the cradle!", "audio": "audio/isa-4_intro_0.mp3" },
+            "text_0": { "tts": "By الله's power, baby Eesa spoke from his cradle!", "audio": "audio/isa-4_text_0.mp3" }
+          }, "intro": "When Maryam brought baby 'Isa home, people asked questions. Tap the cradle!", "hotspots": [
+          { "id": "cradle", "label": "The cradle", "sprite": "cradle", "shown": true, "anchor": { "x": 0.5, "y": 0.55 }, "text": "By Allah's power, baby 'Isa spoke from his cradle!" }
+        ]},
+        { "id": "isa-5", "type": "say", "narration": {
+            "intro_0": { "tts": "These were baby Eesa's first words. Tap to say them.", "audio": "audio/isa-5_intro_0.mp3" },
+            "arabic_0": { "tts": "إِنِّي عَبْدُ اللَّهِ آتَانِيَ الْكِتَابَ وَجَعَلَنِي نَبِيًّا", "audio": "audio/isa-5_arabic_0.mp3" },
+            "meaning_0": { "tts": "I am the servant of الله. He has given me the Book and made me a prophet.", "audio": "audio/isa-5_meaning_0.mp3" }
+          }, "intro": "These were baby 'Isa's first words. Tap to say them.",
+          "phrases": [
+            { "arabic": "إِنِّي عَبْدُ اللَّهِ آتَانِيَ الْكِتَابَ وَجَعَلَنِي نَبِيًّا", "transliteration": "Inni 'abdullah, ataniyal-kitaba wa ja'alani nabiyya", "meaning": "I am the servant of Allah. He has given me the Book and made me a prophet." }
+          ]},
+        { "id": "isa-6", "type": "explore", "narration": {
+            "intro_0": { "tts": "الله gave Eesa miracles. Tap the clay bird!", "audio": "audio/isa-6_intro_0.mp3" },
+            "text_0": { "tts": "By الله's permission, a bird made of clay became a real bird and flew away! Eesa also healed sick people, always by الله's permission.", "audio": "audio/isa-6_text_0.mp3" }
+          }, "effect": "fly_away", "intro": "Allah gave 'Isa miracles. Tap the clay bird!", "hotspots": [
+          { "id": "bird", "label": "Clay bird", "sprite": "clay_bird", "shown": true, "anchor": { "x": 0.45, "y": 0.5 }, "text": "By Allah's permission, a bird made of clay became a real bird and flew away! 'Isa also healed sick people, always by Allah's permission." }
+        ]},
+        { "id": "isa-7", "type": "explain", "narration": {
+            "lines_0": { "tts": "الله gave Eesa a holy book called the إِنْجِيل. And الله raised Eesa up to Himself.", "audio": "audio/isa-7_lines_0.mp3" },
+            "lines_1": { "tts": "Eesa also gave good news: a messenger would come after him, named أَحْمَد. That's another name of our Prophet مُحَمَّد صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم!", "audio": "audio/isa-7_lines_1.mp3" }
+          }, "lines": [
+          "Allah gave 'Isa a holy book called the Injil. And Allah raised 'Isa up to Himself.",
+          "'Isa also gave good news: a messenger would come after him, named Ahmad. That's another name of our Prophet Muhammad ﷺ!"
+        ]}
+      ]
+    },
+    {
+      "id": "muhammad", "order": 7, "part": "last",
+      "title": "Muhammad ﷺ", "subtitle": "The last messenger",
+      "sticker": { "id": "muhammad", "label": "The Quran", "sprite": "sticker_quran" },
+      "land": "calm",
+      "scene": "scenes/muhammad.webp",
+      "steps": [
+        { "id": "muhammad-1", "type": "walk", "narration": {
+            "intro_0": { "tts": "Walk to the very last stop on the trail!", "audio": "audio/muhammad-1_intro_0.mp3" }
+          }, "intro": "Walk to the very last stop on the trail!" },
+        { "id": "muhammad-2", "type": "explain", "narration": {
+            "lines_0": { "tts": "And now, the last and final messenger: our beloved Prophet مُحَمَّد صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم.", "audio": "audio/muhammad-2_lines_0.mp3" },
+            "lines_1": { "tts": "الله says he is the seal of the prophets. No prophet comes after him.", "audio": "audio/muhammad-2_lines_1.mp3" }
+          }, "lines": [
+          "And now, the last and final messenger: our beloved Prophet Muhammad ﷺ.",
+          "Allah says he is the seal of the prophets. No prophet comes after him."
+        ]},
+        { "id": "muhammad-3", "type": "explore", "narration": {
+            "intro_0": { "tts": "Tap the قُرْآن.", "audio": "audio/muhammad-3_intro_0.mp3" },
+            "text_0": { "tts": "الله sent him the قُرْآن, the last book, for all people, everywhere, until the end of time.", "audio": "audio/muhammad-3_text_0.mp3" }
+          }, "intro": "Tap the Quran.", "hotspots": [
+          { "id": "quran", "label": "The Quran", "sprite": "quran_stand", "shown": true, "anchor": { "x": 0.5, "y": 0.5 }, "text": "Allah sent him the Quran, the last book, for all people, everywhere, until the end of time." }
+        ]},
+        { "id": "muhammad-4", "type": "say", "narration": {
+            "intro_0": { "tts": "الله tells us why He sent him. Tap to say it.", "audio": "audio/muhammad-4_intro_0.mp3" },
+            "arabic_0": { "tts": "وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِلْعَالَمِينَ", "audio": "audio/muhammad-4_arabic_0.mp3" },
+            "meaning_0": { "tts": "We did not send you except as a mercy to all the worlds.", "audio": "audio/muhammad-4_meaning_0.mp3" }
+          }, "intro": "Allah tells us why He sent him. Tap to say it.",
+          "phrases": [
+            { "arabic": "وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِلْعَالَمِينَ", "transliteration": "Wa ma arsalnaka illa rahmatan lil-'alamin", "meaning": "We did not send you except as a mercy to all the worlds." }
+          ]},
+        { "id": "muhammad-5", "type": "explain", "narration": {
+            "lines_0": { "tts": "All the prophets, from آدَم to مُحَمَّد صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم, brought the same message: worship الله alone.", "audio": "audio/muhammad-5_lines_0.mp3" },
+            "lines_1": { "tts": "Want to know more about him? Sail through his whole life on the Seerah river!", "audio": "audio/muhammad-5_lines_1.mp3" }
+          }, "lines": [
+          "All the prophets, from Adam to Muhammad ﷺ, brought the same message: worship Allah alone.",
+          "Want to know more about him? Sail through his whole life on the Seerah river!"
+        ],
+          "link": { "activity": "seerah", "label": "Open the Seerah river" } },
+        { "id": "muhammad-6", "type": "say", "narration": {
+            "intro_0": { "tts": "Whenever we hear his name, we send صَلَوَات on him. Tap to say it.", "audio": "audio/muhammad-6_intro_0.mp3" },
+            "arabic_0": { "tts": "اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ", "audio": "audio/muhammad-6_arabic_0.mp3" },
+            "meaning_0": { "tts": "O الله, send Your blessings on مُحَمَّد.", "audio": "audio/muhammad-6_meaning_0.mp3" }
+          }, "intro": "Whenever we hear his name, we send salawat on him. Tap to say it.",
+          "phrases": [
+            { "arabic": "اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ", "transliteration": "Allahumma salli 'ala Muhammad", "meaning": "O Allah, send Your blessings on Muhammad." }
+          ]},
+        { "id": "muhammad-7", "type": "stamp", "narration": {
+            "text_0": { "tts": "مَاشَاءَ اللَّه! You've walked the whole trail and met all twenty-five prophets, from آدَم to مُحَمَّد صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم!", "audio": "audio/muhammad-7_text_0.mp3" }
+          }, "stamp": "prophets_ch4", "text": "Masha'Allah! You've walked the whole trail and met all 25 prophets, from Adam to Muhammad ﷺ!" }
+      ]
+    }
+  ]
+}

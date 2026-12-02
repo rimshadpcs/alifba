@@ -323,7 +323,7 @@ private fun BoxScope.SortCard(
                         scope.launch {
                             if (taken && spot != null) {
                                 dropped = true
-                                feedback.play()
+                                feedback.play(JourneyEffect.Click)
                                 onAccepted(spot)
                                 launch { scale.animateTo(DragLayout.SNAP_SCALE, tween(180)) }
                                 val to = with(density) { Offset(spot.x.toPx(), spot.y.toPx()) } - home
@@ -331,7 +331,10 @@ private fun BoxScope.SortCard(
                                 alpha.animateTo(0f, tween(120))
                                 onGone()
                             } else {
-                                if (spot != null) onRefused(spot)
+                                if (spot != null) {
+                                    feedback.play(JourneyEffect.Thud)
+                                    onRefused(spot)
+                                }
                                 launch { scale.animateTo(1f) }
                                 offset.animateTo(Offset.Zero, bounceHome)
                                 lifted = false
@@ -417,6 +420,8 @@ internal fun ThrowStep(
     val wobble = remember { Animatable(0f) }
     val rocks = remember(step.id) { step.targets.associate { it.id to Animatable(0f) } }
     var flying by remember { mutableStateOf(false) }
+    /** Pebbles that have landed and counted: restarts the chips flying off the pillar */
+    var chips by remember { mutableStateOf(0) }
     /** The pillar the pebble in the air was thrown at; the puff and callout show there */
     var aimedAt by remember { mutableStateOf<String?>(null) }
     val currentOnThrow by rememberUpdatedState(onThrow)
@@ -465,7 +470,8 @@ internal fun ThrowStep(
                                     flight.snapTo(0f)
                                     flight.animateTo(1f, tween(ThrowLayout.FLIGHT_MS, easing = LinearEasing))
                                     if (currentOnThrow(spot.target.id)) {
-                                        feedback.play()
+                                        feedback.play(JourneyEffect.Knock)
+                                        chips++
                                         launch { puff.snapTo(0f); puff.animateTo(1f, tween(380)) }
                                         launch { callout.snapTo(0f); callout.animateTo(1f, tween(900)) }
                                         launch {
@@ -548,7 +554,7 @@ internal fun ThrowStep(
                     // The pile of pebbles waiting to be thrown
                     listOf(-2.2f to 0.1f, -1.1f to 0.4f, 1.2f to 0.4f, 2.3f to 0.1f).forEach { (dx, dy) ->
                         val pr = r * 0.8f
-                        drawSprite(JourneySprite.Pebble, Rect(Offset(from.x + dx * pr - pr, from.y + dy * pr - pr), Size(pr * 2, pr * 2)))
+                        drawPictureOr("hajj_pebble", JourneySprite.Pebble, Rect(Offset(from.x + dx * pr - pr, from.y + dy * pr - pr), Size(pr * 2, pr * 2)))
                     }
                 }
                 val aimed = spots.firstOrNull { it.target.id == aimedAt }
@@ -559,7 +565,7 @@ internal fun ThrowStep(
                     val arc = 36.dp.toPx() * 4f * t * (1f - t)
                     val p = Offset(from.x + (to.x - from.x) * t + wobble.value * 8.dp.toPx(), from.y + (to.y - from.y) * t - arc)
                     val pr = r * (1f - 0.3f * t)
-                    drawSprite(JourneySprite.Pebble, Rect(Offset(p.x - pr, p.y - pr), Size(pr * 2, pr * 2)))
+                    drawPictureOr("hajj_pebble", JourneySprite.Pebble, Rect(Offset(p.x - pr, p.y - pr), Size(pr * 2, pr * 2)))
                 }
                 // The puff where it lands
                 if (puff.value < 1f && aimed != null) {
@@ -567,6 +573,9 @@ internal fun ThrowStep(
                     drawCircle(Color.White.copy(alpha = 0.8f * (1f - puff.value)), 10.dp.toPx() + 30.dp.toPx() * puff.value, at)
                 }
             }
+
+            // Chips fly off where the pebble hit
+            spots.firstOrNull { it.target.id == aimedAt }?.let { EffectBurst(JourneyEffect.Knock, it.x, it.y - it.height * 0.15f, chips) }
 
             // The callout, floating up from the pillar and fading
             spots.firstOrNull { it.target.id == aimedAt }?.let { aimed ->

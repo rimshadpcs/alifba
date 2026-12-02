@@ -1,0 +1,860 @@
+{
+  "type": "workshop",
+  "version": 8,
+  "premium": false,
+  "storagePath": "activities/muslim-discoverers/v1/",
+  "cardArt": "muslim-discoverers",
+  "title": "Muslim discoverers",
+  "facesAllowed": true,
+  "intro": {
+    "lines": [
+      "Assalamu alaikum! Look, an empty plain by the river.",
+      "Long ago, these Muslims wondered about Allah's world, and they discovered amazing things. Let's meet them, try their discoveries, and build a city of learning together!"
+    ],
+    "narration": {
+      "tts": "السَّلَامُ عَلَيْكُم! Look, an empty plain by the river. Long ago, these Muslims wondered about الله's world, and they discovered amazing things. Let's meet them, try their discoveries, and build a city of learning together!",
+      "audio": "audio/intro_text.mp3"
+    }
+  },
+  "hintAfterSeconds": 8,
+  "badge": {
+    "id": "little_discoverer",
+    "label": "Little discoverer",
+    "awardedWhen": "the night tour is done"
+  },
+  "city": {
+    "scene": "scenes/city.webp",
+    "aspect": 6
+  },
+  "finale": {
+    "type": "night-tour",
+    "prompt": "Night is falling on the city! Let's light it up: drag each name to what they built.",
+    "outro": "Masha'Allah! You built a whole city of learning. Like them, you can wonder about Allah's world and discover amazing things too.",
+    "narration": {
+      "prompt": {
+        "tts": "Night is falling on the city! Let's light it up: drag each name to what they built.",
+        "audio": "audio/finale_prompt.mp3"
+      },
+      "outro": {
+        "tts": "مَاشَاءَ اللَّه! You built a whole city of learning. Like them, you can wonder about الله's world and discover amazing things too.",
+        "audio": "audio/finale_outro.mp3"
+      }
+    }
+  },
+  "discoverers": [
+    {
+      "id": "ibn-al-haytham",
+      "order": 1,
+      "name": "Ibn al-Haytham",
+      "nameAr": "ابن الهيثم",
+      "place": "Basra and Cairo",
+      "years": "around 965–1040",
+      "character": {
+        "sprite": "char_ibn_al_haytham",
+        "look": "A thoughtful older man with a short grey beard and a white turban, holding a glass lens up to his eye."
+      },
+      "building": {
+        "name": "House of Light",
+        "art": "building_light_2",
+        "x": 0.05,
+        "life": "beam",
+        "ask": "Who built the House of Light?"
+      },
+      "interaction": {
+        "type": "pinhole",
+        "prompt": "Slide the tiny hole into the light, and watch what appears inside the dark box!",
+        "object": "palm_tree",
+        "result": "upside_down_image"
+      },
+      "story": [
+        "People used to think our eyes sent out rays to see things. Ibn al-Haytham wondered: is that really true?",
+        "He did experiments, and showed that we see because light comes into our eyes. He also discovered that light through a tiny hole makes an upside-down picture, just like you saw!"
+      ],
+      "todayWeUse": "Cameras work in the same way, letting light in through a small opening.",
+      "tryAtHome": {
+        "title": "Make a pinhole viewer",
+        "steps": [
+          "Take a shoebox and ask a grown-up to make a tiny hole in one end with a pin.",
+          "Tape a piece of baking paper inside the other end.",
+          "Point the hole at a bright window and look at the paper. The picture is upside down!"
+        ],
+        "safety": "Never look at the sun, even through the box."
+      },
+      "narration": {
+        "prompt": {
+          "tts": "Slide the tiny hole into the light, and watch what appears inside the dark box!",
+          "audio": "audio/ibn-al-haytham_prompt.mp3"
+        },
+        "story": {
+          "tts": "People used to think our eyes sent out rays to see things. ابْنُ الهَيْثَم wondered: is that really true? He did experiments, and showed that we see because light comes into our eyes. He also discovered that light through a tiny hole makes an upside-down picture, just like you saw!",
+          "audio": "audio/ibn-al-haytham_story.mp3"
+        },
+        "today": {
+          "tts": "Cameras work in the same way, letting light in through a small opening.",
+          "audio": "audio/ibn-al-haytham_today.mp3"
+        },
+        "tryTitle": {
+          "tts": "Make a pinhole viewer",
+          "audio": "audio/ibn-al-haytham_try_title.mp3"
+        },
+        "trySteps": {
+          "tts": "Take a shoebox and ask a grown-up to make a tiny hole in one end with a pin. Tape a piece of baking paper inside the other end. Point the hole at a bright window and look at the paper. The picture is upside down!",
+          "audio": "audio/ibn-al-haytham_try_steps.mp3"
+        },
+        "trySafety": {
+          "tts": "Never look at the sun, even through the box.",
+          "audio": "audio/ibn-al-haytham_try_safety.mp3"
+        },
+        "ask": {
+          "tts": "Who built the House of Light?",
+          "audio": "audio/ibn-al-haytham_ask.mp3"
+        }
+      }
+    },
+    {
+      "id": "al-jazari",
+      "order": 2,
+      "name": "Al-Jazari",
+      "nameAr": "الجزري",
+      "place": "Diyarbakir",
+      "years": "1136–1206",
+      "character": {
+        "sprite": "char_al_jazari",
+        "look": "A smiling engineer with a brown beard and rolled-up sleeves, a small wrench in his belt."
+      },
+      "building": {
+        "name": "Clock tower",
+        "art": "building_clock_tower",
+        "x": 0.14,
+        "life": "clock-bird",
+        "ask": "Who built the clock tower?"
+      },
+      "interaction": {
+        "type": "assemble",
+        "prompt": "Put the parts of the elephant clock in the right places, then watch it work!",
+        "parts": [
+          "elephant",
+          "water_tank",
+          "float_bowl",
+          "tower",
+          "clock_bird"
+        ],
+        "result": "clock_runs"
+      },
+      "story": [
+        "Al-Jazari loved building machines. He wrote a book showing how to make fifty amazing inventions.",
+        "His elephant clock used water to tell the time. A little bowl slowly sank in the water, and every half hour the clock moved and a bird whistled!"
+      ],
+      "todayWeUse": "His ideas about gears, valves and moving parts helped later engineers build machines.",
+      "tryAtHome": {
+        "title": "Make a water clock",
+        "steps": [
+          "Ask a grown-up to poke a small hole in the bottom of a plastic cup.",
+          "Float the cup in a big bowl of water.",
+          "Time how long it takes to sink. That's your water clock!"
+        ],
+        "safety": "A grown-up should make the hole."
+      },
+      "narration": {
+        "prompt": {
+          "tts": "Put the parts of the elephant clock in the right places, then watch it work!",
+          "audio": "audio/al-jazari_prompt.mp3"
+        },
+        "story": {
+          "tts": "الجَزَرِيّ loved building machines. He wrote a book showing how to make fifty amazing inventions. His elephant clock used water to tell the time. A little bowl slowly sank in the water, and every half hour the clock moved and a bird whistled!",
+          "audio": "audio/al-jazari_story.mp3"
+        },
+        "today": {
+          "tts": "His ideas about gears, valves and moving parts helped later engineers build machines.",
+          "audio": "audio/al-jazari_today.mp3"
+        },
+        "tryTitle": {
+          "tts": "Make a water clock",
+          "audio": "audio/al-jazari_try_title.mp3"
+        },
+        "trySteps": {
+          "tts": "Ask a grown-up to poke a small hole in the bottom of a plastic cup. Float the cup in a big bowl of water. Time how long it takes to sink. That's your water clock!",
+          "audio": "audio/al-jazari_try_steps.mp3"
+        },
+        "trySafety": {
+          "tts": "A grown-up should make the hole.",
+          "audio": "audio/al-jazari_try_safety.mp3"
+        },
+        "ask": {
+          "tts": "Who built the clock tower?",
+          "audio": "audio/al-jazari_ask.mp3"
+        }
+      }
+    },
+    {
+      "id": "abbas-ibn-firnas",
+      "order": 3,
+      "name": "Abbas ibn Firnas",
+      "nameAr": "عباس بن فرناس",
+      "place": "Córdoba, al-Andalus",
+      "years": "810–887",
+      "character": {
+        "sprite": "char_abbas_ibn_firnas",
+        "look": "A lively older inventor with a white beard and a red cap, with feathers sticking out of his pockets."
+      },
+      "building": {
+        "name": "Launch tower",
+        "art": "building_launch",
+        "x": 0.23,
+        "life": "glider",
+        "ask": "Who built the launch tower?"
+      },
+      "interaction": {
+        "type": "glider",
+        "prompt": "Attach the wings and launch the glider! Then add a tail and try again.",
+        "parts": [
+          "glider_wing_left",
+          "glider_wing_right"
+        ],
+        "fix": "glider_tail"
+      },
+      "story": [
+        "Abbas ibn Firnas lived in Córdoba and loved inventing. He made clear glass from sand, and even a water clock.",
+        "The story goes that he built wings from feathers and a wooden frame, and glided from a hill! He landed with a bump, and said he'd forgotten to give himself a tail, just like birds have."
+      ],
+      "todayWeUse": "Every aeroplane has a tail to keep it steady and help it land safely.",
+      "tryAtHome": {
+        "title": "Paper plane test",
+        "steps": [
+          "Fold two paper planes the same way.",
+          "On one, fold up two small flaps at the back, like a tail.",
+          "Fly them both. Which one flies straighter?"
+        ],
+        "safety": "Fly them where they won't hit anyone."
+      },
+      "narration": {
+        "prompt": {
+          "tts": "Attach the wings and launch the glider! Then add a tail and try again.",
+          "audio": "audio/abbas-ibn-firnas_prompt.mp3"
+        },
+        "story": {
+          "tts": "عَبَّاسُ بْنُ فِرْنَاس lived in قُرْطُبَة and loved inventing. He made clear glass from sand, and even a water clock. The story goes that he built wings from feathers and a wooden frame, and glided from a hill! He landed with a bump, and said he'd forgotten to give himself a tail, just like birds have.",
+          "audio": "audio/abbas-ibn-firnas_story.mp3"
+        },
+        "today": {
+          "tts": "Every aeroplane has a tail to keep it steady and help it land safely.",
+          "audio": "audio/abbas-ibn-firnas_today.mp3"
+        },
+        "tryTitle": {
+          "tts": "Paper plane test",
+          "audio": "audio/abbas-ibn-firnas_try_title.mp3"
+        },
+        "trySteps": {
+          "tts": "Fold two paper planes the same way. On one, fold up two small flaps at the back, like a tail. Fly them both. Which one flies straighter?",
+          "audio": "audio/abbas-ibn-firnas_try_steps.mp3"
+        },
+        "trySafety": {
+          "tts": "Fly them where they won't hit anyone.",
+          "audio": "audio/abbas-ibn-firnas_try_safety.mp3"
+        },
+        "ask": {
+          "tts": "Who built the launch tower?",
+          "audio": "audio/abbas-ibn-firnas_ask.mp3"
+        }
+      }
+    },
+    {
+      "id": "fatima-al-fihri",
+      "order": 4,
+      "name": "Fatima al-Fihri",
+      "nameAr": "فاطمة الفهرية",
+      "place": "Fez, Morocco",
+      "years": "859",
+      "character": {
+        "sprite": "char_fatima_al_fihri",
+        "look": "A kind young woman in a long dress and a soft green hijab, holding a stack of books."
+      },
+      "building": {
+        "name": "al-Qarawiyyin",
+        "art": "building_qarawiyyin_2",
+        "x": 0.32,
+        "life": "students",
+        "ask": "Who built al-Qarawiyyin?"
+      },
+      "interaction": {
+        "type": "build",
+        "prompt": "Build the walls brick by brick, then fill the shelves with books!",
+        "stages": [
+          {
+            "item": "brick",
+            "count": 8,
+            "target": "walls"
+          },
+          {
+            "item": "book",
+            "count": 6,
+            "target": "shelves"
+          }
+        ]
+      },
+      "story": [
+        "Fatima al-Fihri is said to have used the money she inherited from her father to build a masjid in the city of Fez.",
+        "It grew into al-Qarawiyyin, a place of learning that is often called the oldest university in the world still teaching today!"
+      ],
+      "todayWeUse": "Universities everywhere carry on the same idea: a place where people come together to learn.",
+      "tryAtHome": {
+        "title": "Start a little library",
+        "steps": [
+          "Choose a shelf or a box at home for your books.",
+          "Sort your books by colour, size or favourites.",
+          "Lend one to a friend or sibling, just like a real library!"
+        ],
+        "safety": ""
+      },
+      "narration": {
+        "prompt": {
+          "tts": "Build the walls brick by brick, then fill the shelves with books!",
+          "audio": "audio/fatima-al-fihri_prompt.mp3"
+        },
+        "story": {
+          "tts": "فَاطِمَةُ الفِهْرِيّ is said to have used the money she inherited from her father to build a مَسْجِد in the city of فَاس. It grew into القَرَوِيِّين, a place of learning that is often called the oldest university in the world still teaching today!",
+          "audio": "audio/fatima-al-fihri_story.mp3"
+        },
+        "today": {
+          "tts": "Universities everywhere carry on the same idea: a place where people come together to learn.",
+          "audio": "audio/fatima-al-fihri_today.mp3"
+        },
+        "tryTitle": {
+          "tts": "Start a little library",
+          "audio": "audio/fatima-al-fihri_try_title.mp3"
+        },
+        "trySteps": {
+          "tts": "Choose a shelf or a box at home for your books. Sort your books by colour, size or favourites. Lend one to a friend or sibling, just like a real library!",
+          "audio": "audio/fatima-al-fihri_try_steps.mp3"
+        },
+        "ask": {
+          "tts": "Who built القَرَوِيِّين?",
+          "audio": "audio/fatima-al-fihri_ask.mp3"
+        }
+      }
+    },
+    {
+      "id": "ibn-battuta",
+      "order": 5,
+      "name": "Ibn Battuta",
+      "nameAr": "ابن بطوطة",
+      "place": "Tangier, Morocco",
+      "years": "1304–1368",
+      "character": {
+        "sprite": "char_ibn_battuta",
+        "look": "A young traveller with a short beard, a travelling cloak and a turban, with a map under his arm."
+      },
+      "building": {
+        "name": "Caravanserai",
+        "art": "building_caravanserai",
+        "x": 0.41,
+        "life": "caravan",
+        "ask": "Who built the caravanserai?"
+      },
+      "interaction": {
+        "type": "route",
+        "prompt": "Trace Ibn Battuta's journey on the map, from Morocco to Makkah, and all the way to China!",
+        "stops": [
+          "Tangier",
+          "Cairo",
+          "Makkah",
+          "Delhi",
+          "China"
+        ],
+        "countTo": 30,
+        "unit": "years"
+      },
+      "story": [
+        "When Ibn Battuta was 21, he set off from Morocco to make Hajj. But he didn't stop there!",
+        "He kept travelling for about 30 years, across Africa, Arabia, India and all the way to China, and wrote a famous book about everything he saw."
+      ],
+      "todayWeUse": "His book still teaches us what life was like in many countries long ago.",
+      "tryAtHome": {
+        "title": "Map a journey",
+        "steps": [
+          "Find a map, or draw one with a grown-up.",
+          "Mark where you live, and where a family member or friend lives.",
+          "Trace the route between them. How would you travel there?"
+        ],
+        "safety": ""
+      },
+      "narration": {
+        "prompt": {
+          "tts": "Trace ابْنُ بَطُّوطَة's journey on the map, from Morocco to مَكَّة, and all the way to China!",
+          "audio": "audio/ibn-battuta_prompt.mp3"
+        },
+        "story": {
+          "tts": "When ابْنُ بَطُّوطَة was twenty-one, he set off from Morocco to make الحَجّ. But he didn't stop there! He kept travelling for about thirty years, across Africa, Arabia, India and all the way to China, and wrote a famous book about everything he saw.",
+          "audio": "audio/ibn-battuta_story.mp3"
+        },
+        "today": {
+          "tts": "His book still teaches us what life was like in many countries long ago.",
+          "audio": "audio/ibn-battuta_today.mp3"
+        },
+        "tryTitle": {
+          "tts": "Map a journey",
+          "audio": "audio/ibn-battuta_try_title.mp3"
+        },
+        "trySteps": {
+          "tts": "Find a map, or draw one with a grown-up. Mark where you live, and where a family member or friend lives. Trace the route between them. How would you travel there?",
+          "audio": "audio/ibn-battuta_try_steps.mp3"
+        },
+        "ask": {
+          "tts": "Who built the caravanserai?",
+          "audio": "audio/ibn-battuta_ask.mp3"
+        }
+      }
+    },
+    {
+      "id": "al-khwarizmi",
+      "order": 6,
+      "name": "Al-Khwarizmi",
+      "nameAr": "الخوارزمي",
+      "place": "Baghdad",
+      "years": "around 780–850",
+      "character": {
+        "sprite": "char_al_khwarizmi",
+        "look": "A cheerful man with a dark beard and a blue turban, holding a slate covered in numbers."
+      },
+      "building": {
+        "name": "House of Wisdom",
+        "art": "building_wisdom",
+        "x": 0.5,
+        "life": "windows",
+        "ask": "Who built the House of Wisdom?"
+      },
+      "interaction": {
+        "type": "balance",
+        "prompt": "One bag is a mystery! Add weights to the other side until the scales balance, and find out how heavy it is.",
+        "left": [
+          {
+            "label": "?",
+            "value": 5
+          },
+          {
+            "label": "2",
+            "value": 2
+          }
+        ],
+        "rightStart": [
+          {
+            "label": "3",
+            "value": 3
+          }
+        ],
+        "weights": [
+          1,
+          1,
+          2,
+          3
+        ],
+        "answer": 5
+      },
+      "story": [
+        "Al-Khwarizmi worked in a great centre of learning in Baghdad called the House of Wisdom.",
+        "He wrote a book about solving puzzles with missing numbers, just like the scales. The word algebra comes from his book, and the word algorithm comes from his name!"
+      ],
+      "todayWeUse": "Computers, phones and games all follow algorithms, step-by-step instructions, every single second.",
+      "tryAtHome": {
+        "title": "Make a balance scale",
+        "steps": [
+          "Hang a coat hanger on a door handle.",
+          "Tie a paper cup to each end with string.",
+          "Put coins or small toys in each cup. Can you make them balance?"
+        ],
+        "safety": "Ask a grown-up to help tie the string."
+      },
+      "narration": {
+        "prompt": {
+          "tts": "One bag is a mystery! Add weights to the other side until the scales balance, and find out how heavy it is.",
+          "audio": "audio/al-khwarizmi_prompt.mp3"
+        },
+        "story": {
+          "tts": "الخَوَارِزْمِيّ worked in a great centre of learning in بَغْدَاد called the House of Wisdom. He wrote a book about solving puzzles with missing numbers, just like the scales. The word algebra comes from his book, and the word algorithm comes from his name!",
+          "audio": "audio/al-khwarizmi_story.mp3"
+        },
+        "today": {
+          "tts": "Computers, phones and games all follow algorithms, step-by-step instructions, every single second.",
+          "audio": "audio/al-khwarizmi_today.mp3"
+        },
+        "tryTitle": {
+          "tts": "Make a balance scale",
+          "audio": "audio/al-khwarizmi_try_title.mp3"
+        },
+        "trySteps": {
+          "tts": "Hang a coat hanger on a door handle. Tie a paper cup to each end with string. Put coins or small toys in each cup. Can you make them balance?",
+          "audio": "audio/al-khwarizmi_try_steps.mp3"
+        },
+        "trySafety": {
+          "tts": "Ask a grown-up to help tie the string.",
+          "audio": "audio/al-khwarizmi_try_safety.mp3"
+        },
+        "ask": {
+          "tts": "Who built the House of Wisdom?",
+          "audio": "audio/al-khwarizmi_ask.mp3"
+        }
+      }
+    },
+    {
+      "id": "jabir-ibn-hayyan",
+      "order": 7,
+      "name": "Jabir ibn Hayyan",
+      "nameAr": "جابر بن حيان",
+      "place": "Kufa",
+      "years": "8th century",
+      "character": {
+        "sprite": "char_jabir_ibn_hayyan",
+        "look": "A curious man with a neat dark beard and a white turban, wearing a long apron, holding a glass flask."
+      },
+      "building": {
+        "name": "Chemistry lab",
+        "art": "building_lab_2",
+        "x": 0.59,
+        "life": "steam",
+        "ask": "Who built the chemistry lab?"
+      },
+      "interaction": {
+        "type": "distill",
+        "prompt": "Warm the flask of muddy water, and watch what happens!",
+        "start": "muddy_water",
+        "result": "clean_water"
+      },
+      "story": [
+        "Jabir ibn Hayyan is called the father of chemistry. Many books were written in his name, some probably by his students later on.",
+        "They describe how to heat a liquid until it turns to steam, then cool the steam so it drips back as pure water. This is called distilling!"
+      ],
+      "todayWeUse": "Distilling is still used to make clean water and medicines.",
+      "tryAtHome": {
+        "title": "Make water appear",
+        "steps": [
+          "Fill a glass with ice and a little cold water.",
+          "Wait a few minutes.",
+          "Look at the outside of the glass. Where did those droplets come from? They came from the air!"
+        ],
+        "safety": "No heat or fire needed for this one."
+      },
+      "narration": {
+        "prompt": {
+          "tts": "Warm the flask of muddy water, and watch what happens!",
+          "audio": "audio/jabir-ibn-hayyan_prompt.mp3"
+        },
+        "story": {
+          "tts": "جَابِرُ بْنُ حَيَّان is called the father of chemistry. Many books were written in his name, some probably by his students later on. They describe how to heat a liquid until it turns to steam, then cool the steam so it drips back as pure water. This is called distilling!",
+          "audio": "audio/jabir-ibn-hayyan_story.mp3"
+        },
+        "today": {
+          "tts": "Distilling is still used to make clean water and medicines.",
+          "audio": "audio/jabir-ibn-hayyan_today.mp3"
+        },
+        "tryTitle": {
+          "tts": "Make water appear",
+          "audio": "audio/jabir-ibn-hayyan_try_title.mp3"
+        },
+        "trySteps": {
+          "tts": "Fill a glass with ice and a little cold water. Wait a few minutes. Look at the outside of the glass. Where did those droplets come from? They came from the air!",
+          "audio": "audio/jabir-ibn-hayyan_try_steps.mp3"
+        },
+        "trySafety": {
+          "tts": "No heat or fire needed for this one.",
+          "audio": "audio/jabir-ibn-hayyan_try_safety.mp3"
+        },
+        "ask": {
+          "tts": "Who built the chemistry lab?",
+          "audio": "audio/jabir-ibn-hayyan_ask.mp3"
+        }
+      }
+    },
+    {
+      "id": "al-razi",
+      "order": 8,
+      "name": "Al-Razi",
+      "nameAr": "الرازي",
+      "place": "Rayy and Baghdad",
+      "years": "865–925",
+      "character": {
+        "sprite": "char_al_razi",
+        "look": "A gentle doctor with a grey beard and a cream turban, carrying a small leather bag of medicines."
+      },
+      "building": {
+        "name": "Hospital",
+        "art": "building_hospital_2",
+        "x": 0.68,
+        "life": "flag",
+        "ask": "Who built the hospital?"
+      },
+      "interaction": {
+        "type": "site-test",
+        "prompt": "Hang a piece of meat in four parts of the city, wait, then choose where it stayed freshest!",
+        "spots": [
+          "market",
+          "river",
+          "garden",
+          "hill"
+        ],
+        "best": "hill"
+      },
+      "story": [
+        "Al-Razi was a famous doctor who looked after sick people in Baghdad. He was the first to clearly explain the difference between two illnesses, smallpox and measles.",
+        "The story goes that to choose a place for a new hospital, he hung meat in different parts of the city, and picked the spot where it stayed fresh the longest, where the air was cleanest!"
+      ],
+      "todayWeUse": "Hospitals today still care about clean air and keeping germs away.",
+      "tryAtHome": {
+        "title": "The bread test",
+        "steps": [
+          "Put one slice of bread in a sealed bag, and another on a plate.",
+          "Check them each day for a few days.",
+          "Which one stays fresh longer?"
+        ],
+        "safety": "Don't touch or eat the bread. Ask a grown-up to throw it away at the end."
+      },
+      "narration": {
+        "prompt": {
+          "tts": "Hang a piece of meat in four parts of the city, wait, then choose where it stayed freshest!",
+          "audio": "audio/al-razi_prompt.mp3"
+        },
+        "story": {
+          "tts": "الرَّازِيّ was a famous doctor who looked after sick people in بَغْدَاد. He was the first to clearly explain the difference between two illnesses, smallpox and measles. The story goes that to choose a place for a new hospital, he hung meat in different parts of the city, and picked the spot where it stayed fresh the longest, where the air was cleanest!",
+          "audio": "audio/al-razi_story.mp3"
+        },
+        "today": {
+          "tts": "Hospitals today still care about clean air and keeping germs away.",
+          "audio": "audio/al-razi_today.mp3"
+        },
+        "tryTitle": {
+          "tts": "The bread test",
+          "audio": "audio/al-razi_try_title.mp3"
+        },
+        "trySteps": {
+          "tts": "Put one slice of bread in a sealed bag, and another on a plate. Check them each day for a few days. Which one stays fresh longer?",
+          "audio": "audio/al-razi_try_steps.mp3"
+        },
+        "trySafety": {
+          "tts": "Don't touch or eat the bread. Ask a grown-up to throw it away at the end.",
+          "audio": "audio/al-razi_try_safety.mp3"
+        },
+        "ask": {
+          "tts": "Who built the hospital?",
+          "audio": "audio/al-razi_ask.mp3"
+        }
+      }
+    },
+    {
+      "id": "ibn-sina",
+      "order": 9,
+      "name": "Ibn Sina",
+      "nameAr": "ابن سينا",
+      "place": "Bukhara and Hamadan",
+      "years": "980–1037",
+      "character": {
+        "sprite": "char_ibn_sina",
+        "look": "A wise doctor with a dark beard and a large white turban, holding an open book."
+      },
+      "building": {
+        "name": "School of medicine",
+        "art": "building_medicine",
+        "x": 0.77,
+        "life": "herbs",
+        "ask": "Who built the school of medicine?"
+      },
+      "interaction": {
+        "type": "doctor-match",
+        "prompt": "Help each patient! Drag the healthy habit that helps them.",
+        "pairs": [
+          {
+            "problem": "Very sleepy",
+            "habit": "A good night's sleep"
+          },
+          {
+            "problem": "Tummy ache",
+            "habit": "Washing hands before eating"
+          },
+          {
+            "problem": "Feeling tired",
+            "habit": "Eating fruit and vegetables"
+          },
+          {
+            "problem": "Stuffy head",
+            "habit": "Fresh air outside"
+          }
+        ]
+      },
+      "story": [
+        "Ibn Sina knew the whole Quran by heart when he was just ten years old!",
+        "He became a great doctor and wrote a huge book called the Canon of Medicine. Doctors studied it for about six hundred years."
+      ],
+      "todayWeUse": "Doctors still study patients carefully, test ideas, and write down what they learn, just like he did.",
+      "tryAtHome": {
+        "title": "Healthy habits chart",
+        "steps": [
+          "Draw a chart with the days of the week.",
+          "Each day, tick when you sleep well, wash your hands, eat fruit and play outside.",
+          "How many ticks can you get?"
+        ],
+        "safety": ""
+      },
+      "narration": {
+        "prompt": {
+          "tts": "Help each patient! Drag the healthy habit that helps them.",
+          "audio": "audio/ibn-sina_prompt.mp3"
+        },
+        "story": {
+          "tts": "ابْنُ سِينَا knew the whole <|phoneme_start|>K UH0 R AA1 N<|phoneme_end|> by heart when he was just ten years old! He became a great doctor and wrote a huge book called the Canon of Medicine. Doctors studied it for about six hundred years.",
+          "audio": "audio/ibn-sina_story.mp3"
+        },
+        "today": {
+          "tts": "Doctors still study patients carefully, test ideas, and write down what they learn, just like he did.",
+          "audio": "audio/ibn-sina_today.mp3"
+        },
+        "tryTitle": {
+          "tts": "Healthy habits chart",
+          "audio": "audio/ibn-sina_try_title.mp3"
+        },
+        "trySteps": {
+          "tts": "Draw a chart with the days of the week. Each day, tick when you sleep well, wash your hands, eat fruit and play outside. How many ticks can you get?",
+          "audio": "audio/ibn-sina_try_steps.mp3"
+        },
+        "ask": {
+          "tts": "Who built the school of medicine?",
+          "audio": "audio/ibn-sina_ask.mp3"
+        }
+      }
+    },
+    {
+      "id": "al-tusi",
+      "order": 10,
+      "name": "Nasir al-Din al-Tusi",
+      "nameAr": "نصير الدين الطوسي",
+      "place": "Tus and Maragha",
+      "years": "1201–1274",
+      "character": {
+        "sprite": "char_al_tusi",
+        "look": "A smiling astronomer with a grey beard and a blue turban, pointing up at the stars."
+      },
+      "building": {
+        "name": "Observatory",
+        "art": "building_observatory_2",
+        "x": 0.86,
+        "life": "dome",
+        "ask": "Who built the observatory?"
+      },
+      "interaction": {
+        "type": "tusi-spin",
+        "prompt": "Spin the small circle inside the big one, and watch the red dot!",
+        "result": "straight_line"
+      },
+      "story": [
+        "Al-Tusi built a great observatory in Maragha, where astronomers studied the stars and planets.",
+        "He discovered that if a small circle rolls inside a circle twice as big, a dot on it moves in a perfectly straight line! It helped explain how planets move. It's called the Tusi couple."
+      ],
+      "todayWeUse": "His ideas about circles and motion helped later astronomers, and engineers still use the same trick in some machines.",
+      "tryAtHome": {
+        "title": "Moon diary",
+        "steps": [
+          "Each night for a week, look at the moon with a grown-up.",
+          "Draw its shape in a notebook.",
+          "Does it get bigger or smaller?"
+        ],
+        "safety": "Always go outside at night with a grown-up."
+      },
+      "narration": {
+        "prompt": {
+          "tts": "Spin the small circle inside the big one, and watch the red dot!",
+          "audio": "audio/al-tusi_prompt.mp3"
+        },
+        "story": {
+          "tts": "الطُّوسِيّ built a great observatory in مَرَاغَة, where astronomers studied the stars and planets. He discovered that if a small circle rolls inside a circle twice as big, a dot on it moves in a perfectly straight line! It helped explain how planets move. It's called the طُوسِيّ couple.",
+          "audio": "audio/al-tusi_story.mp3"
+        },
+        "today": {
+          "tts": "His ideas about circles and motion helped later astronomers, and engineers still use the same trick in some machines.",
+          "audio": "audio/al-tusi_today.mp3"
+        },
+        "tryTitle": {
+          "tts": "Moon diary",
+          "audio": "audio/al-tusi_try_title.mp3"
+        },
+        "trySteps": {
+          "tts": "Each night for a week, look at the moon with a grown-up. Draw its shape in a notebook. Does it get bigger or smaller?",
+          "audio": "audio/al-tusi_try_steps.mp3"
+        },
+        "trySafety": {
+          "tts": "Always go outside at night with a grown-up.",
+          "audio": "audio/al-tusi_try_safety.mp3"
+        },
+        "ask": {
+          "tts": "Who built the observatory?",
+          "audio": "audio/al-tusi_ask.mp3"
+        }
+      }
+    },
+    {
+      "id": "mariam-al-astrulabiya",
+      "order": 11,
+      "name": "Mariam al-Astrulabiya",
+      "nameAr": "مريم الأسطرلابية",
+      "place": "Aleppo",
+      "years": "10th century",
+      "character": {
+        "sprite": "char_mariam_al_astrulabiya",
+        "look": "A young woman in a long dress and a deep blue hijab, holding a shining brass astrolabe."
+      },
+      "building": {
+        "name": "Astrolabe workshop",
+        "art": "building_astrolabe_2",
+        "x": 0.95,
+        "life": "astrolabe",
+        "ask": "Who built the astrolabe workshop?"
+      },
+      "interaction": {
+        "type": "rotate",
+        "prompt": "Turn the rings of the astrolabe until the star lines up with the pointer!",
+        "rings": 2,
+        "target": "bright_star"
+      },
+      "story": [
+        "Mariam lived in the city of Aleppo, and she made astrolabes, beautiful brass instruments that work like a map of the sky.",
+        "With an astrolabe, people could tell the time at night, find directions, and work out the times of prayer and the direction of the qibla."
+      ],
+      "todayWeUse": "Like the astrolabe, maps and compasses still help us find our way.",
+      "tryAtHome": {
+        "title": "Find the brightest star",
+        "steps": [
+          "On a clear night, go outside with a grown-up.",
+          "Look up and find the brightest star or planet you can see.",
+          "Check it again tomorrow night. Is it in the same place?"
+        ],
+        "safety": "Always go outside at night with a grown-up."
+      },
+      "narration": {
+        "prompt": {
+          "tts": "Turn the rings of the astrolabe until the star lines up with the pointer!",
+          "audio": "audio/mariam-al-astrulabiya_prompt.mp3"
+        },
+        "story": {
+          "tts": "مَرْيَم lived in the city of حَلَب, and she made astrolabes, beautiful brass instruments that work like a map of the sky. With an astrolabe, people could tell the time at night, find directions, and work out the times of prayer and the direction of the القِبْلَة.",
+          "audio": "audio/mariam-al-astrulabiya_story.mp3"
+        },
+        "today": {
+          "tts": "Like the astrolabe, maps and compasses still help us find our way.",
+          "audio": "audio/mariam-al-astrulabiya_today.mp3"
+        },
+        "tryTitle": {
+          "tts": "Find the brightest star",
+          "audio": "audio/mariam-al-astrulabiya_try_title.mp3"
+        },
+        "trySteps": {
+          "tts": "On a clear night, go outside with a grown-up. Look up and find the brightest star or planet you can see. Check it again tomorrow night. Is it in the same place?",
+          "audio": "audio/mariam-al-astrulabiya_try_steps.mp3"
+        },
+        "trySafety": {
+          "tts": "Always go outside at night with a grown-up.",
+          "audio": "audio/mariam-al-astrulabiya_try_safety.mp3"
+        },
+        "ask": {
+          "tts": "Who built the astrolabe workshop?",
+          "audio": "audio/mariam-al-astrulabiya_ask.mp3"
+        }
+      }
+    }
+  ]
+}

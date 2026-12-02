@@ -1,0 +1,24 @@
+{
+  "id": "trim-umrah",
+  "title": "Trim the hair", "subtitle": "Umrah complete!",
+  "scene": "scenes/trim-umrah.webp",
+  "steps": [
+    { "id": "trim-1", "type": "explain", "narration": {
+        "lines_0": { "tts": "To finish <|phoneme_start|>UW1 M R AA0<|phoneme_end|>, pilgrims cut their hair.", "audio": "activities/shared/audio/trim-1_lines_0.mp3" }
+      }, "lines": [
+      "To finish Umrah, pilgrims cut their hair."
+    ]},
+    { "id": "trim-2", "type": "drag", "narration": {
+        "intro_0": { "tts": "Drag the scissors to each of them.", "audio": "activities/shared/audio/trim-2_intro_0.mp3" },
+        "text_0": { "tts": "Men shave their heads or cut their hair short all over.", "audio": "activities/shared/audio/trim-2_text_0.mp3" },
+        "text_1": { "tts": "Women trim just a little, about a fingertip's length.", "audio": "activities/shared/audio/trim-2_text_1.mp3" },
+        "doneText_0": { "tts": "مَاشَاءَ اللَّه! <|phoneme_start|>UW1 M R AA0<|phoneme_end|> is complete!", "audio": "activities/shared/audio/trim-2_doneText_0.mp3" }
+      }, "intro": "Drag the scissors to each of them.",
+      "items": [ { "id": "scissors", "label": "Scissors", "sprite": "scissors" } ],
+      "targets": [
+        { "id": "man", "figure": "man_ihram", "anchor": { "x": 0.35, "y": 0.45 }, "accepts": ["scissors"], "text": "Men shave their heads or cut their hair short all over." },
+        { "id": "woman", "figure": "woman_ihram", "anchor": { "x": 0.65, "y": 0.45 }, "accepts": ["scissors"], "text": "Women trim just a little, about a fingertip's length." }
+      ],
+      "doneText": "Masha'Allah! Umrah is complete!" }
+  ]
+}

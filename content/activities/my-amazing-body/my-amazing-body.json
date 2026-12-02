@@ -1,0 +1,511 @@
+{
+  "type": "body",
+  "version": 2,
+  "premium": false,
+  "storagePath": "activities/my-amazing-body/v1/",
+  "cardArt": "my-amazing-body",
+  "title": "My amazing body",
+  "facesAllowed": true,
+  "intro": {
+    "lines": [
+      "Assalamu alaikum! Did you know that one of the most amazing things Allah made is you?",
+      "Allah says: and in yourselves, do you not see? Let's discover nine wonders inside your body!"
+    ],
+    "ayah": {
+      "arabic": "وَفِي أَنْفُسِكُمْ أَفَلَا تُبْصِرُونَ",
+      "transliteration": "Wa fi anfusikum afala tubsirun",
+      "meaning": "And in yourselves too. Do you not see?",
+      "ref": "Adh-Dhariyat 51:21"
+    },
+    "narration": {
+      "text": {
+        "tts": "السَّلَامُ عَلَيْكُم! Did you know that one of the most amazing things الله made is you? الله says: and in yourselves, do you not see? Let's discover nine wonders inside your body!",
+        "audio": "audio/intro_text.mp3"
+      },
+      "ayahArabic": {
+        "tts": "وَفِي أَنْفُسِكُمْ أَفَلَا تُبْصِرُونَ",
+        "audio": "audio/intro_ayah_arabic.mp3"
+      },
+      "ayahMeaning": {
+        "tts": "And in yourselves too. Do you not see?",
+        "audio": "audio/intro_ayah_meaning.mp3"
+      }
+    }
+  },
+  "character": {
+    "choose": [
+      "boy",
+      "girl"
+    ],
+    "skinTones": [
+      "#F9DCC4",
+      "#F1C29B",
+      "#D9A06F",
+      "#B5784A",
+      "#8A5634",
+      "#5E3A24"
+    ],
+    "looks": {
+      "boy": "A cheerful boy of about seven in a long light-blue shirt and trousers, with a small white kufi.",
+      "girl": "A cheerful girl of about seven in a long dress and a soft pink hijab."
+    },
+    "note": "Organs and bones are shown only in a round, friendly 'x-ray bubble' over the child's clothes, cartoon-style. Clothes always stay on.",
+    "lines": {
+      "kind": "Choose your explorer! Are you a boy or a girl?",
+      "skin": "Now choose your skin colour."
+    },
+    "narration": {
+      "kind": {
+        "tts": "Choose your explorer! Are you a boy or a girl?",
+        "audio": "audio/choose_kind.mp3"
+      },
+      "skin": {
+        "tts": "Now choose your skin colour.",
+        "audio": "audio/choose_skin.mp3"
+      }
+    }
+  },
+  "hintAfterSeconds": 8,
+  "badge": {
+    "id": "body_wonders",
+    "label": "Body explorer"
+  },
+  "parts": [
+    {
+      "id": "heart",
+      "order": 1,
+      "spot": "chest-left",
+      "title": "The heart that never rests",
+      "text": [
+        "Your heart is a strong muscle about the size of your fist. It pumps blood all around your body.",
+        "It beats about a hundred thousand times every day, even when you're fast asleep, and it never takes a break!"
+      ],
+      "interaction": {
+        "type": "rhythm",
+        "prompt": "Tap along with the heartbeat: ba-dum, ba-dum!",
+        "beats": 8
+      },
+      "tryNow": "Put your hand on your chest. Can you feel your heart beating? Now jump up and down ten times, and feel it again!",
+      "narration": {
+        "title": {
+          "tts": "The heart that never rests",
+          "audio": "audio/heart_title.mp3"
+        },
+        "text": {
+          "tts": "Your heart is a strong muscle about the size of your fist. It pumps blood all around your body. It beats about a hundred thousand times every day, even when you're fast asleep, and it never takes a break!",
+          "audio": "audio/heart_text.mp3"
+        },
+        "prompt": {
+          "tts": "Tap along with the heartbeat: ba-dum, ba-dum!",
+          "audio": "audio/heart_prompt.mp3"
+        },
+        "try": {
+          "tts": "Put your hand on your chest. Can you feel your heart beating? Now jump up and down ten times, and feel it again!",
+          "audio": "audio/heart_try.mp3"
+        }
+      }
+    },
+    {
+      "id": "lungs",
+      "order": 2,
+      "spot": "chest",
+      "title": "Breathing in and out",
+      "text": [
+        "Your lungs fill with air like two balloons, and give your body the fresh air it needs.",
+        "You breathe about twenty thousand times a day, and you hardly ever think about it!"
+      ],
+      "interaction": {
+        "type": "breathe",
+        "prompt": "Press and hold to breathe in slowly, then let go to breathe out. Do it three times!",
+        "cycles": 3
+      },
+      "tryNow": "Take a slow, deep breath in, and a slow breath out. That's how to feel calm when you're upset.",
+      "narration": {
+        "title": {
+          "tts": "Breathing in and out",
+          "audio": "audio/lungs_title.mp3"
+        },
+        "text": {
+          "tts": "Your lungs fill with air like two balloons, and give your body the fresh air it needs. You breathe about twenty thousand times a day, and you hardly ever think about it!",
+          "audio": "audio/lungs_text.mp3"
+        },
+        "prompt": {
+          "tts": "Press and hold to breathe in slowly, then let go to breathe out. Do it three times!",
+          "audio": "audio/lungs_prompt.mp3"
+        },
+        "try": {
+          "tts": "Take a slow, deep breath in, and a slow breath out. That's how to feel calm when you're upset.",
+          "audio": "audio/lungs_try.mp3"
+        }
+      }
+    },
+    {
+      "id": "fingerprints",
+      "order": 3,
+      "spot": "hand",
+      "title": "Fingerprints like no one else",
+      "text": [
+        "Look at the tip of your finger. Those tiny swirly lines are your fingerprint.",
+        "No one in the whole world has the same fingerprints as you, not even twins! Allah tells us He can make even our fingertips perfectly."
+      ],
+      "ayah": {
+        "arabic": "بَلَىٰ قَادِرِينَ عَلَىٰ أَنْ نُسَوِّيَ بَنَانَهُ",
+        "transliteration": "Bala qadirina 'ala an nusawwiya bananah",
+        "meaning": "Yes, We are able to shape even his fingertips perfectly.",
+        "ref": "Al-Qiyamah 75:4"
+      },
+      "interaction": {
+        "type": "fingerprint",
+        "prompt": "Press your finger on the glowing pad and hold it!",
+        "doneLine": "Only you have this one!"
+      },
+      "tryNow": "Look closely at your fingertips. Do your fingers all have the same pattern?",
+      "narration": {
+        "title": {
+          "tts": "Fingerprints like no one else",
+          "audio": "audio/fingerprints_title.mp3"
+        },
+        "text": {
+          "tts": "Look at the tip of your finger. Those tiny swirly lines are your fingerprint. No one in the whole world has the same fingerprints as you, not even twins! الله tells us He can make even our fingertips perfectly.",
+          "audio": "audio/fingerprints_text.mp3"
+        },
+        "prompt": {
+          "tts": "Press your finger on the glowing pad and hold it!",
+          "audio": "audio/fingerprints_prompt.mp3"
+        },
+        "ayahArabic": {
+          "tts": "بَلَىٰ قَادِرِينَ عَلَىٰ أَنْ نُسَوِّيَ بَنَانَهُ",
+          "audio": "audio/fingerprints_ayah_arabic.mp3"
+        },
+        "ayahMeaning": {
+          "tts": "Yes, We are able to shape even his fingertips perfectly.",
+          "audio": "audio/fingerprints_ayah_meaning.mp3"
+        },
+        "try": {
+          "tts": "Look closely at your fingertips. Do your fingers all have the same pattern?",
+          "audio": "audio/fingerprints_try.mp3"
+        },
+        "done": {
+          "tts": "Only you have this one!",
+          "audio": "audio/fingerprints_done.mp3"
+        }
+      }
+    },
+    {
+      "id": "eyes",
+      "order": 4,
+      "spot": "eyes",
+      "title": "Two amazing eyes",
+      "text": [
+        "Your eyes can see millions of colours, and they blink by themselves to stay clean and wet.",
+        "Allah reminds us: have We not given him two eyes?"
+      ],
+      "ayah": {
+        "arabic": "أَلَمْ نَجْعَلْ لَهُ عَيْنَيْنِ",
+        "transliteration": "Alam naj'al lahu 'aynayn",
+        "meaning": "Have We not given him two eyes?",
+        "ref": "Al-Balad 90:8"
+      },
+      "interaction": {
+        "type": "colours",
+        "prompt": "Tap the eyes, then tap every colour you can find!",
+        "count": 6,
+        "colours": [
+          "red",
+          "orange",
+          "yellow",
+          "green",
+          "blue",
+          "purple"
+        ]
+      },
+      "tryNow": "Count how many times you blink in one minute, with a grown-up timing you.",
+      "narration": {
+        "title": {
+          "tts": "Two amazing eyes",
+          "audio": "audio/eyes_title.mp3"
+        },
+        "text": {
+          "tts": "Your eyes can see millions of colours, and they blink by themselves to stay clean and wet. الله reminds us: have We not given him two eyes?",
+          "audio": "audio/eyes_text.mp3"
+        },
+        "prompt": {
+          "tts": "Tap the eyes, then tap every colour you can find!",
+          "audio": "audio/eyes_prompt.mp3"
+        },
+        "ayahArabic": {
+          "tts": "أَلَمْ نَجْعَلْ لَهُ عَيْنَيْنِ",
+          "audio": "audio/eyes_ayah_arabic.mp3"
+        },
+        "ayahMeaning": {
+          "tts": "Have We not given him two eyes?",
+          "audio": "audio/eyes_ayah_meaning.mp3"
+        },
+        "try": {
+          "tts": "Count how many times you blink in one minute, with a grown-up timing you.",
+          "audio": "audio/eyes_try.mp3"
+        },
+        "colour_red": {
+          "tts": "Red!",
+          "audio": "audio/eyes_colour_red.mp3"
+        },
+        "colour_orange": {
+          "tts": "Orange!",
+          "audio": "audio/eyes_colour_orange.mp3"
+        },
+        "colour_yellow": {
+          "tts": "Yellow!",
+          "audio": "audio/eyes_colour_yellow.mp3"
+        },
+        "colour_green": {
+          "tts": "Green!",
+          "audio": "audio/eyes_colour_green.mp3"
+        },
+        "colour_blue": {
+          "tts": "Blue!",
+          "audio": "audio/eyes_colour_blue.mp3"
+        },
+        "colour_purple": {
+          "tts": "Purple!",
+          "audio": "audio/eyes_colour_purple.mp3"
+        }
+      }
+    },
+    {
+      "id": "ears",
+      "order": 5,
+      "spot": "ears",
+      "title": "Ears that hear and balance",
+      "text": [
+        "Your ears catch sounds and send them to your brain, so you can hear the adhan, birds and your family.",
+        "Deep inside, your ears also help you keep your balance, so you don't fall over!"
+      ],
+      "interaction": {
+        "type": "where-sound",
+        "prompt": "Listen! Tap the side where the sound comes from.",
+        "rounds": 4
+      },
+      "tryNow": "Close your eyes and stand on one foot. How long can you balance?",
+      "narration": {
+        "title": {
+          "tts": "Ears that hear and balance",
+          "audio": "audio/ears_title.mp3"
+        },
+        "text": {
+          "tts": "Your ears catch sounds and send them to your brain, so you can hear the الأَذَان, birds and your family. Deep inside, your ears also help you keep your balance, so you don't fall over!",
+          "audio": "audio/ears_text.mp3"
+        },
+        "prompt": {
+          "tts": "Listen! Tap the side where the sound comes from.",
+          "audio": "audio/ears_prompt.mp3"
+        },
+        "try": {
+          "tts": "Close your eyes and stand on one foot. How long can you balance?",
+          "audio": "audio/ears_try.mp3"
+        }
+      }
+    },
+    {
+      "id": "brain",
+      "order": 6,
+      "spot": "head",
+      "title": "Your busy brain",
+      "text": [
+        "Your brain is in charge of your whole body. It helps you think, learn, remember and feel.",
+        "Allah gave us hearing, sight and hearts to understand, so that we can be thankful."
+      ],
+      "interaction": {
+        "type": "memory",
+        "prompt": "Look at the three things, then remember them when they're hidden!",
+        "items": 3
+      },
+      "tryNow": "Try to learn a short surah, like Al-Ikhlas. Your brain will remember it for life!",
+      "narration": {
+        "title": {
+          "tts": "Your busy brain",
+          "audio": "audio/brain_title.mp3"
+        },
+        "text": {
+          "tts": "Your brain is in charge of your whole body. It helps you think, learn, remember and feel. الله gave us hearing, sight and hearts to understand, so that we can be thankful.",
+          "audio": "audio/brain_text.mp3"
+        },
+        "prompt": {
+          "tts": "Look at the three things, then remember them when they're hidden!",
+          "audio": "audio/brain_prompt.mp3"
+        },
+        "try": {
+          "tts": "Try to learn a short soorah, like الإِخْلَاص. Your brain will remember it for life!",
+          "audio": "audio/brain_try.mp3"
+        }
+      }
+    },
+    {
+      "id": "bones",
+      "order": 7,
+      "spot": "body",
+      "title": "Bones that hold you up",
+      "text": [
+        "Bones are like a strong frame that holds you up and protects the soft parts inside you.",
+        "Babies are born with around three hundred bones, but some join together as they grow, so grown-ups have 206!"
+      ],
+      "interaction": {
+        "type": "xray",
+        "prompt": "Slide the x-ray glass over the body to see the bones!"
+      },
+      "tryNow": "Drink milk and run around outside. It helps your bones grow strong!",
+      "narration": {
+        "title": {
+          "tts": "Bones that hold you up",
+          "audio": "audio/bones_title.mp3"
+        },
+        "text": {
+          "tts": "Bones are like a strong frame that holds you up and protects the soft parts inside you. Babies are born with around three hundred bones, but some join together as they grow, so grown-ups have two hundred and six!",
+          "audio": "audio/bones_text.mp3"
+        },
+        "prompt": {
+          "tts": "Slide the x-ray glass over the body to see the bones!",
+          "audio": "audio/bones_prompt.mp3"
+        },
+        "try": {
+          "tts": "Drink milk and run around outside. It helps your bones grow strong!",
+          "audio": "audio/bones_try.mp3"
+        }
+      }
+    },
+    {
+      "id": "tummy",
+      "order": 8,
+      "spot": "tummy",
+      "title": "Your tummy",
+      "text": [
+        "Your tummy turns the food you eat into energy, to help you grow, play and learn.",
+        "The Prophet ﷺ taught us not to overfill our tummies: a third for food, a third for drink, and a third left for air."
+      ],
+      "interaction": {
+        "type": "plate",
+        "prompt": "Fill the plate the Sunnah way: some food, some drink, and some space left!",
+        "items": [
+          "dates",
+          "bread",
+          "fruit",
+          "water"
+        ],
+        "fullLine": "Leave some space!"
+      },
+      "tryNow": "At your next meal, say Bismillah, eat with your right hand, and stop before you're too full.",
+      "narration": {
+        "title": {
+          "tts": "Your tummy",
+          "audio": "audio/tummy_title.mp3"
+        },
+        "text": {
+          "tts": "Your tummy turns the food you eat into energy, to help you grow, play and learn. The Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم taught us not to overfill our tummies: a third for food, a third for drink, and a third left for air.",
+          "audio": "audio/tummy_text.mp3"
+        },
+        "prompt": {
+          "tts": "Fill the plate the <|phoneme_start|>S UW1 N AH0<|phoneme_end|> way: some food, some drink, and some space left!",
+          "audio": "audio/tummy_prompt.mp3"
+        },
+        "try": {
+          "tts": "At your next meal, say بِسْمِلَّاه, eat with your right hand, and stop before you're too full.",
+          "audio": "audio/tummy_try.mp3"
+        },
+        "full": {
+          "tts": "Leave some space!",
+          "audio": "audio/tummy_full.mp3"
+        }
+      }
+    },
+    {
+      "id": "sleep",
+      "order": 9,
+      "spot": "whole",
+      "title": "Sleep to recharge",
+      "text": [
+        "When you sleep, your body rests and repairs itself, and your brain sorts out everything you learned that day.",
+        "Allah says He made our sleep for rest."
+      ],
+      "ayah": {
+        "arabic": "وَجَعَلْنَا نَوْمَكُمْ سُبَاتًا",
+        "transliteration": "Wa ja'alna nawmakum subata",
+        "meaning": "And We made your sleep for rest.",
+        "ref": "An-Naba 78:9"
+      },
+      "interaction": {
+        "type": "night",
+        "prompt": "Drag the moon up to turn day into night, and tuck in to sleep!"
+      },
+      "tryNow": "Tonight, make wudu before bed, lie on your right side, and say the sleeping dua.",
+      "narration": {
+        "title": {
+          "tts": "Sleep to recharge",
+          "audio": "audio/sleep_title.mp3"
+        },
+        "text": {
+          "tts": "When you sleep, your body rests and repairs itself, and your brain sorts out everything you learned that day. الله says He made our sleep for rest.",
+          "audio": "audio/sleep_text.mp3"
+        },
+        "prompt": {
+          "tts": "Drag the moon up to turn day into night, and tuck in to sleep!",
+          "audio": "audio/sleep_prompt.mp3"
+        },
+        "ayahArabic": {
+          "tts": "وَجَعَلْنَا نَوْمَكُمْ سُبَاتًا",
+          "audio": "audio/sleep_ayah_arabic.mp3"
+        },
+        "ayahMeaning": {
+          "tts": "And We made your sleep for rest.",
+          "audio": "audio/sleep_ayah_meaning.mp3"
+        },
+        "try": {
+          "tts": "Tonight, make وُضُوء before bed, lie on your right side, and say the sleeping دُعَاءْ.",
+          "audio": "audio/sleep_try.mp3"
+        }
+      }
+    }
+  ],
+  "finale": {
+    "lines": [
+      "Masha'Allah! Your heart, lungs, eyes, ears, brain, bones and fingertips: Allah made every part of you perfectly.",
+      "Allah says He created people in the best form. Let's thank Him with a dua the Prophet ﷺ taught."
+    ],
+    "ayah": {
+      "arabic": "لَقَدْ خَلَقْنَا الْإِنْسَانَ فِي أَحْسَنِ تَقْوِيمٍ",
+      "transliteration": "Laqad khalaqnal-insana fi ahsani taqwim",
+      "meaning": "We created people in the best form.",
+      "ref": "At-Tin 95:4"
+    },
+    "say": {
+      "arabic": "اللَّهُمَّ أَنْتَ حَسَّنْتَ خَلْقِي فَحَسِّنْ خُلُقِي",
+      "transliteration": "Allahumma anta hassanta khalqi fahassin khuluqi",
+      "meaning": "O Allah, You made my body beautiful, so make my character beautiful too."
+    },
+    "outro": "Alhamdulillah for my amazing body! Let's look after it, and use it to do good.",
+    "narration": {
+      "text": {
+        "tts": "مَاشَاءَ اللَّه! Your heart, lungs, eyes, ears, brain, bones and fingertips: الله made every part of you perfectly. الله says He created people in the best form. Let's thank Him with a دُعَاءْ the Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم taught.",
+        "audio": "audio/finale_text.mp3"
+      },
+      "ayahArabic": {
+        "tts": "لَقَدْ خَلَقْنَا الْإِنْسَانَ فِي أَحْسَنِ تَقْوِيمٍ",
+        "audio": "audio/finale_ayah_arabic.mp3"
+      },
+      "ayahMeaning": {
+        "tts": "We created people in the best form.",
+        "audio": "audio/finale_ayah_meaning.mp3"
+      },
+      "sayArabic": {
+        "tts": "اللَّهُمَّ أَنْتَ حَسَّنْتَ خَلْقِي فَحَسِّنْ خُلُقِي",
+        "audio": "audio/finale_say_arabic.mp3"
+      },
+      "sayMeaning": {
+        "tts": "O الله, You made my body beautiful, so make my character beautiful too.",
+        "audio": "audio/finale_say_meaning.mp3"
+      },
+      "outro": {
+        "tts": "الحَمْدُ لِلَّه for my amazing body! Let's look after it, and use it to do good.",
+        "audio": "audio/finale_outro.mp3"
+      }
+    }
+  }
+}

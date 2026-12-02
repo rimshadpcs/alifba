@@ -1,0 +1,19 @@
+{
+  "id": "ramadan-eid",
+  "title": "Ramadan and Eid",
+  "subtitle": "Crescents, lanterns and Eid joy",
+  "order": 5,
+  "visible": true,
+  "pages": [
+    { "id": "ramadan-night", "title": "Ramadan night", "caption": "Ramadan Mubarak!", "premium": false, "order": 1 },
+    { "id": "iftar-table", "title": "The iftar table", "caption": "Time to break the fast!", "premium": true, "order": 2 },
+    { "id": "lanterns", "title": "Lanterns", "caption": "Lanterns glow all through Ramadan.", "premium": true, "order": 3 },
+    { "id": "eid-morning", "title": "Eid morning", "caption": "Eid Mubarak!", "premium": true, "order": 4 },
+    { "id": "eid-al-adha", "title": "Eid al-Adha", "caption": "Eid al-Adha, the Eid of sacrifice.", "premium": true, "order": 5 },
+    { "id": "eid-street", "title": "Eid street", "caption": "The whole street is dressed up for Eid!", "premium": true, "order": 6 },
+    { "id": "masjid-lights", "title": "Masjid lights", "caption": "Lights twinkle on the masjid for Eid.", "premium": true, "order": 7 },
+    { "id": "new-moon", "title": "The new moon", "caption": "Look, the new moon! Ramadan is over, and tomorrow is Eid.", "premium": true, "order": 8 },
+    { "id": "eid-prayer", "title": "Eid prayer", "caption": "On Eid morning, Muslims pray together!", "premium": true, "order": 9 },
+    { "id": "sharing-basket", "title": "Sharing before Eid", "caption": "We give zakat al-fitr before the Eid prayer, so everyone can enjoy Eid.", "premium": true, "order": 10 }
+  ]
+}

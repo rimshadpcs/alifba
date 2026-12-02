@@ -219,6 +219,8 @@ enum class LessonButtonKind(val face: Color, val edge: Color, val text: Color) {
     Primary(LessonTheme.primary, LessonTheme.primaryEdge, Color.White),
     Correct(LessonTheme.correct, LessonTheme.correctEdge, Color.White),
     Wrong(LessonTheme.wrong, LessonTheme.wrongEdge, Color.White),
+    /** Paywall call to action */
+    Yellow(Color(0xFFFFC93C), Color(0xFFD9A21F), Color(0xFF141414)),
     Disabled(LessonTheme.line, LessonTheme.lineEdge, Color(0xFFA3A9BC))
 }
 

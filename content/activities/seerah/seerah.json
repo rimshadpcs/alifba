@@ -1,0 +1,781 @@
+{
+  "type": "journey", "version": 19, "format": 2, "premium": false, "storagePath": "activities/seerah/v1/", "cardArt": "seerah", "theme": "river",
+  "view": "diorama",
+  "intro": { "narration": {
+      "lines_0": { "tts": "السَّلَامُ عَلَيْكُم! Today we're sailing down a river through the life of our beloved Prophet مُحَمَّد صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم.", "audio": "audio/intro_lines_0.mp3" },
+      "lines_1": { "tts": "At every stop, we'll learn something beautiful about him, and something we can do too. Let's set sail!", "audio": "audio/intro_lines_1.mp3" }
+    },
+ 
+    "lines": [
+      "Assalamu alaikum! Today we're sailing down a river through the life of our beloved Prophet Muhammad ﷺ.",
+      "At every stop, we'll learn something beautiful about him, and something we can do too. Let's set sail!"
+    ]
+  },
+  "parts": [{ "id": "makkah", "order": 1, "title": "Life in Makkah" }, { "id": "madinah", "order": 2, "title": "Life in Madinah" }],
+  "finalStamp": "seerah_complete",
+  "stops": [
+    {
+      "id": "birth", "order": 1, "part": "makkah", "age": 0, "title": "Born in Makkah", "subtitle": "The Year of the Elephant",
+      "virtue": { "id": "allah-cares", "label": "Allah takes care of us" },
+      "scene": "scenes/birth.webp", "land": "valley",
+      "steps": [
+        {
+          "id": "madinah-0", "type": "sail", "narration": {
+              "intro_0": { "tts": "Cross the desert with the caravan, all the way to المَدِينَة!", "audio": "audio/madinah-0_intro_0.mp3" }
+            },
+ 
+          "fromAge": 53, "toAge": 53, "intro": "Cross the desert with the caravan, all the way to Madinah!", "mode": "caravan"
+        },
+        {
+          "id": "birth-1", "type": "explain", "narration": {
+              "lines_0": { "tts": "Our journey begins in مَكَّة, more than one thousand four hundred years ago.", "audio": "audio/birth-1_lines_0.mp3" },
+              "lines_1": { "tts": "مُحَمَّد صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم was born in a year called the Year of the Elephant.", "audio": "audio/birth-1_lines_1.mp3" }
+            },
+ 
+          "lines": ["Our journey begins in Makkah, more than 1,400 years ago.", "Muhammad ﷺ was born in a year called the Year of the Elephant."]
+        },
+        {
+          "id": "birth-2", "type": "explore", "narration": {
+              "intro_0": { "tts": "Tap the glowing spots to look around مَكَّة.", "audio": "audio/birth-2_intro_0.mp3" },
+              "text_0": { "tts": "The كَعْبَة stood in the middle of مَكَّة, built long before by إِبْرَاهِيم and إِسْمَاعِيل.", "audio": "audio/birth-2_text_0.mp3" },
+              "text_1": { "tts": "That year, a king named أَبْرَهَة came with elephants to destroy the كَعْبَة, but الله protected it with flocks of birds. You can read about it in soorah الفِيل.", "audio": "audio/birth-2_text_1.mp3" },
+              "text_2": { "tts": "His father عَبْدُ اللَّه passed away before he was born. His mother was آمِنَة, and his grandfather عَبْدُ المُطَّلِب looked after them.", "audio": "audio/birth-2_text_2.mp3" }
+            },
+ 
+          "intro": "Tap the glowing spots to look around Makkah.",
+          "hotspots": [
+            {
+              "id": "kaaba", "label": "The Kaaba", "sprite": "kaaba",
+              "anchor": { "x": 0.42, "y": 0.54 },
+              "text": "The Kaaba stood in the middle of Makkah, built long before by Ibrahim and Ismail."
+            },
+            {
+              "id": "elephant", "label": "Year of the Elephant", "sprite": "bird_flock",
+              "anchor": { "x": 0.64, "y": 0.54 },
+              "text": "That year, a king named Abraha came with elephants to destroy the Kaaba, but Allah protected it with flocks of birds. You can read about it in Surah Al-Fil."
+            },
+            {
+              "id": "family", "label": "His family", "sprite": "makkan_house",
+              "anchor": { "x": 0.86, "y": 0.54 },
+              "text": "His father Abdullah passed away before he was born. His mother was Aminah, and his grandfather Abd al-Muttalib looked after them."
+            }
+          ]
+        },
+        {
+          "id": "birth-3", "type": "explain", "narration": {
+              "lines_0": { "tts": "Even though he never met his father, الله was taking care of him all along.", "audio": "audio/birth-3_lines_0.mp3" }
+            },
+ 
+          "lines": ["Even though he never met his father, Allah was taking care of him all along."]
+        }
+      ]
+    },
+    {
+      "id": "growing-up", "order": 2, "part": "makkah", "age": 8, "title": "Growing up", "subtitle": "In the desert and in Makkah",
+      "virtue": { "id": "patience", "label": "Patience" },
+      "scene": "scenes/growing-up.webp", "land": "desert",
+      "steps": [
+        {
+          "id": "growing-1", "type": "sail", "narration": {
+              "intro_0": { "tts": "Sail to the next dock!", "audio": "audio/growing-1_intro_0.mp3" }
+            },
+ 
+          "fromAge": 0, "toAge": 4, "intro": "Sail to the next dock!"
+        },
+        {
+          "id": "growing-2", "type": "explain", "narration": {
+              "lines_0": { "tts": "As a baby, he was sent to live in the desert with a kind woman named حَلِيمَة, where the air was fresh and clean.", "audio": "audio/growing-2_lines_0.mp3" },
+              "lines_1": { "tts": "حَلِيمَة noticed something amazing: from the day he arrived, her animals gave more milk and her family had more blessings.", "audio": "audio/growing-2_lines_1.mp3" }
+            },
+ 
+          "lines": [
+            "As a baby, he was sent to live in the desert with a kind woman named Halimah, where the air was fresh and clean.",
+            "Halimah noticed something amazing: from the day he arrived, her animals gave more milk and her family had more blessings."
+          ]
+        },
+        {
+          "id": "growing-3", "type": "drag", "narration": {
+              "intro_0": { "tts": "Help حَلِيمَة! Drag the sheep back to the tent before sunset.", "audio": "audio/growing-3_intro_0.mp3" },
+              "doneText_0": { "tts": "All safe! Blessings came to حَلِيمَة's family.", "audio": "audio/growing-3_doneText_0.mp3" }
+            },
+ 
+          "intro": "Help Halimah! Drag the sheep back to the tent before sunset.",
+          "items": [{ "id": "sheep", "label": "Sheep", "sprite": "sheep", "count": 4 }],
+          "targets": [{ "id": "tent", "label": "Tent", "sprite": "bedouin_tent", "anchor": { "x": 0.75, "y": 0.5 }, "accepts": ["sheep"], "needed": 4 }],
+          "doneText": "All safe! Blessings came to Halimah's family."
+        },
+        { "id": "growing-4", "type": "sail", "fromAge": 4, "toAge": 8 },
+        {
+          "id": "growing-5", "type": "explain", "narration": {
+              "lines_0": { "tts": "When he was six, his mother آمِنَة passed away. Then, when he was eight, his grandfather passed away too.", "audio": "audio/growing-5_lines_0.mp3" },
+              "lines_1": { "tts": "His kind uncle أَبُو طَالِب took him into his home and loved him like his own son.", "audio": "audio/growing-5_lines_1.mp3" },
+              "lines_2": { "tts": "He had many sad days as a child, but he was always patient.", "audio": "audio/growing-5_lines_2.mp3" }
+            },
+ 
+          "lines": [
+            "When he was six, his mother Aminah passed away. Then, when he was eight, his grandfather passed away too.",
+            "His kind uncle Abu Talib took him into his home and loved him like his own son.",
+            "He had many sad days as a child, but he was always patient."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "al-amin", "order": 3, "part": "makkah", "age": 25, "title": "Al-Amin", "subtitle": "The trustworthy one",
+      "virtue": { "id": "honesty", "label": "Honesty" },
+      "scene": "scenes/al-amin.webp", "land": "valley",
+      "steps": [
+        {
+          "id": "amin-1", "type": "sail", "narration": {
+              "intro_0": { "tts": "Sail on as he grows up!", "audio": "audio/amin-1_intro_0.mp3" }
+            },
+ 
+          "fromAge": 8, "toAge": 20, "intro": "Sail on as he grows up!"
+        },
+        {
+          "id": "amin-2", "type": "explain", "narration": {
+              "lines_0": { "tts": "As a young man, he looked after sheep for the people of مَكَّة. Later, he became a trader.", "audio": "audio/amin-2_lines_0.mp3" },
+              "lines_1": { "tts": "He never lied and never cheated. People trusted him so much that they called him الأَمِين, the trustworthy one.", "audio": "audio/amin-2_lines_1.mp3" },
+              "lines_2": { "tts": "They even gave him their valuables to keep safe!", "audio": "audio/amin-2_lines_2.mp3" }
+            },
+ 
+          "lines": [
+            "As a young man, he looked after sheep for the people of Makkah. Later, he became a trader.",
+            "He never lied and never cheated. People trusted him so much that they called him Al-Amin, the trustworthy one.",
+            "They even gave him their valuables to keep safe!"
+          ]
+        },
+        {
+          "id": "amin-3", "type": "drag", "narration": {
+              "intro_0": { "tts": "He's going on a trade journey to الشَّام. Load the goods onto the camels!", "audio": "audio/amin-3_intro_0.mp3" },
+              "doneText_0": { "tts": "The caravan is ready! He was honest in every deal, and the trade went very well.", "audio": "audio/amin-3_doneText_0.mp3" }
+            },
+ 
+          "intro": "He's going on a trade journey to Sham. Load the goods onto the camels!",
+          "items": [
+            { "id": "cloth", "label": "Cloth", "sprite": "cloth_bundle" },
+            { "id": "spices", "label": "Spices", "sprite": "spice_sack" },
+            { "id": "dates", "label": "Dates", "sprite": "date_basket" }
+          ],
+          "targets": [
+            {
+              "id": "camels", "label": "Camels", "sprite": "camel_caravan",
+              "anchor": { "x": 0.7, "y": 0.5 },
+              "accepts": ["cloth", "spices", "dates"]
+            }
+          ],
+          "doneText": "The caravan is ready! He was honest in every deal, and the trade went very well."
+        }
+      ]
+    },
+    {
+      "id": "khadijah", "order": 4, "part": "makkah", "age": 25, "title": "Marrying Khadijah", "subtitle": "Chosen for his good character",
+      "virtue": { "id": "character", "label": "Good character" },
+      "scene": "scenes/khadijah.webp", "land": "valley",
+      "steps": [
+        {
+          "id": "khadijah-1", "type": "explain", "narration": {
+              "lines_0": { "tts": "The goods on that trade journey belonged to خَدِيجَة, a respected and wise businesswoman in مَكَّة.", "audio": "audio/khadijah-1_lines_0.mp3" },
+              "lines_1": { "tts": "She heard how honest and kind he was, and she wished to marry him.", "audio": "audio/khadijah-1_lines_1.mp3" },
+              "lines_2": { "tts": "When he was twenty-five, they married. خَدِيجَة was a loving wife who always supported him.", "audio": "audio/khadijah-1_lines_2.mp3" }
+            },
+ 
+          "lines": [
+            "The goods on that trade journey belonged to Khadijah, a respected and wise businesswoman in Makkah.",
+            "She heard how honest and kind he was, and she wished to marry him.",
+            "When he was 25, they married. Khadijah was a loving wife who always supported him."
+          ]
+        },
+        {
+          "id": "khadijah-2", "type": "sort", "narration": {
+              "intro_0": { "tts": "What made people love him? Sort the cards!", "audio": "audio/khadijah-2_intro_0.mp3" },
+              "tip_0": { "tts": "He always told the truth.", "audio": "audio/khadijah-2_tip_0.mp3" },
+              "tip_1": { "tts": "He always kept his promises.", "audio": "audio/khadijah-2_tip_1.mp3" },
+              "tip_2": { "tts": "He was kind to everyone.", "audio": "audio/khadijah-2_tip_2.mp3" },
+              "tip_3": { "tts": "He never lied, not even as a joke.", "audio": "audio/khadijah-2_tip_3.mp3" },
+              "tip_4": { "tts": "He never cheated anyone.", "audio": "audio/khadijah-2_tip_4.mp3" },
+              "doneText_0": { "tts": "Good character makes people love and trust you.", "audio": "audio/khadijah-2_doneText_0.mp3" }
+            },
+ 
+          "intro": "What made people love him? Sort the cards!",
+          "bins": [{ "id": "yes", "label": "Like the Prophet ﷺ" }, { "id": "no", "label": "Not like him" }],
+          "cards": [
+            { "id": "truth", "label": "Telling the truth", "bin": "yes", "tip": "He always told the truth." },
+            { "id": "promise", "label": "Keeping promises", "bin": "yes", "tip": "He always kept his promises." },
+            { "id": "kind", "label": "Being kind", "bin": "yes", "tip": "He was kind to everyone." },
+            { "id": "lie", "label": "Telling lies", "bin": "no", "tip": "He never lied, not even as a joke." },
+            { "id": "cheat", "label": "Cheating", "bin": "no", "tip": "He never cheated anyone." }
+          ],
+          "doneText": "Good character makes people love and trust you."
+        }
+      ]
+    },
+    {
+      "id": "black-stone", "order": 5, "part": "makkah", "age": 35, "title": "The Black Stone", "subtitle": "Bringing the tribes together",
+      "virtue": { "id": "peacemaking", "label": "Making peace" },
+      "scene": "scenes/black-stone.webp", "land": "valley",
+      "steps": [
+        { "id": "stone-1", "type": "sail", "fromAge": 25, "toAge": 35 },
+        {
+          "id": "stone-2", "type": "explain", "narration": {
+              "lines_0": { "tts": "When he was thirty-five, the people of مَكَّة rebuilt the walls of the كَعْبَة.", "audio": "audio/stone-2_lines_0.mp3" },
+              "lines_1": { "tts": "But when it was time to put the Black Stone back, the tribes started arguing. Every tribe wanted the honour!", "audio": "audio/stone-2_lines_1.mp3" },
+              "lines_2": { "tts": "They agreed to let the next person who walked in decide, and it was الأَمِين.", "audio": "audio/stone-2_lines_2.mp3" }
+            },
+ 
+          "lines": [
+            "When he was 35, the people of Makkah rebuilt the walls of the Kaaba.",
+            "But when it was time to put the Black Stone back, the tribes started arguing. Every tribe wanted the honour!",
+            "They agreed to let the next person who walked in decide, and it was Al-Amin."
+          ]
+        },
+        {
+          "id": "stone-3", "type": "drag", "narration": {
+              "intro_0": { "tts": "He put the stone on a cloak. Drag each corner so every tribe can hold one!", "audio": "audio/stone-3_intro_0.mp3" },
+              "doneText_0": { "tts": "Together they lifted it, and he placed the stone with his own hands. Everyone was happy, and there was no fight!", "audio": "audio/stone-3_doneText_0.mp3" }
+            },
+ 
+          "intro": "He put the stone on a cloak. Drag each corner so every tribe can hold one!", "backdrop": "cloak",
+          "items": [{ "id": "tribe", "label": "Tribe", "sprite": "tribe_banner", "count": 4 }],
+          "targets": [
+            { "id": "c1", "label": "Corner", "anchor": { "x": 0.38, "y": 0.4 }, "accepts": ["tribe"], "needed": 1 },
+            { "id": "c2", "label": "Corner", "anchor": { "x": 0.62, "y": 0.4 }, "accepts": ["tribe"], "needed": 1 },
+            { "id": "c3", "label": "Corner", "anchor": { "x": 0.38, "y": 0.6 }, "accepts": ["tribe"], "needed": 1 },
+            { "id": "c4", "label": "Corner", "anchor": { "x": 0.62, "y": 0.6 }, "accepts": ["tribe"], "needed": 1 }
+          ],
+          "doneText": "Together they lifted it, and he placed the stone with his own hands. Everyone was happy, and there was no fight!"
+        }
+      ]
+    },
+    {
+      "id": "hira", "order": 6, "part": "makkah", "age": 40, "title": "Cave Hira", "subtitle": "The first revelation",
+      "virtue": { "id": "knowledge", "label": "Seeking knowledge" },
+      "scene": "scenes/hira.webp", "land": "mountain",
+      "steps": [
+        { "id": "hira-1", "type": "sail", "fromAge": 35, "toAge": 40 },
+        {
+          "id": "hira-2", "type": "explain", "narration": {
+              "lines_0": { "tts": "He loved to go to a quiet cave called <|phoneme_start|>HH IH1 R AA0<|phoneme_end|>, on a mountain near مَكَّة, to think and to worship الله.", "audio": "audio/hira-2_lines_0.mp3" },
+              "lines_1": { "tts": "When he was forty, the angel <|phoneme_start|>JH IH0 B R IY1 L<|phoneme_end|> came to him in the cave with the very first words of the <|phoneme_start|>K UH0 R AA1 N<|phoneme_end|>.", "audio": "audio/hira-2_lines_1.mp3" }
+            },
+ 
+          "lines": [
+            "He loved to go to a quiet cave called Hira, on a mountain near Makkah, to think and to worship Allah.",
+            "When he was 40, the angel Jibril came to him in the cave with the very first words of the Quran."
+          ]
+        },
+        {
+          "id": "hira-3", "type": "say", "narration": {
+              "intro_0": { "tts": "The first word was <|phoneme_start|>IH1 K R AA0<|phoneme_end|>, which means Read! Tap to say the first verse.", "audio": "audio/hira-3_intro_0.mp3" },
+              "arabic_0": { "tts": "إِقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقْ", "audio": "audio/hira-3_arabic_0.mp3" },
+              "meaning_0": { "tts": "Read in the name of your Lord who created.", "audio": "audio/hira-3_meaning_0.mp3" },
+              "outro_0": { "tts": "This is from soorah العَلَق. From that day, مُحَمَّد صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم was the Messenger of الله.", "audio": "audio/hira-3_outro_0.mp3" }
+            },
+ 
+          "intro": "The first word was Iqra, which means Read! Tap to say the first verse.",
+          "phrases": [
+            {
+              "arabic": "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ", "transliteration": "Iqra' bismi rabbikal-ladhi khalaq",
+              "meaning": "Read in the name of your Lord who created."
+            }
+          ],
+          "outro": "This is from Surah Al-'Alaq. From that day, Muhammad ﷺ was the Messenger of Allah."
+        },
+        {
+          "id": "hira-4", "type": "explain", "narration": {
+              "lines_0": { "tts": "He hurried home, and خَدِيجَة comforted him and believed in him straight away.", "audio": "audio/hira-4_lines_0.mp3" },
+              "lines_1": { "tts": "She was the very first person to become Muslim.", "audio": "audio/hira-4_lines_1.mp3" }
+            },
+ 
+          "lines": ["He hurried home, and Khadijah comforted him and believed in him straight away.", "She was the very first person to become Muslim."]
+        }
+      ]
+    },
+    {
+      "id": "dawah", "order": 7, "part": "makkah", "age": 43, "title": "Inviting to Islam", "subtitle": "From a secret to the whole city",
+      "virtue": { "id": "courage", "label": "Courage" },
+      "scene": "scenes/dawah.webp", "land": "valley",
+      "steps": [
+        { "id": "dawah-1", "type": "sail", "fromAge": 40, "toAge": 43 },
+        {
+          "id": "dawah-2", "type": "explain", "narration": {
+              "lines_0": { "tts": "At first, he invited only family and close friends to Islam, quietly.", "audio": "audio/dawah-2_lines_0.mp3" },
+              "lines_1": { "tts": "Then الله told him to invite everyone. So he climbed Mount الصَّفَا and called the people of مَكَّة.", "audio": "audio/dawah-2_lines_1.mp3" }
+            },
+ 
+          "lines": [
+            "At first, he invited only family and close friends to Islam, quietly.",
+            "Then Allah told him to invite everyone. So he climbed Mount Safa and called the people of Makkah."
+          ]
+        },
+        {
+          "id": "dawah-3", "type": "explore", "narration": {
+              "intro_0": { "tts": "Tap the glowing spots.", "audio": "audio/dawah-3_intro_0.mp3" },
+              "text_0": { "tts": "He asked them: if I told you an army was behind this hill, would you believe me? They said: yes, you have never lied!", "audio": "audio/dawah-3_text_0.mp3" },
+              "text_1": { "tts": "Then he told them to worship الله alone. Some believed, but many leaders became angry.", "audio": "audio/dawah-3_text_1.mp3" },
+              "text_2": { "tts": "Among the first to believe were خَدِيجَة, his friend أَبُو بَكْر, and his young cousin عَلِيّ.", "audio": "audio/dawah-3_text_2.mp3" }
+            },
+ 
+          "intro": "Tap the glowing spots.",
+          "hotspots": [
+            {
+              "id": "safa", "label": "Mount Safa", "sprite": "hill_safa",
+              "anchor": { "x": 0.42, "y": 0.54 },
+              "text": "He asked them: if I told you an army was behind this hill, would you believe me? They said: yes, you have never lied!"
+            },
+            {
+              "id": "message", "label": "His message", "sprite": "message_light",
+              "anchor": { "x": 0.64, "y": 0.54 },
+              "text": "Then he told them to worship Allah alone. Some believed, but many leaders became angry."
+            },
+            {
+              "id": "friends", "label": "First Muslims", "sprite": "three_lamps",
+              "anchor": { "x": 0.86, "y": 0.54 },
+              "text": "Among the first to believe were Khadijah, his friend Abu Bakr, and his young cousin Ali."
+            }
+          ]
+        },
+        {
+          "id": "dawah-4", "type": "explain", "narration": {
+              "lines_0": { "tts": "Saying the truth when people don't like it takes courage, and he never gave up.", "audio": "audio/dawah-4_lines_0.mp3" }
+            },
+ 
+          "lines": ["Saying the truth when people don't like it takes courage, and he never gave up."]
+        }
+      ]
+    },
+    {
+      "id": "abyssinia", "order": 8, "part": "makkah", "age": 45, "title": "The just king", "subtitle": "A safe home in Abyssinia",
+      "virtue": { "id": "kindness", "label": "Kindness to others" },
+      "scene": "scenes/abyssinia.webp", "land": "green",
+      "steps": [
+        { "id": "abyssinia-1", "type": "sail", "fromAge": 43, "toAge": 45 },
+        {
+          "id": "abyssinia-2", "type": "explain", "narration": {
+              "lines_0": { "tts": "Life became very hard for the Muslims in مَكَّة, and some were hurt for believing in الله.", "audio": "audio/abyssinia-2_lines_0.mp3" },
+              "lines_1": { "tts": "So the Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم sent a group of Muslims across the sea to Abyssinia, where there was a just and fair king called the نَجَاشِي.", "audio": "audio/abyssinia-2_lines_1.mp3" }
+            },
+ 
+          "lines": [
+            "Life became very hard for the Muslims in Makkah, and some were hurt for believing in Allah.",
+            "So the Prophet ﷺ sent a group of Muslims across the sea to Abyssinia, where there was a just and fair king called the Najashi."
+          ]
+        },
+        {
+          "id": "abyssinia-3", "type": "drag", "narration": {
+              "intro_0": { "tts": "Help the Muslims cross the sea! Drag the boat to the far shore.", "audio": "audio/abyssinia-3_intro_0.mp3" },
+              "doneText_0": { "tts": "They made it safely!", "audio": "audio/abyssinia-3_doneText_0.mp3" }
+            },
+ 
+          "intro": "Help the Muslims cross the sea! Drag the boat to the far shore.",
+          "items": [{ "id": "boat", "label": "Boat", "sprite": "small_boat" }],
+          "targets": [{ "id": "shore", "label": "Abyssinia", "anchor": { "x": 0.85, "y": 0.5 }, "accepts": ["boat"] }],
+          "doneText": "They made it safely!"
+        },
+        {
+          "id": "abyssinia-4", "type": "explain", "narration": {
+              "lines_0": { "tts": "The Muslims recited verses from soorah مَرْيَم to the king, and he was so moved that he cried.", "audio": "audio/abyssinia-4_lines_0.mp3" },
+              "lines_1": { "tts": "The نَجَاشِي protected them and let them live in peace. Being kind to people in need is something الله loves.", "audio": "audio/abyssinia-4_lines_1.mp3" }
+            },
+ 
+          "lines": [
+            "The Muslims recited verses from Surah Maryam to the king, and he was so moved that he cried.",
+            "The Najashi protected them and let them live in peace. Being kind to people in need is something Allah loves."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "taif", "order": 9, "part": "makkah", "age": 50, "title": "The Year of Sorrow", "subtitle": "Patience and forgiveness in Ta'if",
+      "virtue": { "id": "forgiveness", "label": "Forgiveness" },
+      "scene": "scenes/taif.webp", "land": "green",
+      "steps": [
+        { "id": "taif-1", "type": "sail", "fromAge": 45, "toAge": 50 },
+        {
+          "id": "taif-2", "type": "explain", "narration": {
+              "lines_0": { "tts": "When he was about fifty, his beloved wife خَدِيجَة and his uncle أَبُو طَالِب both passed away in the same year.", "audio": "audio/taif-2_lines_0.mp3" },
+              "lines_1": { "tts": "It was so sad that it's called the Year of Sorrow.", "audio": "audio/taif-2_lines_1.mp3" }
+            },
+ 
+          "lines": [
+            "When he was about 50, his beloved wife Khadijah and his uncle Abu Talib both passed away in the same year.",
+            "It was so sad that it's called the Year of Sorrow."
+          ]
+        },
+        {
+          "id": "taif-3", "type": "explain", "narration": {
+              "lines_0": { "tts": "He travelled to the town of الطَّائِف to invite people to Islam. But they were unkind, and they threw stones at him and chased him away.", "audio": "audio/taif-3_lines_0.mp3" },
+              "lines_1": { "tts": "An angel came and asked if he wanted the people of الطَّائِف punished.", "audio": "audio/taif-3_lines_1.mp3" },
+              "lines_2": { "tts": "He said no. He hoped that one day their children would worship الله.", "audio": "audio/taif-3_lines_2.mp3" }
+            },
+ 
+          "lines": [
+            "He travelled to the town of Ta'if to invite people to Islam. But they were unkind, and they threw stones at him and chased him away.",
+            "An angel came and asked if he wanted the people of Ta'if punished.",
+            "He said no. He hoped that one day their children would worship Allah."
+          ]
+        },
+        {
+          "id": "taif-4", "type": "sort", "narration": {
+              "intro_0": { "tts": "When someone is unkind to us, what can we do?", "audio": "audio/taif-4_intro_0.mp3" },
+              "tip_0": { "tts": "He forgave the people who hurt him.", "audio": "audio/taif-4_tip_0.mp3" },
+              "tip_1": { "tts": "He made دُعَاءْ for good for them.", "audio": "audio/taif-4_tip_1.mp3" },
+              "tip_2": { "tts": "He stayed patient even when it was hard.", "audio": "audio/taif-4_tip_2.mp3" },
+              "tip_3": { "tts": "He chose forgiveness, not revenge.", "audio": "audio/taif-4_tip_3.mp3" },
+              "tip_4": { "tts": "He answered unkindness with kindness.", "audio": "audio/taif-4_tip_4.mp3" },
+              "doneText_0": { "tts": "مَاشَاءَ اللَّه! Many years later, the people of الطَّائِف did become Muslim.", "audio": "audio/taif-4_doneText_0.mp3" }
+            },
+ 
+          "intro": "When someone is unkind to us, what can we do?",
+          "bins": [{ "id": "yes", "label": "Like the Prophet ﷺ" }, { "id": "no", "label": "Not like him" }],
+          "cards": [
+            { "id": "forgive", "label": "Forgive them", "bin": "yes", "tip": "He forgave the people who hurt him." },
+            { "id": "dua", "label": "Make dua for them", "bin": "yes", "tip": "He made dua for good for them." },
+            { "id": "patient", "label": "Stay patient", "bin": "yes", "tip": "He stayed patient even when it was hard." },
+            { "id": "revenge", "label": "Get revenge", "bin": "no", "tip": "He chose forgiveness, not revenge." },
+            { "id": "shout", "label": "Shout back", "bin": "no", "tip": "He answered unkindness with kindness." }
+          ],
+          "doneText": "Masha'Allah! Many years later, the people of Ta'if did become Muslim."
+        }
+      ]
+    },
+    {
+      "id": "isra-miraj", "order": 10, "part": "makkah", "age": 51, "title": "Isra and Mi'raj", "subtitle": "The night journey",
+      "virtue": { "id": "salah", "label": "Loving salah" },
+      "scene": "scenes/isra-miraj.webp", "land": "night",
+      "steps": [
+        { "id": "isra-1", "type": "sail", "fromAge": 50, "toAge": 51 },
+        {
+          "id": "isra-2", "type": "explain", "narration": {
+              "lines_0": { "tts": "After the Year of Sorrow, الله gave the Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم an amazing gift: a journey in one night.", "audio": "audio/isra-2_lines_0.mp3" },
+              "lines_1": { "tts": "First, he travelled from المَسْجِد الحَرَم in مَكَّة all the way to المَسْجِد الأَقْصَى in Jerusalem. This is called the إِسْرَاء.", "audio": "audio/isra-2_lines_1.mp3" },
+              "lines_2": { "tts": "Then he was taken up through the heavens. This is called the مِعْرَاج.", "audio": "audio/isra-2_lines_2.mp3" }
+            },
+ 
+          "lines": [
+            "After the Year of Sorrow, Allah gave the Prophet ﷺ an amazing gift: a journey in one night.",
+            "First, he travelled from Masjid al-Haram in Makkah all the way to Masjid al-Aqsa in Jerusalem. This is called the Isra.",
+            "Then he was taken up through the heavens. This is called the Mi'raj."
+          ]
+        },
+        {
+          "id": "isra-3", "type": "say", "narration": {
+              "intro_0": { "tts": "الله tells us about it in the <|phoneme_start|>K UH0 R AA1 N<|phoneme_end|>. Tap to say it.", "audio": "audio/isra-3_intro_0.mp3" },
+              "arabic_0": { "tts": "سُبْحَانَ الَّذِي أَسْرَىٰ بِعَبْدِهِ لَيْلًا", "audio": "audio/isra-3_arabic_0.mp3" },
+              "meaning_0": { "tts": "Glory be to the One who took His servant on a journey by night.", "audio": "audio/isra-3_meaning_0.mp3" },
+              "outro_0": { "tts": "This is the first verse of soorah الإِسْرَاء.", "audio": "audio/isra-3_outro_0.mp3" }
+            },
+ 
+          "intro": "Allah tells us about it in the Quran. Tap to say it.",
+          "phrases": [
+            {
+              "arabic": "سُبْحَانَ الَّذِي أَسْرَىٰ بِعَبْدِهِ لَيْلًا", "transliteration": "Subhanal-ladhi asra bi'abdihi laylan",
+              "meaning": "Glory be to the One who took His servant on a journey by night."
+            }
+          ],
+          "outro": "This is the first verse of Surah Al-Isra."
+        },
+        {
+          "id": "isra-4", "type": "explain", "narration": {
+              "lines_0": { "tts": "On this journey, الله gave the Muslims a very special gift: the five daily prayers.", "audio": "audio/isra-4_lines_0.mp3" },
+              "lines_1": { "tts": "صَلَاة is our way to talk to الله, five times every day.", "audio": "audio/isra-4_lines_1.mp3" }
+            },
+ 
+          "lines": [
+            "On this journey, Allah gave the Muslims a very special gift: the five daily prayers.",
+            "Salah is our way to talk to Allah, five times every day."
+          ]
+        },
+        {
+          "id": "isra-5", "type": "drag", "narration": {
+              "intro_0": { "tts": "Put the five prayers in the sky in order, from dawn to night!", "audio": "audio/isra-5_intro_0.mp3" },
+              "doneText_0": { "tts": "الفَجْر, الظُّهْر, العَصْر, المَغْرِب and <|phoneme_start|>IH0 SH AA1<|phoneme_end|>: the gift of صَلَاة!", "audio": "audio/isra-5_doneText_0.mp3" }
+            },
+ 
+          "intro": "Put the five prayers in the sky in order, from dawn to night!", "layout": "rows",
+          "items": [
+            { "id": "fajr", "label": "Fajr", "sprite": "prayer_fajr" },
+            { "id": "dhuhr", "label": "Dhuhr", "sprite": "prayer_dhuhr" },
+            { "id": "asr", "label": "Asr", "sprite": "prayer_asr" },
+            { "id": "maghrib", "label": "Maghrib", "sprite": "prayer_maghrib" },
+            { "id": "isha", "label": "Isha", "sprite": "prayer_isha" }
+          ],
+          "targets": [
+            { "id": "t1", "label": "Dawn", "anchor": { "x": 0.15, "y": 0.4 }, "accepts": ["fajr"], "needed": 1 },
+            { "id": "t2", "label": "Midday", "anchor": { "x": 0.33, "y": 0.25 }, "accepts": ["dhuhr"], "needed": 1 },
+            { "id": "t3", "label": "Afternoon", "anchor": { "x": 0.5, "y": 0.3 }, "accepts": ["asr"], "needed": 1 },
+            { "id": "t4", "label": "Sunset", "anchor": { "x": 0.68, "y": 0.4 }, "accepts": ["maghrib"], "needed": 1 },
+            { "id": "t5", "label": "Night", "anchor": { "x": 0.85, "y": 0.3 }, "accepts": ["isha"], "needed": 1 }
+          ],
+          "doneText": "Fajr, Dhuhr, Asr, Maghrib and Isha: the gift of salah!"
+        }
+      ]
+    },
+    {
+      "id": "hijrah", "order": 11, "part": "makkah", "age": 53, "title": "The Hijrah", "subtitle": "The journey to Madinah",
+      "virtue": { "id": "trust", "label": "Trusting Allah" },
+      "scene": "scenes/hijrah.webp", "land": "desert",
+      "steps": [
+        { "id": "hijrah-1", "type": "sail", "fromAge": 51, "toAge": 53 },
+        {
+          "id": "hijrah-2", "type": "explain", "narration": {
+              "lines_0": { "tts": "The leaders of مَكَّة made a plan to hurt the Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم. But الله told him to move to the city of المَدِينَة.", "audio": "audio/hijrah-2_lines_0.mp3" },
+              "lines_1": { "tts": "He left at night with his best friend, أَبُو بَكْر. This journey is called the هِجْرَة.", "audio": "audio/hijrah-2_lines_1.mp3" }
+            },
+ 
+          "lines": [
+            "The leaders of Makkah made a plan to hurt the Prophet ﷺ. But Allah told him to move to the city of Madinah.",
+            "He left at night with his best friend, Abu Bakr. This journey is called the Hijrah."
+          ]
+        },
+        {
+          "id": "hijrah-3", "type": "explore", "narration": {
+              "intro_0": { "tts": "Tap the glowing spots.", "audio": "audio/hijrah-3_intro_0.mp3" },
+              "text_0": { "tts": "They hid in Cave ثَوْر for three nights while people searched for them.", "audio": "audio/hijrah-3_text_0.mp3" },
+              "text_1": { "tts": "أَبُو بَكْر's daughter أَسْمَاء brought them food. She tore her belt in two to tie up the food bag!", "audio": "audio/hijrah-3_text_1.mp3" },
+              "text_2": { "tts": "Then they rode across the hot desert, taking a secret route to المَدِينَة.", "audio": "audio/hijrah-3_text_2.mp3" }
+            },
+ 
+          "intro": "Tap the glowing spots.",
+          "hotspots": [
+            {
+              "id": "thawr", "label": "Cave Thawr", "sprite": "cave",
+              "anchor": { "x": 0.42, "y": 0.54 },
+              "text": "They hid in Cave Thawr for three nights while people searched for them."
+            },
+            {
+              "id": "asma", "label": "Asma's belt", "sprite": "food_bundle",
+              "anchor": { "x": 0.64, "y": 0.54 },
+              "text": "Abu Bakr's daughter Asma brought them food. She tore her belt in two to tie up the food bag!"
+            },
+            {
+              "id": "camels", "label": "The journey", "sprite": "camel_caravan",
+              "anchor": { "x": 0.86, "y": 0.54 },
+              "text": "Then they rode across the hot desert, taking a secret route to Madinah."
+            }
+          ]
+        },
+        {
+          "id": "hijrah-4", "type": "say", "narration": {
+              "intro_0": { "tts": "When the searchers came close to the cave, أَبُو بَكْر was worried. The Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم told him:", "audio": "audio/hijrah-4_intro_0.mp3" },
+              "arabic_0": { "tts": "لَا تَحْزَنْ إِنَّ اللَّهَ مَعَنَا", "audio": "audio/hijrah-4_arabic_0.mp3" },
+              "meaning_0": { "tts": "Don't be sad. الله is with us.", "audio": "audio/hijrah-4_meaning_0.mp3" },
+              "outro_0": { "tts": "These words are in the <|phoneme_start|>K UH0 R AA1 N<|phoneme_end|>, in soorah التَّوْبَة. When we're scared, we can remember them too.", "audio": "audio/hijrah-4_outro_0.mp3" }
+            },
+ 
+          "intro": "When the searchers came close to the cave, Abu Bakr was worried. The Prophet ﷺ told him:",
+          "phrases": [
+            {
+              "arabic": "لَا تَحْزَنْ إِنَّ اللَّهَ مَعَنَا", "transliteration": "La tahzan, innallaha ma'ana",
+              "meaning": "Don't be sad. Allah is with us."
+            }
+          ],
+          "outro": "These words are in the Quran, in Surah At-Tawbah. When we're scared, we can remember them too."
+        },
+        {
+          "id": "hijrah-5", "type": "explain", "narration": {
+              "lines_0": { "tts": "The هِجْرَة was so important that the Islamic calendar starts from that year.", "audio": "audio/hijrah-5_lines_0.mp3" }
+            },
+ 
+          "lines": ["The Hijrah was so important that the Islamic calendar starts from that year."]
+        }
+      ]
+    },
+    {
+      "id": "madinah", "order": 12, "part": "madinah", "age": 53, "title": "Arriving in Madinah", "subtitle": "Building the masjid together",
+      "virtue": { "id": "brotherhood", "label": "Brotherhood" },
+      "scene": "scenes/madinah.webp", "land": "oasis",
+      "steps": [
+        {
+          "id": "madinah-1", "type": "explain", "narration": {
+              "lines_0": { "tts": "On the way, he stopped at قُبَاء and built the very first مَسْجِد in Islam.", "audio": "audio/madinah-1_lines_0.mp3" }
+            },
+ 
+          "lines": ["On the way, he stopped at Quba and built the very first masjid in Islam."]
+        },
+        {
+          "id": "madinah-quba", "type": "drag", "narration": {
+              "intro_0": { "tts": "Let's help build مَسْجِد قُبَاء! Drag the bricks and the palm trunks to the مَسْجِد.", "audio": "audio/madinah-quba_intro_0.mp3" },
+              "doneText_0": { "tts": "مَسْجِد قُبَاء is built, the very first مَسْجِد in Islam!", "audio": "audio/madinah-quba_doneText_0.mp3" }
+            },
+ 
+          "backdrop": "masjid_build", "intro": "Let's help build Masjid Quba! Drag the bricks and the palm trunks to the masjid.",
+          "items": [
+            { "id": "brick", "label": "Brick", "sprite": "mud_brick", "count": 4 },
+            { "id": "palm", "label": "Palm trunk", "sprite": "palm_trunk", "count": 2 }
+          ],
+          "targets": [
+            { "id": "walls", "label": "Walls", "anchor": { "x": 0.76, "y": 0.6 }, "accepts": ["brick"], "needed": 4 },
+            { "id": "pillars", "label": "Pillars", "anchor": { "x": 0.76, "y": 0.6 }, "accepts": ["palm"], "needed": 2 }
+          ],
+          "doneText": "Masjid Quba is built, the very first masjid in Islam!"
+        },
+        {
+          "id": "madinah-arrive", "type": "explain", "narration": {
+              "lines_0": { "tts": "Then he arrived in المَدِينَة, and the people came out singing and smiling to welcome him!", "audio": "audio/madinah-arrive_lines_0.mp3" }
+            },
+ 
+          "lines": ["Then he arrived in Madinah, and the people came out singing and smiling to welcome him!"]
+        },
+        {
+          "id": "madinah-2", "type": "drag", "narration": {
+              "intro_0": { "tts": "Now let's build المَسْجِد النَّبَوِي! The Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم carried bricks himself. Drag the bricks to build the walls.", "audio": "audio/madinah-2_intro_0.mp3" },
+              "doneText_0": { "tts": "The مَسْجِد is built from mud bricks and palm trunks, simple and full of love.", "audio": "audio/madinah-2_doneText_0.mp3" }
+            },
+ 
+          "backdrop": "masjid_build",
+          "intro": "Now let's build Masjid an-Nabawi! The Prophet ﷺ carried bricks himself. Drag the bricks to build the walls.",
+          "items": [
+            { "id": "brick", "label": "Brick", "sprite": "mud_brick", "count": 8 },
+            { "id": "palm", "label": "Palm trunk", "sprite": "palm_trunk", "count": 2 }
+          ],
+          "targets": [
+            { "id": "walls", "label": "Walls", "anchor": { "x": 0.76, "y": 0.6 }, "accepts": ["brick"], "needed": 8 },
+            { "id": "pillars", "label": "Pillars", "anchor": { "x": 0.76, "y": 0.6 }, "accepts": ["palm"], "needed": 2 }
+          ],
+          "doneText": "The masjid is built from mud bricks and palm trunks, simple and full of love."
+        },
+        {
+          "id": "madinah-3", "type": "explain", "narration": {
+              "lines_0": { "tts": "The Muslims from مَكَّة had left their homes behind. So the Muslims of المَدِينَة, called the أَنْصَار, shared their homes and food with them.", "audio": "audio/madinah-3_lines_0.mp3" },
+              "lines_1": { "tts": "The Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم made them brothers. That's what it means to be one أُمَّة.", "audio": "audio/madinah-3_lines_1.mp3" }
+            },
+ 
+          "lines": [
+            "The Muslims from Makkah had left their homes behind. So the Muslims of Madinah, called the Ansar, shared their homes and food with them.",
+            "The Prophet ﷺ made them brothers. That's what it means to be one Ummah."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fath-makkah", "order": 13, "part": "madinah", "age": 60, "title": "Back to Makkah", "subtitle": "A day of mercy",
+      "virtue": { "id": "mercy", "label": "Mercy" },
+      "scene": "scenes/fath-makkah.webp", "land": "valley",
+      "steps": [
+        { "id": "fath-1", "type": "sail", "fromAge": 53, "toAge": 60 },
+        {
+          "id": "fath-2", "type": "explain", "narration": {
+              "lines_0": { "tts": "Years later, the Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم returned to مَكَّة with thousands of Muslims, and the city was opened peacefully.", "audio": "audio/fath-2_lines_0.mp3" },
+              "lines_1": { "tts": "Around the كَعْبَة there were hundreds of idols. He removed them, so the كَعْبَة was for الله alone again, just as إِبْرَاهِيم built it.", "audio": "audio/fath-2_lines_1.mp3" }
+            },
+ 
+          "lines": [
+            "Years later, the Prophet ﷺ returned to Makkah with thousands of Muslims, and the city was opened peacefully.",
+            "Around the Kaaba there were hundreds of idols. He removed them, so the Kaaba was for Allah alone again, just as Ibrahim built it."
+          ]
+        },
+        {
+          "id": "fath-3", "type": "say", "narration": {
+              "intro_0": { "tts": "As the idols fell, he recited this verse:", "audio": "audio/fath-3_intro_0.mp3" },
+              "arabic_0": { "tts": "جَاءَ الْحَقُّ وَزَهَقَ الْبَاطِلُ", "audio": "audio/fath-3_arabic_0.mp3" },
+              "meaning_0": { "tts": "The truth has come, and falsehood has gone.", "audio": "audio/fath-3_meaning_0.mp3" },
+              "outro_0": { "tts": "This is from soorah الإِسْرَاء.", "audio": "audio/fath-3_outro_0.mp3" }
+            },
+ 
+          "intro": "As the idols fell, he recited this verse:",
+          "phrases": [
+            {
+              "arabic": "جَاءَ الْحَقُّ وَزَهَقَ الْبَاطِلُ", "transliteration": "Ja'al-haqqu wa zahaqal-batil",
+              "meaning": "The truth has come, and falsehood has gone."
+            }
+          ],
+          "outro": "This is from Surah Al-Isra."
+        },
+        {
+          "id": "fath-4", "type": "explain", "narration": {
+              "lines_0": { "tts": "The people of مَكَّة had hurt him for years. They were afraid of what he would do.", "audio": "audio/fath-4_lines_0.mp3" },
+              "lines_1": { "tts": "But he forgave them and let them go free. What mercy!", "audio": "audio/fath-4_lines_1.mp3" }
+            },
+ 
+          "lines": [
+            "The people of Makkah had hurt him for years. They were afraid of what he would do.",
+            "But he forgave them and let them go free. What mercy!"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "farewell", "order": 14, "part": "madinah", "age": 63, "title": "The Farewell Hajj", "subtitle": "The message he left us",
+      "virtue": { "id": "sunnah", "label": "Following his Sunnah" },
+      "scene": "scenes/farewell.webp", "land": "plain",
+      "steps": [
+        { "id": "farewell-1", "type": "sail", "fromAge": 60, "toAge": 63 },
+        {
+          "id": "farewell-2", "type": "explain", "narration": {
+              "lines_0": { "tts": "When he was sixty-three, the Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم went for الحَجّ with more than a hundred thousand Muslims.", "audio": "audio/farewell-2_lines_0.mp3" },
+              "lines_1": { "tts": "On the Day of عَرَفَة, he gave a famous talk called the Farewell Sermon.", "audio": "audio/farewell-2_lines_1.mp3" }
+            },
+ 
+          "lines": [
+            "When he was 63, the Prophet ﷺ went for Hajj with more than a hundred thousand Muslims.",
+            "On the Day of Arafah, he gave a famous talk called the Farewell Sermon."
+          ]
+        },
+        {
+          "id": "farewell-3", "type": "explore", "narration": {
+              "intro_0": { "tts": "Tap to hear some of what he taught that day.", "audio": "audio/farewell-3_intro_0.mp3" },
+              "text_0": { "tts": "No one is better than anyone else because of their colour or where they're from, only by how good they are.", "audio": "audio/farewell-3_text_0.mp3" },
+              "text_1": { "tts": "Look after each other, be fair, and be kind to your family.", "audio": "audio/farewell-3_text_1.mp3" },
+              "text_2": { "tts": "He left us the Book of الله. If we hold on to it, we won't go astray.", "audio": "audio/farewell-3_text_2.mp3" }
+            },
+ 
+          "intro": "Tap to hear some of what he taught that day.",
+          "hotspots": [
+            {
+              "id": "equal", "label": "Everyone is equal", "sprite": "prayer_mats",
+              "anchor": { "x": 0.42, "y": 0.54 },
+              "text": "No one is better than anyone else because of their colour or where they're from, only by how good they are."
+            },
+            {
+              "id": "kind", "label": "Be kind", "sprite": "kind_home",
+              "anchor": { "x": 0.64, "y": 0.54 },
+              "text": "Look after each other, be fair, and be kind to your family."
+            },
+            {
+              "id": "quran", "label": "The Quran", "sprite": "quran_stand",
+              "anchor": { "x": 0.86, "y": 0.54 },
+              "text": "He left us the Book of Allah. If we hold on to it, we won't go astray."
+            }
+          ]
+        },
+        {
+          "id": "farewell-4", "type": "explain", "narration": {
+              "lines_0": { "tts": "A few months later, back in المَدِينَة, the Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم passed away. The Muslims were very sad.", "audio": "audio/farewell-4_lines_0.mp3" },
+              "lines_1": { "tts": "His friend أَبُو بَكْر reminded them: الله is always alive, and His message lives on.", "audio": "audio/farewell-4_lines_1.mp3" },
+              "lines_2": { "tts": "Today, millions of Muslims all over the world love him and follow his <|phoneme_start|>S UW1 N AH0<|phoneme_end|>. And now, you know his story too.", "audio": "audio/farewell-4_lines_2.mp3" }
+            },
+ 
+          "lines": [
+            "A few months later, back in Madinah, the Prophet ﷺ passed away. The Muslims were very sad.",
+            "His friend Abu Bakr reminded them: Allah is always alive, and His message lives on.",
+            "Today, millions of Muslims all over the world love him and follow his Sunnah. And now, you know his story too."
+          ]
+        },
+        {
+          "id": "farewell-5", "type": "say", "narration": {
+              "intro_0": { "tts": "Whenever we hear his name, we send صَلَوَات on him. Tap to say it.", "audio": "audio/farewell-5_intro_0.mp3" },
+              "arabic_0": { "tts": "اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ", "audio": "audio/farewell-5_arabic_0.mp3" },
+              "meaning_0": { "tts": "O الله, send Your blessings on مُحَمَّد.", "audio": "audio/farewell-5_meaning_0.mp3" }
+            },
+ 
+          "intro": "Whenever we hear his name, we send salawat on him. Tap to say it.",
+          "phrases": [
+            {
+              "arabic": "اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ", "transliteration": "Allahumma salli 'ala Muhammad",
+              "meaning": "O Allah, send Your blessings on Muhammad."
+            }
+          ]
+        },
+        {
+          "id": "farewell-6", "type": "stamp", "narration": {
+              "text_0": { "tts": "مَاشَاءَ اللَّه! You've sailed through the whole life of the Prophet صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم, and collected fourteen beautiful qualities to live by.", "audio": "audio/farewell-6_text_0.mp3" }
+            },
+ 
+          "stamp": "seerah_complete",
+          "text": "Masha'Allah! You've sailed through the whole life of the Prophet ﷺ, and collected 14 beautiful qualities to live by."
+        }
+      ]
+    }
+  ]
+}

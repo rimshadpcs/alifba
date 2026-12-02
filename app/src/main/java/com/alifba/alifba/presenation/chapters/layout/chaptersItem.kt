@@ -1,5 +1,6 @@
 package com.alifba.alifba.presenation.chapters.layout
 
+import androidx.compose.ui.graphics.StrokeJoin
 import android.util.Log
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -161,7 +162,9 @@ fun ChapterPathItems(
                         isLocked = lesson.isLocked,
                         // QA: the number badge below stands in for the tick
                         isCompleted = lesson.isCompleted && qaNumber == null,
-                        modifier = Modifier.requiredSize(imageSize * 1.14f)
+                        modifier = Modifier.requiredSize(imageSize * 1.14f),
+                        // QA: the number badge sits where the play button would
+                        showPlay = qaNumber == null
                     )
                     if (qaNumber != null) {
                         NodeNumberBadge(
@@ -337,6 +340,8 @@ private val bookCover = Color(0xFFF2545B)
 private val bookEdge = Color(0xFFC93A41)
 private val bookPagesShadow = Color(0xFFE6D9D9)
 private val bookmarkBlue = Color(0xFF5B7BF5)
+/** The play disc on the current story's cover */
+private val playDisc = Color(0xFFF7C84F)
 
 
 /** Rounded check mark drawn in this square (same points as iOS's NodeCheckShape) */
@@ -387,11 +392,11 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawNodeLock(stroke
 /**
  * Book-shaped node for story (and any other non-lesson) chapters, drawn so it matches iOS exactly:
  * a slightly tilted cover on a darker 3D edge, a white pages strip, a blue bookmark and a round
- * badge (yellow with a check when completed, a soft white disc with a lock when locked; the current
- * story shows the plain cover, with the Start pill beside it).
+ * badge: yellow with a check when completed, a soft white disc with a lock when locked, and a yellow
+ * disc with a white play button on the current story (with the Start pill beside it).
  */
 @Composable
-fun BookNode(isLocked: Boolean, isCompleted: Boolean, modifier: Modifier = Modifier) {
+fun BookNode(isLocked: Boolean, isCompleted: Boolean, modifier: Modifier = Modifier, showPlay: Boolean = true) {
     val cover = if (isLocked) lockedMain else bookCover
     val edge = if (isLocked) lockedShadow else bookEdge
     Canvas(modifier = modifier.rotate(-5f)) {
@@ -425,7 +430,24 @@ fun BookNode(isLocked: Boolean, isCompleted: Boolean, modifier: Modifier = Modif
             bookmarkBlue
         )
 
-        if (isLocked || isCompleted) {
+        if (!isLocked && !isCompleted) {
+            if (!showPlay) return@Canvas
+            // The current story: a play button, so it reads as "listen to this next"
+            val badge = w * 0.58f
+            val center = Offset(w / 2f, top + faceHeight / 2f)
+            drawCircle(color = playDisc, radius = badge / 2f, center = center)
+            val tw = badge * 0.3f
+            val th = badge * 0.36f
+            val left = center.x - tw / 2f + badge * 0.04f
+            val triangle = Path().apply {
+                moveTo(left, center.y - th / 2f)
+                lineTo(left + tw, center.y)
+                lineTo(left, center.y + th / 2f)
+                close()
+            }
+            drawPath(triangle, Color.White)
+            drawPath(triangle, Color.White, style = Stroke(width = badge * 0.06f, join = StrokeJoin.Round))
+        } else {
             val badge = w * 0.58f
             val center = Offset(w / 2f, top + faceHeight / 2f)
             drawCircle(

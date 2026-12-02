@@ -1,0 +1,36 @@
+{
+  "id": "zamzam",
+  "title": "Zamzam", "subtitle": "The blessed water of Hajar and Ismail",
+  "scene": "scenes/zamzam.webp",
+  "steps": [
+    { "id": "zamzam-1", "type": "explain", "narration": {
+        "lines_0": { "tts": "Long ago, هَاجَر was alone in this valley with her baby إِسْمَاعِيل, and they had no water.", "audio": "activities/shared/audio/zamzam-1_lines_0.mp3" },
+        "lines_1": { "tts": "She trusted الله and searched hard. Then الله made water burst from the ground near baby إِسْمَاعِيل.", "audio": "activities/shared/audio/zamzam-1_lines_1.mp3" },
+        "lines_2": { "tts": "This is the well of زَمْزَم, and it is still flowing today, thousands of years later!", "audio": "activities/shared/audio/zamzam-1_lines_2.mp3" }
+      }, "lines": [
+      "Long ago, Hajar was alone in this valley with her baby Ismail, and they had no water.",
+      "She trusted Allah and searched hard. Then Allah made water burst from the ground near baby Ismail.",
+      "This is the well of Zamzam, and it is still flowing today, thousands of years later!"
+    ]},
+    { "id": "zamzam-2", "type": "hold", "narration": {
+        "intro_0": { "tts": "Press and hold the cup to fill it with زَمْزَم water.", "audio": "activities/shared/audio/zamzam-2_intro_0.mp3" },
+        "doneText_0": { "tts": "The cup is full of زَمْزَم water!", "audio": "activities/shared/audio/zamzam-2_doneText_0.mp3" }
+      }, "action": "fill", "sprite": "zamzam_cup", "anchor": { "x": 0.5, "y": 0.45 },
+      "intro": "Press and hold the cup to fill it with Zamzam water.",
+      "doneText": "The cup is full of Zamzam water!" },
+    { "id": "zamzam-3", "type": "say", "narration": {
+        "intro_0": { "tts": "Before drinking, we say:", "audio": "activities/shared/audio/zamzam-3_intro_0.mp3" },
+        "arabic_0": { "tts": "بِسْمِ اللَّهِ", "audio": "activities/shared/audio/zamzam-3_arabic_0.mp3" },
+        "meaning_0": { "tts": "In the name of Allah.", "audio": "activities/shared/audio/zamzam-3_meaning_0.mp3" },
+        "outro_0": { "tts": "بِسْمِ اللَّه! Now we can drink.", "audio": "activities/shared/audio/zamzam-3_outro_0.mp3" }
+      }, "intro": "Before drinking, we say:",
+      "phrases": [ { "arabic": "بِسْمِ اللَّهِ", "transliteration": "Bismillah", "meaning": "In the name of Allah." } ],
+      "outro": "Bismillah! Now we can drink." },
+    { "id": "zamzam-4", "type": "hold", "narration": {
+        "intro_0": { "tts": "Press and hold the cup to drink.", "audio": "activities/shared/audio/zamzam-4_intro_0.mp3" },
+        "doneText_0": { "tts": "الحَمْدُ لِلَّه! Pilgrims drink زَمْزَم and make دُعَاءْ to الله.", "audio": "activities/shared/audio/zamzam-4_doneText_0.mp3" }
+      }, "action": "drink", "sprite": "zamzam_cup", "anchor": { "x": 0.5, "y": 0.45 },
+      "intro": "Press and hold the cup to drink.",
+      "doneText": "Alhamdulillah! Pilgrims drink Zamzam and make dua to Allah." }
+  ]
+}

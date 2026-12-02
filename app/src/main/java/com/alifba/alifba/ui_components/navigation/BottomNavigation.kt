@@ -133,7 +133,7 @@ fun BottomNavigationBar(
                 ) {
                     Image(
                         painter = painterResource(id = avatarRes),
-                        contentDescription = "Profile",
+                        contentDescription = stringResource(id = R.string.profile),
                         modifier = Modifier
                             .size(if (isTablet) 40.dp else 30.dp)
                             .clip(CircleShape),

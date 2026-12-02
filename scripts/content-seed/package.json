@@ -10,6 +10,8 @@
     "emulator:activities": "cd ../.. && firebase emulators:exec --only firestore --project demo-alifba-rules 'node scripts/content-seed/seed-activities.mjs'"
   },
   "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "fast-xml-parser": "^4.5.7",
     "firebase-admin": "^13.0.0",
     "zod": "^3.23.8"
   }

@@ -1,0 +1,174 @@
+{
+  "clips": {
+    "intro_lines_0": {
+      "hash": "a5594aa8f92d1b8e",
+      "source": "239136b048e1bfca",
+      "bytes": 29927
+    },
+    "intro_lines_1": {
+      "hash": "7d9a7a89ba16cfb3",
+      "source": "e416de2ce3cd5ebb",
+      "bytes": 85515
+    },
+    "water-life_story": {
+      "hash": "9681331dc1a1f491",
+      "source": "2af2e4a676c6d231",
+      "bytes": 66498
+    },
+    "water-life_action": {
+      "hash": "51fc4a976521c0fa",
+      "source": "bcafc6d37828ea9a",
+      "bytes": 28464
+    },
+    "rain_story": {
+      "hash": "3cf8cbcce09a9f2e",
+      "source": "740bbe4f35710a45",
+      "bytes": 70887
+    },
+    "rain_action": {
+      "hash": "41eff76ab14aaf6c",
+      "source": "bbf5bef17c8ac185",
+      "bytes": 42256
+    },
+    "twelve-springs_story": {
+      "hash": "70d4aa95f090aadc",
+      "source": "2c3c76b6450afb28",
+      "bytes": 84470
+    },
+    "twelve-springs_action": {
+      "hash": "22148d123cb2cca4",
+      "source": "64dee2c12d7fb215",
+      "bytes": 26792
+    },
+    "maryam-stream_story": {
+      "hash": "97d438e27b3ab087",
+      "source": "e99fcae8dcef1193",
+      "bytes": 97636
+    },
+    "maryam-stream_action": {
+      "hash": "bb0cca69cfd171b8",
+      "source": "c9770a6fc8c853d6",
+      "bytes": 25747
+    },
+    "ayyub-spring_story": {
+      "hash": "3e649f0b2769edb2",
+      "source": "d483e0d7417e35aa",
+      "bytes": 88023
+    },
+    "ayyub-spring_action": {
+      "hash": "d8c8435217d153d4",
+      "source": "e30db5ab566d09a5",
+      "bytes": 41003
+    },
+    "ships_story": {
+      "hash": "50a746247f94afd5",
+      "source": "1b855f3d008c12fa",
+      "bytes": 82172
+    },
+    "ships_action": {
+      "hash": "5ccfbf5c0c6f870f",
+      "source": "05bce1d0afbf49e9",
+      "bytes": 34524
+    },
+    "ark_story": {
+      "hash": "d70a29ac53b2cb00",
+      "source": "82b606121e6f7386",
+      "bytes": 92620
+    },
+    "ark_action": {
+      "hash": "7cf03a4c725bfaf4",
+      "source": "657fd305e10b36ed",
+      "bytes": 19060
+    },
+    "sea-split_story": {
+      "hash": "e74f5b2e10c3bfea",
+      "source": "decb105dcbe03b54",
+      "bytes": 98263
+    },
+    "sea-split_action": {
+      "hash": "628f508873dfd12b",
+      "source": "49bbb06e2708c8b9",
+      "bytes": 43092
+    },
+    "fresh-fish_story": {
+      "hash": "38c71475e5be96f8",
+      "source": "3c3f2c3a28f2e437",
+      "bytes": 78828
+    },
+    "fresh-fish_action": {
+      "hash": "58f28ba899a182be",
+      "source": "f8abe8ca1d7fd8c5",
+      "bytes": 27419
+    },
+    "pearls_story": {
+      "hash": "af0ece979c3ea44f",
+      "source": "120406453913a758",
+      "bytes": 74648
+    },
+    "pearls_action": {
+      "hash": "6faf1d22eb7cac61",
+      "source": "97f4f633f57a2e45",
+      "bytes": 25329
+    },
+    "two-seas_story": {
+      "hash": "e5cdf5c183ae3ca1",
+      "source": "3ec706a03bd5c2e8",
+      "bytes": 76529
+    },
+    "two-seas_action": {
+      "hash": "5d0900f1b98e8fe9",
+      "source": "72135cf5a23b6f7b",
+      "bytes": 32434
+    },
+    "musa-fish_story": {
+      "hash": "9a840b9e9b66a59c",
+      "source": "6df55a2803170a38",
+      "bytes": 121460
+    },
+    "musa-fish_action": {
+      "hash": "8186e80549bb3fa7",
+      "source": "78f0e54ae15da422",
+      "bytes": 40167
+    },
+    "whale_story": {
+      "hash": "aa0cd69dc9b5ff63",
+      "source": "0e101914275e63ee",
+      "bytes": 91576
+    },
+    "whale_action": {
+      "hash": "65d6139ebb288fa7",
+      "source": "97a4fe9affb3e515",
+      "bytes": 24493
+    },
+    "whale_say_arabic": {
+      "hash": "5f943d80a6f18780",
+      "source": "8e7d839a440ad465",
+      "bytes": 33061
+    },
+    "whale_say_meaning": {
+      "hash": "dbd2128a3c2be25a",
+      "source": "5e2aee45eaedad56",
+      "bytes": 41212
+    },
+    "deep-dark_story": {
+      "hash": "4fc0b9d9a611aae4",
+      "source": "00c2eb360046112b",
+      "bytes": 112474
+    },
+    "deep-dark_action": {
+      "hash": "a51d67dc6bdee918",
+      "source": "c35f4953a97eea9b",
+      "bytes": 44973
+    },
+    "sea-ink_story": {
+      "hash": "1b297214fd85be62",
+      "source": "9b7bf38d84d995ce",
+      "bytes": 119370
+    },
+    "sea-ink_action": {
+      "hash": "a6a281fd4a1610cf",
+      "source": "c10bf217a76c4cf2",
+      "bytes": 42256
+    }
+  }
+}

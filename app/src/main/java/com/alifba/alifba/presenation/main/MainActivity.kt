@@ -7,6 +7,8 @@ import android.os.Bundle
 import android.view.View
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import com.alifba.alifba.presenation.activities.journey.JourneyDebugLaunch
+import com.alifba.alifba.presenation.activities.journey.JourneyDebugScreen
 import androidx.activity.viewModels
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -52,7 +54,8 @@ import com.alifba.alifba.presenation.onboarding.OnboardingScreen
 import com.alifba.alifba.presenation.profile.ProfileSelectionScreen
 import com.alifba.alifba.presenation.profile.AddProfileScreen
 import com.alifba.alifba.presenation.splash.IllustratedSplashScreen
-import com.alifba.alifba.presenation.stories.RevenueCatPaywall
+import com.alifba.alifba.presenation.paywall.Paywall
+import com.alifba.alifba.presenation.paywall.PaywallVariant
 import com.alifba.alifba.presenation.stories.DiscountPaywall
 import com.alifba.alifba.presenation.stories.AnnualDiscount35Paywall
 import com.alifba.alifba.presenation.stories.DiscountPaywallEntryTransition
@@ -163,6 +166,12 @@ class MainActivity : ComponentActivity() {
             startDestination = destination ?: "login" // If timeout occurs, default to login
         }
 
+        // Debug builds only: the hajjStop extra opens the Hajj journey straight at that stop
+        JourneyDebugLaunch.stop(intent)?.let { stop ->
+            setContent { JourneyDebugScreen(intent, stop, onClose = { finish() }) }
+            return
+        }
+
         setContent {
             val navController = rememberNavController()
             val context = LocalContext.current
@@ -240,15 +249,22 @@ class MainActivity : ComponentActivity() {
                                 onComplete = { childName ->
                                     lifecycleScope.launch {
                                         onboardingDataStore.setOnboardingCompleted(true)
+                                        // Saved before moving on: profile creation and the
+                                        // post-sign-up Why Alifba and paywall read it
                                         onboardingDataStore.setOnboardingChildName(childName)
-                                    }
-                                    // Mandatory parent gate + paywall sits between onboarding and
-                                    // signup/profile routing — COPPA-driven, so no purchase UI is
-                                    // ever shown without the gate clearing first. The actual
-                                    // signup-vs-profile branch below is unchanged, just deferred
-                                    // until the paywall closes (purchased, restored, or skipped).
-                                    navController.navigate("onboardingPaywall") {
-                                        popUpTo("onboarding") { inclusive = true }
+                                        // No paywall before sign-up: onboarding goes straight to
+                                        // sign-up, and Why Alifba, the parent gate and the
+                                        // paywall follow it from Home (HomeScreenGate)
+                                        if (FirebaseAuth.getInstance().currentUser == null) {
+                                            navController.navigate("authOptions/signup") {
+                                                popUpTo("onboarding") { inclusive = true }
+                                            }
+                                        } else {
+                                            val hasProfiles = authViewModel.checkForChildProfiles()
+                                            navController.navigate(if (hasProfiles) "profileSelection" else "createProfile") {
+                                                popUpTo("onboarding") { inclusive = true }
+                                            }
+                                        }
                                     }
                                 },
                                 onExit = {
@@ -257,63 +273,6 @@ class MainActivity : ComponentActivity() {
                                     }
                                 }
                             )
-                        }
-                        composable("onboardingPaywall") {
-                            val subscriptionViewModel: SubscriptionViewModel = hiltViewModel()
-                            var showDiscountPaywall by remember { mutableStateOf(false) }
-                            // Set by RevenueCatPaywall's onPurchased — NOT read from
-                            // subscriptionViewModel.isPremium.value in onClose below, since
-                            // setPremium() writes to DataStore asynchronously and onClose() fires
-                            // essentially immediately after, before that value has propagated.
-                            var justPurchased by remember { mutableStateOf(false) }
-
-                            val proceedPastPaywall = {
-                                // Counts as the "home entry" paywall too, so HomeScreenGate's own
-                                // !hasShownHomePaywall check doesn't fire a second paywall right
-                                // after this one closes.
-                                homeViewModel.markHomePaywallShown()
-                                lifecycleScope.launch {
-                                    val firebaseUser = FirebaseAuth.getInstance().currentUser
-                                    if (firebaseUser == null) {
-                                        navController.navigate("authOptions/signup") {
-                                            popUpTo("onboardingPaywall") { inclusive = true }
-                                        }
-                                    } else {
-                                        val hasProfiles = authViewModel.checkForChildProfiles()
-                                        val nextRoute = if (hasProfiles) "profileSelection" else "createProfile"
-                                        navController.navigate(nextRoute) {
-                                            popUpTo("onboardingPaywall") { inclusive = true }
-                                        }
-                                    }
-                                }
-                            }
-
-                            if (showDiscountPaywall) {
-                                DiscountPaywall(
-                                    onClose = { proceedPastPaywall() },
-                                    onSuccess = { proceedPastPaywall() }
-                                )
-                            } else {
-                                RevenueCatPaywall(
-                                    source = "onboarding",
-                                    requireParentGate = true,
-                                    onPurchased = { justPurchased = true },
-                                    onClose = {
-                                        // Skipped without buying: offer the same one-time discount
-                                        // downsell HomeScreenGate shows on a standard-paywall skip,
-                                        // instead of just moving on with nothing. Mirrors that same
-                                        // shared skip-count/downsell-seen state (SubscriptionViewModel),
-                                        // so it stays consistent regardless of which paywall this is.
-                                        if (justPurchased) {
-                                            proceedPastPaywall()
-                                        } else if (subscriptionViewModel.recordStandardPaywallSkip()) {
-                                            showDiscountPaywall = true
-                                        } else {
-                                            proceedPastPaywall()
-                                        }
-                                    }
-                                )
-                            }
                         }
                         composable("createProfile") {
                             ProfileRegistration(navController)
@@ -345,14 +304,20 @@ class MainActivity : ComponentActivity() {
                         // lands on whatever the app's actual startDestination already resolved
                         // to underneath.
                         composable(
-                            route = "discountPaywall?viaNotification={viaNotification}",
+                            route = "discountPaywall?viaNotification={viaNotification}&gated={gated}",
                             arguments = listOf(
                                 navArgument("viaNotification") {
+                                    type = NavType.BoolType
+                                    defaultValue = false
+                                },
+                                // true when Why Alifba's "See plan" has just passed the parent gate
+                                navArgument("gated") {
                                     type = NavType.BoolType
                                     defaultValue = false
                                 }
                             )
                         ) { backStackEntry ->
+                            val alreadyGated = backStackEntry.arguments?.getBoolean("gated") ?: false
                             var showingTransition by remember {
                                 mutableStateOf(backStackEntry.arguments?.getBoolean("viaNotification") ?: false)
                             }
@@ -364,7 +329,8 @@ class MainActivity : ComponentActivity() {
                             } else {
                                 DiscountPaywall(
                                     onClose = { navController.popBackStack() },
-                                    onSuccess = { navController.popBackStack() }
+                                    onSuccess = { navController.popBackStack() },
+                                    alreadyGated = alreadyGated
                                 )
                             }
                         }

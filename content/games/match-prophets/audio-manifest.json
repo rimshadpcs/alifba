@@ -1,0 +1,74 @@
+{
+  "clips": {
+    "intro": {
+      "hash": "1fe563240062dafa",
+      "source": "2021aaf677dc71c3",
+      "bytes": 49362
+    },
+    "adam_clue": {
+      "hash": "aa59d998cc3dc134",
+      "source": "0b9f679e419c1fb3",
+      "bytes": 25329
+    },
+    "nuh_clue": {
+      "hash": "01f619e8d88aa25a",
+      "source": "6757f5ff914cd550",
+      "bytes": 28673
+    },
+    "salih_clue": {
+      "hash": "047198071fe3b0ff",
+      "source": "896d186d55ecac2a",
+      "bytes": 29718
+    },
+    "ibrahim_clue": {
+      "hash": "2ba4dabe315a7a5e",
+      "source": "47472f8ac9536e43",
+      "bytes": 30136
+    },
+    "ismail_clue": {
+      "hash": "cf57796fc6a51b09",
+      "source": "30445a2b264da1c3",
+      "bytes": 21776
+    },
+    "yusuf_clue": {
+      "hash": "d7c19bd2ded6dafd",
+      "source": "d11cc7ecd8c8d90d",
+      "bytes": 24284
+    },
+    "ayyub_clue": {
+      "hash": "c664f2af4f1d4711",
+      "source": "f5d2dc2a383fbea0",
+      "bytes": 28046
+    },
+    "musa_clue": {
+      "hash": "5f5c272bec4d44c9",
+      "source": "826a3571193366a8",
+      "bytes": 17597
+    },
+    "dawud_clue": {
+      "hash": "ac76f9de595f828d",
+      "source": "d9c4b62e4992fdd9",
+      "bytes": 32434
+    },
+    "sulayman_clue": {
+      "hash": "ec726932a84329ba",
+      "source": "0d6741b2f15b7192",
+      "bytes": 30345
+    },
+    "yunus_clue": {
+      "hash": "05a6f3ecb0390d0a",
+      "source": "ee1c17cdf8b28811",
+      "bytes": 26583
+    },
+    "isa_clue": {
+      "hash": "d956c66dd2d0626e",
+      "source": "e78d75a9e98e936c",
+      "bytes": 25747
+    },
+    "muhammad_clue": {
+      "hash": "2243ad6db00f5e7b",
+      "source": "90cc0c2471355b3e",
+      "bytes": 20523
+    }
+  }
+}

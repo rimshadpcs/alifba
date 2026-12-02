@@ -1,0 +1,19 @@
+{
+  "id": "holy-places",
+  "title": "Holy places",
+  "subtitle": "Colour the places Muslims love",
+  "order": 1,
+  "visible": true,
+  "pages": [
+    { "id": "kaaba", "title": "The Kaaba", "caption": "The Kaaba in Makkah, the House of Allah.", "premium": false, "order": 1 },
+    { "id": "madinah", "title": "Madinah", "caption": "Masjid an-Nabawi, the Prophet's ﷺ masjid in Madinah.", "premium": true, "order": 2 },
+    { "id": "al-aqsa", "title": "Al-Aqsa", "caption": "The Dome of the Rock at Al-Aqsa, in Al-Quds.", "premium": true, "order": 3 },
+    { "id": "quba", "title": "Masjid Quba", "caption": "Masjid Quba, the first masjid in Islam.", "premium": true, "order": 4 },
+    { "id": "qiblatayn", "title": "Masjid al-Qiblatayn", "caption": "Masjid al-Qiblatayn in Madinah, the masjid of the two qiblas.", "premium": true, "order": 5 },
+    { "id": "blue-mosque", "title": "The Blue Mosque", "caption": "The Blue Mosque in Istanbul, a masjid with six slender minarets.", "premium": true, "order": 6 },
+    { "id": "djenne", "title": "Great Mosque of Djenné", "caption": "The Great Mosque of Djenné in Mali, built all of mud brick.", "premium": true, "order": 7 },
+    { "id": "sheikh-zayed", "title": "Sheikh Zayed Grand Mosque", "caption": "The Sheikh Zayed Grand Mosque in Abu Dhabi, with its many white domes.", "premium": true, "order": 8 },
+    { "id": "putra", "title": "Putra Mosque", "caption": "Putra Mosque in Malaysia, with its rose-pink dome by the lake.", "premium": true, "order": 9 },
+    { "id": "hassan-ii", "title": "Hassan II Mosque", "caption": "The Hassan II Mosque in Casablanca, with its tall minaret by the sea.", "premium": true, "order": 10 }
+  ]
+}

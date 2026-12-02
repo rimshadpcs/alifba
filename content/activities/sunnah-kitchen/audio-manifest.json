@@ -1,0 +1,674 @@
+{
+  "clips": {
+    "intro_lines_0": {
+      "hash": "ffee8dd2f9e7eb30",
+      "source": "fb92e1c4f6162085",
+      "bytes": 24702
+    },
+    "intro_lines_1": {
+      "hash": "aa6a72cecfbcf2d9",
+      "source": "4ed0253756fac681",
+      "bytes": 79246
+    },
+    "kitchen-rules_intro_0": {
+      "hash": "7e8a7e613c920543",
+      "source": "c3d0b8f98a01d885",
+      "bytes": 25120
+    },
+    "kitchen-rules_tip_0": {
+      "hash": "25f9ee17abcc8789",
+      "source": "86a954f635f24afa",
+      "bytes": 17597
+    },
+    "kitchen-rules_tip_1": {
+      "hash": "8397cda69bad72bf",
+      "source": "f4dad3c4894088db",
+      "bytes": 22821
+    },
+    "kitchen-rules_tip_2": {
+      "hash": "527d0176a67fc651",
+      "source": "c7b2e481416b4b14",
+      "bytes": 38077
+    },
+    "kitchen-rules_tip_3": {
+      "hash": "ee6182bb150a22ff",
+      "source": "c5a8c62566ed1227",
+      "bytes": 21358
+    },
+    "kitchen-rules_tip_4": {
+      "hash": "7aa43496b2aeb1b3",
+      "source": "f0b8591ad928dece",
+      "bytes": 16343
+    },
+    "kitchen-rules_tip_5": {
+      "hash": "a30c0591beceb0cb",
+      "source": "c641b75b834f9eb5",
+      "bytes": 56676
+    },
+    "kitchen-rules_tip_6": {
+      "hash": "d26aa48edc94d5d6",
+      "source": "e4799d9184a6168f",
+      "bytes": 23448
+    },
+    "kitchen-rules_tip_7": {
+      "hash": "b3a00891e989135d",
+      "source": "02c48f391b11bd9f",
+      "bytes": 56049
+    },
+    "kitchen-rules_doneText_0": {
+      "hash": "69c090eb5567d882",
+      "source": "4c426d24f6f41e0e",
+      "bytes": 27419
+    },
+    "dua_arabic_0": {
+      "hash": "58b5fcaf1a19c2c6",
+      "source": "9ce87428f9b2ce34",
+      "bytes": 46436
+    },
+    "dua_meaning_0": {
+      "hash": "5c0801a16e86aa17",
+      "source": "0cf67a37a6624753",
+      "bytes": 51034
+    },
+    "meal_serve": {
+      "hash": "cbcfaef0212ce1ab",
+      "source": "bbe5b80f658abe0a",
+      "bytes": 42256
+    },
+    "meal_bite": {
+      "hash": "4364a95fb3e819e0",
+      "source": "b8f23fb7b1bf8b89",
+      "bytes": 27628
+    },
+    "meal_dua": {
+      "hash": "6ee191bf1dc3286d",
+      "source": "6f20409139572d9d",
+      "bytes": 22821
+    },
+    "meal_short": {
+      "hash": "0b19d78b7d791142",
+      "source": "09afbac35c548267",
+      "bytes": 10492
+    },
+    "iftar-1_lines_0": {
+      "hash": "01d4dc1f517e2057",
+      "source": "1ebc8280ae483f57",
+      "bytes": 91158
+    },
+    "iftar-2_intro_0": {
+      "hash": "922768a6507716a6",
+      "source": "a0866726c7be22cb",
+      "bytes": 13208
+    },
+    "iftar-3_intro_0": {
+      "hash": "5ea4edd2a91eab11",
+      "source": "4ee9c7cc3576534e",
+      "bytes": 11745
+    },
+    "iftar-3_doneText_0": {
+      "hash": "ea5a71a7834fdbcf",
+      "source": "ce3e9533a26322d2",
+      "bytes": 13208
+    },
+    "iftar-4_intro_0": {
+      "hash": "efd62b599caf9294",
+      "source": "0806bb7895d6c086",
+      "bytes": 39540
+    },
+    "iftar-4_arabic_0": {
+      "hash": "aacca23408defe30",
+      "source": "22df7b2d7b005dc0",
+      "bytes": 38286
+    },
+    "iftar-4_meaning_0": {
+      "hash": "ef58510401916f4d",
+      "source": "3d18b36341807826",
+      "bytes": 47481
+    },
+    "maryam-1_lines_0": {
+      "hash": "0a0f81f2e38f6e8a",
+      "source": "ada8a4c14bd0933d",
+      "bytes": 43092
+    },
+    "maryam-1_lines_1": {
+      "hash": "bd2e11875de66753",
+      "source": "78c6a643df8a4c45",
+      "bytes": 42256
+    },
+    "maryam-2_intro_0": {
+      "hash": "7d1b5b9ec69f3e26",
+      "source": "c5690120e5338704",
+      "bytes": 15298
+    },
+    "maryam-2_text_0": {
+      "hash": "26dc0e46a7827884",
+      "source": "5a991613ec18dc2b",
+      "bytes": 21358
+    },
+    "maryam-3_intro_0": {
+      "hash": "0ca02617a29b1be4",
+      "source": "b4478ac549870052",
+      "bytes": 13835
+    },
+    "maryam-3_doneText_0": {
+      "hash": "1cc903b3686ca2a0",
+      "source": "985b9e5056009bfa",
+      "bytes": 28882
+    },
+    "dc-1_lines_0": {
+      "hash": "c0f22dc34708f315",
+      "source": "543ecc209a1498b6",
+      "bytes": 45391
+    },
+    "dc-2_intro_0": {
+      "hash": "3600cb805aa16375",
+      "source": "3b15ca2e379bb6c6",
+      "bytes": 28464
+    },
+    "dc-2_text_0": {
+      "hash": "bd8a471861a784f3",
+      "source": "7f3e4226d9718543",
+      "bytes": 18224
+    },
+    "dc-3_intro_0": {
+      "hash": "f52f541c143f167c",
+      "source": "3fc680eb1daf58ef",
+      "bytes": 29091
+    },
+    "dc-3_doneText_0": {
+      "hash": "0d001cbf986e348a",
+      "source": "787256c06fad7466",
+      "bytes": 11327
+    },
+    "dc-4_intro_0": {
+      "hash": "2c2a575b61a543f2",
+      "source": "7f5229896a65029b",
+      "bytes": 17179
+    },
+    "dc-4_doneText_0": {
+      "hash": "548d7e7127203e4e",
+      "source": "e78955690d02ff09",
+      "bytes": 46645
+    },
+    "talbina-1_lines_0": {
+      "hash": "bb6b3e0301fe6174",
+      "source": "fb8114417f6846c6",
+      "bytes": 39958
+    },
+    "talbina-1_lines_1": {
+      "hash": "a18c455dddbee141",
+      "source": "bea6022b641a41a0",
+      "bytes": 58139
+    },
+    "talbina-2_intro_0": {
+      "hash": "13d5805c8969d8d0",
+      "source": "f7699631bd215b2e",
+      "bytes": 18851
+    },
+    "talbina-2_tip_3": {
+      "hash": "aec9483da9f3ed9c",
+      "source": "4aba2f24f30e69df",
+      "bytes": 23030
+    },
+    "talbina-2_tip_4": {
+      "hash": "73bd45a894915943",
+      "source": "c804c13671f4a2f2",
+      "bytes": 18433
+    },
+    "talbina-3_intro_0": {
+      "hash": "284cc58d3b84178e",
+      "source": "a3f0772abfceb452",
+      "bytes": 15507
+    },
+    "talbina-3_doneText_0": {
+      "hash": "a9df23f340dbe97f",
+      "source": "363dfbb44128416e",
+      "bytes": 12790
+    },
+    "talbina-4_intro_0": {
+      "hash": "a0ba57aa79f056b9",
+      "source": "fca43bc50c8af3f9",
+      "bytes": 11327
+    },
+    "talbina-4_doneText_0": {
+      "hash": "9e0139622a6d688a",
+      "source": "960440a124737a85",
+      "bytes": 13208
+    },
+    "talbina-5_intro_0": {
+      "hash": "253beb66cef870b9",
+      "source": "2455e175adddb0d3",
+      "bytes": 29300
+    },
+    "talbina-5_doneText_0": {
+      "hash": "c3933b9d60f1021d",
+      "source": "54a7fc04913c6ccf",
+      "bytes": 43510
+    },
+    "tharid-1_lines_0": {
+      "hash": "516139175a95b881",
+      "source": "f1a33f84fdceca15",
+      "bytes": 70678
+    },
+    "tharid-2_intro_0": {
+      "hash": "c568d879edea2b5f",
+      "source": "ea0c868f47cd8cfd",
+      "bytes": 18224
+    },
+    "tharid-2_doneText_0": {
+      "hash": "a1c2b3a9c7855d60",
+      "source": "0d1af0c007645c25",
+      "bytes": 11745
+    },
+    "tharid-3_intro_0": {
+      "hash": "6d8650645fd61155",
+      "source": "b9b2adf7289a1d7a",
+      "bytes": 14462
+    },
+    "tharid-4_intro_0": {
+      "hash": "b02f815913ba5f47",
+      "source": "4feaad027553e2b9",
+      "bytes": 18015
+    },
+    "tharid-4_doneText_0": {
+      "hash": "5328110434032733",
+      "source": "1aa0976cae7dd474",
+      "bytes": 37241
+    },
+    "gourd-1_lines_0": {
+      "hash": "741c07391360b813",
+      "source": "691d5d382f62154a",
+      "bytes": 69633
+    },
+    "gourd-1_lines_1": {
+      "hash": "a3d89cac36fc86b6",
+      "source": "54225b52ca8f0d28",
+      "bytes": 38704
+    },
+    "gourd-2_intro_0": {
+      "hash": "a5b4fd7ba8204910",
+      "source": "00a924ead9953d3f",
+      "bytes": 14044
+    },
+    "gourd-2_doneText_0": {
+      "hash": "6fdcce112369a451",
+      "source": "42c265f531c9e333",
+      "bytes": 6312
+    },
+    "gourd-3_intro_0": {
+      "hash": "2625b3f0377ea092",
+      "source": "5800ee28d9bfc5b9",
+      "bytes": 16970
+    },
+    "gourd-4_intro_0": {
+      "hash": "9f76208cb53ec10b",
+      "source": "05b3bb256bbe467a",
+      "bytes": 9029
+    },
+    "gourd-5_intro_0": {
+      "hash": "9f5f6c17c2485f9e",
+      "source": "2805e233bbb77591",
+      "bytes": 12372
+    },
+    "gourd-5_doneText_0": {
+      "hash": "00f8b2fb0f6a9d75",
+      "source": "2a1295707946209f",
+      "bytes": 15298
+    },
+    "gourd-6_intro_0": {
+      "hash": "ff0f46b37613fb04",
+      "source": "7be696e7f6ec1a08",
+      "bytes": 8402
+    },
+    "gourd-6_doneText_0": {
+      "hash": "da5e0550709aecd9",
+      "source": "c8dd0f7511d64837",
+      "bytes": 55840
+    },
+    "ov-1_lines_0": {
+      "hash": "ec07e66450b1f062",
+      "source": "894d30bd93db719a",
+      "bytes": 64826
+    },
+    "ov-1_lines_1": {
+      "hash": "58d518f179872969",
+      "source": "1ba021bc11425208",
+      "bytes": 63363
+    },
+    "ov-2_intro_0": {
+      "hash": "94bbff79b006d140",
+      "source": "7afdfcdd5e2f57ba",
+      "bytes": 32225
+    },
+    "ov-3_intro_0": {
+      "hash": "b33683901c79a5ef",
+      "source": "8d6fdb5db5ea74ba",
+      "bytes": 9865
+    },
+    "ov-4_intro_0": {
+      "hash": "8506e28a067f46b7",
+      "source": "ae063ea264c35117",
+      "bytes": 10492
+    },
+    "ov-4_doneText_0": {
+      "hash": "670162b72c40297f",
+      "source": "8c321256447e62cf",
+      "bytes": 29718
+    },
+    "milk-1_lines_0": {
+      "hash": "344583280992d785",
+      "source": "b75e6dfeb992148f",
+      "bytes": 62527
+    },
+    "milk-1_lines_1": {
+      "hash": "90adefee20b096a0",
+      "source": "2e0b79516dc005c6",
+      "bytes": 48735
+    },
+    "milk-2_intro_0": {
+      "hash": "e2732404c985439a",
+      "source": "42f81019ee7b623a",
+      "bytes": 9656
+    },
+    "milk-2_doneText_0": {
+      "hash": "5d153ac42b51466b",
+      "source": "200df4c9c3b4b84f",
+      "bytes": 12163
+    },
+    "milk-3_intro_0": {
+      "hash": "0c5fe716b975b24c",
+      "source": "660e5181442ea422",
+      "bytes": 39122
+    },
+    "milk-3_arabic_0": {
+      "hash": "1a645959ed925133",
+      "source": "aa7616b509819018",
+      "bytes": 26165
+    },
+    "milk-3_meaning_0": {
+      "hash": "a785b7efbbd430d4",
+      "source": "095fd97000da478f",
+      "bytes": 28464
+    },
+    "milk-3_outro_0": {
+      "hash": "ec4217445766402a",
+      "source": "73edda61ba1cb188",
+      "bytes": 42256
+    },
+    "honey-1_lines_0": {
+      "hash": "75a3513d75cc593f",
+      "source": "e5da274c6dc84859",
+      "bytes": 37450
+    },
+    "honey-1_lines_1": {
+      "hash": "70585dbd95bdc9dd",
+      "source": "a8bd61e8ea6be730",
+      "bytes": 48944
+    },
+    "honey-2_intro_0": {
+      "hash": "684f9ee2410cafd0",
+      "source": "3acecbde1315e7df",
+      "bytes": 17806
+    },
+    "honey-3_intro_0": {
+      "hash": "adb32b63d6c0d720",
+      "source": "c8ab0a6fb8d9017f",
+      "bytes": 15507
+    },
+    "honey-3_doneText_0": {
+      "hash": "338132d316b4e8ee",
+      "source": "c3920d555dccede9",
+      "bytes": 34942
+    },
+    "guest-1_lines_0": {
+      "hash": "fd8f273e7e436852",
+      "source": "c73ee543e3528981",
+      "bytes": 51034
+    },
+    "guest-1_lines_1": {
+      "hash": "ebb04e34dc4b2187",
+      "source": "6672105306bc57cd",
+      "bytes": 55840
+    },
+    "guest-2_intro_0": {
+      "hash": "c7b9f47d0be6a390",
+      "source": "39a1fbee5ba0a2a1",
+      "bytes": 10700
+    },
+    "guest-3_intro_0": {
+      "hash": "f628fa8900785bbf",
+      "source": "123358f1fe8740b3",
+      "bytes": 14880
+    },
+    "guest-3_doneText_0": {
+      "hash": "20feae1d0d0c2df5",
+      "source": "29386c47b59973d0",
+      "bytes": 11327
+    },
+    "guest-4_intro_0": {
+      "hash": "7a17d4b13312cdec",
+      "source": "b5eb12050a0d91bb",
+      "bytes": 24493
+    },
+    "guest-4_doneText_0": {
+      "hash": "06cdca6e2812320d",
+      "source": "fe4d7b47ec1aa83a",
+      "bytes": 33688
+    },
+    "lentil-1_lines_0": {
+      "hash": "4b49d3be4ad456fc",
+      "source": "f6aad83eb3867d54",
+      "bytes": 46227
+    },
+    "lentil-1_lines_1": {
+      "hash": "f628ec41b92b4f49",
+      "source": "b4b7ea40a81be386",
+      "bytes": 81127
+    },
+    "lentil-2_intro_0": {
+      "hash": "29ee7f8fed9d570b",
+      "source": "152aff4a15613154",
+      "bytes": 14044
+    },
+    "lentil-2_doneText_0": {
+      "hash": "d1d4203187a4b9d8",
+      "source": "01749d78b40c9ae4",
+      "bytes": 26792
+    },
+    "lentil-3_intro_0": {
+      "hash": "d327fb06a3aba662",
+      "source": "7c292d21d15658d8",
+      "bytes": 17179
+    },
+    "lentil-4_intro_0": {
+      "hash": "dfde4a5ec70ffc87",
+      "source": "72d715f5ddb5771b",
+      "bytes": 7566
+    },
+    "lentil-5_intro_0": {
+      "hash": "a840b6d4d0a80bcc",
+      "source": "4a0e8f94c22ba97a",
+      "bytes": 12372
+    },
+    "lentil-5_doneText_0": {
+      "hash": "e1740b838a2754ec",
+      "source": "feb2a36a8acbdbc4",
+      "bytes": 49153
+    },
+    "neighbour-1_lines_0": {
+      "hash": "0edceb761ac7861b",
+      "source": "85db74f48281b959",
+      "bytes": 74439
+    },
+    "neighbour-2_intro_0": {
+      "hash": "39be81aae61ff090",
+      "source": "9d69a5fca40939bc",
+      "bytes": 15089
+    },
+    "neighbour-3_intro_0": {
+      "hash": "04715faf693ec518",
+      "source": "ffadd217e49e7b12",
+      "bytes": 25747
+    },
+    "neighbour-4_intro_0": {
+      "hash": "9f5f6c17c2485f9e",
+      "source": "2805e233bbb77591",
+      "bytes": 12790
+    },
+    "neighbour-5_intro_0": {
+      "hash": "27ee03e9677aa7a7",
+      "source": "9e3d98f1e4fe76ae",
+      "bytes": 16761
+    },
+    "neighbour-5_doneText_0": {
+      "hash": "cd96d3a70e2b23bf",
+      "source": "ed8e96d7395c4b7b",
+      "bytes": 38495
+    },
+    "talbina_knock_0": {
+      "hash": "6e78d60107a84e47",
+      "source": "48089f96264e67a1",
+      "bytes": 42047
+    },
+    "guest-meal_knock_0": {
+      "hash": "35781c8bdbef9e10",
+      "source": "7872d678106c1ef8",
+      "bytes": 34733
+    },
+    "neighbour-broth_knock_0": {
+      "hash": "f30d6aaf2c7cc02c",
+      "source": "992d25834fb40885",
+      "bytes": 35987
+    },
+    "iftar-dates_invite_0": {
+      "hash": "b0f50c2b83298da7",
+      "source": "54040e5c2bb3db92",
+      "bytes": 29091
+    },
+    "dates-cucumber_invite_0": {
+      "hash": "f499deace5e0a450",
+      "source": "49fffe5b020cb182",
+      "bytes": 33270
+    },
+    "talbina_invite_0": {
+      "hash": "3d7bffc3540e3bca",
+      "source": "9bea0668912ba9a4",
+      "bytes": 12372
+    },
+    "tharid_invite_0": {
+      "hash": "2382919b5ff723e0",
+      "source": "c845f4dba2259b53",
+      "bytes": 24911
+    },
+    "gourd-stew_invite_0": {
+      "hash": "8e6f2b780854c294",
+      "source": "8231f78d739b654e",
+      "bytes": 58348
+    },
+    "oil-vinegar_invite_0": {
+      "hash": "1a8960c8c4a1c73a",
+      "source": "d296ddb59fef48e2",
+      "bytes": 37659
+    },
+    "milk_invite_0": {
+      "hash": "59f2fc3d31ef6079",
+      "source": "a15df849a6f8e967",
+      "bytes": 20523
+    },
+    "honey_invite_0": {
+      "hash": "7bd679b08ada5db1",
+      "source": "b95519d930ecc669",
+      "bytes": 19896
+    },
+    "guest-meal_invite_0": {
+      "hash": "ef23d53c899737e2",
+      "source": "fb4601cb187fd481",
+      "bytes": 11954
+    },
+    "lentil-soup_invite_0": {
+      "hash": "19e4a81fc4eb41c1",
+      "source": "80370be8cf1c9589",
+      "bytes": 22821
+    },
+    "neighbour-broth_invite_0": {
+      "hash": "493232cc25211c4b",
+      "source": "ab2569887dee5b0b",
+      "bytes": 22612
+    },
+    "talbina-bowl_intro_0": {
+      "hash": "ed9f6277535ba6bf",
+      "source": "6c59a1d9da1b0581",
+      "bytes": 17179
+    },
+    "talbina-bowl_doneText_0": {
+      "hash": "4a97d6e0ada26191",
+      "source": "9c34434b79a19541",
+      "bytes": 23866
+    },
+    "gourd-bowl_intro_0": {
+      "hash": "7597c74961d03d6c",
+      "source": "951727289d8da85a",
+      "bytes": 14880
+    },
+    "gourd-bowl_doneText_0": {
+      "hash": "9cee9710764f2d38",
+      "source": "8c0b2a98674871ed",
+      "bytes": 23239
+    },
+    "lentil-bowl_intro_0": {
+      "hash": "58d7ace487d18c2c",
+      "source": "141c24177c6c8975",
+      "bytes": 13208
+    },
+    "lentil-bowl_doneText_0": {
+      "hash": "e0736864355ef2e8",
+      "source": "417540e38d8a5e45",
+      "bytes": 16134
+    },
+    "neighbour-bowl_intro_0": {
+      "hash": "4f2d8709dbd56582",
+      "source": "df9bbedf228107e4",
+      "bytes": 19896
+    },
+    "neighbour-bowl_doneText_0": {
+      "hash": "fb7f0fc2b34df8bd",
+      "source": "e461eff079822e7b",
+      "bytes": 8820
+    },
+    "dc-2_scrubText_0": {
+      "hash": "973e8faaa7581e00",
+      "source": "2b199ec622644f3e",
+      "bytes": 24075
+    },
+    "dc-2_offText_0": {
+      "hash": "4bbf19af6e02b351",
+      "source": "e540a1cd57310acf",
+      "bytes": 41003
+    },
+    "dc-2_doneText_0": {
+      "hash": "35a8a79123fdb9b3",
+      "source": "915fcbfd666ea1f9",
+      "bytes": 25956
+    },
+    "gourd-wash_intro_0": {
+      "hash": "8da43060c2e1cd29",
+      "source": "097dfeec868d25c4",
+      "bytes": 25538
+    },
+    "gourd-wash_scrubText_0": {
+      "hash": "ceac3fb2aaafb61e",
+      "source": "5f956f2abd60ea17",
+      "bytes": 21776
+    },
+    "gourd-wash_offText_0": {
+      "hash": "0463e50610bb45d2",
+      "source": "ae3e11e78be43ce5",
+      "bytes": 28255
+    },
+    "gourd-wash_doneText_0": {
+      "hash": "e7c78aa180633a62",
+      "source": "fe73fd2ccd362134",
+      "bytes": 22403
+    }
+  }
+}

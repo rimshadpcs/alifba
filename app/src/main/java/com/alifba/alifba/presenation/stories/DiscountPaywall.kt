@@ -1,8 +1,12 @@
 package com.alifba.alifba.presenation.stories
 
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import com.alifba.alifba.ui_components.dialogs.ParentGate
+import androidx.compose.runtime.saveable.rememberSaveable
 import com.alifba.alifba.utils.PremiumAccess
 import androidx.compose.foundation.Canvas
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -153,8 +157,17 @@ private fun RainbowClaimOfferButton(
 @Composable
 fun DiscountPaywall(
     onClose: () -> Unit,
-    onSuccess: () -> Unit
+    onSuccess: () -> Unit,
+    /** true when shown inside the main paywall, which has just shown the parent gate itself */
+    alreadyGated: Boolean = false
 ) {
+    // A grown-up first, before the offer shows, as on iOS: every way here (a skipped paywall,
+    // a notification) leads straight to a purchase button
+    var parentGatePassed by rememberSaveable { mutableStateOf(alreadyGated) }
+    if (!parentGatePassed) {
+        ParentGate(onVerified = { parentGatePassed = true }, onDismiss = onClose)
+        return
+    }
     val context = LocalContext.current
     val activity = context as? Activity
     val subscriptionViewModel: SubscriptionViewModel = hiltViewModel()
@@ -162,37 +175,28 @@ fun DiscountPaywall(
     val configuration = LocalConfiguration.current
     val isTablet = configuration.screenWidthDp >= 600
 
-    val expiryTimestamp by subscriptionViewModel.discountExpiryTimestamp.collectAsState()
-
     var selectedPackage by remember { mutableStateOf<Package?>(null) }
     var originalPrice by remember { mutableStateOf("$49.99") }
     var monthlyPrice by remember { mutableStateOf("$4.99") }
-    val timeRemaining by produceState(
-        initialValue = if (expiryTimestamp == 0L || expiryTimestamp <= System.currentTimeMillis()) 600L
-                       else ((expiryTimestamp - System.currentTimeMillis()) / 1000).coerceAtLeast(0L),
-        key1 = expiryTimestamp
-    ) {
-        val now = System.currentTimeMillis()
-        if (expiryTimestamp == 0L || expiryTimestamp <= now) {
-            val startTime = System.currentTimeMillis()
-            val duration = 600L
-            while (true) {
-                val elapsed = (System.currentTimeMillis() - startTime) / 1000
-                value = (duration - elapsed).coerceAtLeast(0L)
-                if (value == 0L) break
-                delay(1000)
-            }
-        } else {
-            while (true) {
-                val current = System.currentTimeMillis()
-                value = ((expiryTimestamp - current) / 1000).coerceAtLeast(0L)
-                if (value == 0L) break
-                delay(1000)
-            }
+
+    // The one saved 24-hour deadline, started the first time this screen appears. Until the
+    // write returns, a deadline not yet started counts as a fresh 24 hours.
+    var deadline by remember {
+        val stored = subscriptionViewModel.discountExpiryTimestamp.value
+        mutableStateOf(if (stored == 0L) System.currentTimeMillis() + 24 * 60 * 60 * 1000L else stored)
+    }
+    LaunchedEffect(Unit) {
+        deadline = subscriptionViewModel.startGiftDeadlineIfNeeded()
+    }
+    val now by produceState(System.currentTimeMillis()) {
+        while (true) {
+            value = System.currentTimeMillis()
+            delay(1000)
         }
     }
+    // 0 once the gift has ended: the screen stays open as the plain discount, no timer
+    val timeRemaining = ((deadline - now) / 1000).coerceAtLeast(0L)
 
-    var showIgnore by remember { mutableStateOf(false) }
     var isPurchasing by remember { mutableStateOf(false) }
 
     // Consumes the system back gesture/button while a purchase is in flight — the overlay
@@ -205,11 +209,6 @@ fun DiscountPaywall(
     // ever" discount has now been seen. Matches iOS markDownsellSeen() on appear.
     LaunchedEffect(Unit) {
         subscriptionViewModel.setHasSeenDownsellModal(true)
-    }
-
-    LaunchedEffect(Unit) {
-        delay(3000)
-        showIgnore = true
     }
 
     LaunchedEffect(Unit) {
@@ -287,26 +286,10 @@ fun DiscountPaywall(
     }
 
     val onCloseAction = {
-        // The 24h window starts once (first time this offer is dismissed) and is never
-        // restarted by later closes, so the countdown the banner shows is real. Matches iOS
-        // DownsellManager.startDiscountTimerIfNeeded.
-        if (subscriptionViewModel.discountExpiryTimestamp.value == 0L) {
-            val current = System.currentTimeMillis()
-            val extension = current + (24 * 60 * 60 * 1000L)
-            subscriptionViewModel.setDiscountExpiry(extension)
-
-            // Ensure notification permission is granted
-            if (context.shouldAskNotifications()) {
-                requestNotificationPermission(context)
-            }
-
-            // Schedule notification 2 hours before expiry (22 hours from now)
-            val reminderTime = extension - (2 * 60 * 60 * 1000L)
-            if (reminderTime > current) {
-                SubscriptionTrialReminderReceiver.scheduleDiscountReminder(context, reminderTime)
-            }
+        // While the gift runs, its "ends soon" push needs notifications on
+        if (timeRemaining > 0 && context.shouldAskNotifications()) {
+            requestNotificationPermission(context)
         }
-
         onClose()
     }
 
@@ -325,7 +308,6 @@ fun DiscountPaywall(
         selectedPackage = selectedPackage,
         originalPrice = originalPrice,
         monthlyPrice = monthlyPrice,
-        showIgnore = showIgnore,
         isPurchasing = isPurchasing,
         onClose = onCloseAction,
         onClaimClick = onClaimClickAction,
@@ -339,7 +321,6 @@ fun DiscountPaywallContent(
     selectedPackage: Package?,
     originalPrice: String,
     monthlyPrice: String,
-    showIgnore: Boolean,
     isPurchasing: Boolean,
     onClose: () -> Unit,
     onClaimClick: () -> Unit,
@@ -347,6 +328,9 @@ fun DiscountPaywallContent(
 ) {
     val k = LessonTheme.scale()
     val context = LocalContext.current
+    // Terms and Privacy leave the app, so a grown-up passes the parent gate first (App Store
+    // guideline 1.3; same as the main paywall)
+    var gatedUrl by remember { mutableStateOf<String?>(null) }
     val discountedPrice = selectedPackage?.product?.price?.formatted ?: "$39.99"
     val monthlyEquivalent = selectedPackage?.let {
         val amount = it.product.price.amountMicros.toDouble() / 1_000_000.0 / 12.0
@@ -355,6 +339,10 @@ fun DiscountPaywallContent(
     } ?: "$3.33"
     // The offer has always promised 7 days free; use the store's trial length when it has one
     val trialDays = selectedPackage?.let { annualTrialDays(it) } ?: 3 // 3 = the configured trial, until the product loads
+
+    // The 24-hour gift is running; once it ends this is the plain discount, no timer or "gift"
+    val giftActive = timeRemaining > 0
+    val familyName = childName?.let { "$it's" } ?: "your"
 
     // Hours and minutes, or minutes and seconds in the last hour
     val hours = timeRemaining / 3600
@@ -392,22 +380,14 @@ fun DiscountPaywallContent(
                             .padding(bottom = 58.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        // No thanks appears after a few seconds but keeps its place
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(horizontal = 20.dp)
                                 .heightIn(min = 48.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
+                            horizontalArrangement = Arrangement.End,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text(
-                                text = "No thanks",
-                                style = LessonTheme.answer().copy(fontSize = (17 * k).sp, color = LessonTheme.ink.copy(alpha = 0.75f)),
-                                modifier = Modifier
-                                    .alpha(if (showIgnore) 1f else 0f)
-                                    .clickable(enabled = showIgnore && !isPurchasing) { onClose() }
-                            )
                             // Unchanged: this screen's Restore has never been wired up on Android
                             Text(
                                 text = "Restore",
@@ -421,7 +401,7 @@ fun DiscountPaywallContent(
                             .size((64 * k).dp))
 
                         Text(
-                            text = "A gift for ${childName?.let { "$it’s" } ?: "your"} family",
+                            text = if (giftActive) "A gift for $familyName family" else "For $familyName family",
                             style = LessonTheme.answer().copy(fontSize = (18 * k).sp, color = Color(0xFF8A5A00)),
                             modifier = Modifier.padding(top = 10.dp)
                         )
@@ -430,41 +410,44 @@ fun DiscountPaywallContent(
                             style = LessonTheme.question().copy(fontSize = (58 * k).sp, lineHeight = (64 * k).sp)
                         )
                         Text(
-                            text = "Alifba Premium, for a whole year",
+                            text = if (giftActive) "Alifba Premium, for a whole year" else "Alifba Premium, yearly",
                             style = LessonTheme.answer().copy(fontSize = (18 * k).sp, fontWeight = FontWeight.Normal)
                         )
-                        Text(
-                            text = "GIFT ENDS IN",
-                            style = LessonTheme.answer().copy(fontSize = (14 * k).sp, color = Color(0xFF8A6300), letterSpacing = 1.2.sp),
-                            modifier = Modifier.padding(top = 18.dp)
-                        )
-                        Row(
-                            modifier = Modifier.padding(top = 8.dp),
-                            horizontalArrangement = Arrangement.spacedBy(14.dp)
-                        ) {
-                            tiles.forEach { (value, label) ->
-                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                    Box(modifier = Modifier.padding(bottom = 4.dp)) {
-                                        Box(
-                                            modifier = Modifier
-                                                .size((66 * k).dp, (54 * k).dp)
-                                                .offset(y = 4.dp)
-                                                .background(LessonTheme.lineEdge, RoundedCornerShape(16.dp))
-                                        )
-                                        Box(
-                                            modifier = Modifier
-                                                .size((66 * k).dp, (54 * k).dp)
-                                                .background(Color.White, RoundedCornerShape(16.dp)),
-                                            contentAlignment = Alignment.Center
-                                        ) {
-                                            Text(text = value, style = LessonTheme.question().copy(fontSize = (28 * k).sp))
+                        // Only while the one real 24-hour gift window runs
+                        if (giftActive) {
+                            Text(
+                                text = "GIFT ENDS IN",
+                                style = LessonTheme.answer().copy(fontSize = (14 * k).sp, color = Color(0xFF8A6300), letterSpacing = 1.2.sp),
+                                modifier = Modifier.padding(top = 18.dp)
+                            )
+                            Row(
+                                modifier = Modifier.padding(top = 8.dp),
+                                horizontalArrangement = Arrangement.spacedBy(14.dp)
+                            ) {
+                                tiles.forEach { (value, label) ->
+                                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                        Box(modifier = Modifier.padding(bottom = 4.dp)) {
+                                            Box(
+                                                modifier = Modifier
+                                                    .size((66 * k).dp, (54 * k).dp)
+                                                    .offset(y = 4.dp)
+                                                    .background(LessonTheme.lineEdge, RoundedCornerShape(16.dp))
+                                            )
+                                            Box(
+                                                modifier = Modifier
+                                                    .size((66 * k).dp, (54 * k).dp)
+                                                    .background(Color.White, RoundedCornerShape(16.dp)),
+                                                contentAlignment = Alignment.Center
+                                            ) {
+                                                Text(text = value, style = LessonTheme.question().copy(fontSize = (28 * k).sp))
+                                            }
                                         }
+                                        Text(
+                                            text = label,
+                                            style = LessonTheme.answer().copy(fontSize = (14 * k).sp, color = LessonTheme.ink.copy(alpha = 0.8f)),
+                                            modifier = Modifier.padding(top = 4.dp)
+                                        )
                                     }
-                                    Text(
-                                        text = label,
-                                        style = LessonTheme.answer().copy(fontSize = (14 * k).sp, color = LessonTheme.ink.copy(alpha = 0.8f)),
-                                        modifier = Modifier.padding(top = 4.dp)
-                                    )
                                 }
                             }
                         }
@@ -526,7 +509,7 @@ fun DiscountPaywallContent(
                     ) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Text(
-                                text = if (isPurchasing) "Processing..." else "Claim my 20% gift",
+                                text = if (isPurchasing) "Processing..." else if (giftActive) "Claim my 20% gift" else "Get 20% off yearly",
                                 style = LessonTheme.button().copy(fontSize = (21 * k).sp, color = Color.White),
                                 maxLines = 1
                             )
@@ -544,6 +527,21 @@ fun DiscountPaywallContent(
                         }
                     }
 
+                    // Under the button, visible from the start
+                    Box(
+                        modifier = Modifier
+                            .heightIn(min = 44.dp)
+                            .widthIn(min = 120.dp)
+                            .clip(RoundedCornerShape(22.dp))
+                            .clickable(enabled = !isPurchasing) { onClose() },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = "No thanks",
+                            style = LessonTheme.answer().copy(fontSize = (17 * k).sp, color = LessonTheme.ink.copy(alpha = 0.75f))
+                        )
+                    }
+
                     val footStyle = LessonTheme.answer().copy(
                         fontSize = (13 * k).sp,
                         fontWeight = FontWeight.Normal,
@@ -555,13 +553,13 @@ fun DiscountPaywallContent(
                         Text(
                             text = "Terms",
                             style = linkStyle,
-                            modifier = Modifier.clickable { openDiscountUrl(context, "https://alifba.xyz/terms-of-service") }
+                            modifier = Modifier.clickable { gatedUrl = "https://alifba.xyz/terms-of-service" }
                         )
                         Text(text = "·", style = footStyle)
                         Text(
                             text = "Privacy",
                             style = linkStyle,
-                            modifier = Modifier.clickable { openDiscountUrl(context, "https://alifba.xyz/privacy-policy") }
+                            modifier = Modifier.clickable { gatedUrl = "https://alifba.xyz/privacy-policy" }
                         )
                     }
                 }
@@ -570,6 +568,16 @@ fun DiscountPaywallContent(
 
         if (isPurchasing) {
             PurchaseProcessingOverlay()
+        }
+
+        gatedUrl?.let { url ->
+            ParentGate(
+                onVerified = {
+                    gatedUrl = null
+                    openDiscountUrl(context, url)
+                },
+                onDismiss = { gatedUrl = null }
+            )
         }
     }
 }
@@ -668,13 +676,19 @@ private fun openDiscountUrl(context: android.content.Context, url: String) {
 @Preview(showBackground = true, widthDp = 834, heightDp = 1194)
 @Composable
 fun DiscountPaywallTabletPreview() {
-    DiscountPaywallContent(timeRemaining = 85_000L, selectedPackage = null, originalPrice = "$49.99", monthlyPrice = "$4.99", showIgnore = true, isPurchasing = false, onClose = {}, onClaimClick = {}, childName = "Rim")
+    DiscountPaywallContent(timeRemaining = 85_000L, selectedPackage = null, originalPrice = "$49.99", monthlyPrice = "$4.99", isPurchasing = false, onClose = {}, onClaimClick = {}, childName = "Rim")
 }
 
 @Preview(showBackground = true, widthDp = 390, heightDp = 844)
 @Composable
 fun DiscountPaywallMobilePreview() {
-    DiscountPaywallContent(timeRemaining = 599L, selectedPackage = null, originalPrice = "$49.99", monthlyPrice = "$4.99", showIgnore = true, isPurchasing = false, onClose = {}, onClaimClick = {}, childName = "Rim")
+    DiscountPaywallContent(timeRemaining = 599L, selectedPackage = null, originalPrice = "$49.99", monthlyPrice = "$4.99", isPurchasing = false, onClose = {}, onClaimClick = {}, childName = "Rim")
+}
+
+@Preview(showBackground = true, widthDp = 390, heightDp = 844, name = "After the gift ends (no timer)")
+@Composable
+fun DiscountPaywallUntimedPreview() {
+    DiscountPaywallContent(timeRemaining = 0L, selectedPackage = null, originalPrice = "$49.99", monthlyPrice = "$4.99", isPurchasing = false, onClose = {}, onClaimClick = {}, childName = "Sara")
 }
 
 // Independent copy of the same blocking overlay used in AnnualDiscount35Paywall.kt and
