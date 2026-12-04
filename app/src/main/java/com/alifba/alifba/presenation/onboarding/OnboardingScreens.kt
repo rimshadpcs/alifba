@@ -87,6 +87,17 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeJoin
@@ -161,7 +172,10 @@ data class Testimonial(val quote: String, val author: String)
 data class MotivationOption(val title: String, val description: String, val emoji: String)
 
 object OnboardingCopy {
-    const val lastStepIndex = 17
+    // 20 screens in all; the mini games and stamps-and-albums screens are 14 and 15
+    const val lastStepIndex = 19
+    const val miniGamesStep = 14
+    const val stampsAndAlbumsStep = 15
 
     // Quiz questions sit at these two non-contiguous stepIndex ranges (screens 5-7 and 10-11
     // in the 18-screen flow), with 3 new non-quiz screens — Busy Families, Bedtime, and the
@@ -334,7 +348,7 @@ fun OnboardingScreen(
                 )
         ) {
             val quizQuestionIndex = OnboardingCopy.quizStepToQuestionIndex[state.stepIndex]
-            // Round back button, the Moon riding the bar, and "N of 18" on the right.
+            // Round back button, the Moon riding the bar, and "N of 20" on the right.
             OnboardingTopBar(
                 current = state.stepIndex + 1,
                 total = OnboardingCopy.lastStepIndex + 1,
@@ -424,15 +438,22 @@ fun OnboardingScreen(
                         score = state.score,
                         onContinue = viewModel::nextStep
                     )
-                    state.stepIndex == 14 -> ThanksForSharingScreen(
+                    state.stepIndex == OnboardingCopy.miniGamesStep -> MiniGamesScreen(
+                        onContinue = viewModel::nextStep
+                    )
+                    state.stepIndex == OnboardingCopy.stampsAndAlbumsStep -> StampsAndAlbumsScreen(
                         childName = state.childName,
                         onContinue = viewModel::nextStep
                     )
-                    state.stepIndex == 15 -> QuoteScreen(
+                    state.stepIndex == 16 -> ThanksForSharingScreen(
                         childName = state.childName,
                         onContinue = viewModel::nextStep
                     )
-                    state.stepIndex == 16 -> HabitBuilderScreen(
+                    state.stepIndex == 17 -> QuoteScreen(
+                        childName = state.childName,
+                        onContinue = viewModel::nextStep
+                    )
+                    state.stepIndex == 18 -> HabitBuilderScreen(
                         childName = state.childName,
                         selectedHabitTime = state.selectedHabitTime,
                         selectedReminderHour = state.selectedReminderHour,
@@ -440,7 +461,7 @@ fun OnboardingScreen(
                         onHabitSelected = viewModel::selectHabitTime,
                         onContinue = viewModel::nextStep
                     )
-                    state.stepIndex == 17 -> NotificationPrePromptScreen(
+                    state.stepIndex == 19 -> NotificationPrePromptScreen(
                         childName = state.childName,
                         reminderHour = state.selectedReminderHour,
                         reminderMinute = state.selectedReminderMinute,
@@ -497,11 +518,13 @@ private fun OnboardingTopBar(
 
 /**
  * Scrolling content with the primary action pinned underneath (above the nav bar / keyboard).
- * [centered] vertically centres the content when it is shorter than the screen.
+ * Content shorter than the screen is centred vertically, as on iOS; [centered] = false pins it
+ * to the top. On tablets the column stops at 720dp, on phones at 560dp, also as on iOS.
  */
 @Composable
 private fun OnboardingScaffold(
-    centered: Boolean = false,
+    // Centred by default, as on iOS: short screens sit in the middle, not at the top
+    centered: Boolean = true,
     bottom: @Composable ColumnScope.() -> Unit = {},
     content: @Composable ColumnScope.() -> Unit
 ) {
@@ -1725,6 +1748,503 @@ private fun ValueListItem(text: String) {
                 lineHeight = 1.3.em
             )
         )
+    }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Mini games, stamps and albums
+// ---------------------------------------------------------------------------------------------
+
+/** Four-point sparkle, the same shape as the iOS screens use */
+@Composable
+private fun Sparkle(color: Color, size: Dp) {
+    Canvas(modifier = Modifier.size(size)) {
+        val w = this.size.width
+        val h = this.size.height
+        val path = Path().apply {
+            moveTo(w / 2f, 0f)
+            quadraticTo(w * 0.58f, h * 0.42f, w, h / 2f)
+            quadraticTo(w * 0.58f, h * 0.58f, w / 2f, h)
+            quadraticTo(w * 0.42f, h * 0.58f, 0f, h / 2f)
+            quadraticTo(w * 0.42f, h * 0.42f, w / 2f, 0f)
+            close()
+        }
+        drawPath(path, color)
+    }
+}
+
+/** White rounded fill with a soft darker edge underneath, for the small pills */
+private fun Modifier.onboardingRaisedFill(radius: Dp, edge: Dp): Modifier = drawBehind {
+    val corner = CornerRadius(radius.toPx())
+    drawRoundRect(
+        color = LessonTheme.ink.copy(alpha = 0.1f),
+        topLeft = Offset(0f, edge.toPx()),
+        size = size,
+        cornerRadius = corner
+    )
+    drawRoundRect(color = Color.White, size = size, cornerRadius = corner)
+}
+
+/** A picture from the onboarding handoff, shown slightly tilted */
+private data class OnboardingPicture(val image: Int, val label: String, val tilt: Float)
+
+/** Tilted picture with a flat shadow of its own shape underneath; [modifier] sets the size */
+@Composable
+private fun TiltedPicture(
+    picture: OnboardingPicture,
+    modifier: Modifier,
+    shadowColor: Color = LessonTheme.ink,
+    shadowAlpha: Float = 0.12f,
+    shadowOffset: Dp = 4.dp
+) {
+    Box(modifier = modifier.rotate(picture.tilt)) {
+        Image(
+            painter = painterResource(id = picture.image),
+            contentDescription = null,
+            contentScale = ContentScale.Fit,
+            colorFilter = ColorFilter.tint(shadowColor.copy(alpha = shadowAlpha)),
+            modifier = Modifier
+                .matchParentSize()
+                .offset(y = shadowOffset)
+        )
+        Image(
+            painter = painterResource(id = picture.image),
+            contentDescription = picture.label,
+            contentScale = ContentScale.Fit,
+            modifier = Modifier.matchParentSize()
+        )
+    }
+}
+
+private val miniGameCards = listOf(
+    OnboardingPicture(R.drawable.onboarding_game_hajj_walk_through, "Hajj walk-through", -3f),
+    OnboardingPicture(R.drawable.onboarding_game_seerah_river, "Seerah river", 2f),
+    OnboardingPicture(R.drawable.onboarding_game_sunnah_kitchen, "Sunnah kitchen", -2f),
+    OnboardingPicture(R.drawable.onboarding_game_quran_zoo, "Quran zoo", 2f),
+    OnboardingPicture(R.drawable.onboarding_game_signs_in_nature, "Signs in nature", -2f),
+    OnboardingPicture(R.drawable.onboarding_game_muslim_discoverers, "Muslim discoverers", 3f),
+    OnboardingPicture(R.drawable.onboarding_game_holy_places_colouring, "Holy places colouring", -2f),
+    OnboardingPicture(R.drawable.onboarding_game_kind_hearts_colouring, "Kind hearts colouring", 2f),
+    OnboardingPicture(R.drawable.onboarding_game_prophets_in_order, "Prophets in order", -3f)
+)
+
+@Composable
+fun MiniGamesScreen(onContinue: () -> Unit) {
+    val k = LessonTheme.scale()
+    OnboardingScaffold(
+        bottom = { PrimaryOnboardingButton(text = "Continue", onClick = onContinue) }
+    ) {
+        Row(
+            modifier = Modifier
+                .padding(top = 12.dp)
+                .onboardingRaisedFill(radius = 12.dp, edge = 2.dp)
+                .padding(horizontal = 12.dp, vertical = 5.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Sparkle(color = Color(0xFFC9881A), size = (12 * k).dp)
+            Text(
+                text = "NEW: MINI GAMES",
+                style = LessonTheme.answer().copy(
+                    fontSize = (14 * k).sp,
+                    letterSpacing = 1.1.sp,
+                    color = Color(0xFFC9881A)
+                )
+            )
+        }
+        Text(
+            text = buildAnnotatedString {
+                append("Our brand new\n")
+                withStyle(SpanStyle(color = LessonTheme.primary)) { append("& best feature") }
+            },
+            style = LessonTheme.question().copy(fontSize = (30 * k).sp),
+            modifier = Modifier.padding(top = 14.dp)
+        )
+        Text(
+            text = "Walk through Hajj, cook in the Sunnah kitchen, colour holy places and more.",
+            style = LessonTheme.story().copy(
+                fontSize = (17 * k).sp,
+                lineHeight = 1.35.em,
+                color = Color(0xFF3E4360)
+            ),
+            modifier = Modifier.padding(top = 10.dp, start = 4.dp, end = 4.dp)
+        )
+        Spacer(modifier = Modifier.height(22.dp))
+        miniGameCards.chunked(3).forEachIndexed { rowIndex, row ->
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = if (rowIndex == 0) 0.dp else (14 * k).dp),
+                horizontalArrangement = Arrangement.spacedBy((10 * k).dp)
+            ) {
+                row.forEach { card ->
+                    TiltedPicture(
+                        picture = card,
+                        modifier = Modifier
+                            .weight(1f)
+                            .aspectRatio(106f / 108f)
+                    )
+                }
+            }
+        }
+        Row(
+            modifier = Modifier
+                .padding(top = 22.dp)
+                .onboardingRaisedFill(radius = 16.dp, edge = 3.dp)
+                .padding(horizontal = 14.dp, vertical = 9.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Sparkle(color = LessonTheme.correct, size = (15 * k).dp)
+            Text(
+                text = "New games added all the time",
+                style = LessonTheme.answer().copy(fontSize = (16 * k).sp)
+            )
+        }
+        Spacer(modifier = Modifier.height(24.dp))
+    }
+}
+
+private val albumPaper = Color(0xFFFFFCF2)
+private val albumBrown = Color(0xFF5A3D00)
+private val albumTan = Color(0xFF7A5200)
+private val albumDash = Color(0xFFD9CDB0)
+private val albumFold = Color(0xFFE9DFC8)
+
+private val albumPolaroids = listOf(
+    OnboardingPicture(R.drawable.onboarding_polaroid_date_palm, "Date palm", -2f),
+    OnboardingPicture(R.drawable.onboarding_polaroid_camel, "Camel", 2f),
+    OnboardingPicture(R.drawable.onboarding_polaroid_olive_tree, "Olive tree", -1f),
+    OnboardingPicture(R.drawable.onboarding_polaroid_elephant, "Elephant", 1f),
+    OnboardingPicture(R.drawable.onboarding_polaroid_pomegranate, "Pomegranate", -2f),
+    OnboardingPicture(R.drawable.onboarding_polaroid_horse, "Horse", 2f)
+)
+
+@Composable
+fun StampsAndAlbumsScreen(childName: String, onContinue: () -> Unit) {
+    val k = LessonTheme.scale()
+    OnboardingScaffold(
+        bottom = { PrimaryOnboardingButton(text = "Continue", onClick = onContinue) }
+    ) {
+        Text(
+            text = buildAnnotatedString {
+                append("Collect as ")
+                withStyle(SpanStyle(color = LessonTheme.primary)) { append("$childName plays") }
+            },
+            style = LessonTheme.question().copy(fontSize = (30 * k).sp),
+            modifier = Modifier.padding(top = 14.dp)
+        )
+        Text(
+            text = "Every mini game earns stamps and fills $childName's albums with real finds.",
+            style = LessonTheme.story().copy(
+                fontSize = (17 * k).sp,
+                lineHeight = 1.35.em,
+                color = Color(0xFF3E4360)
+            ),
+            modifier = Modifier.padding(top = 12.dp, start = 4.dp, end = 4.dp)
+        )
+        OnboardingAlbum(childName = childName, modifier = Modifier.padding(top = (32 * k).dp))
+        Spacer(modifier = Modifier.height(24.dp))
+    }
+}
+
+/** An open album: the stamps page on top, a soft fold, then the albums page */
+@Composable
+private fun OnboardingAlbum(childName: String, modifier: Modifier = Modifier) {
+    val k = LessonTheme.scale()
+    val shape = RoundedCornerShape(22.dp)
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(bottom = 6.dp)
+    ) {
+        // Raised edge under the album, with the soft drop shadow
+        Box(
+            modifier = Modifier
+                .matchParentSize()
+                .offset(y = 6.dp)
+                .shadow(
+                    elevation = 12.dp,
+                    shape = shape,
+                    ambientColor = LessonTheme.ink.copy(alpha = 0.3f),
+                    spotColor = LessonTheme.ink.copy(alpha = 0.3f)
+                )
+                .background(Color(0xFFE3D7BC), shape)
+        )
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(shape)
+                .background(albumPaper, shape)
+                .border(2.dp, Color(0xFFEADFC6), shape)
+        ) {
+            // Stamps page
+            Column(
+                modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 22.dp),
+                verticalArrangement = Arrangement.spacedBy(18.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    AlbumPageTitle(
+                        emoji = "📮",
+                        text = "$childName's stamps",
+                        modifier = Modifier.weight(1f)
+                    )
+                    Text(
+                        text = "2 collected",
+                        style = LessonTheme.answer().copy(fontSize = (14 * k).sp, color = albumTan)
+                    )
+                }
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 2.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    // Each slot shares the width, so the row still fits on a narrow phone
+                    Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                        Box(
+                            modifier = Modifier
+                                .widthIn(max = (76 * k).dp)
+                                .fillMaxWidth()
+                                .aspectRatio(76f / 75f)
+                                .rotate(-5f)
+                        ) {
+                            TiltedPicture(
+                                picture = OnboardingPicture(
+                                    R.drawable.onboarding_stamp_kaaba_night,
+                                    "Kaaba at night stamp, new",
+                                    0f
+                                ),
+                                modifier = Modifier.matchParentSize(),
+                                shadowColor = albumBrown,
+                                shadowAlpha = 0.16f,
+                                shadowOffset = 3.dp
+                            )
+                            NewBadge(
+                                modifier = Modifier
+                                    .align(Alignment.TopEnd)
+                                    .offset(x = (14 * k).dp, y = (-10 * k).dp)
+                            )
+                        }
+                    }
+                    Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                        TiltedPicture(
+                            picture = OnboardingPicture(
+                                R.drawable.onboarding_stamp_nuh_ark,
+                                "Prophet Nuh's ark stamp",
+                                4f
+                            ),
+                            modifier = Modifier
+                                .widthIn(max = (76 * k).dp)
+                                .fillMaxWidth()
+                                .aspectRatio(76f / 75f),
+                            shadowColor = albumBrown,
+                            shadowAlpha = 0.16f,
+                            shadowOffset = 3.dp
+                        )
+                    }
+                    Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                        EmptyStampSlot(tilt = -3f)
+                    }
+                    Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                        EmptyStampSlot(tilt = 3f)
+                    }
+                }
+            }
+            // The fold between the two pages
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(16.dp)
+                    .background(
+                        Brush.verticalGradient(
+                            0f to albumPaper,
+                            0.45f to albumFold,
+                            0.5f to albumDash,
+                            0.55f to albumFold,
+                            1f to albumPaper
+                        )
+                    )
+            )
+            // Albums page
+            Column(
+                modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 18.dp, bottom = 22.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                AlbumPageTitle(emoji = "📸", text = "$childName's albums")
+                AlbumProgressRow(
+                    name = "Sunnah garden", found = 6, total = 14,
+                    ink = Color(0xFF2E5A1C), chip = Color(0xFFE3F2D8)
+                )
+                AlbumProgressRow(
+                    name = "Quran zoo", found = 5, total = 22,
+                    ink = Color(0xFF6B4410), chip = Color(0xFFF3E3C2)
+                )
+                Spacer(Modifier.height(4.dp))
+                albumPolaroids.chunked(3).forEach { row ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        row.forEach { photo ->
+                            Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                                TiltedPicture(
+                                    picture = photo,
+                                    modifier = Modifier
+                                        .widthIn(max = (86 * k).dp)
+                                        .fillMaxWidth()
+                                        .aspectRatio(86f / 110f),
+                                    shadowAlpha = 0.10f,
+                                    shadowOffset = 3.dp
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun AlbumPageTitle(emoji: String, text: String, modifier: Modifier = Modifier) {
+    val k = LessonTheme.scale()
+    Row(
+        modifier = modifier,
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Text(text = emoji, fontSize = (18 * k).sp, modifier = Modifier.clearAndSetSemantics { })
+        Text(
+            text = text,
+            style = LessonTheme.answer().copy(
+                fontSize = (19 * k).sp,
+                color = albumBrown,
+                textAlign = TextAlign.Start
+            ),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+    }
+}
+
+@Composable
+private fun NewBadge(modifier: Modifier = Modifier) {
+    val k = LessonTheme.scale()
+    Text(
+        text = "NEW!",
+        style = LessonTheme.answer().copy(
+            fontSize = (11 * k).sp,
+            letterSpacing = 0.7.sp,
+            color = albumBrown
+        ),
+        modifier = modifier
+            .rotate(12f)
+            .drawBehind {
+                val corner = CornerRadius(8.dp.toPx())
+                drawRoundRect(
+                    color = Color(0xFFD9A21F),
+                    topLeft = Offset(0f, 2.dp.toPx()),
+                    size = size,
+                    cornerRadius = corner
+                )
+                drawRoundRect(color = Color(0xFFFFC93C), size = size, cornerRadius = corner)
+            }
+            .padding(horizontal = 8.dp, vertical = 2.dp)
+    )
+}
+
+@Composable
+private fun EmptyStampSlot(tilt: Float) {
+    val k = LessonTheme.scale()
+    Box(
+        modifier = Modifier
+            .widthIn(max = (70 * k).dp)
+            .fillMaxWidth()
+            .aspectRatio(1f)
+            .rotate(tilt)
+            .background(Color.White, RoundedCornerShape(10.dp))
+            .drawBehind {
+                val stroke = 3.dp.toPx()
+                drawRoundRect(
+                    color = albumDash,
+                    topLeft = Offset(stroke / 2f, stroke / 2f),
+                    size = Size(size.width - stroke, size.height - stroke),
+                    cornerRadius = CornerRadius(10.dp.toPx()),
+                    style = Stroke(
+                        width = stroke,
+                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(7.dp.toPx(), 5.dp.toPx()))
+                    )
+                )
+            }
+            .clearAndSetSemantics { },
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = "?",
+            style = LessonTheme.answer().copy(fontSize = (26 * k).sp, color = Color(0xFFC9BC98))
+        )
+    }
+}
+
+@Composable
+private fun AlbumProgressRow(name: String, found: Int, total: Int, ink: Color, chip: Color) {
+    val k = LessonTheme.scale()
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .semantics(mergeDescendants = true) { },
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        Image(
+            painter = painterResource(id = R.drawable.onboarding_album_icon),
+            contentDescription = null,
+            modifier = Modifier.size(width = (34 * k).dp, height = (33 * k).dp)
+        )
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = name,
+                    style = LessonTheme.answer().copy(
+                        fontSize = (18 * k).sp,
+                        color = ink,
+                        textAlign = TextAlign.Start
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f)
+                )
+                Text(
+                    text = "$found / $total found",
+                    style = LessonTheme.answer().copy(fontSize = (13 * k).sp, color = ink),
+                    modifier = Modifier
+                        .padding(start = 6.dp)
+                        .background(chip, CircleShape)
+                        .padding(horizontal = 9.dp, vertical = 2.dp)
+                )
+            }
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(7.dp)
+                    .background(Color(0xFFEDE3CB), CircleShape)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth(found.toFloat() / total.coerceAtLeast(1))
+                        .fillMaxHeight()
+                        .background(Color(0xFFE2B84E), CircleShape)
+                )
+            }
+        }
     }
 }
 
