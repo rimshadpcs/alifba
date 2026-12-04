@@ -537,7 +537,7 @@ fun DiscountPaywallContent(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = "No thanks",
+                            text = "Ignore offer",
                             style = LessonTheme.answer().copy(fontSize = (17 * k).sp, color = LessonTheme.ink.copy(alpha = 0.75f))
                         )
                     }
