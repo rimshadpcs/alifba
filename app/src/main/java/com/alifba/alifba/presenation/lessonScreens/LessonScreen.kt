@@ -587,6 +587,10 @@ fun LessonContent(
                         delay(2000)
                         showCelebrationDialog.value = false
 
+                        // Home shows the progress pre-paywall if this was one of the first three
+                        // steps on the free plan, once any badge screen has closed
+                        com.alifba.alifba.presenation.paywall.LessonProgressPrompt.pendingChapterId = lesson.id
+
                         // Then navigate back
                         navigateToChapterScreen()
                         navController.navigate("homeScreen") {

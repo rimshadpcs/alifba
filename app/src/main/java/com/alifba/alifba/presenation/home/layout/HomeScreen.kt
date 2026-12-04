@@ -89,6 +89,9 @@ import com.alifba.alifba.presenation.stories.AudioPlayerViewModel
 import com.alifba.alifba.ui_components.dialogs.DailyLessonLimitDialog
 import com.alifba.alifba.utils.ReminderPreferences
 import com.alifba.alifba.utils.QaMode
+import com.alifba.alifba.presenation.paywall.LessonProgressPrompt
+import com.alifba.alifba.presenation.paywall.LessonProgressSummary
+import com.alifba.alifba.presenation.paywall.current
 import kotlinx.coroutines.launch
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.alifba.alifba.presenation.SubscriptionViewModel
@@ -362,8 +365,13 @@ fun HomeScreen(
     // The locked lesson the child tapped, opened after a purchase
     var lockedChapter by remember { mutableStateOf<Chapter?>(null) }
 
-    LaunchedEffect(showPremiumUnlock) {
-        onPaywallVisibilityChanged(showPremiumUnlock)
+    // The progress pre-paywall after each of the first three lessons, on the free plan
+    var lessonProgress by remember { mutableStateOf<LessonProgressSummary?>(null) }
+    // "Unlock every lesson" has just passed the parent gate, so the paywall doesn't ask again
+    var unlockAlreadyGated by remember { mutableStateOf(false) }
+
+    LaunchedEffect(showPremiumUnlock, lessonProgress) {
+        onPaywallVisibilityChanged(showPremiumUnlock || lessonProgress != null)
     }
 
     // In-app review: fired only at real value moments (first lesson completed, first 7-day
@@ -378,9 +386,45 @@ fun HomeScreen(
         chaptersViewModel.clearReviewPromptTrigger()
     }
 
-    LaunchedEffect(earnedBadges) {
+    // Back from a lesson: the progress page, unless the badge screen comes first (it returns
+    // to a fresh Home, which runs this again)
+    val parentAccountForProgress by profileViewModel.parentAccountState.collectAsState()
+    val earnedBadgeList by profileViewModel.earnedBadges.collectAsState()
+    val pendingProgressChapter = LessonProgressPrompt.pendingChapterId
+    val completionInFlight by chaptersViewModel.completionInFlight.collectAsState()
+    LaunchedEffect(pendingProgressChapter, earnedBadges, chapters, completionInFlight) {
+        val chapterId = pendingProgressChapter ?: return@LaunchedEffect
+        // Wait until the lesson is saved and its badges checked: any new badges get their own
+        // screen first, and this runs again on the fresh Home it returns to
+        if (completionInFlight || earnedBadges.isNotEmpty() || chapters.isEmpty() || lessonProgress != null) return@LaunchedEffect
+        // Let the profile listener catch up with the new badges, quizzes and XP
+        kotlinx.coroutines.delay(600)
+        if (chaptersViewModel.completionInFlight.value || chaptersViewModel.badgeEarnedEvent.value.isNotEmpty()) return@LaunchedEffect
+        LessonProgressPrompt.pendingChapterId = null
+        if (DEV_DISABLE_PAYWALL_AND_GATE || QaMode.enabled || isPremium) return@LaunchedEffect
+        if (com.google.firebase.auth.FirebaseAuth.getInstance().currentUser?.isAnonymous != false) return@LaunchedEffect
+        val profile = profileViewModel.currentChildProfile.value ?: return@LaunchedEffect
+        val summary = LessonProgressPrompt.summary(
+            chapterId = chapterId,
+            chapters = chapters,
+            completedIds = profile.chaptersCompleted,
+            parentName = parentAccountForProgress?.parentName,
+            childName = profile.childName,
+            earnedBadgeIds = profile.earnedBadges,
+            earnedBadges = earnedBadgeList,
+            quizzes = profile.quizzesAttended,
+            xp = profile.xp
+        ) ?: return@LaunchedEffect
+        if (LessonProgressPrompt.wasShown(context, profile.profileId, summary.step)) return@LaunchedEffect
+        LessonProgressPrompt.markShown(context, profile.profileId, summary.step)
+        lessonProgress = summary
+    }
+
+    LaunchedEffect(earnedBadges, lessonProgress) {
         if (earnedBadges.isEmpty()) {
             didNavigateToBadges = false
+        } else if (lessonProgress != null) {
+            // Never over the progress page: the badges wait until it closes
         } else if (!didNavigateToBadges) {
             didNavigateToBadges = true
             navController.navigate("badgeEarned") {
@@ -445,7 +489,23 @@ fun HomeScreen(
                             val isBeyondFreeLimit = index > 2
                             if (!isPremium && isBeyondFreeLimit) {
                                 lockedChapter = chapter
-                                showPremiumUnlock = true
+                                // The child's progress on the free lessons first, then (from
+                                // "Unlock every lesson", past the parent gate) the paywall.
+                                // Straight to the paywall before any free lesson is done.
+                                val profile = profileViewModel.currentChildProfile.value
+                                val summary = profile?.let {
+                                    LessonProgressPrompt.current(
+                                        chapters = chapters,
+                                        completedIds = it.chaptersCompleted,
+                                        parentName = parentAccountForProgress?.parentName,
+                                        childName = it.childName,
+                                        earnedBadgeIds = it.earnedBadges,
+                                        earnedBadges = earnedBadgeList,
+                                        quizzes = it.quizzesAttended,
+                                        xp = it.xp
+                                    )
+                                }
+                                if (summary != null) lessonProgress = summary else showPremiumUnlock = true
                             } else if (chapter.isUnlocked || chapter.isCompleted) {
                                 coroutineScope.launch {
                                     // Only "new" lesson/story chapters count toward the daily limit.
@@ -476,13 +536,31 @@ fun HomeScreen(
         }
     }
 
+    lessonProgress?.let { summary ->
+        WhyAlifbaScreen(
+            childName = summary.childName,
+            progress = summary,
+            onSeePlan = {
+                lessonProgress = null
+                unlockAlreadyGated = true
+                showPremiumUnlock = true
+            },
+            onNotNow = {
+                lessonProgress = null
+                lockedChapter = null
+            }
+        )
+    }
+
     // Show Premium Unlock overlay when gated
     if (showPremiumUnlock) {
         Paywall(
             variant = PaywallVariant.Lessons,
             legacySource = "chapter",
+            alreadyGated = unlockAlreadyGated,
             onPurchased = {
                 showPremiumUnlock = false
+                unlockAlreadyGated = false
                 // Open the lesson they tapped, now that it's unlocked
                 lockedChapter?.takeIf { it.isUnlocked || it.isCompleted }?.let { chapter ->
                     selectedChapter = chapter
@@ -492,6 +570,7 @@ fun HomeScreen(
             },
             onDismiss = {
                 showPremiumUnlock = false
+                unlockAlreadyGated = false
                 lockedChapter = null
                 if (subscriptionViewModel.recordStandardPaywallSkip()) {
                     navController.navigate("discountPaywall")
@@ -499,6 +578,7 @@ fun HomeScreen(
             },
             onGateCancelled = {
                 showPremiumUnlock = false
+                unlockAlreadyGated = false
                 lockedChapter = null
             }
         )

@@ -113,10 +113,17 @@ val parentReviews = listOf(
     ParentReview(
         "My girls both have their own Alifba time. The younger one does her lesson as soon as she's home from school. The elder one saves hers for bedtime and always finishes with one of the Prophet stories.\n\nThey're at different stages, but there's something for both of them. My favourite part is hearing them tell us what they've learned and seeing them use it every day. Alhamdulillah, it has become part of our routine.",
         "Mufeeda", "Mum of Noora & Fella, aged 7 and 9", "🇮🇳", R.drawable.paywall_review_mufeeda
+    ),
+    ParentReview(
+        "My two enjoy Alifba in their own ways. The younger one loves listening to the audio stories. The older one prefers the lessons. She loves the quizzes and gets so excited every time she collects a badge.\n\nIt's lovely having one app that suits both of them at their ages. Alhamdulillah, they both look forward to more lessons and stories.",
+        "Arooba", "Mum of Zohan & Ayzel, aged 3 and 5", "🇵🇰", R.drawable.paywall_review_arooba
     )
 )
 
 private val CardShape = RoundedCornerShape(20.dp)
+
+/** Text and cards stop growing here, so lines stay readable on tablets */
+internal val WhyAlifbaReadableWidth = 600.dp
 
 private fun Modifier.raisedCard(radius: Int = 20): Modifier = this
     .drawBehind {
@@ -128,9 +135,18 @@ private fun Modifier.raisedCard(radius: Int = 20): Modifier = this
 /**
  * "Why Alifba": the last onboarding screen, right before the paywall. A long scroll (hero,
  * features, reviews, parent reassurance, FAQ) ending with the "See {name}'s plan" button.
+ *
+ * With [progress], it's the page shown after each of the first three lessons on the free plan:
+ * the child's progress in place of the hero and the feature marquee, and an "Unlock every lesson"
+ * bar pinned to the bottom (parent gate, then the paywall) in place of "See plan" and "Not now".
  */
 @Composable
-fun WhyAlifbaScreen(childName: String?, onSeePlan: () -> Unit, onNotNow: () -> Unit) {
+fun WhyAlifbaScreen(
+    childName: String?,
+    onSeePlan: () -> Unit,
+    onNotNow: () -> Unit,
+    progress: LessonProgressSummary? = null
+) {
     val name = PaywallName(childName)
     val scroll = rememberScrollState()
     val scope = rememberCoroutineScope()
@@ -146,18 +162,24 @@ fun WhyAlifbaScreen(childName: String?, onSeePlan: () -> Unit, onNotNow: () -> U
             modifier = Modifier.fillMaxSize().verticalScroll(scroll),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Hero(name)
-            Column(modifier = Modifier.widthIn(max = 520.dp).fillMaxWidth()) {
-                FeaturesSection(onScrollDown = { scope.launch { scroll.animateScrollBy(scrollStepPx) } })
+            if (progress != null) LessonProgressHero(progress) else Hero(name)
+            // Backgrounds and marquees run the full width (edge to edge on tablets); text and
+            // cards keep to WhyAlifbaReadableWidth
+            Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                if (progress != null) {
+                    LessonProgressSection(progress)
+                } else {
+                    FeaturesSection(onScrollDown = { scope.launch { scroll.animateScrollBy(scrollStepPx) } })
+                }
                 ReviewsSection()
-                Section(title = { SectionTitle("Peace of mind for parents") }) {
+                Section(modifier = Modifier.widthIn(max = WhyAlifbaReadableWidth + 40.dp), title = { SectionTitle("Peace of mind for parents") }) {
                     Column(Modifier.fillMaxWidth().raisedCard()) {
                         ReassuranceRow(Icons.Outlined.Group, Color(0xFFFFF4D6), Color(0xFFC98A12), "A profile for every child", "Each sibling keeps their own progress, badges and stamps.", first = true)
                         ReassuranceRow(Icons.Outlined.ShowChart, Color(0xFFE6F7EC), Color(0xFF1A9049), "Progress you can see", "Streaks, lessons done and badges on each child's profile.")
                         ReassuranceRow(Icons.Outlined.StarOutline, Color(0xFFFFF4D6), Color(0xFFC98A12), "Designed with expertise", "An evidence-based, gamified way of learning, like a language app but for Islam.")
                     }
                 }
-                Section(title = { SectionTitle("Questions parents ask") }) {
+                Section(modifier = Modifier.widthIn(max = WhyAlifbaReadableWidth + 40.dp), title = { SectionTitle("Questions parents ask") }) {
                     Column(Modifier.fillMaxWidth().raisedCard()) {
                         FaqRow("What age is Alifba for?", "Designed for ages 4 to 13+. Lessons grow with your child.", last = false)
                         FaqRow("Which languages is it in?", "English for now, with more languages coming soon.", last = true)
@@ -174,8 +196,11 @@ fun WhyAlifbaScreen(childName: String?, onSeePlan: () -> Unit, onNotNow: () -> U
                         style = pwText(20.sp, lineHeight = 1.3f, align = TextAlign.Center)
                     )
                 }
-                // See plan button: the last thing on the page, scrolls with everything else
-                Box(
+                // See plan button: the last thing on the page, scrolls with everything else.
+                // The progress page pins its button to the bottom instead, so leave room for it.
+                if (progress != null) {
+                    Spacer(Modifier.navigationBarsPadding().height(96.dp))
+                } else Box(
                     Modifier.fillMaxWidth().navigationBarsPadding().padding(start = 20.dp, end = 20.dp, bottom = 24.dp),
                     contentAlignment = Alignment.Center
                 ) {
@@ -205,6 +230,12 @@ fun WhyAlifbaScreen(childName: String?, onSeePlan: () -> Unit, onNotNow: () -> U
                 }
             }
         }
+        if (progress != null) {
+            LessonProgressUnlockBar(
+                modifier = Modifier.align(Alignment.BottomCenter),
+                onUnlock = { showSeePlanGate = true }
+            )
+        }
         if (showSeePlanGate) {
             ParentGate(
                 onVerified = {
@@ -219,19 +250,17 @@ fun WhyAlifbaScreen(childName: String?, onSeePlan: () -> Unit, onNotNow: () -> U
 
 @Composable
 private fun Hero(name: PaywallName) {
-    // Sky, with the hill, clouds and kids art pinned to the bottom at full width. The art's
-    // bottom corners are rounded, so on tablets, where the page is a 520dp column, the hero
-    // hangs from the top like a card.
+    // Sky, with the hill, clouds and kids art pinned to the bottom at full width, edge to edge on
+    // tablets too; the text stays within WhyAlifbaReadableWidth
     Column(
         modifier = Modifier
-            .widthIn(max = 520.dp)
             .fillMaxWidth()
             .hillArtBackground()
             .statusBarsPadding(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Column(
-            modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 20.dp),
+            modifier = Modifier.widthIn(max = WhyAlifbaReadableWidth).fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 20.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -364,11 +393,16 @@ private fun FeaturesSection(onScrollDown: () -> Unit) {
                 .padding(start = 20.dp, end = 20.dp, top = 36.dp, bottom = 28.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            SectionTitle("Learning that feels like ", "playing")
-            Text(
-                "Lessons, quizzes, real-life scenarios, audio stories, mini games and badges. New ones added all the time.",
-                style = pwText(16.sp, FontWeight.Normal, PW.body, 1.4f)
-            )
+            Column(
+                modifier = Modifier.widthIn(max = WhyAlifbaReadableWidth).fillMaxWidth().align(Alignment.CenterHorizontally),
+                verticalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                SectionTitle("Learning that feels like ", "playing")
+                Text(
+                    "Lessons, quizzes, real-life scenarios, audio stories, mini games and badges. New ones added all the time.",
+                    style = pwText(16.sp, FontWeight.Normal, PW.body, 1.4f)
+                )
+            }
             Column(modifier = Modifier.layoutBleed(20), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Marquee(durationMillis = 27_000, spacing = 12.dp, label = "Lessons, audio stories, badges, stamps and mini games") {
                     Spacer(Modifier.width(8.dp))
@@ -443,26 +477,23 @@ private fun FeatureTileView(t: FeatureTile) {
                     .clip(RoundedCornerShape(12.dp))
                     .background(if (art.contain) Color(0xFFFBF6EC) else PW.page)
             )
+            // Fits the 120 x 110 picture box: the whole question on two lines and both answers,
+            // each at a fixed height, so nothing is cut off on any device
             FeatureArt.Quiz -> Column(
                 modifier = Modifier
                     .size(120.dp, 110.dp)
                     .background(PW.page, RoundedCornerShape(12.dp))
-                    .padding(10.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically)
+                    .padding(horizontal = 8.dp, vertical = 7.dp),
+                verticalArrangement = Arrangement.spacedBy(5.dp, Alignment.CenterVertically)
             ) {
-                Text("Who made the sky and stars?", style = pwText(13.sp, lineHeight = 1.2f, align = TextAlign.Center), modifier = Modifier.fillMaxWidth())
                 Text(
-                    "✓ Allah",
-                    style = pwText(13.sp, color = Color(0xFF146C38), align = TextAlign.Center),
-                    modifier = Modifier.fillMaxWidth().background(Color(0xFFE6F7EC), RoundedCornerShape(10.dp))
-                        .border(2.dp, PW.green, RoundedCornerShape(10.dp)).padding(5.dp)
+                    "Who made the sky and stars?",
+                    style = pwText(12.sp, lineHeight = 1.15f, align = TextAlign.Center),
+                    maxLines = 2,
+                    modifier = Modifier.fillMaxWidth()
                 )
-                Text(
-                    "My friend",
-                    style = pwText(13.sp, color = Color(0xFF7A7F99), align = TextAlign.Center),
-                    modifier = Modifier.fillMaxWidth().background(Color.White, RoundedCornerShape(10.dp))
-                        .border(2.dp, PW.line, RoundedCornerShape(10.dp)).padding(5.dp)
-                )
+                MiniQuizOption("✓ Allah", Color(0xFF146C38), Color(0xFFE6F7EC), PW.green)
+                MiniQuizOption("My friend", Color(0xFF7A7F99), Color.White, PW.line)
             }
         }
         Text(
@@ -472,6 +503,20 @@ private fun FeatureTileView(t: FeatureTile) {
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.heightIn(min = 32.dp)
         )
+    }
+}
+
+@Composable
+private fun MiniQuizOption(label: String, text: Color, fill: Color, stroke: Color) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(24.dp)
+            .background(fill, RoundedCornerShape(9.dp))
+            .border(2.dp, stroke, RoundedCornerShape(9.dp)),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(label, style = pwText(12.sp, color = text, lineHeight = 1f, align = TextAlign.Center), maxLines = 1)
     }
 }
 
