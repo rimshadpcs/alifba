@@ -232,12 +232,13 @@ fun Paywall(
                     .verticalScroll(rememberScrollState()),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Column(modifier = Modifier.widthIn(max = 480.dp).fillMaxWidth()) {
-                    PaywallHeader(
-                        variant = variant,
-                        name = PaywallName(childName),
-                        onRestore = { gated(GatedAction.Restore) }
-                    )
+                // The banner runs the full width (edge to edge on tablets); the plans keep to a column
+                PaywallHeader(
+                    variant = variant,
+                    name = PaywallName(childName),
+                    onRestore = { gated(GatedAction.Restore) }
+                )
+                Column(modifier = Modifier.widthIn(max = 600.dp).fillMaxWidth()) {
                     Spacer(Modifier.height(if (variant.isTrigger) 22.dp else 18.dp))
                     PlanSection(
                         variant = variant,
@@ -326,7 +327,7 @@ private fun PaywallHeader(variant: PaywallVariant, name: PaywallName, onRestore:
         OnboardingBanner(
             title = {
                 Column(
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp),
+                    modifier = Modifier.widthIn(max = 600.dp).fillMaxWidth().padding(horizontal = 24.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
@@ -344,7 +345,7 @@ private fun PaywallHeader(variant: PaywallVariant, name: PaywallName, onRestore:
             else -> GamesBanner()
         }
         Column(
-            modifier = Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 18.dp),
+            modifier = Modifier.widthIn(max = 600.dp).fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 18.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {

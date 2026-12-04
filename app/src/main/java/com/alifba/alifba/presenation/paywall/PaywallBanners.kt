@@ -35,6 +35,12 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -70,7 +76,18 @@ import com.alifba.alifba.R
 import com.alifba.alifba.presenation.chapters.layout.MeadowGrass
 
 // Every banner is drawn on the 390-wide design grid, centred, so it keeps its composition from
-// small phones to the 480dp column on tablets. Wider screens just show more sky/grass.
+// small phones up. The banner's background runs the full width; on tablets the grid grows a
+// little (up to 1.35x, as on iPad) so the art doesn't sit tiny in the middle.
+
+/** 1 on phones; on tablets (600dp and wider) up to 1.35 */
+@Composable
+private fun bannerScale(): Float {
+    val width = LocalConfiguration.current.screenWidthDp
+    return if (width >= 600) minOf(width / 390f, 1.35f) else 1f
+}
+
+/** The banner's height on the design grid, before [bannerScale] */
+private val LocalBannerHeight = staticCompositionLocalOf { 236.dp }
 
 private val BannerShape = RoundedCornerShape(bottomStart = 32.dp, bottomEnd = 32.dp)
 
@@ -87,12 +104,14 @@ private fun BannerFrame(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(height)
+                .height(height * bannerScale())
                 .clip(BannerShape)
                 .then(background),
             contentAlignment = Alignment.TopCenter
         ) {
-            content()
+            CompositionLocalProvider(LocalBannerHeight provides height) {
+                content()
+            }
         }
     }
 }
@@ -100,8 +119,16 @@ private fun BannerFrame(
 /** The 390-wide design canvas inside a banner, for absolutely placed art */
 @Composable
 private fun BoxScope.DesignGrid(content: @Composable BoxScope.() -> Unit) {
+    val scale = bannerScale()
     Box(
-        modifier = Modifier.requiredWidth(390.dp).fillMaxHeight().align(Alignment.TopCenter),
+        modifier = Modifier
+            .align(Alignment.BottomCenter)
+            .requiredSize(390.dp, LocalBannerHeight.current)
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+                transformOrigin = TransformOrigin(0.5f, 1f)
+            },
         content = content
     )
 }
@@ -117,15 +144,22 @@ private fun BoxScope.Cloud(x: Int, y: Int, w: Int, h: Int) {
     )
 }
 
-/** Green hill: the top half of an oval 510 wide, starting [top] dp from the banner top */
+/**
+ * Green hill: the top half of an oval at least 510 wide (as on the 390 grid) and 1.3 times the
+ * banner's width, so it reaches both edges however wide the banner. [top] is on the design grid.
+ */
 @Composable
 private fun Hill(top: Dp, ovalHeight: Dp) {
+    val scale = bannerScale()
+    val gridHeight = LocalBannerHeight.current
     Canvas(modifier = Modifier.fillMaxSize()) {
-        val w = 510.dp.toPx()
+        val ovalH = ovalHeight.toPx() * scale
+        val w = maxOf(510.dp.toPx() * scale, size.width * 1.3f)
         val left = (size.width - w) / 2f
-        val t = top.toPx()
-        drawOval(Color(0xFF96D48A), topLeft = Offset(left, t), size = Size(w, ovalHeight.toPx()))
-        drawRect(Color(0xFF96D48A), topLeft = Offset(left, t + ovalHeight.toPx() / 2f), size = Size(w, size.height))
+        // Measured up from the banner bottom, so it lines up with the scaled grid
+        val t = size.height - (gridHeight - top).toPx() * scale
+        drawOval(Color(0xFF96D48A), topLeft = Offset(left, t), size = Size(w, ovalH))
+        drawRect(Color(0xFF96D48A), topLeft = Offset(left, t + ovalH / 2f), size = Size(w, size.height))
     }
 }
 
@@ -180,8 +214,7 @@ internal fun OnboardingBanner(title: @Composable () -> Unit, onRestore: () -> Un
 
 /**
  * Plain sky with the hill, clouds and four kids art pinned to the bottom at full width, behind
- * the Why Alifba hero and the onboarding paywall header. The art's bottom corners are rounded, so
- * on tablets, where those screens are a centred column, the header hangs from the top like a card.
+ * the Why Alifba hero and the onboarding paywall header, edge to edge on tablets too.
  * Leave room at the bottom (an aspectRatio spacer of about 390:96) so text stays above the kids.
  */
 @Composable
