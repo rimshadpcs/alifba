@@ -45,6 +45,11 @@ class ChaptersViewModel @Inject constructor(
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyMap())
 
     private val _badgeEarnedEvent = MutableStateFlow<List<Badge>>(emptyList())
+
+    /** True while a finished chapter is being saved and its badges checked. Home waits for it
+     *  before choosing between the badge screen and the progress pre-paywall. */
+    private val _completionInFlight = MutableStateFlow(false)
+    val completionInFlight: StateFlow<Boolean> get() = _completionInFlight
     val badgeEarnedEvent: StateFlow<List<Badge>> get() = _badgeEarnedEvent
 
     // One-shot signal for a review-prompt value moment (first lesson completed, first 7-day
@@ -415,13 +420,18 @@ class ChaptersViewModel @Inject constructor(
         earnedXP: Int,
         chapterType: String
     ) {
+        _completionInFlight.value = true
         viewModelScope.launch {
-            checkAndMarkChapterCompletion(
-                chapterId = chapterId,
-                levelId = levelId,
-                earnedXP = earnedXP,
-                chapterType = chapterType
-            )
+            try {
+                checkAndMarkChapterCompletion(
+                    chapterId = chapterId,
+                    levelId = levelId,
+                    earnedXP = earnedXP,
+                    chapterType = chapterType
+                )
+            } finally {
+                _completionInFlight.value = false
+            }
         }
     }
 
@@ -445,6 +455,13 @@ class ChaptersViewModel @Inject constructor(
             var badgeProfileId: String? = null
 
             fireStore.runTransaction { transaction ->
+                // Firestore re-runs this block when another write to the user doc lands at the
+                // same moment (the quiz count, for one). Start each run from scratch, or the
+                // celebration lists the same badges two or three times over.
+                newlyEarnedBadges.clear()
+                isFirstBadgeEarned = false
+                badgeProfileId = null
+
                 val userDoc = transaction.get(userRef)
 
                 // Get stats from profiles array
@@ -468,6 +485,7 @@ class ChaptersViewModel @Inject constructor(
                 val quizzesAttended = (currentProfile["quizzesAttended"] as? Long) ?: 0
                 val storiesCount = (currentProfile["storiesCompleted"] as? List<*>)?.size ?: 0
                 val chaptersCount = (currentProfile["chaptersCompleted"] as? List<*>)?.size ?: 0
+                val lessonsCount = (currentProfile["lessonsCompleted"] as? List<*>)?.size ?: 0
                 val levelsCount = (currentProfile["levelsCompleted"] as? List<*>)?.size ?: 0
                 val dayStreak = (currentProfile["dayStreak"] as? Long) ?: 0
                 val xp = (currentProfile["xp"] as? Long) ?: 0
@@ -480,6 +498,8 @@ class ChaptersViewModel @Inject constructor(
                             "quiz_completion" -> quizzesAttended >= (badge.criteria.count ?: 0)
                             "story_completion" -> storiesCount >= (badge.criteria.count ?: 0)
                             "chapter_completion" -> chaptersCount >= (badge.criteria.count ?: 0)
+                            // Little Luminary and the other lesson-count badges, as on iOS
+                            "lesson_completion" -> lessonsCount >= (badge.criteria.count ?: 0)
                             "level_completion" -> levelsCount >= (badge.criteria.count ?: 0)
                             "streak" -> dayStreak >= (badge.criteria.count ?: 0)
                             "xp_earned" -> xp >= (badge.criteria.count ?: 0)
@@ -514,7 +534,7 @@ class ChaptersViewModel @Inject constructor(
             }.await()
 
             if (newlyEarnedBadges.isNotEmpty()) {
-                _badgeEarnedEvent.value = newlyEarnedBadges
+                _badgeEarnedEvent.value = newlyEarnedBadges.distinctBy { it.id }
                 Log.d("BadgeCheck", "Total badges earned: ${newlyEarnedBadges.size}")
             }
             if (isFirstBadgeEarned && badgeProfileId != null && _reviewPromptTrigger.value == null) {
