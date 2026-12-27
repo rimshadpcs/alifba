@@ -319,6 +319,8 @@ private const val SPARKLES = 12
 @Composable
 internal fun PlayEndCard(
     theme: CardTheme, alifbaFont: FontFamily, title: String, onPlayAgain: () -> Unit, onClose: () -> Unit,
+    /** What it gave the child's garden is shown beside the buttons, the first time it is finished */
+    gameId: String? = null,
     content: @Composable ColumnScope.() -> Unit = {}
 ) {
     val scope = rememberCoroutineScope()
@@ -368,6 +370,7 @@ internal fun PlayEndCard(
                 Column(Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 12.dp, bottom = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     content()
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.weight(1f)) { if (gameId != null) com.alifba.alifba.presenation.garden.GardenRewardRow("game:$gameId") }
                         Row(
                             Modifier.heightIn(min = 48.dp).clip(CircleShape).background(Color.White).border(2.dp, theme.ring, CircleShape)
                                 .clickable { leave(onPlayAgain) }.padding(horizontal = 18.dp, vertical = 10.dp),
@@ -477,8 +480,9 @@ open class PlayCompletionStore(context: Context, prefsName: String) {
     }
 
     /** The game is finished: the device's copy straight away, then Firestore (set, merge) when signed in */
-    fun recordCompleted(id: String) {
+    fun recordCompleted(id: String, title: String) {
         prefs.edit().putBoolean(key(id), true).apply()
+        com.alifba.alifba.presenation.garden.MyGardenKeeper.finished("game:$id", title)
         val user = uid ?: return
         saveScope.launch {
             try {

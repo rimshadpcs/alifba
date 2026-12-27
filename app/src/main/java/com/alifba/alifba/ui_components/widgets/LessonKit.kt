@@ -38,6 +38,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.platform.LocalConfiguration
@@ -66,6 +67,9 @@ import com.alifba.alifba.ui_components.widgets.buttons.SoundEffectManager
  * chips are all the same card with different content) in four states, a primary button pinned at
  * the same bottom position everywhere, a green/coral feedback sheet, and one header.
  */
+/** Set by the Write lessons ([LessonTheme.grown]); everywhere else the shared sizes stay as they are */
+val LocalLessonScale = androidx.compose.runtime.compositionLocalOf<Float?> { null }
+
 object LessonTheme {
     // Primary: buttons, progress, current node
     val primary = Color(0xFF5B7BF5)
@@ -108,7 +112,11 @@ object LessonTheme {
 
     /** Type and control sizes are specified for a phone; tablets get a modest bump */
     @Composable
-    fun scale(): Float = if (LocalConfiguration.current.screenWidthDp > 600) 1.25f else 1f
+    fun scale(): Float = LocalLessonScale.current ?: if (LocalConfiguration.current.screenWidthDp > 600) 1.25f else 1f
+
+    /** The Write lessons grow with a tablet's screen, so a page looks the same on a small one and a large one (1.5 at most). iOS: WriteTheme.scale. */
+    @Composable
+    fun grown(): Float { val c = LocalConfiguration.current; return if (c.screenWidthDp > 600) minOf(c.screenWidthDp / 595f, c.screenHeightDp / 880f).coerceIn(1f, 1.5f) else 1f }
 
     @Composable
     fun isTablet(): Boolean = LocalConfiguration.current.screenWidthDp > 600
@@ -219,8 +227,6 @@ enum class LessonButtonKind(val face: Color, val edge: Color, val text: Color) {
     Primary(LessonTheme.primary, LessonTheme.primaryEdge, Color.White),
     Correct(LessonTheme.correct, LessonTheme.correctEdge, Color.White),
     Wrong(LessonTheme.wrong, LessonTheme.wrongEdge, Color.White),
-    /** Paywall call to action */
-    Yellow(Color(0xFFFFC93C), Color(0xFFD9A21F), Color(0xFF141414)),
     Disabled(LessonTheme.line, LessonTheme.lineEdge, Color(0xFFA3A9BC))
 }
 
@@ -320,11 +326,14 @@ fun LessonPage(
 /**
  * Bottom sheet shown after CHECK. Put it in a Box with the page and align it to the bottom
  * centre; it slides in when [visible] and carries the button that takes over CHECK's position.
+ * The Write lessons pass a [title] and [message] that say what the child did, shown beside the Moon.
  */
 @Composable
 fun BoxScope.LessonFeedbackSheet(
     visible: Boolean,
     correct: Boolean,
+    title: String? = null,
+    message: String? = null,
     onButton: () -> Unit
 ) {
     AnimatedVisibility(
@@ -346,21 +355,42 @@ fun BoxScope.LessonFeedbackSheet(
                 .padding(start = LessonTheme.margin, end = LessonTheme.margin, top = 16.dp, bottom = 16.dp)
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                // Plays once, not as a loop
-                LottieAnimation(
-                    composition = composition,
-                    iterations = 1,
-                    modifier = Modifier.size((56 * LessonTheme.scale()).dp)
-                )
-                Text(
-                    text = if (correct) "Correct!" else "Not quite",
-                    style = TextStyle(
-                        fontFamily = LessonTheme.font,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = (24 * LessonTheme.scale()).sp,
-                        color = textColor
+                if (message == null) {
+                    // Plays once, not as a loop
+                    LottieAnimation(
+                        composition = composition,
+                        iterations = 1,
+                        modifier = Modifier.size((56 * LessonTheme.scale()).dp)
                     )
-                )
+                } else {
+                    Image(
+                        painter = painterResource(R.drawable.write_mascot_moon),
+                        contentDescription = null,
+                        modifier = Modifier
+                            .padding(end = 6.dp)
+                            .size((58 * LessonTheme.scale()).dp, (74 * LessonTheme.scale()).dp)
+                    )
+                }
+                Column {
+                    Text(
+                        text = title ?: if (correct) "Correct!" else "Not quite",
+                        style = TextStyle(
+                            fontFamily = LessonTheme.font,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = (24 * LessonTheme.scale()).sp,
+                            color = textColor
+                        )
+                    )
+                    if (message != null) Text(
+                        text = message,
+                        style = TextStyle(
+                            fontFamily = LessonTheme.font,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = (18 * LessonTheme.scale()).sp,
+                            color = textColor
+                        )
+                    )
+                }
             }
             Box(modifier = Modifier.padding(top = 12.dp)) {
                 LessonPrimaryButton(

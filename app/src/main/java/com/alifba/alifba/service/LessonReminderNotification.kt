@@ -10,13 +10,16 @@ import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.alifba.alifba.R
+import com.alifba.alifba.presenation.garden.MyGardenReminder
 import java.util.Calendar
 
 class LessonReminderReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
+        // When the child's garden gets thirsty, and when its plants start dying, the day's reminder is about the garden
+        val garden = MyGardenReminder.messageForToday(context)
         // When the alarm fires, create and display the notification.
-        createLessonReminderNotification(context)
+        createLessonReminderNotification(context, garden)
         
         // Reschedule for the next day to ensure continuous daily reminders
         rescheduleForNextDay(context)
@@ -25,7 +28,7 @@ class LessonReminderReceiver : BroadcastReceiver() {
     /**
      * Builds and displays the lesson reminder notification.
      */
-    private fun createLessonReminderNotification(context: Context) {
+    private fun createLessonReminderNotification(context: Context, garden: Pair<MyGardenReminder.Message, String>?) {
         Log.d(TAG, "Creating notification")
 
         val notificationTime = System.currentTimeMillis()
@@ -35,13 +38,15 @@ class LessonReminderReceiver : BroadcastReceiver() {
             .getLaunchIntentForPackage(context.packageName)
             ?.apply {
                 putExtra("track_notification", true)
-                putExtra("notification_type", "daily_reminder")
+                putExtra("notification_type", garden?.first?.type ?: "daily_reminder")
                 putExtra("notification_time", notificationTime)
+                // A tap while the app is running must reach it, so it can open the garden
+                if (garden != null) addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             }
 
         val pendingIntent = PendingIntent.getActivity(
             context,
-            0,
+            if (garden != null) MyGardenReminder.NOTIFICATION_ID else 0,
             launchIntent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
@@ -63,8 +68,8 @@ class LessonReminderReceiver : BroadcastReceiver() {
         // Build the notification.
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.alifbatransround)
-            .setContentTitle("Your lessons are waiting \uD83C\uDF19")
-            .setContentText(randomMessage)
+            .setContentTitle(garden?.let { (message, name) -> message.title(name) } ?: "Your lessons are waiting \uD83C\uDF19")
+            .setContentText(garden?.first?.body ?: randomMessage)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setContentIntent(pendingIntent)
@@ -74,7 +79,7 @@ class LessonReminderReceiver : BroadcastReceiver() {
         // Try displaying the notification with a unique ID to prevent duplicates.
         try {
             // Use a unique notification ID based on the current day to prevent duplicates
-            val uniqueNotificationId = NOTIFICATION_ID + (System.currentTimeMillis() / (24 * 60 * 60 * 1000)).toInt()
+            val uniqueNotificationId = if (garden != null) MyGardenReminder.NOTIFICATION_ID else NOTIFICATION_ID + (System.currentTimeMillis() / (24 * 60 * 60 * 1000)).toInt()
             NotificationManagerCompat.from(context).notify(uniqueNotificationId, notification)
             Log.d(TAG, "Notification sent successfully with ID: $uniqueNotificationId")
         } catch (e: SecurityException) {
@@ -122,6 +127,7 @@ class LessonReminderReceiver : BroadcastReceiver() {
                     PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
                 )
                 
+                com.alifba.alifba.utils.ReminderPreferences.setReminderOn(context, true)
                 // Cancel any existing alarm first to prevent duplicates
                 alarmManager.cancel(pendingIntent)
                 Log.d(TAG, "Cancelled existing alarms")
@@ -192,7 +198,20 @@ class LessonReminderReceiver : BroadcastReceiver() {
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
             alarmManager.cancel(pendingIntent)
+            com.alifba.alifba.utils.ReminderPreferences.setReminderOn(context, false)
             Log.d(TAG, "Reminder canceled")
         }
+    }
+}
+
+/**
+ * Android forgets every alarm when the phone restarts, which used to end the daily reminder until its time was set
+ * again. This puts it back.
+ */
+class LessonReminderBootReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action != Intent.ACTION_BOOT_COMPLETED || !com.alifba.alifba.utils.ReminderPreferences.isReminderOn(context)) return
+        val (hour, minute) = com.alifba.alifba.utils.ReminderPreferences.getReminderTime(context)
+        LessonReminderReceiver.setDailyReminder(context, hour, minute)
     }
 }

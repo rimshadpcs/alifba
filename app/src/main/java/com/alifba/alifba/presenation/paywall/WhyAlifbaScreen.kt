@@ -138,7 +138,7 @@ private fun Modifier.raisedCard(radius: Int = 20): Modifier = this
  *
  * With [progress], it's the page shown after each of the first three lessons on the free plan:
  * the child's progress in place of the hero and the feature marquee, and an "Unlock every lesson"
- * bar pinned to the bottom (parent gate, then the paywall) in place of "See plan" and "Not now".
+ * bar pinned to the bottom (parent gate, then the paywall) in place of "See plan" and the skip link.
  */
 @Composable
 fun WhyAlifbaScreen(
@@ -154,7 +154,7 @@ fun WhyAlifbaScreen(
     // "See plan" leads to the paywall, so a grown-up passes the parent gate first (App Store
     // guideline 1.3; matches iOS). onSeePlan runs only once it's passed.
     var showSeePlanGate by remember { mutableStateOf(false) }
-    // System back is the same as "Not now"
+    // System back is the same as the skip link
     BackHandler(enabled = !showSeePlanGate, onBack = onNotNow)
 
     Box(modifier = Modifier.fillMaxSize().background(PW.page)) {
@@ -174,8 +174,8 @@ fun WhyAlifbaScreen(
                 ReviewsSection()
                 Section(modifier = Modifier.widthIn(max = WhyAlifbaReadableWidth + 40.dp), title = { SectionTitle("Peace of mind for parents") }) {
                     Column(Modifier.fillMaxWidth().raisedCard()) {
-                        ReassuranceRow(Icons.Outlined.Group, Color(0xFFFFF4D6), Color(0xFFC98A12), "A profile for every child", "Each sibling keeps their own progress, badges and stamps.", first = true)
-                        ReassuranceRow(Icons.Outlined.ShowChart, Color(0xFFE6F7EC), Color(0xFF1A9049), "Progress you can see", "Streaks, lessons done and badges on each child's profile.")
+                        ReassuranceRow(Icons.Outlined.Group, Color(0xFFFFF4D6), Color(0xFFC98A12), "A profile for every child", "Each sibling keeps their own progress and grows their own garden.", first = true)
+                        ReassuranceRow(Icons.Outlined.ShowChart, Color(0xFFE6F7EC), Color(0xFF1A9049), "Progress you can see", "Every lesson adds a plant to the garden, and you can see the last 7 days at a glance.")
                         ReassuranceRow(Icons.Outlined.StarOutline, Color(0xFFFFF4D6), Color(0xFFC98A12), "Designed with expertise", "An evidence-based, gamified way of learning, like a language app but for Islam.")
                     }
                 }
@@ -207,11 +207,12 @@ fun WhyAlifbaScreen(
                     Box(Modifier.widthIn(max = 480.dp).fillMaxWidth()) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             LessonPrimaryButton(kind = LessonButtonKind.Primary, height = 64.dp, onClick = { showSeePlanGate = true }) {
-                                Text(
-                                    "See ${name.possessive(sentenceStart = false)} plan",
-                                    style = pwText(21.sp, color = Color.White, align = TextAlign.Center),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Clip
+                                val title = "See ${name.possessive(sentenceStart = false)} plan"
+                                // Shrinks for a long name, so the hands are never cut off
+                                ShrinkToFitText(
+                                    cheer(title),
+                                    pwText(21.sp, color = Color.White, align = TextAlign.Center),
+                                    Modifier.padding(horizontal = 12.dp).semantics { contentDescription = title }
                                 )
                             }
                             Box(
@@ -223,7 +224,7 @@ fun WhyAlifbaScreen(
                                     .semantics { role = Role.Button },
                                 contentAlignment = Alignment.Center
                             ) {
-                                Text("Not now", style = pwText(17.sp, color = PW.body, align = TextAlign.Center))
+                                Text(PaywallSkipText, style = pwText(17.sp, color = PW.body, align = TextAlign.Center))
                             }
                         }
                     }
@@ -353,7 +354,7 @@ private fun Section(
 // ---------------------------------------------------------------------------------------------
 
 private sealed interface FeatureArt {
-    data class Picture(@DrawableRes val res: Int, val contain: Boolean = false) : FeatureArt
+    data class Picture(@DrawableRes val res: Int) : FeatureArt
     data object Quiz : FeatureArt
 }
 
@@ -361,8 +362,7 @@ private data class FeatureTile(val label: String, val labelBg: Color, val labelI
 
 private val lessonLabel = Triple("Bite sized Lessons", Color(0xFFEEF2FF), Color(0xFF2F48B8))
 private val storyLabel = Triple("Audio story", Color(0xFFFFF4D6), Color(0xFF7A5200))
-private val badgeLabel = Triple("Badge", Color(0xFFFDE8EA), Color(0xFFA3262D))
-private val stampLabel = Triple("Stamp", Color(0xFFE2F4F5), Color(0xFF13636B))
+private val gardenLabel = Triple("Garden", Color(0xFFE2F4F5), Color(0xFF13636B))
 private val gameLabel = Triple("Mini game", Color(0xFFE6F7EC), Color(0xFF146C38))
 private val quizLabel = Triple("Quiz", Color(0xFFF1ECFD), Color(0xFF5B3BB8))
 
@@ -371,16 +371,16 @@ private fun tile(l: Triple<String, Color, Color>, art: FeatureArt, title: String
 private val featureRowTop = listOf(
     tile(lessonLabel, FeatureArt.Picture(R.drawable.paywall_lesson_allah_sees_and_hears), "Allah sees and hears"),
     tile(storyLabel, FeatureArt.Picture(R.drawable.paywall_story_creation_of_adam), "The Creation of Adam"),
-    tile(badgeLabel, FeatureArt.Picture(R.drawable.paywall_badge_noor_explorer), "Collect badges"),
-    tile(stampLabel, FeatureArt.Picture(R.drawable.paywall_stamp_kaaba_night, contain = true), "Collect stamps"),
-    tile(gameLabel, FeatureArt.Picture(R.drawable.paywall_game_sunnah_kitchen), "Sunnah kitchen")
+    tile(gardenLabel, FeatureArt.Picture(R.drawable.paywall_garden_cabin), "Grow a garden"),
+    tile(gameLabel, FeatureArt.Picture(R.drawable.paywall_game_sunnah_kitchen), "Sunnah kitchen"),
+    tile(gardenLabel, FeatureArt.Picture(R.drawable.paywall_garden_pond), "Animals come to visit")
 )
 
 private val featureRowBottom = listOf(
     tile(quizLabel, FeatureArt.Quiz, "Picture, choice & fill-in"),
     tile(gameLabel, FeatureArt.Picture(R.drawable.paywall_game_hajj_walk_through), "Hajj walk-through"),
     tile(storyLabel, FeatureArt.Picture(R.drawable.paywall_story_year_of_the_elephant), "The Year of the Elephant"),
-    tile(badgeLabel, FeatureArt.Picture(R.drawable.paywall_badge_quiz_whiz), "Quiz Whiz")
+    tile(gardenLabel, FeatureArt.Picture(R.drawable.paywall_garden_flowers), "A new plant for every lesson")
 )
 
 @Composable
@@ -399,12 +399,12 @@ private fun FeaturesSection(onScrollDown: () -> Unit) {
             ) {
                 SectionTitle("Learning that feels like ", "playing")
                 Text(
-                    "Lessons, quizzes, real-life scenarios, audio stories, mini games and badges. New ones added all the time.",
+                    "Lessons, quizzes, real-life scenarios, audio stories and mini games, with new ones added all the time. Lessons and mini games help their own garden grow.",
                     style = pwText(16.sp, FontWeight.Normal, PW.body, 1.4f)
                 )
             }
             Column(modifier = Modifier.layoutBleed(20), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Marquee(durationMillis = 27_000, spacing = 12.dp, label = "Lessons, audio stories, badges, stamps and mini games") {
+                Marquee(durationMillis = 27_000, spacing = 12.dp, label = "Lessons, audio stories, mini games and a garden to grow") {
                     Spacer(Modifier.width(8.dp))
                     featureRowTop.forEach { FeatureTileView(it) }
                 }
@@ -471,11 +471,11 @@ private fun FeatureTileView(t: FeatureTile) {
             is FeatureArt.Picture -> Image(
                 painterResource(art.res),
                 contentDescription = null,
-                contentScale = if (art.contain) ContentScale.Fit else ContentScale.Crop,
+                contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .size(120.dp, 110.dp)
                     .clip(RoundedCornerShape(12.dp))
-                    .background(if (art.contain) Color(0xFFFBF6EC) else PW.page)
+                    .background(PW.page)
             )
             // Fits the 120 x 110 picture box: the whole question on two lines and both answers,
             // each at a fixed height, so nothing is cut off on any device

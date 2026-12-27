@@ -84,8 +84,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil.compose.AsyncImage
 import com.alifba.alifba.R
+import com.alifba.alifba.presenation.activities.ScenePictures
+import com.alifba.alifba.presenation.activities.ScenePicture
 import com.alifba.alifba.presenation.activities.CloseButton
 import com.alifba.alifba.presenation.activities.activityInk
 import com.alifba.alifba.presenation.activities.journey.JourneyAchievements
@@ -233,6 +234,9 @@ fun GardenScreen(activityId: String, alifbaFont: FontFamily, isTablet: Boolean, 
             null
         }
         if (loaded == null) { failed = true; return@LaunchedEffect }
+        // Its pictures first, behind the spinner, so the place comes up whole
+        val scenes = loaded.beds.map { storageFileUrl(loaded.storagePath + it.scene) }
+        ScenePictures.ready(context, scenes.take(2), onDevice = scenes)
         progress = store.load(activityId)
         garden = loaded
         // The garden always opens with its spoken intro; a tap moves it on
@@ -312,8 +316,8 @@ fun GardenScreen(activityId: String, alifbaFont: FontFamily, isTablet: Boolean, 
         progress = progress.copy(badges = progress.badges + earned)
         val saved = progress
         scope.launch { store.save(g.id, saved) }
-        celebrate = celebrate + earned
-        scope.launch { (context.applicationContext as? Application)?.let { JourneyAchievements(it).award(earned) } }
+        celebrate = celebrate + com.alifba.alifba.presenation.garden.MyGardenNews.toShow(earned, progress.badges)
+        scope.launch { (context.applicationContext as? Application)?.let { JourneyAchievements(it).award(earned, g.title) } }
     }
 
     // Where the child last touched: a card grows out of what was tapped
@@ -371,7 +375,7 @@ fun GardenScreen(activityId: String, alifbaFont: FontFamily, isTablet: Boolean, 
                 g.beds.forEachIndexed { i, bed ->
                     Box(modifier = Modifier.width(bedWidth).height(screenHeight)) {
                         HabitatBackdrop(bed.id, g.beds.getOrNull(i + 1)?.id)
-                        AsyncImage(model = storageFileUrl(g.storagePath + bed.scene), contentDescription = null, contentScale = ContentScale.FillBounds, modifier = Modifier.fillMaxSize().clipToBounds())
+                        ScenePicture(storageFileUrl(g.storagePath + bed.scene), ContentScale.FillBounds, Modifier.fillMaxSize().clipToBounds())
                         // The plot being planted is drawn last, above the others, so nothing covers its seeds, can or sun
                         g.plantsIn(bed.id).sortedBy { it.id == growing }.forEach { plant ->
                             val x = bedWidth * plant.x
@@ -566,7 +570,7 @@ fun GardenScreen(activityId: String, alifbaFont: FontFamily, isTablet: Boolean, 
             if (g.introLines.isNotEmpty()) introAt = 0
         }
 
-        celebrate.firstOrNull()?.let { badgeId -> SafariBadge(badgeId, g.badgeLabel(badgeId), alifbaFont) { celebrate = celebrate.drop(1) } }
+        celebrate.firstOrNull()?.let { badgeId -> SafariBadge(badgeId, g.badgeLabel(badgeId), alifbaFont, progress.badges - celebrate.drop(1).toSet()) { celebrate = celebrate.drop(1) } }
     }
 }
 

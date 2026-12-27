@@ -1,5 +1,6 @@
 package com.alifba.alifba.presenation.activities.ordertimeline
 
+import com.alifba.alifba.presenation.activities.PictureVersions
 import android.content.Context
 import androidx.compose.ui.graphics.Color
 import com.alifba.alifba.presenation.activities.play.PlayCompletionStore
@@ -61,6 +62,7 @@ data class OrderTimelineGame(
 
     companion object {
         fun fromFirestore(id: String, data: Map<String, Any?>): OrderTimelineGame? {
+            PictureVersions.note(data)
             if (data["type"] != ORDER_TIMELINE_TYPE) return null
             fun str(m: Map<*, *>?, k: String) = (m?.get(k) as? String)?.takeIf { it.isNotBlank() }
             fun int(k: String) = (data[k] as? Number)?.toInt()

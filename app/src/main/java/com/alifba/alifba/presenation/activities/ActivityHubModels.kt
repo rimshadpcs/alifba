@@ -176,27 +176,27 @@ val bundledActivityHub: List<HubSection> = listOf(
         items = listOf(
             HubItem(
                 "holy-places", "Holy places", "Colour the places Muslims love", "10 pages",
-                CardArt.Remote("https://firebasestorage.googleapis.com/v0/b/alifba-app.appspot.com/o/colouring%2Fholy-places%2Fkaaba-preview.png?alt=media"),
+                CardArt.Remote("https://firebasestorage.googleapis.com/v0/b/alifba-app.appspot.com/o/colouring%2Fholy-places%2Fkaaba-preview.png?alt=media&art=2"),
                 order = 1, type = "colouring"
             ),
             HubItem(
                 "kind-hearts", "Kind hearts", "Little acts of kindness", "10 pages",
-                CardArt.Remote("https://firebasestorage.googleapis.com/v0/b/alifba-app.appspot.com/o/colouring%2Fkind-hearts%2Ffeeding-birds-preview.png?alt=media"),
+                CardArt.Remote("https://firebasestorage.googleapis.com/v0/b/alifba-app.appspot.com/o/colouring%2Fkind-hearts%2Ffeeding-birds-preview.png?alt=media&art=2"),
                 order = 2, type = "colouring"
             ),
             HubItem(
                 "patterns", "Patterns and prayer mats", "Calm patterns to colour", "10 pages",
-                CardArt.Remote("https://firebasestorage.googleapis.com/v0/b/alifba-app.appspot.com/o/colouring%2Fpatterns%2Fprayer-mat-preview.png?alt=media"),
+                CardArt.Remote("https://firebasestorage.googleapis.com/v0/b/alifba-app.appspot.com/o/colouring%2Fpatterns%2Fprayer-mat-preview.png?alt=media&art=2"),
                 order = 3, type = "colouring"
             ),
             HubItem(
                 "nature", "Nature", "Hills, rivers and seas, with little masjids", "10 pages",
-                CardArt.Remote("https://firebasestorage.googleapis.com/v0/b/alifba-app.appspot.com/o/colouring%2Fnature%2Fby-the-sea-preview.png?alt=media"),
+                CardArt.Remote("https://firebasestorage.googleapis.com/v0/b/alifba-app.appspot.com/o/colouring%2Fnature%2Fby-the-sea-preview.png?alt=media&art=2"),
                 order = 4, type = "colouring"
             ),
             HubItem(
                 "ramadan-eid", "Ramadan and Eid", "Crescents, lanterns and Eid joy", "10 pages",
-                CardArt.Remote("https://firebasestorage.googleapis.com/v0/b/alifba-app.appspot.com/o/colouring%2Framadan-eid%2Framadan-night-preview.png?alt=media"),
+                CardArt.Remote("https://firebasestorage.googleapis.com/v0/b/alifba-app.appspot.com/o/colouring%2Framadan-eid%2Framadan-night-preview.png?alt=media&art=2"),
                 order = 5, type = "colouring"
             )
         ),

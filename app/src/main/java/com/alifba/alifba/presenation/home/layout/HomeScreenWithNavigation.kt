@@ -25,9 +25,13 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import com.alifba.alifba.presenation.activities.ActivitiesScreen
 import com.alifba.alifba.presenation.SubscriptionViewModel
 import com.alifba.alifba.presenation.home.HomeViewModel
-import com.alifba.alifba.presenation.home.layout.profile.ProfileScreen
+import com.alifba.alifba.presenation.garden.GardenRewardCard
+import com.alifba.alifba.presenation.garden.MyGardenLinks
+import com.alifba.alifba.presenation.garden.MyGardenNews
+import com.alifba.alifba.presenation.garden.MyGardenScreen
 import com.alifba.alifba.presenation.stories.AudioPlayerViewModel
 import com.alifba.alifba.presenation.stories.StoriesWithAudioPlayerScreen
+import com.alifba.alifba.presenation.write.WriteScreen
 import com.alifba.alifba.ui_components.navigation.BottomNavigationBar
 import com.alifba.alifba.ui_components.navigation.BottomNavDestination
 import com.alifba.alifba.ui_components.theme.Beige
@@ -59,6 +63,13 @@ fun HomeScreenWithNavigation(
     
     var currentDestination by remember { mutableStateOf(BottomNavDestination.Home) }
     var showBottomNav by remember { mutableStateOf(true) }
+    // The garden's notification was tapped
+    LaunchedEffect(MyGardenLinks.garden) {
+        if (MyGardenLinks.garden) {
+            MyGardenLinks.garden = false
+            currentDestination = BottomNavDestination.Account
+        }
+    }
     var shouldOpenAudioPlayer by remember { mutableStateOf(false) }
     val audioPlayerViewModel: AudioPlayerViewModel = hiltViewModel()
     val subscriptionViewModel: SubscriptionViewModel = hiltViewModel()
@@ -87,6 +98,12 @@ fun HomeScreenWithNavigation(
                         }
                     )
                 }
+                BottomNavDestination.Write -> WriteScreen(
+                    profileViewModel = profileViewModel,
+                    navController = navController,
+                    onShowBottomNav = { show -> showBottomNav = show },
+                    onGarden = { currentDestination = BottomNavDestination.Account }
+                )
                 BottomNavDestination.Stories -> {
                     val currentStory by audioPlayerViewModel.currentStory.collectAsState()
                     StoriesWithAudioPlayerScreen(
@@ -104,9 +121,11 @@ fun HomeScreenWithNavigation(
                     )
                 }
                 BottomNavDestination.Account -> {
-                    ProfileScreen(
+                    MyGardenScreen(
                         navController = navController,
-                        profileViewModel = profileViewModel
+                        profileViewModel = profileViewModel,
+                        open = { currentDestination = it },
+                        showTabs = { showBottomNav = it }
                     )
                 }
             }
@@ -146,6 +165,21 @@ fun HomeScreenWithNavigation(
                     profileViewModel = profileViewModel
                 )
             }
+        }
+
+        // What the last lesson gave the child's garden
+        val newPlant = MyGardenNews.lesson
+        if (newPlant != null && currentDestination == BottomNavDestination.Home) {
+            androidx.activity.compose.BackHandler { MyGardenNews.seen(newPlant.id) }
+            GardenRewardCard(
+                newPlant,
+                onPlace = {
+                    MyGardenNews.placeNow = true
+                    MyGardenNews.seen(newPlant.id)
+                    currentDestination = BottomNavDestination.Account
+                },
+                onDone = { MyGardenNews.seen(newPlant.id) }
+            )
         }
 
         // Floating Discount Banner - only on Home tab and when bottom nav is visible (no paywall)

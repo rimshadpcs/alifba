@@ -1,5 +1,6 @@
 package com.alifba.alifba.presenation.activities.treasure
 
+import com.alifba.alifba.presenation.activities.PictureVersions
 import com.alifba.alifba.presenation.activities.books.SayLine
 import com.alifba.alifba.presenation.activities.safari.storageFileUrl
 
@@ -95,6 +96,7 @@ data class TreasureRoom(
 
     companion object {
         fun fromFirestore(id: String, data: Map<String, Any?>): TreasureRoom? {
+            PictureVersions.note(data)
             if (data["type"] != TREASURE_TYPE) return null
             fun str(m: Map<*, *>?, k: String) = m?.get(k) as? String
             fun int(m: Map<*, *>?, k: String) = (m?.get(k) as? Number)?.toInt()

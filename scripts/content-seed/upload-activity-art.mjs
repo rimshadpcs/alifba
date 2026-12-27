@@ -2,7 +2,8 @@
 // when it differs from what is there. Optionally copies, inside Storage, the recorded clips its file points at from
 // another folder, for an activity made from content that was recorded elsewhere (Gates of Jannah, from its book):
 // each clip ("audio") and its word timings ("words") found in the file's narration, copied from {from}{path} to
-// {storagePath}{path} when it isn't there yet. Nothing is ever deleted.
+// {storagePath}{path} when it isn't there yet. Nothing is ever deleted. When a picture replaces a different one, the
+// activity's artVersion goes up in its file; seed it afterwards.
 //
 //   node upload-activity-art.mjs gates-of-jannah [--dry-run] [--copy-audio-from books/gates-of-jannah/v1/]
 //   node upload-activity-art.mjs sunnah-kitchen --from content/activities/sunnah-kitchen/room/art
@@ -13,7 +14,7 @@
 // After it: FISH_AUDIO_... node narrate-safari.mjs {activity} for any line with no clip yet, then
 // node seed-activities.mjs --production --dry-run, which checks every picture and clip is in Storage.
 import { createHash } from 'node:crypto';
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -43,7 +44,7 @@ function walk(dir) {
   });
 }
 
-let uploaded = 0; let same = 0;
+let uploaded = 0; let same = 0; let replaced = 0;
 const artRoot = fromDir ? path.resolve(here, '../..', fromDir) : path.join(folder, 'art');
 for (const file of walk(artRoot).filter((f) => f.endsWith('.webp')).sort()) {
   // Under art/ a picture keeps its art/ path; from --from it goes to the same path straight under the storagePath
@@ -56,6 +57,22 @@ for (const file of walk(artRoot).filter((f) => f.endsWith('.webp')).sort()) {
   console.log(`  ${dryRun ? 'would upload' : 'uploaded    '}  ${data.storagePath}${rel}  (${Math.round(body.length / 1024)} KB)`);
   if (!dryRun) await target.save(body, { contentType: 'image/webp', resumable: false, metadata: { cacheControl: 'public, max-age=3600' } });
   uploaded++;
+  if (exists) replaced++;
+}
+
+// Phones keep downloaded pictures by address, so redrawn ones need a higher artVersion in the activity's content
+if (replaced) {
+  const jsonPath = path.join(folder, `${activity}.json`);
+  const next = (data.artVersion ?? 1) + 1;
+  const before = readFileSync(jsonPath, 'utf8');
+  const after = data.artVersion
+    ? before.replace(/"artVersion": \d+/, `"artVersion": ${next}`)
+    : before.replace(/"version": \d+,(\n?)/, (m, line) => (line ? `${m}  "artVersion": ${next},\n` : `${m} "artVersion": ${next},`));
+  if (JSON.parse(after).artVersion !== next) { console.error(`Couldn't raise artVersion in ${activity}.json: set it to ${next} by hand.`); process.exitCode = 1; }
+  else {
+    if (!dryRun) writeFileSync(jsonPath, after);
+    console.log(`  ${dryRun ? 'would raise' : 'raised     '}  artVersion to ${next} in ${activity}.json (${replaced} redrawn). Seed it, so phones that kept the old pictures get the new ones.`);
+  }
 }
 
 let copied = 0; let there = 0;

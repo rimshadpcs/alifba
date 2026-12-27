@@ -134,7 +134,7 @@ private const val LIST_END = "hub-list-end"
 
 /**
  * The whole Activities (Play) tab, laid out for landscape on a plain sky-blue background. A bar pinned along the top
- * holds a tab for each section, then "My albums" and the close button. Under it the sections scroll vertically, each
+ * holds a tab for each section, then "My colouring" and the close button. Under it the sections scroll vertically, each
  * a pill header over its cards (a sideways-scrolling row, or a grid). Tapping a tab scrolls to its section, and the
  * tab of the section at the top lights up as the child scrolls. While [isLoading] it shows a spinner.
  * Tapping a card reports it through [onItemClick]; the caller decides what opens.
@@ -147,8 +147,8 @@ fun ActivitySectionsScreen(
     isTablet: Boolean,
     onItemClick: (HubSection, HubItem) -> Unit,
     onClose: () -> Unit,
-    /** Opens "My albums"; null hides the button */
-    onAlbums: (() -> Unit)? = null,
+    /** Opens "My colouring"; null hides the button */
+    onColouringAlbum: (() -> Unit)? = null,
     /** Best stars (1 to 3) of each memory game by its card's id; a game never finished has none */
     memoryStars: Map<String, Int> = emptyMap(),
     /** Draw-the-line and put-in-order games finished, by their card's id: a small gold tick on the card */
@@ -212,8 +212,8 @@ fun ActivitySectionsScreen(
             val baseCardWidth = (maxWidth - sidePadding * 2 - cardGap * 3) / 4
 
             Column(Modifier.fillMaxSize()) {
-                // Pinned, so the tabs, "My albums" and the close button are reachable from any section
-                // "My albums" and close sit 28dp from the screen's right edge when that side's inset is only the camera
+                // Pinned, so the tabs, "My colouring" and the close button are reachable from any section
+                // "My colouring" and close sit 28dp from the screen's right edge when that side's inset is only the camera
                 // cutout (the bar is above the camera). A navigation bar there is kept clear. iOS: topBar.
                 val barEndPull = with(LocalDensity.current) {
                     val safeEnd = WindowInsets.safeDrawing.getRight(this, androidx.compose.ui.unit.LayoutDirection.Ltr).toDp()
@@ -228,7 +228,7 @@ fun ActivitySectionsScreen(
                         .padding(start = sidePadding - 4.dp, end = sidePadding, top = if (isTablet) 18.dp else 10.dp, bottom = if (isTablet) 8.dp else 4.dp)
                 ) {
                     // The tabs reach the screen's left edge (the first tab still starts in line with the cards) and
-                    // fade out just before "My albums", so a tab is never sliced off by a hard edge. iOS: topBar.
+                    // fade out just before "My colouring", so a tab is never sliced off by a hard edge. iOS: topBar.
                     val tabsReach = sidePadding - 4.dp + with(LocalDensity.current) { WindowInsets.safeDrawing.getLeft(this, androidx.compose.ui.unit.LayoutDirection.Ltr).toDp() }
                     val tabsFade = if (isTablet) 24.dp else 18.dp
                     LazyRow(
@@ -251,8 +251,8 @@ fun ActivitySectionsScreen(
                         }
                     }
                     Spacer(modifier = Modifier.width(10.dp))
-                    if (onAlbums != null) {
-                        AlbumsButton(isTablet = isTablet, alifbaFont = alifbaFont, onClick = onAlbums)
+                    if (onColouringAlbum != null) {
+                        ColouringAlbumButton(isTablet = isTablet, alifbaFont = alifbaFont, onClick = onColouringAlbum)
                         Spacer(modifier = Modifier.width(10.dp))
                     }
                     CloseButton(isTablet = isTablet, onClose = onClose)
@@ -423,9 +423,9 @@ private fun SectionHeader(
     }
 }
 
-/** "My albums": the albums icon and its name on a white pill, opening every activity's album book */
+/** "My colouring": the albums icon and its name on a white pill, opening the colouring album */
 @Composable
-private fun AlbumsButton(isTablet: Boolean, alifbaFont: FontFamily, onClick: () -> Unit) {
+private fun ColouringAlbumButton(isTablet: Boolean, alifbaFont: FontFamily, onClick: () -> Unit) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
@@ -446,7 +446,7 @@ private fun AlbumsButton(isTablet: Boolean, alifbaFont: FontFamily, onClick: () 
         )
         Spacer(modifier = Modifier.width(6.dp))
         Text(
-            text = "My albums",
+            text = com.alifba.alifba.presenation.activities.colouring.ColouringAlbumCopy.TITLE,
             fontFamily = alifbaFont,
             fontWeight = FontWeight.Bold,
             fontSize = if (isTablet) 20.sp else 16.sp,

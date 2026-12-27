@@ -3,6 +3,7 @@ package com.alifba.alifba.presenation.activities.journey
 import android.app.Application
 import android.util.Log
 import com.alifba.alifba.features.authentication.DataStoreManager
+import com.alifba.alifba.presenation.garden.MyGardenKeeper
 import com.alifba.alifba.utils.QaMode
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
@@ -32,9 +33,14 @@ class JourneyAchievements(private val application: Application) {
 
     private val firestore = FirebaseFirestore.getInstance()
 
-    /** Adds any of [stampIds] the active child doesn't have yet. Safe to call again with the same ids. */
-    suspend fun award(stampIds: List<String>) {
+    /**
+     * Adds any of [ids] the active child doesn't have yet. Safe to call again with the same ids. [title]: what the
+     * child finished, shown in the garden for a stamp newer than this app.
+     */
+    suspend fun award(ids: List<String>, title: String? = null) {
+        val stampIds = ids.filter { it.isNotEmpty() }
         // The QA build keeps its one child in memory and writes nothing to users/
+        if (QaMode.enabled) stampIds.forEach { MyGardenKeeper.finished("stamp:$it", title) }
         if (stampIds.isEmpty() || QaMode.enabled) return
         val uid = FirebaseAuth.getInstance().currentUser?.uid ?: return
         try {
@@ -44,11 +50,11 @@ class JourneyAchievements(private val application: Application) {
             val deviceProfileId = userRef.collection("devices").document(dataStore.getOrCreateDeviceId()).get().await().getString("activeProfileId")
             val isPremium = dataStore.isPremium.value
 
-            firestore.runTransaction { transaction ->
+            val new = firestore.runTransaction { transaction ->
                 val user = transaction.get(userRef)
                 @Suppress("UNCHECKED_CAST")
                 val profiles = user.get("profiles") as? List<Map<String, Any>> ?: emptyList()
-                if (profiles.isEmpty()) return@runTransaction
+                if (profiles.isEmpty()) return@runTransaction emptyList()
                 val legacy = (user.getLong("activeProfileIndex") ?: 0).toInt().coerceIn(0, profiles.lastIndex)
                 val chosen = profiles.indexOfFirst { !deviceProfileId.isNullOrBlank() && it["profileId"] == deviceProfileId }
                 val resolved = if (chosen >= 0) chosen else legacy
@@ -58,10 +64,12 @@ class JourneyAchievements(private val application: Application) {
                 val profile = profiles[index].toMutableMap()
                 val earned = (profile["earnedBadges"] as? List<*>).orEmpty().filterIsInstance<String>()
                 val missing = stampIds.filter { it !in earned }
-                if (missing.isEmpty()) return@runTransaction
+                if (missing.isEmpty()) return@runTransaction emptyList()
                 profile["earnedBadges"] = earned + missing
                 transaction.update(userRef, mapOf("profiles" to profiles.toMutableList().also { it[index] = profile }, "lastUpdated" to System.currentTimeMillis()))
+                missing
             }.await()
+            new.orEmpty().forEach { MyGardenKeeper.finished("stamp:$it", title) }
         } catch (e: Exception) {
             Log.w("JourneyAchievements", "Couldn't add stamps $stampIds to the achievements; they stay in the journey's progress", e)
         }

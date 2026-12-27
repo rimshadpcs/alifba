@@ -35,7 +35,9 @@ import com.alifba.alifba.ui_components.widgets.buttons.CommonButton
 fun DailyLessonLimitDialog(
     onDismiss: () -> Unit,
     avatarRes: Int = 
-        R.drawable.deenasaur
+        R.drawable.deenasaur,
+    maxPerDay: Int = 3,
+    message: String = "Come back tomorrow to learn more.\nHave fun outside!"
 ) {
     val alifbaFont = FontFamily(
         Font(R.font.vag_round, FontWeight.Normal),
@@ -67,7 +69,7 @@ fun DailyLessonLimitDialog(
                 Spacer(modifier = Modifier.height(16.dp))
 
                 Text(
-                    text = "3 lessons a day!",
+                    text = "$maxPerDay lessons a day!",
                     fontFamily = alifbaFont,
                     fontWeight = FontWeight.Bold,
                     fontSize = 22.sp,
@@ -78,7 +80,7 @@ fun DailyLessonLimitDialog(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 Text(
-                    text = "Come back tomorrow to learn more.\nHave fun outside!",
+                    text = message,
                     fontFamily = alifbaFont,
                     fontWeight = FontWeight.Normal,
                     color = black,

@@ -1,6 +1,7 @@
 {
   "type": "treasure-room",
   "version": 8,
+  "artVersion": 2,
   "premium": false,
   "storagePath": "activities/amazing-quran/v1/",
   "cardArt": "amazing-quran",

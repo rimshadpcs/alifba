@@ -49,6 +49,8 @@ export const itemDocSchema = z.object({
   // Optional hosted copy of the illustration, for cards added after an app release: a path inside
   // the project's Storage bucket, e.g. "activities/hajj/card.svg"
   cardArtRemote: storagePath.nullable(),
+  // Raised by hand each time the picture at cardArtRemote is redrawn, so phones that kept the old one download it again
+  cardArtVersion: z.number().int().min(1).optional(),
   badge: z.literal('new').nullable(),
   premium: z.boolean(),
   visible: z.boolean(),

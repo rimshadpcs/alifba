@@ -1,779 +1,392 @@
-# Draws the ten pages of "Ramadan and Eid" into this folder: ramadan-night.svg, iftar-table.svg, lanterns.svg,
-# eid-morning.svg, eid-al-adha.svg, eid-street.svg, masjid-lights.svg, new-moon.svg, eid-prayer.svg and
-# sharing-basket.svg. Warm, festive pictures in the style of the Nature book (its masjid, sheep, trees, flowers and hills
-# are borrowed from nature/draw.py): crescents and stars, hanging lanterns, the food on an iftar table, an Eid gift with
-# balloons, a calm sheep in a meadow, an old-town street hung with stars and crescents, a masjid strung with lights,
-# rooftops at sunset watching for the new moon, prayer mats in rows on the Eid prayer ground at sunrise, and a basket
-# of food to share before Eid. No people, faces or words.
+# Draws the ten pages of "Ramadan and Eid" into this folder. The palms' leaves, tulips, masjids and small shapes come
+# from creatures.py, scenery.py and shapes.py, the rest from draw_lib.py. No people and no words; only the sheep has a face.
 #
-#   python3 -B draw.py        (needs shapely; -B keeps Python's cache folder out of content/)
-import importlib.util
+#   python3 -B draw.py            every page (needs shapely; -B keeps Python's cache folder out of content/)
+#   python3 -B draw.py lanterns   just the pages named
 import math
 import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-from draw_lib import *  # noqa: E402,F401,F403
-from shapely import affinity  # noqa: E402
+from creatures import *  # noqa: E402,F401,F403
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-_spec = importlib.util.spec_from_file_location('nature_draw', os.path.join(HERE, '..', 'nature', 'draw.py'))
-nat = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(nat)
-
-# From the palette's more colours
-CORAL, RED, BUBBLEGUM, BERRY, TURQUOISE, TEAL = '#F28C7A', '#E05555', '#F29CC0', '#C2508F', '#7FD3D0', '#3FAFA6'
-NAVY, INDIGO, FOREST, LIME, MUSTARD, SAND, CHOCOLATE = '#3A5BA0', '#6C63C9', '#3E8E4F', '#B5CC52', '#E0A82E', '#E3C9A0', '#6E4A33'
-CREAM = WARM_CREAM
-LIGHT_GREY = '#D3D0CA'
 
 
-# ---- shapes ----
+# ---- shapes these pages share ----
 
-def star5(cx, cy, r, turn=0):
-    """A five-pointed star with softened points"""
-    pts = []
-    for k in range(10):
-        rr = r if k % 2 == 0 else r * 0.48
-        a = math.radians(-90 + turn + 36 * k)
-        pts.append((cx + rr * math.cos(a), cy + rr * math.sin(a)))
-    return smooth(Polygon(pts), 2)
+def at(cx, cy, r, deg): a = math.radians(deg); return (cx + r * math.cos(a), cy + r * math.sin(a))
+def ring_pts(cx, cy, r, n=24, a0=0, a1=360): return [at(cx, cy, r, a0 + (a1 - a0) * i / n) for i in range(n + 1)]
+def diamond(cx, cy, rx, ry=None): ry = ry or rx; return poly((cx, cy - ry), (cx + rx, cy), (cx, cy + ry), (cx - rx, cy))
+def edge(g): return list(g.exterior.coords)
+def parts(g): return list(g.geoms) if hasattr(g, 'geoms') else [g]
+def star(cx, cy, r, turn=0): return smooth(Polygon([at(cx, cy, r * .5 if k % 2 else r, -90 + turn + 36 * k) for k in range(10)]), 2.5)
+def crescent(cx, cy, r, bite=.42, tilt=-32, cut=.87): x, y = at(cx, cy, r * bite, tilt); return smooth(circle(cx, cy, r).difference(circle(x, y, r * cut)), 1.5)
 
-def crescent(cx, cy, r, bite=0.42, tilt=-35):
-    """A crescent moon: a disc with a disc taken out of it, the bite towards `tilt` degrees"""
-    a = math.radians(tilt)
-    return circle(cx, cy, r).difference(circle(cx + r * bite * math.cos(a), cy + r * bite * math.sin(a), r * 0.86))
+def moon(p, rid, cx, cy, r, colour=BUTTER_YELLOW):
+    p.add(rid, crescent(cx, cy, r), colour)
+    if r > 70: [p.detail(ring_pts(*at(cx, cy, r * .76, a), r * .07, 14), inside=rid) for a in (122, 158)]
 
-def twinkle(page, x, y, r):
-    """A little four-pointed twinkle, drawn in"""
-    page.detail([(x - r, y), (x + r, y)])
-    page.detail([(x, y - r), (x, y + r)])
+def stars(p, spots, name='r-star'):
+    for i, (x, y, r) in enumerate(spots, 1): p.add(f'{name}-{i}', star(x, y, r, (i * 13) % 30 - 15), SUNFLOWER)
 
-def palm(page, name, cx, base, lean, top):
-    """A date palm: a bending trunk with rings drawn in, its fronds, and a bunch of dates"""
-    trunk = LineString(bezier((cx + lean, base), (cx + lean * 0.6, base - (base - top) * 0.4), (cx - lean * 0.4, top + (base - top) * 0.3), (cx - lean * 0.2, top + 8))).buffer(24, cap_style=2)
-    page.add(f'{name}-trunk', trunk, BROWN)
-    for t in range(int(top) + 60, int(base) - 10, 52):
-        page.detail([(cx - 70, t), (cx + 70, t + 10)], inside=f'{name}-trunk')
-    tx, ty = cx - lean * 0.2, top
-    fronds = unary_union([ellipse(tx + 82 * math.cos(math.radians(a)), ty + 46 * math.sin(math.radians(a)), 100, 25, rot=a) for a in (-160, -125, -60, -20, 20, 160)])
-    page.add(f'{name}-fronds', smooth(fronds, 4), LEAF_GREEN)
-    page.add(f'{name}-dates', smooth(unary_union([circle(tx + dx, ty + 34 + dy, 18) for dx, dy in ((-20, 0), (20, 0), (0, 20), (0, -10))]), 3), ORANGE)
+def twinkles(p, spots, r=10):
+    for x, y in spots: p.detail([(x - r, y), (x + r, y)]); p.detail([(x, y - r), (x, y + r)])
 
-def fanous(page, name, cx, top, s, cap_c, body_c, glass_c, trim_c, spire=False, star=False):
-    """A hanging Ramadan lantern, from its ring down: the ring, a domed (or pointed) cap, a band, the body with its
-    front window and two side panels, a band, and the base with its tip. `top` is where the cap begins."""
-    side = max(30 * s, 42)
-    half = 52 * s
-    ring_r = max(20 * s, 24)
-    page.add(f'{name}-ring', circle(cx, top - ring_r + 6, ring_r).difference(circle(cx, top - ring_r + 6, ring_r * 0.45)), trim_c)
-    cap_h = (110 if spire else 74) * s
-    band_h = max(26 * s, 46)
+def zigzag(p, rid, x0, y, x1, n, amp): p.detail([(x0 + (x1 - x0) * k / n, y + (amp if k % 2 else -amp)) for k in range(n + 1)], inside=rid)
+def grass_marks(p, rid, spots):
+    for x, y in spots: [p.detail([(x + a, y), (x + a * 1.7, y - 15 + abs(a) * .5)], inside=rid) for a in (-7, 0, 7)]
+def sparks(p, rid, spots, r=9):
+    for x, y in spots: [p.detail([at(x, y, 3, a), at(x, y, r, a)], inside=rid) for a in range(0, 360, 60)]
+def arch_line(p, rid, c, foot, w, h): p.detail([(c - w / 2 + a, foot - b) for a, b in curve_arch(w, h)], inside=rid)
+
+def palm3(p, name, x, y, foot, base, s):
+    """The feathery date palm from Nature in three parts: trunk, leaves, dates. Its crown at x, y"""
+    w = 20 * s; l = bezier((x, y), (x + (foot - x) * .1, y + (base - y) * .4), (x + (foot - x) * .6, y + (base - y) * .7), (foot, base), 20)
+    p.add(f'{name}-trunk', smooth(Polygon([(a - w * (1 + .5 * k / 20), b) for k, (a, b) in enumerate(l)] + [(a + w * (1 + .5 * k / 20), b) for k, (a, b) in reversed(list(enumerate(l)))]), 2).intersection(PAGE), BROWN)
+    for k in range(5, 20, 2): a, b = l[k]; e = w * (1 + .5 * k / 20); p.detail([(a - e, b - 7), (a, b + 6), (a + e, b - 7)], inside=f'{name}-trunk')
+    q = Page(); [frond(q, f'{i}', x, y, x + a * s, y + b * s, sag * s, wd * s, LEAF_GREEN) for i, (a, b, sag, wd) in enumerate(((-118, -118, 34, 20), (118, -118, 34, 20), (-128, 86, 74, 25), (128, 86, 74, 25), (-176, 18, 72, 25), (176, 18, 72, 25), (-158, -58, 52, 25), (158, -58, 52, 25), (2, -140, 10, 25)))]
+    g = [r[1] for r in q.regions]; rid = f'{name}-fronds'; p.add(rid, unary_union(g).intersection(PAGE), LEAF_GREEN)
+    for i, f in enumerate(g):
+        top = unary_union(g[i + 1:]) if i + 1 < len(g) else Polygon()
+        for e in parts(f.exterior.difference(top)): p.detail(list(e.coords), inside=rid)
+        for e in parts(LineString(q.details[i][1]).difference(top)):
+            if e.length > 8: p.detail(list(e.coords), inside=rid)
+    c = [circle(x + a * s, y + b * s, 15 * s) for a, b in ((-22, 14), (4, 12), (28, 18), (-12, 38), (15, 40), (2, 62))]
+    p.add(f'{name}-dates', smooth(unary_union(c), 1), ORANGE); [p.details.append((f'{name}-dates', k.exterior.difference(unary_union([Point(0, 0).buffer(.1)] + c[i + 1:]).buffer(.5)))) for i, k in enumerate(c)]
+
+def fanous(p, name, cx, top, s, cap_c, body_c, glass_c, trim_c, spire=False, starry=False):
+    """A hanging Ramadan lantern from its ring down; `top` is where the cap begins. Gives back where it ends"""
+    side, half, rr = max(30 * s, 42), 52 * s, max(20 * s, 24); hw = half + side; ch, bh = (116 if spire else 92) * s, max(28 * s, 44)
+    p.add(f'{name}-ring', circle(cx, top - rr + 8, rr).difference(circle(cx, top - rr + 8, rr * .45)), trim_c); y = top + ch
     if spire:
-        cap = Polygon(bezier((cx - half - side * 0.6, top + cap_h), (cx - half * 0.6, top + cap_h * 0.55), (cx - 8 * s, top + cap_h * 0.3), (cx, top))
-                      + bezier((cx, top), (cx + 8 * s, top + cap_h * 0.3), (cx + half * 0.6, top + cap_h * 0.55), (cx + half + side * 0.6, top + cap_h))[1:])
+        c = Polygon(bezier((cx, top), (cx + 10 * s, y - ch * .5), (cx + hw * .5, y - ch * .32), (cx + hw - 2, y)) + bezier((cx - hw + 2, y), (cx - hw * .5, y - ch * .32), (cx - 10 * s, y - ch * .5), (cx, top))).buffer(0); p.add(f'{name}-cap', smooth(c, 1.5), cap_c)
+        for t in (-.45, 0, .45): p.detail(bezier((cx + t * hw, y - 4), (cx + t * hw * .7, y - ch * .35), (cx + t * hw * .2, y - ch * .45), (cx, y - ch * .72)), inside=f'{name}-cap')
+    else: p.add(f'{name}-cap', smooth(full_dome(cx, y, 2 * hw - 16, ch * .97), 1.5), cap_c); seams(p, f'{name}-cap', cx, y, 2 * hw - 16, ch * .97, (-.55, 0, .55))
+    y -= 4; p.add(f'{name}-band', rounded(cx - hw - 10, y, 2 * hw + 20, bh, 12), trim_c); zigzag(p, f'{name}-band', cx - hw, y + bh / 2, cx + hw, 14, 8)
+    y += bh - 2; b = y + 196 * s
+    for n, sg in (('left', -1), ('right', 1)):
+        p.add(f'{name}-{n}', poly((cx + sg * half, y), (cx + sg * hw, y), (cx + sg * (half + side * .7), b), (cx + sg * half, b)), body_c); m = cx + sg * (half + side * .42)
+        p.detail(edge(diamond(m, (y + b) / 2, 9, 24 * s + 4)), inside=f'{name}-{n}'); [p.detail(ring_pts(m, (y + b) / 2 + d * (52 * s + 8), 5, 12), inside=f'{name}-{n}') for d in (-1, 1)]
+    p.add(f'{name}-front', rect(cx - half, y, 2 * half, b - y), body_c)
+    if starry: p.add(f'{name}-window', star(cx, (y + b) / 2, half * .84), glass_c); [p.detail(ring_pts(cx + a * half * .66, (y + b) / 2 + d * 74 * s, 5, 12), inside=f'{name}-front') for a in (-1, 0, 1) for d in (-1, 1)]
     else:
-        cap = onion_dome(cx, top + cap_h, (half + side) * 2 - 10 * s, cap_h)
-    page.add(f'{name}-cap', smooth(cap.buffer(0), 2), cap_c)
-    b0 = top + cap_h - 4
-    page.add(f'{name}-band', rounded(cx - half - side - 8, b0, (half + side) * 2 + 16, band_h, 12), trim_c)
-    body_top = b0 + band_h - 2
-    body_h = 200 * s
-    b1 = body_top + body_h
-    page.add(f'{name}-left', poly((cx - half - side, body_top), (cx - half, body_top), (cx - half, b1), (cx - half - side * 0.7, b1)), body_c)
-    page.add(f'{name}-right', poly((cx + half, body_top), (cx + half + side, body_top), (cx + half + side * 0.7, b1), (cx + half, b1)), body_c)
-    page.add(f'{name}-front', rect(cx - half, body_top, half * 2, body_h), body_c)
-    if star:
-        page.add(f'{name}-window', star5(cx, body_top + body_h * 0.5, half * 0.82), glass_c)
-    else:
-        page.add(f'{name}-window', pointed_arch(cx - half * 0.66, b1 - 22 * s, half * 1.32, body_h * 0.78), glass_c)
-    page.add(f'{name}-band-2', rounded(cx - half - side * 0.7 - 6, b1 - 4, (half + side * 0.7) * 2 + 12, band_h, 12), trim_c)
-    b2 = b1 + band_h - 6
-    page.add(f'{name}-base', poly((cx - half - side * 0.4, b2), (cx + half + side * 0.4, b2), (cx + half * 0.5, b2 + 56 * s), (cx - half * 0.5, b2 + 56 * s)), cap_c)
-    tip_r = max(20 * s, 21)
-    page.add(f'{name}-tip', circle(cx, b2 + 56 * s + tip_r - 4, tip_r), trim_c)
-    return b2 + 56 * s + tip_r * 2
+        w, f = half * 1.34, b - 18 * s; p.add(f'{name}-window', arch_at(cx, f, w, 158 * s), glass_c)
+        t, u = f - 78 * s, f - 26 * s; p.detail(bezier((cx, t), (cx + 26 * s, u - 18 * s), (cx + 18 * s, u), (cx, u)) + bezier((cx, u), (cx - 18 * s, u), (cx - 26 * s, u - 18 * s), (cx, t))[1:], inside=f'{name}-window')
+    y = b - 4; k = half + side * .7 + 8; p.add(f'{name}-band-2', rounded(cx - k, y, 2 * k, bh, 12), trim_c); p.detail([(cx - k, y + bh / 2), (cx + k, y + bh / 2)], inside=f'{name}-band-2')
+    y += bh - 4; a, c, h = half + side * .45, half * .40, 58 * s; p.add(f'{name}-base', smooth(Polygon(bezier((cx - a, y), (cx - a * .86, y + h * .75), (cx - c * 1.4, y + h * .6), (cx - c, y + h)) + bezier((cx + c, y + h), (cx + c * 1.4, y + h * .6), (cx + a * .86, y + h * .75), (cx + a, y))).buffer(0), 1), cap_c)
+    [p.detail(bezier((cx + t * a, y + 4), (cx + t * a * .9, y + h * .5), (cx + t * c * 1.4, y + h * .6), (cx + t * c, y + h - 2)), inside=f'{name}-base') for t in (-.45, .45)]
+    r = max(20 * s, 22); y += h + r - 4; p.add(f'{name}-tip', smooth(unary_union([circle(cx, y, r), poly((cx - r * .7, y + r * .6), (cx + r * .7, y + r * .6), (cx, y + r * 1.7))]), 1.5), trim_c); return y + r * 1.7
 
-def balloon(page, name, cx, cy, s, colour, tie):
-    """A balloon with its knot, and its string curling down to `tie`"""
-    body = ellipse(cx, cy, 58 * s, 72 * s)
-    knot = poly((cx - 13 * s, cy + 82 * s), (cx + 13 * s, cy + 82 * s), (cx, cy + 66 * s))
-    page.add(name, smooth(unary_union([body, knot]), 2), colour)
-    # A shine drawn in near its top
-    page.detail(nat.arc(cx - 6 * s, cy - 6 * s, 38 * s, 200, 250, 6), inside=name)
-    start = (cx, cy + 82 * s)
-    page.detail(nat.spline([start, (cx + (tie[0] - cx) * 0.25 + 22, start[1] + (tie[1] - start[1]) * 0.33),
-                            (cx + (tie[0] - cx) * 0.6 - 22, start[1] + (tie[1] - start[1]) * 0.66), tie]))
+def ground_lantern(p, name, cx, base, cap_c, body_c, glass_c, trim_c, s=1.0, starry=False):
+    """A lantern standing on the ground, with a ring to carry it by"""
+    w = 100 * s; p.add(f'{name}-ring', circle(cx, base - 246 * s, 25).difference(circle(cx, base - 246 * s, 11)), trim_c)
+    p.add(f'{name}-cap', smooth(full_dome(cx, base - 156 * s, w + 24 * s, 80 * s), 1.5), cap_c); seams(p, f'{name}-cap', cx, base - 156 * s, w + 24 * s, 80 * s, (-.5, 0, .5))
+    p.add(f'{name}-body', rect(cx - w / 2, base - 160 * s, w, 126 * s), body_c)
+    if starry: p.add(f'{name}-window', star(cx, base - 98 * s, 42 * s), glass_c)
+    else: p.add(f'{name}-window', arch_at(cx, base - 48 * s, max(w * .6, 46), 100 * s), glass_c); t, u = base - 106 * s, base - 62 * s; p.detail(bezier((cx, t), (cx + 18 * s, u - 14 * s), (cx + 14 * s, u), (cx, u)) + bezier((cx, u), (cx - 14 * s, u), (cx - 18 * s, u - 14 * s), (cx, t))[1:], inside=f'{name}-window')
+    h = 42; p.add(f'{name}-foot', smooth(poly((cx - w / 2 - 8, base - h), (cx + w / 2 + 8, base - h), (cx + w / 2 + 22, base), (cx - w / 2 - 22, base)), 2), trim_c); p.detail([(cx - w / 2 - 14, base - h / 2), (cx + w / 2 + 14, base - h / 2)], inside=f'{name}-foot')
 
-def bunting(page, name, x0, x1, y0, sag, n, colours):
-    """A string of little flags across the top"""
-    line = [(x0 + (x1 - x0) * k / 40, y0 + sag * 4 * (k / 40) * (1 - k / 40)) for k in range(41)]
-    page.detail(line)
-    def at(x):
-        t = (x - x0) / (x1 - x0)
-        return y0 + sag * 4 * t * (1 - t)
-    step = (x1 - x0) / n
-    for k in range(n):
-        a, b = x0 + step * (k + 0.12), x0 + step * (k + 0.88)
-        mid = (a + b) / 2
-        page.add(f'{name}-{k + 1}', smooth(poly((a, at(a)), (b, at(b)), (mid, at(mid) + step * 0.95)), 3), colours[k % len(colours)])
+def bow(p, name, cx, y, s, colour, tails=0, knot=True):
+    """A ribbon bow: two loops with a crease in each, its tails, and a knot drawn in"""
+    g = [Polygon([(cx + sg * a * s, y + b * s) for a, b in bezier((0, 0), (20, -62), (96, -58), (84, -12)) + bezier((84, -12), (70, 16), (24, 8), (0, 0))[1:]]).buffer(0) for sg in (-1, 1)]
+    if tails: g += [Polygon([(cx + sg * a * s, y + b * s) for a, b in ((4, 0), (24, 0), (62, tails), (46, tails - 8), (30, tails + 6))]) for sg in (-1, 1)]
+    p.add(name, smooth(unary_union(g + [circle(cx, y - 4 * s, 18 * s)]), 1.5), colour)
+    for sg in (-1, 1): p.detail([(cx + sg * a * s, y + b * s) for a, b in bezier((22, -10), (38, -28), (56, -32), (66, -26), 8)], inside=name)
+    if knot: p.detail(ring_pts(cx, y - 4 * s, 16 * s), inside=name)
+
+def sag_y(x0, y0, x1, y1, sag, x): t = (x - x0) / (x1 - x0); return y0 + (y1 - y0) * t + sag * 4 * t * (1 - t)
+def string(p, *a): x0, _, x1 = a[:3]; p.detail([(x0 + (x1 - x0) * k / 40, sag_y(*a, x0 + (x1 - x0) * k / 40)) for k in range(41)])
+
+def pot(p, name, cx, base, w, h, colour, rim=None, cut=.72):
+    """A clay pot with a rim; `rim`: the rim is a part of its own with that name"""
+    body = poly((cx - w / 2, base - h + 16), (cx + w / 2, base - h + 16), (cx + w * cut / 2, base), (cx - w * cut / 2, base)); r = rounded(cx - w / 2 - 12, base - h, w + 24, max(44, h * .3) if rim else h * .28, 9)
+    p.add(name, smooth(body if rim else unary_union([body, r]), 2), colour)
+    if rim: p.add(rim, r, colour)
+    else: p.detail([(cx - w / 2 - 12, base - h * .72), (cx + w / 2 + 12, base - h * .72)], inside=name)
+    zigzag(p, name, cx - w * .42, base - h * .34, cx + w * .42, 8, h * .07)
+
+def olive(p, name, cx, base, colour):
+    """A little olive tree in a pot"""
+    p.add(f'{name}-trunk', Polygon(bezier((cx - 24, base - 100), (cx - 30, base - 160), (cx + 10, base - 190), (cx - 8, base - 262)) + bezier((cx + 22, base - 262), (cx + 36, base - 190), (cx + 4, base - 160), (cx + 24, base - 100))), BROWN)
+    g = [ellipse(cx + a, base + b, r, r * .84) for a, b, r in ((-58, -262, 50), (56, -266, 50), (-40, -318, 50), (40, -324, 50), (0, -282, 58), (2, -354, 40))]; p.add(f'{name}-crown', smooth(unary_union(g), 4).intersection(PAGE), SOFT_GREEN)
+    for a, b, t in ((-70, -262, 20), (-34, -300, -40), (6, -268, 30), (58, -254, -25), (44, -312, 35), (2, -352, -20), (-58, -326, 40), (22, -230, -10)): x, y = cx + a, base + b; d = leaf_shape(*at(x, y, 13, t + 180), *at(x, y, 13, t), 6)[0]; p.detail(edge(d), inside=f'{name}-crown')
+    pot(p, f'{name}-pot', cx, base, 112, 122, colour, rim=f'{name}-rim')
 
 
 # ---- the pages ----
 
 def ramadan_night():
-    p = Page()
-    # The night sky, a big crescent with its glow, and stars
-    p.add('r-sky', box(0, 0, W, H), NAVY)
-    p.add('r-glow', circle(1250, 200, 190), INDIGO)
-    p.add('r-moon', crescent(1250, 200, 128, bite=0.45, tilt=-30), BUTTER_YELLOW)
-    for i, (x, y, r) in enumerate([(150, 110, 36), (430, 70, 32), (660, 190, 34), (330, 290, 30), (920, 90, 32), (1560, 560, 30),
-                                   (1020, 300, 30), (40, 560, 30), (1500, 80, 30)], 1):
-        p.add(f'r-star-{i}', star5(x, y, r, turn=(i * 13) % 30 - 15), SUNFLOWER)
-    for x, y in ((560, 110), (800, 240), (240, 220), (1110, 120), (1560, 260), (760, 60)):
-        twinkle(p, x, y, 10)
-    # Far dunes, the masjid with its windows lit, palms on either side, and the path to its door
-    p.add('r-dunes', nat.land([(0, 640), (300, 600), (700, 640), (1100, 600), (1600, 630)]), PURPLE)
-    nat.masjid(p, 'r-masjid', 820, 740, 1.5, (CREAM, TEAL, SUNFLOWER, BUTTER_YELLOW), minaret='left')
-    palm(p, 'r-palm-1', 170, 820, 30, 380)
-    palm(p, 'r-palm-2', 1430, 820, -30, 420)
-    p.add('r-ground', nat.land([(0, 740), (400, 720), (800, 744), (1200, 724), (1600, 740)]), INDIGO)
-    # The path straight down from the door, widening as it comes near, with its paving stones drawn in
-    path = Polygon([(784, 736)] + bezier((784, 736), (760, 800), (700, 860), (650, 905))[1:] + [(990, 905)]
-                   + bezier((990, 905), (940, 860), (880, 800), (856, 736))[1:])
-    p.add('r-path', path, SAND)
-    for y in (782, 830, 880):
-        p.detail([(600, y), (1040, y)], inside='r-path')
-    p.add('r-bush-1', nat.bush(470, 760, 170), FOREST)
-    p.add('r-bush-2', nat.bush(1150, 760, 170), FOREST)
+    p = Page(); p.add('r-sky', PAGE, NAVY); gx, gy = 1226, 200
+    p.add('r-glow', smooth(unary_union([circle(gx, gy, 168)] + [circle(*at(gx, gy, 166, 20 * k), 24) for k in range(18)]), 1), INDIGO); moon(p, 'r-moon', gx - 4, gy + 4, 126)
+    stars(p, [(130, 100, 38), (356, 76, 34), (700, 112, 34), (330, 250, 32), (930, 86, 34), (1546, 560, 31), (978, 300, 32), (44, 580, 31), (1506, 90, 36)])
+    twinkles(p, ((236, 170), (470, 150), (820, 60), (590, 70), (1012, 200), (1452, 230), (1540, 220), (400, 420), (1120, 500)))
+    p.add('r-dunes', land([(0, 640), (300, 596), (700, 640), (1100, 596), (1600, 630)]), PURPLE); [p.detail(bezier((a, b), (a + 50, b - 14), (a + 110, b - 14), (a + 160, b + 2)), inside='r-dunes') for a, b in ((250, 660), (1060, 654), (1220, 690), (330, 706))]
+    cx, b, s = 830, 742, 1.52; little_masjid(p, 'r-masjid', cx, b, s, WARM_CREAM, TEAL, SUNFLOWER, BUTTER_YELLOW, side=-1)
+    for i, sg in enumerate((-1, 1), 1): x = cx + sg * 80 * s; p.add(f'r-masjid-window-{i}', arch_at(x, b - 26, 62, 92), BUTTER_YELLOW); p.detail([(x, b - 26), (x, b - 118)], inside=f'r-masjid-window-{i}'); p.detail([(x - 31, b - 64), (x + 31, b - 64)], inside=f'r-masjid-window-{i}')
+    palm3(p, 'r-palm-1', 186, 404, 160, 830, 1.06); palm3(p, 'r-palm-2', 1410, 452, 1440, 830, 1.0)
+    p.add('r-ground', land([(0, 746), (400, 730), (800, 742), (1200, 730), (1600, 746)]), INDIGO); grass_marks(p, 'r-ground', [(80, 850), (250, 850), (380, 870), (560, 840), (1150, 850), (1310, 836), (1540, 860), (1360, 878)])
+    p.add('r-path', flow([(738, 792, 868), (790, 770, 890), (850, 716, 936), (905, 650, 1000)]), SAND); [p.detail([(600, y), (1040, y)], inside='r-path') for y in (770, 806, 852)]; [p.detail([(x, y0), (x + d, y1)], inside='r-path') for x, d, y0, y1 in ((830, 0, 742, 770), (800, -4, 770, 806), (862, 6, 770, 806), (830, 0, 806, 852), (780, -10, 852, 900), (880, 12, 852, 900))]
+    big_bush(p, 'r-bush-1', 420, 786, 210, 116, FOREST); big_bush(p, 'r-bush-2', 1200, 786, 210, 116, FOREST)
     return p
 
 
 def iftar_table():
-    p = Page()
-    # The wall, a big arched window onto the evening sky with the crescent, and two lanterns hanging
-    p.add('r-wall', box(0, 0, W, H), PEACH)
-    outer = pointed_arch(590, 520, 420, 430)
-    inner = pointed_arch(624, 520, 352, 384)
-    p.add('r-window-frame', outer.difference(inner), CREAM)
-    p.add('r-window', inner, LAVENDER)
-    p.add('r-window-moon', crescent(860, 250, 52, bite=0.45, tilt=-30), BUTTER_YELLOW)
-    for i, (x, y, r) in enumerate([(700, 220, 32), (720, 420, 30), (910, 410, 30)], 1):
-        p.add(f'r-window-star-{i}', star5(x, y, r), SUNFLOWER)
-    p.detail([(800, 140), (800, 516)], inside='r-window')
-    p.detail([(626, 360), (974, 360)], inside='r-window')
-    for name, x, colours in (('r-lantern-1', 260, (TEAL, BUTTER_YELLOW, SUNFLOWER, MUSTARD)), ('r-lantern-2', 1340, (BERRY, BUTTER_YELLOW, SUNFLOWER, MUSTARD))):
-        p.detail([(x, 0), (x, 66)])
-        fanous(p, name, x, 92, 0.72, colours[0], colours[1], colours[2], colours[3], star=name.endswith('2'))
-    # The table and its cloth with a scalloped edge
-    # The table: its top, and the cloth's plain hem along the front
-    p.add('r-table', box(0, 540, W, H), MINT)
-    p.add('r-cloth-edge', box(0, 540, W, 592), CREAM)
+    p = Page(); p.add('r-wall', PAGE, PEACH); sparks(p, 'r-wall', [(x, y) for x, y in ((90, 90), (90, 300), (420, 60), (500, 260), (440, 440), (110, 480), (1100, 260), (1180, 60), (1160, 440), (1510, 90), (1510, 300), (1490, 480))], 12)
+    fr, inn = arch_at(800, 548, 440, 500), arch_at(800, 548, 356, 440); p.add('r-window-frame', fr.difference(inn), WARM_CREAM); p.add('r-window', inn, LAVENDER)
+    p.detail([(800, 100), (800, 548)], inside='r-window'); p.detail([(600, 372), (1000, 372)], inside='r-window'); moon(p, 'r-window-moon', 868, 290, 58)
+    stars(p, [(708, 300, 33), (704, 456, 32), (900, 458, 32)], 'r-window-star')
+    for name, x, c, st in (('r-lantern-1', 264, TEAL, False), ('r-lantern-2', 1336, BERRY, True)): p.detail([(x, 0), (x, 54)]); fanous(p, name, x, 86, .82, c, BUTTER_YELLOW, SUNFLOWER, MUSTARD, starry=st)
+    p.add('r-table', box(0, 548, W, H), MINT)
+    # The cloth's embroidered edge along the front
+    e = []
+    for k in range(17): a = -12 + k * 96; e += bezier((a, 864), (a + 10, 842), (a + 86, 842), (a + 96, 864), 8)
+    p.add('r-cloth-edge', Polygon([(-12, 910)] + e + [(1620, 910)]).buffer(0).intersection(PAGE), WARM_CREAM); [p.detail(edge(diamond(k * 96 + 36, 874, 11)), inside='r-cloth-edge') for k in range(17)]
     # Dates on a plate
-    p.add('r-plate', ellipse(270, 768, 200, 56), CREAM)
-    p.detail(list(ellipse(270, 768, 170, 42).exterior.coords), inside='r-plate')
-    for i, (dx, dy, rot) in enumerate([(-100, -30, 20), (-30, -40, -15), (40, -32, 25), (110, -22, -20), (-60, 4, -30), (20, -2, 10), (90, 8, 30)], 1):
-        p.add(f'r-date-{i}', ellipse(270 + dx, 740 + dy, 36, 22, rot=rot), CHOCOLATE)
+    p.add('r-plate', ellipse(262, 762, 214, 58), WARM_CREAM); p.detail(edge(ellipse(262, 770, 178, 34)), inside='r-plate')
+    for i, (dx, y, rot) in enumerate([(-74, 684, -14), (4, 676, 6), (82, 686, 16), (-118, 734, -8), (-38, 738, 10), (44, 738, -10), (124, 734, 10)], 1): p.add(f'r-date-{i}', ellipse(262 + dx, y, 45, 23, rot=rot), CHOCOLATE); a = math.radians(rot); p.detail([(262 + dx + t * math.cos(a) + 9 * math.sin(a), y + t * math.sin(a) - 9 * math.cos(a)) for t in (-26, -12, 0)], inside=f'r-date-{i}'); p.detail([(262 + dx + t * math.cos(a) - 6 * math.sin(a), y + t * math.sin(a) + 6 * math.cos(a)) for t in (4, 16, 28)], inside=f'r-date-{i}')
     # A jug of water and a glass
-    jug = Polygon(bezier((470, 800), (440, 740), (446, 650), (480, 610)) + [(480, 560), (468, 540), (560, 540), (552, 560), (552, 610)]
-                  + bezier((552, 610), (600, 650), (606, 740), (580, 800))[1:])
-    p.add('r-jug', smooth(jug, 6), BABY_BLUE)
-    p.add('r-jug-handle', ellipse(612, 670, 50, 64).difference(ellipse(612, 670, 26, 40)).difference(jug), SKY_BLUE)
-    p.detail([(452, 690), (598, 690)], inside='r-jug')
-    p.add('r-glass', poly((640, 690), (720, 690), (710, 806), (650, 806)), BABY_BLUE)
-    p.detail([(644, 724), (716, 724)], inside='r-glass')
-    # A bowl of soup with steam rising, and its spoon
-    p.add('r-soup', ellipse(880, 690, 158, 50), ORANGE)
-    p.add('r-bowl', Polygon(bezier((716, 690), (730, 790), (790, 816), (880, 816)) + bezier((880, 816), (970, 816), (1030, 790), (1044, 690))[1:]).buffer(0)
-          .union(ellipse(880, 690, 166, 56).difference(ellipse(880, 690, 152, 46))), ROSE)
-    p.add('r-bowl-foot', rounded(820, 806, 120, 44, 12), BERRY)
-    for x in (830, 880, 930):
-        p.detail(nat.spline([(x, 640), (x - 14, 610), (x + 12, 580), (x - 6, 550)]))
-    # A bowl of fruit: grapes, an orange, an apple and a banana
-    p.add('r-grapes', smooth(unary_union([circle(1150 + dx, 640 + dy, 22) for dx, dy in ((-30, 0), (0, -6), (30, 0), (-16, 30), (16, 30), (0, 58), (-44, 30), (44, 30))]), 1), PURPLE)
-    p.add('r-orange', circle(1250, 650, 58), ORANGE)
-    p.detail([(1250, 596), (1262, 606)], inside='r-orange')
-    p.add('r-apple', smooth(unary_union([circle(1340, 664, 50), circle(1376, 664, 46)]), 4), RED)
-    p.add('r-apple-leaf', ellipse(1388, 600, 36, 20, rot=-30), LEAF_GREEN)
-    p.detail([(1358, 618), (1362, 596)], inside='r-apple')
-    banana = Polygon(bezier((1080, 650), (1150, 720), (1300, 720), (1420, 640)) + bezier((1420, 640), (1310, 690), (1160, 690), (1080, 650))[1:]).buffer(0)
-    p.add('r-banana', smooth(banana.buffer(14), 6), SUNFLOWER)
-    p.add('r-fruit-bowl', Polygon(bezier((1060, 700), (1080, 800), (1160, 830), (1250, 830)) + bezier((1250, 830), (1340, 830), (1420, 800), (1440, 700))[1:]).buffer(0), SKY_BLUE)
-    p.detail([(1080, 742), (1420, 742)], inside='r-fruit-bowl')
+    p.add('r-jug-handle', LineString(bezier((620, 610), (706, 590), (704, 730), (616, 742))).buffer(12), SKY_BLUE)
+    j = bezier((532, 806), (478, 760), (494, 670), (540, 634)) + bezier((540, 634), (552, 610), (546, 590), (506, 562))[1:] + [(612, 562)] + bezier((612, 562), (606, 590), (606, 612), (618, 634))[1:] + bezier((618, 634), (664, 670), (680, 760), (626, 806))[1:]
+    p.add('r-jug', smooth(Polygon(j).buffer(0), 3), BABY_BLUE); p.detail([(538, 636), (620, 636)], inside='r-jug'); p.detail(bezier((490, 704), (540, 716), (620, 716), (668, 704)), inside='r-jug'); p.detail(bezier((512, 742), (516, 768), (526, 780), (540, 788)), inside='r-jug')
+    p.add('r-glass', smooth(poly((716, 700), (802, 700), (790, 812), (728, 812)), 2), BABY_BLUE); p.detail([(718, 728), (800, 728)], inside='r-glass'); p.detail([(738, 748), (742, 790)], inside='r-glass')
+    # A bowl of soup, steaming
+    x = 968; p.add('r-bowl-foot', smooth(poly((x - 70, 780), (x + 70, 780), (x + 86, 852), (x - 86, 852)), 2), BERRY)
+    p.add('r-bowl', smooth(Polygon(bezier((x - 158, 688), (x - 148, 762), (x - 100, 800), (x, 800)) + bezier((x, 800), (x + 100, 800), (x + 148, 762), (x + 158, 688))[1:]).buffer(0).union(ellipse(x, 688, 158, 42)), 1), ROSE); zigzag(p, 'r-bowl', x - 146, 748, x + 146, 18, 9)
+    p.add('r-soup', ellipse(x, 686, 134, 29), ORANGE); [p.detail(ring_pts(x + a, 686 + b, 6, 12), inside='r-soup') for a, b in ((-70, -4), (-20, 8), (30, -8), (78, 4))]
+    for a in (-52, 0, 52): p.detail(bezier((x + a, 640), (x + a - 26, 616), (x + a + 24, 600), (x + a, 572), 14))
+    # Fruit in a bowl
+    x = 1348; ban = Polygon(bezier((x - 150, 640), (x - 100, 520), (x + 70, 500), (x + 150, 590)) + bezier((x + 132, 610), (x + 60, 560), (x - 50, 570), (x - 96, 664))); p.add('r-banana', smooth(ban.buffer(0), 4), SUNFLOWER); p.detail(bezier((x - 118, 640), (x - 70, 556), (x + 50, 540), (x + 130, 594)), inside='r-banana')
+    g = [circle(x - 108 + a, 634 + b, 21) for a, b in ((-34, 0), (0, -8), (34, 0), (-18, 28), (17, 28), (-52, 28), (50, 28), (0, 56))]; p.add('r-grapes', smooth(unary_union(g), 1), PURPLE); [p.details.append(('r-grapes', k.exterior.difference(unary_union([Point(0, 0).buffer(.1)] + g[i + 1:]).buffer(.5)))) for i, k in enumerate(g)]
+    p.add('r-orange', circle(x - 6, 646, 60), ORANGE); p.detail([(x - 12, 602), (x - 6, 608), (x, 602)], inside='r-orange'); p.detail(ring_pts(x - 6, 646, 44, 10, 190, 245), inside='r-orange')
+    q = x + 104; ap = Polygon(bezier((q, 604), (q + 26, 580), (q + 74, 596), (q + 60, 652)) + bezier((q + 60, 652), (q + 50, 710), (q - 50, 710), (q - 60, 652))[1:] + bezier((q - 60, 652), (q - 74, 596), (q - 26, 580), (q, 604))[1:]).buffer(0); p.add('r-apple', smooth(ap, 2), RED); p.detail(bezier((q, 606), (q, 590), (q + 4, 580), (q + 8, 572))); p.detail(bezier((q - 40, 646), (q - 44, 628), (q - 36, 616), (q - 26, 612)), inside='r-apple')
+    l, m = leaf_shape(q + 6, 590, q + 72, 548, 19); p.add('r-apple-leaf', l, LEAF_GREEN); p.detail(m, inside='r-apple-leaf')
+    p.add('r-fruit-bowl', smooth(Polygon(bezier((x - 184, 682), (x - 170, 780), (x - 110, 834), (x, 834)) + bezier((x, 834), (x + 110, 834), (x + 170, 780), (x + 184, 682))[1:]).buffer(0), 3), SKY_BLUE); p.detail([(x - 180, 708), (x + 180, 708)], inside='r-fruit-bowl'); [p.detail(edge(diamond(x + a, 758, 22, 28)), inside='r-fruit-bowl') for a in (-108, -54, 0, 54, 108)]
     return p
 
 
 def lanterns():
-    p = Page()
-    # The night: a sky full of stars, the rope the lanterns hang from, and a row of domes and minarets at the bottom
-    p.add('r-sky', box(0, 0, W, H), PURPLE)
-    styles = [
-        (180, 150, 0.86, SKY_BLUE, BUTTER_YELLOW, ORANGE, SUNFLOWER, False, False),
-        (490, 250, 0.92, BERRY, PEACH, SUNFLOWER, BUTTER_YELLOW, True, True),
-        (800, 170, 1.0, TEAL, BUTTER_YELLOW, CORAL, SUNFLOWER, False, False),
-        (1110, 250, 0.92, ORANGE, MINT, SUNFLOWER, BUTTER_YELLOW, True, True),
-        (1420, 150, 0.86, ROSE, BUTTER_YELLOW, SKY_BLUE, SUNFLOWER, False, False),
-    ]
-    # A soft glow round each lantern
-    for i, (x, top, s, *_rest) in enumerate(styles, 1):
-        p.add(f'r-glow-{i}', circle(x, top + 200 * s, 165 * s), LAVENDER)
-    for i, (x, y, r) in enumerate([(330, 110, 30), (640, 90, 32), (960, 110, 30), (1270, 90, 32), (60, 560, 30), (330, 590, 32),
-                                   (650, 640, 30), (960, 640, 30), (1270, 590, 32), (1545, 560, 30)], 1):
-        p.add(f'r-star-{i}', star5(x, y, r, turn=(i * 17) % 30 - 15), SUNFLOWER)
-    rope = [(x, 40 + 50 * math.sin(math.pi * x / 1600)) for x in range(0, 1601, 40)]
-    p.detail(rope)
-    for i, (x, top, s, cap, body, glass, trim, spire, star) in enumerate(styles, 1):
-        hang = 40 + 50 * math.sin(math.pi * x / 1600)
-        p.detail([(x, hang), (x, top - 40 * s)])
-        fanous(p, f'r-lantern-{i}', x, top, s, cap, body, glass, trim, spire=spire, star=star)
-    # The town below: domes and minarets against the sky
-    town = [box(0, 790, W, H)]
-    for x, w, h in ((120, 160, 70), (420, 220, 96), (780, 300, 120), (1150, 220, 96), (1460, 170, 72)):
-        town.append(rect(x - w / 2, 790 - h * 0.4, w, h * 0.4 + 2))
-        town.append(dome(x, 790 - h * 0.4 + 6, w * 0.7, h * 0.7))
-    for x in (270, 600, 980, 1310):
-        town.append(rect(x - 20, 690, 40, 110))
-        town.append(onion_dome(x, 694, 52, 48))
-    p.add('r-town', smooth(unary_union(town), 2), INDIGO)
+    p = Page(); p.add('r-sky', PAGE, PURPLE)
+    st = [(180, 156, .84, SKY_BLUE, BUTTER_YELLOW, ORANGE, SUNFLOWER, False, False), (490, 226, .9, BERRY, PEACH, SUNFLOWER, BUTTER_YELLOW, True, True), (800, 158, .98, TEAL, BUTTER_YELLOW, CORAL, SUNFLOWER, False, False),
+          (1110, 226, .9, ORANGE, MINT, SUNFLOWER, BUTTER_YELLOW, True, True), (1420, 156, .84, ROSE, BUTTER_YELLOW, SKY_BLUE, SUNFLOWER, False, False)]
+    for i, (x, t, s, *_) in enumerate(st, 1): cy, r = t + 210 * s, 146 * s; p.add(f'r-glow-{i}', smooth(unary_union([circle(x, cy, r)] + [circle(*at(x, cy, r, 22.5 * k), 24 * s) for k in range(16)]), 1).difference(unary_union([r_[1] for r_ in p.regions if r_[0].startswith('r-glow')] or [Polygon()])), LAVENDER)
+    stars(p, [(335, 132, 32), (645, 128, 32), (955, 128, 32), (1265, 132, 32), (52, 560, 32), (330, 640, 32), (646, 668, 31), (954, 668, 31), (1270, 640, 32), (1548, 560, 32)]); twinkles(p, ((56, 170), (1544, 170), (330, 200), (1270, 200), (120, 640), (1480, 640)))
+    rope = lambda x: 26 + 46 * math.sin(math.pi * x / 1600); p.detail([(x, rope(x)) for x in range(0, 1601, 40)])
+    for i, (x, t, s, *c) in enumerate(st, 1): p.detail([(x, rope(x)), (x, t - 2 * max(20 * s, 24) + 8)]); fanous(p, f'r-lantern-{i}', x, t, s, *c)
+    g = [land([(0, 834), (400, 846), (800, 838), (1200, 846), (1600, 834)])]; dm = [(130, 150, 1.0), (430, 170, 1.0), (800, 220, 1.0), (1170, 170, 1.0), (1470, 150, 1.0)]; fin = []
+    for x, w, k in dm: g += [rect(x - w / 2, 800, w, 80), full_dome(x, 802, w * .62, w * .36)] + [full_dome(x + sg * w * .41, 802, w * .15, w * .12) for sg in (-1, 1)]; fin.append((x, 802 - w * .374, .7))
+    for x in (276, 602, 998, 1324): g += [rect(x - 17, 750, 34, 120), full_dome(x, 752, 46, 42), rect(x - 26, 778, 52, 15)]; fin.append((x, 708, .6))
+    p.add('r-town', smooth(unary_union(g), 1).intersection(PAGE), INDIGO); [finial(p, *f) for f in fin]
+    for x, w, k in dm: [p.detail([(x + d - 13 + a, 862 - b) for a, b in curve_arch(26, 38, 8)], inside='r-town') for d in ((-w * .3, 0, w * .3))]
     return p
 
 
 def eid_morning():
-    p = Page()
-    # A bright morning, a pale crescent still in the sky, little clouds, and bunting across the top
-    p.add('r-sky', box(0, 0, W, H), BABY_BLUE)
-    p.add('r-moon', crescent(200, 220, 78, bite=0.45, tilt=-30), BUTTER_YELLOW)
-    p.add('r-cloud-1', nat.cumulus(1200, 430, 200, 76), CREAM)
-    p.add('r-cloud-2', nat.cumulus(1450, 330, 220, 84), CREAM)
-    bunting(p, 'r-flag', -10, 1610, 20, 90, 11, [ROSE, SUNFLOWER, SKY_BLUE, MINT, ORANGE, LAVENDER])
-    # The grass, a little masjid far off, and flowers
-    p.add('r-hill', nat.land([(0, 700), (400, 680), (900, 700), (1300, 660), (1600, 670)]), SOFT_GREEN)
-    nat.masjid(p, 'r-masjid', 1380, 690, 0.66, (CREAM, SKY_BLUE, BUTTER_YELLOW, SKY_BLUE), minaret='right', side_domes=False)
-    p.add('r-grass', nat.land([(0, 780), (500, 760), (1000, 790), (1600, 770)]), LEAF_GREEN)
-    # Balloons tied to the big gift's bow
-    tie = (800, 470)
-    for i, (x, y, c) in enumerate([(560, 260, RED), (720, 200, SKY_BLUE), (900, 210, SUNFLOWER), (1060, 280, PURPLE), (410, 380, ORANGE)], 1):
-        balloon(p, f'r-balloon-{i}', x, y, 1.0, c, tie)
-    # The big gift: its box, its lid, the ribbon over both, and a bow on top
-    p.add('r-gift', rect(600, 560, 400, 270), ROSE)
-    for x, y in ((650, 610), (950, 610), (650, 780), (950, 780), (680, 700), (920, 700)):
-        p.detail([(x - 9, y), (x, y - 9), (x + 9, y), (x, y + 9), (x - 9, y)], inside='r-gift')
-    p.add('r-gift-lid', rounded(576, 500, 448, 70, 10), BERRY)
-    p.add('r-ribbon', rect(770, 500, 60, 330), SUNFLOWER)
-    p.add('r-bow', smooth(unary_union([ellipse(740, 470, 64, 36, rot=-20).difference(ellipse(746, 472, 28, 13, rot=-20)),
-                                       ellipse(860, 470, 64, 36, rot=20).difference(ellipse(854, 472, 28, 13, rot=20)),
-                                       poly((780, 488), (740, 548), (764, 552), (800, 500)), poly((820, 488), (860, 548), (836, 552), (800, 500))]), 2), SUNFLOWER)
-    p.add('r-bow-knot', circle(800, 480, 24), MUSTARD)
-    # A little gift beside it
-    p.add('r-small-gift', rect(220, 700, 210, 150), MINT)
-    p.add('r-small-lid', rounded(206, 668, 238, 46, 8), TEAL)
-    p.add('r-small-ribbon', rect(304, 668, 42, 182), ROSE)
-    p.add('r-small-bow', smooth(unary_union([ellipse(298, 650, 36, 22, rot=-20), ellipse(352, 650, 36, 22, rot=20), circle(325, 656, 14)]), 2), ROSE)
-    # Flowers in the grass
-    for i, (x, y, c) in enumerate([(120, 740, SUNFLOWER), (1130, 750, BUBBLEGUM), (1250, 760, ORANGE), (1480, 740, ROSE)], 1):
-        nat.flower(p, f'r-flower-{i}', x, y, 0.7, c)
+    p = Page(); p.add('r-sky', PAGE, BABY_BLUE); moon(p, 'r-moon', 196, 262, 84); p.add('r-cloud-1', soft_cloud(1190, 420, 180), WARM_CREAM); p.add('r-cloud-2', soft_cloud(1450, 330, 230, -1), WARM_CREAM)
+    f = (-10, 14, 1610, 14, 74); string(p, *f); st = 1620 / 11
+    for k in range(11):
+        a, b = -10 + st * (k + .1), -10 + st * (k + .9); m = (a + b) / 2; ya, yb, ym = (sag_y(*f, t) for t in (a, b, m)); rid = f'r-flag-{k + 1}'; p.add(rid, smooth(poly((a, ya), (m, ym), (b, yb), (m, ym + st * .94)), 2), [ROSE, SUNFLOWER, SKY_BLUE, MINT, ORANGE, LAVENDER][k % 6])
+        p.detail(edge(star(m, ym + 38, 17) if k % 2 == 0 else crescent(m, ym + 38, 16)), inside=rid)
+    p.add('r-hill', land([(0, 700), (400, 676), (900, 700), (1300, 660), (1600, 672)]), SOFT_GREEN); little_masjid(p, 'r-masjid', 1370, 694, .92, WARM_CREAM, SKY_BLUE, BUTTER_YELLOW, None, side_domes=False)
+    p.add('r-grass', land([(0, 776), (500, 758), (1000, 782), (1600, 766)]), LEAF_GREEN); grass_marks(p, 'r-grass', [(60, 850), (500, 880), (560, 820), (1060, 860), (1346, 850), (1400, 880)])
+    for i, (x, y, c) in enumerate([(556, 292, RED), (712, 224, SKY_BLUE), (888, 224, SUNFLOWER), (1044, 292, PURPLE), (416, 400, ORANGE)], 1):
+        body = Polygon([(x + a, y + b) for a, b in bezier((0, 80), (-30, 76), (-66, 20), (-60, -24)) + bezier((-60, -24), (-52, -82), (52, -82), (60, -24))[1:] + bezier((60, -24), (66, 20), (30, 76), (0, 80))[1:]]).buffer(0)
+        p.add(f'r-balloon-{i}', smooth(unary_union([body, poly((x - 13, y + 94), (x + 13, y + 94), (x, y + 74))]), 1.5), c); p.detail([at(x, y - 14, 42, a) for a in range(196, 250, 9)], inside=f'r-balloon-{i}'); d = 800 - x
+        p.detail(bezier((x, y + 94), (x + d * .02 + 16, y + 94 + (476 - y - 94) * .5), (x + d * .45, 470 if i != 5 else 512), (800, 476)))
+    p.add('r-gift', rect(596, 560, 408, 276), ROSE); [p.detail(edge(star(x, y, 15)), inside='r-gift') for x, y in ((646, 624), (716, 690), (646, 760), (884, 690), (954, 624), (954, 760), (716, 804), (884, 804))]
+    p.add('r-gift-lid', rounded(570, 500, 460, 72, 10), BERRY); p.detail([(570, 554), (1030, 554)], inside='r-gift-lid'); p.add('r-ribbon', rect(766, 500, 68, 336), SUNFLOWER); [p.detail([(x, 500), (x, 836)], inside='r-ribbon') for x in (780, 820)]
+    bow(p, 'r-bow', 800, 492, 1.42, SUNFLOWER, tails=62, knot=False); p.add('r-bow-knot', circle(800, 486, 27), MUSTARD); p.detail(ring_pts(800, 486, 13, 18), inside='r-bow-knot')
+    p.add('r-small-gift', rect(212, 706, 224, 154), MINT); [p.detail([(x, 740), (x, 860)], inside='r-small-gift') for x in (242, 272, 376, 406)]; p.add('r-small-lid', rounded(198, 668, 252, 50, 8), TEAL); p.add('r-small-ribbon', rect(302, 668, 44, 192), ROSE); bow(p, 'r-small-bow', 324, 664, .74, ROSE)
+    for i, (x, t, s, c, l) in enumerate([(92, 104, 1.0, SUNFLOWER, -.05), (1130, 92, .94, BUBBLEGUM, .04), (1256, 78, .9, ORANGE, -.04), (1496, 104, 1.0, ROSE, .05)], 1): tulip(p, f'r-flower-{i}', x, 880, t, s, c, l)
     return p
 
 
 def eid_al_adha():
-    p = Page()
-    # A calm, sunny morning
-    p.add('r-sky', box(0, 0, W, H), SKY_BLUE)
-    p.add('r-sun', circle(1450, 120, 62), SUNFLOWER)
-    p.add('r-cloud-1', nat.cumulus(320, 200, 300, 110), CREAM)
-    p.add('r-cloud-2', nat.cumulus(960, 150, 240, 90), CREAM)
-    nat.birds(p, [(640, 230, 1.2), (720, 200, 0.9), (790, 240, 1.0)])
-    # Far hills with a wood and a masjid in the distance
-    p.add('r-far-hills', nat.land([(0, 470), (400, 430), (800, 460), (1200, 420), (1600, 450)]), SOFT_GREEN)
-    nat.woods(p, 'r-woods', 0, 520, 480, 70, 7, FOREST)
-    nat.masjid(p, 'r-masjid', 1200, 470, 0.62, (CREAM, SKY_BLUE, BUTTER_YELLOW, SKY_BLUE), minaret='right', side_domes=False)
-    # The meadow, a tree giving shade, the sheep resting in the grass, and flowers
-    p.add('r-meadow', nat.land([(0, 560), (500, 520),
-                                (1000, 560), (1600, 530)]), LIME)
-    nat.leafy_tree(p, 'r-tree', 180, 640, 330, LEAF_GREEN)
-    p.add('r-meadow-near', nat.land([(0, 720), (600, 700), (1200, 730), (1600, 710)]), SOFT_GREEN)
-    nat.sheep(p, 'r-sheep', 700, 640, 2.2, facing=1, face=True, head_colour=SAND)
-    nat.grass_strokes(p, 'r-meadow', [(420, 600), (1000, 610), (1300, 600), (1450, 640)])
-    for i, (x, y, c) in enumerate([(330, 760, ROSE), (1120, 770, SUNFLOWER), (1300, 760, BUBBLEGUM), (1460, 780, ORANGE)], 1):
-        nat.flower(p, f'r-flower-{i}', x, y, 0.75, c)
-    p.add('r-grass-1', nat.blades(80, 905, 150, n=5, spread=90), FOREST)
-    p.add('r-grass-2', nat.blades(1540, 905, 140, n=5, spread=90), LEAF_GREEN)
+    p = Page(); p.add('r-sky', PAGE, SKY_BLUE); sunshine(p, 1496, 112, 48); p.add('r-cloud-1', soft_cloud(440, 180, 270), WARM_CREAM); p.add('r-cloud-2', soft_cloud(980, 150, 230, -1), WARM_CREAM); birds(p, [(660, 250, 1.1), (736, 216, .9), (590, 210, .8)])
+    p.add('r-far-hills', land([(0, 470), (400, 430), (800, 460), (1200, 420), (1600, 450)]), SOFT_GREEN); hedge_row(p, 'r-woods', 230, 600, 404, 520, FOREST, 92)
+    little_masjid(p, 'r-masjid', 1170, 516, .92, WARM_CREAM, TEAL, SUNFLOWER, None, side_domes=False)
+    p.add('r-meadow', land([(0, 520), (500, 500), (1000, 520), (1600, 500)]), LIME); grass_marks(p, 'r-meadow', [(430, 570), (370, 660), (1120, 570), (1230, 640), (1440, 580), (1540, 660), (1100, 690)])
+    leafy(p, 'r-tree', 190, 690, 380, 460); p.add('r-meadow-near', land([(0, 730), (600, 712), (1200, 736), (1600, 720)]), SOFT_GREEN); grass_marks(p, 'r-meadow-near', [(230, 800), (470, 850), (1130, 790), (1060, 870), (640, 880)])
+    # The sheep, big and woolly, looking out at the child
+    cx, g, s = 760, 840, 2.45; X = lambda x, y: (cx + x * s, g + y * s); hx, hy = 78, -104
+    p.add('r-sheep-legs', unary_union([rounded(X(x, 0)[0] - 10 * s, g - 56 * s, 20 * s, 56 * s, 6 * s) for x in (-48, -18, 22, 50)]), CHOCOLATE); [p.detail([X(x - 10, -10), X(x + 10, -10)], inside='r-sheep-legs') for x in (-48, -18, 22, 50)]
+    wool = [circle(*X(74 * math.cos(a), -80 + 40 * math.sin(a)), 22 * s) for a in [k * math.pi / 7 for k in range(14)]] + [ellipse(*X(0, -80), 78 * s, 46 * s)]
+    top = unary_union([circle(*X(hx + a, hy + b), 13 * s) for a, b in ((-20, -27), (-7, -35), (8, -35), (21, -26))]); p.add('r-sheep', unary_union([smooth(unary_union(wool), 2), top]), WARM_CREAM)
+    for x, y in ((-56, -104), (-22, -112), (12, -106), (-70, -78), (-38, -84), (-4, -80), (-54, -56), (-20, -56), (14, -54)): p.detail(bezier(X(x - 10, y), X(x - 10, y + 10), X(x, y + 10), X(x, y), 10) + bezier(X(x, y), X(x, y + 10), X(x + 10, y + 10), X(x + 10, y), 10)[1:], inside='r-sheep')
+    face = Polygon([X(hx + a, hy + b) for a, b in bezier((-28, -14), (-28, -40), (28, -40), (28, -14)) + bezier((28, -14), (28, 6), (18, 36), (0, 36))[1:] + bezier((0, 36), (-18, 36), (-28, 6), (-28, -14))[1:]]).buffer(0)
+    ears = [Polygon([X(hx + sg * a, hy + b) for a, b in bezier((22, -20), (40, -34), (60, -26), (58, -12)) + bezier((58, -12), (48, 0), (32, -2), (22, -8))[1:]]).buffer(0) for sg in (-1, 1)]
+    r = 'r-sheep-head'; p.add(r, smooth(unary_union([face] + ears).difference(top.buffer(.5)), 2), SAND); [p.detail(bezier(X(hx + sg * 30, hy - 14), X(hx + sg * 38, hy - 22), X(hx + sg * 46, hy - 20), X(hx + sg * 52, hy - 15)), inside=r) for sg in (-1, 1)]
+    for sg in (-1, 1):
+        ex, ey = X(hx + sg * 12, hy - 4)
+        for k in (1, .8, .6, .4, .2): p.detail([(ex + 6.5 * k * math.cos(a), ey + 10.5 * k * math.sin(a)) for a in [j * math.pi / 10 for j in range(21)]], inside=r)
+    p.detail([X(hx - 6, hy + 14), X(hx, hy + 19), X(hx + 6, hy + 14), X(hx - 6, hy + 14)], inside=r); p.detail([X(hx, hy + 19), X(hx, hy + 23)], inside=r); p.detail(bezier(X(hx - 9, hy + 22), X(hx - 6, hy + 29), X(hx + 6, hy + 29), X(hx + 9, hy + 22)), inside=r)
+    for i, (x, t, q, c, l) in enumerate([(330, 92, 1.0, ROSE, -.05), (1150, 92, .98, SUNFLOWER, .05), (1284, 116, 1.0, BUBBLEGUM, -.04), (1408, 84, .94, ORANGE, .05)], 1): tulip(p, f'r-flower-{i}', x, 884, t, q, c, l)
+    p.add('r-grass-1', tuft(92, 905, 150).intersection(PAGE), FOREST); p.add('r-grass-2', tuft(1530, 905, 140).intersection(PAGE), LEAF_GREEN)
     return p
 
 
-
-# ---- helpers for the second five pages ----
-
-def sag_y(x0, y0, x1, y1, sag, x):
-    """How high a string hung from (x0, y0) to (x1, y1), sagging `sag` in the middle, is at `x`"""
-    t = (x - x0) / (x1 - x0)
-    return y0 + (y1 - y0) * t + sag * 4 * t * (1 - t)
-
-def hang(page, x0, y0, x1, y1, sag):
-    """A string hung between two points, drawn in"""
-    page.detail([(x0 + (x1 - x0) * k / 40, sag_y(x0, y0, x1, y1, sag, x0 + (x1 - x0) * k / 40)) for k in range(41)])
-
-def bow(cx, y, s):
-    """A ribbon bow, its two loops and the knot, as one shape with its middle at (cx, y)"""
-    return smooth(unary_union([ellipse(cx - 46 * s, y - 12 * s, 50 * s, 30 * s, rot=-22), ellipse(cx + 46 * s, y - 12 * s, 50 * s, 30 * s, rot=22),
-                               circle(cx, y, 22 * s)]), 2)
-
-def bow_loops(page, name, cx, y, s):
-    """A crease drawn along each of a bow's loops (not holes, which could look like a pair of eyes)"""
-    for side in (-1, 1):
-        page.detail([(cx + side * 26 * s, y - 6 * s), (cx + side * 62 * s, y - 20 * s), (cx + side * 82 * s, y - 30 * s)], inside=name)
-
-def gift(page, name, x, y, w, h, box_c, ribbon_c, lid_c=None, bow_c=None, band=True, s=1.0):
-    """A wrapped box standing with its bottom at y + h: the box, a lid if `lid_c`, a ribbon down the middle (and
-    across, with `band`), and a bow of size `s` on top if `bow_c`"""
-    page.add(name, rect(x, y, w, h), box_c)
-    if lid_c:
-        page.add(f'{name}-lid', rounded(x - 12, y - 8, w + 24, 50, 8), lid_c)
-    rw = 44
-    rib = [rect(x + w / 2 - rw / 2, y - 8, rw, h + 8)]
-    if band:
-        rib.append(rect(x, y + h * 0.5 - rw / 2 + (25 if lid_c else 0), w, rw))
-    page.add(f'{name}-ribbon', unary_union(rib), ribbon_c)
-    if bow_c:
-        page.add(f'{name}-bow', bow(x + w / 2, y - 22 * s, s), bow_c)
-        bow_loops(page, f'{name}-bow', x + w / 2, y - 22 * s, s)
-
-def ground_lantern(page, name, cx, base, cap_c, body_c, glass_c, trim_c, s=1.0, star=False):
-    """A lantern standing on the ground: its foot, the body with a window, a domed cap and a ring to carry it by"""
-    w = 96 * s
-    page.add(f'{name}-ring', circle(cx, base - 236 * s, 24).difference(circle(cx, base - 236 * s, 11)), trim_c)
-    page.add(f'{name}-cap', onion_dome(cx, base - 156 * s, w + 30 * s, 72 * s), cap_c)
-    page.add(f'{name}-body', rect(cx - w / 2, base - 164 * s, w, 128 * s), body_c)
-    if star:
-        page.add(f'{name}-window', star5(cx, base - 100 * s, 40 * s), glass_c)
-    else:
-        page.add(f'{name}-window', pointed_arch(cx - w * 0.3, base - 52 * s, w * 0.6, 100 * s), glass_c)
-    page.add(f'{name}-foot', poly((cx - w / 2 - 6, base - 42), (cx + w / 2 + 6, base - 42), (cx + w / 2 + 20, base), (cx - w / 2 - 20, base)), trim_c)
-
-def olive_tree(page, name, cx, base, pot_c, leaf_c, s=0.85):
-    """A little olive tree in a pot: the pot and its rim, a crooked trunk, and a soft crown in clumps"""
-    page.add(f'{name}-trunk', Polygon(bezier((cx - 24, base - 100), (cx - 30, base - 160), (cx + 10, base - 190), (cx - 6, base - 250))
-                                      + bezier((cx + 22, base - 250), (cx + 36, base - 190), (cx + 4, base - 160), (cx + 24, base - 100))[1:]), BROWN)
-    clumps = ((-62, -40, 62, 40, -15), (52, -50, 64, 40, 15), (0, -100, 70, 44, 0), (-30, 0, 50, 30, 10), (40, -5, 50, 30, -10))
-    top = base - 250
-    crown = unary_union([ellipse(cx + dx * s, top + dy * s, rx * s, ry * s, rot=r) for dx, dy, rx, ry, r in clumps])
-    # Filled solid, so no little gap between clumps shows (with no lines inside, nothing reads as a face)
-    page.add(f'{name}-crown', Polygon(smooth(crown, 3).exterior), leaf_c)
-    page.add(f'{name}-pot', poly((cx - 56, base - 104), (cx + 56, base - 104), (cx + 42, base), (cx - 42, base)), pot_c)
-    page.add(f'{name}-rim', rounded(cx - 66, base - 128, 132, 44, 10), pot_c)
-
-def house(page, name, x0, x1, top, base, wall_c, trim_c):
-    """A town house's front with a flat roof and a ledge along its top"""
-    page.add(name, rect(x0, top, x1 - x0, base - top), wall_c)
-    page.add(f'{name}-ledge', rounded(x0 - 10, top - 12, x1 - x0 + 20, 44, 8), trim_c)
-
-def diamond(cx, top, w, h):
-    return poly((cx, top), (cx + w / 2, top + h / 2), (cx, top + h), (cx - w / 2, top + h / 2))
-
-def light_string(page, name, x0, y0, x1, y1, sag, n, colours, w=46, h=62):
-    """A string of diamond-shaped lights draped between two points"""
-    hang(page, x0, y0, x1, y1, sag)
-    for i in range(n):
-        x = x0 + (x1 - x0) * (i + 0.5) / n
-        page.add(f'{name}-{i + 1}', smooth(diamond(x, sag_y(x0, y0, x1, y1, sag, x) - 4, w, h), 3), colours[i % len(colours)])
-
-def frond(cx, cy, length, angle, droop, width=110):
-    """A palm frond from (cx, cy): a long curving leaf cut into pointed fingers along both sides, and its stem"""
-    a = math.radians(angle)
-    end = (cx + length * math.cos(a), cy + length * math.sin(a) + droop)
-    mid = (cx + length * 0.5 * math.cos(a), cy + length * 0.5 * math.sin(a) - droop * 0.2)
-    n = max(int(length / 14), 12)
-    spine = bezier((cx, cy), mid, mid, end, n=n)
-    sides = {1: [], -1: []}
-    for i in range(1, n):
-        (px, py), (nx, ny) = spine[i - 1], spine[i + 1]
-        d = math.hypot(nx - px, ny - py) or 1
-        tx, ty = (nx - px) / d, (ny - py) / d
-        t = i / n
-        w = width * math.sin(math.pi * min(t * 1.15, 1)) ** 0.6
-        x, y = spine[i]
-        for side in (1, -1):
-            nxv, nyv = -ty * side, tx * side
-            if i % 4 == 0:
-                # A finger's point, reaching forward towards the tip
-                sides[side].append((x + nxv * w + tx * 40, y + nyv * w + ty * 40))
-            elif i % 4 == 2:
-                sides[side].append((x + nxv * w * 0.22, y + nyv * w * 0.22))
-    shape = Polygon([spine[0]] + sides[1] + [spine[-1]] + sides[-1][::-1]).buffer(0)
-    return smooth(shape, 4), spine
-
-def thin_crescent(cx, cy, r, bite, tilt):
-    """A thin new moon: a disc with a slightly smaller disc taken out of it, the bite towards `tilt` degrees"""
-    a = math.radians(tilt)
-    return circle(cx, cy, r).difference(circle(cx + r * bite * math.cos(a), cy + r * bite * math.sin(a), r * 0.95))
-
-def potted_plant(page, name, kind, cx, base, pot_c, plant_c, bloom_c=None):
-    """A pot on a ledge with a plant in it: tall leaves, a flowering bush, a little lemon tree or a trailing ivy"""
-    if kind == 'leaves':
-        page.add(f'{name}-plant', nat.blades(cx, base - 80, 150, n=5, spread=60), plant_c)
-        page.add(f'{name}-pot', poly((cx - 52, base - 96), (cx + 52, base - 96), (cx + 38, base), (cx - 38, base)), pot_c)
-        page.detail([(cx - 50, base - 74), (cx + 50, base - 74)], inside=f'{name}-pot')
-    elif kind == 'flowers':
-        page.add(f'{name}-plant', nat.bush(cx, base - 60, 190), plant_c)
-        for k, (dx, dy) in enumerate(((-48, -128), (14, -156), (60, -112)), 1):
-            page.add(f'{name}-bloom-{k}', smooth(unary_union([circle(cx + dx + 13 * math.cos(math.radians(a)), base + dy + 13 * math.sin(math.radians(a)), 14)
-                                                              for a in range(0, 360, 72)]), 2), bloom_c)
-        page.add(f'{name}-pot', Polygon(bezier((cx - 76, base - 74), (cx - 72, base - 10), (cx - 40, base), (cx, base))
-                                        + bezier((cx, base), (cx + 40, base), (cx + 72, base - 10), (cx + 76, base - 74))[1:]), pot_c)
-    elif kind == 'lemon':
-        page.add(f'{name}-trunk', poly((cx - 16, base - 160), (cx + 16, base - 160), (cx + 22, base - 80), (cx - 22, base - 80)), BROWN)
-        page.add(f'{name}-plant', smooth(unary_union([circle(cx - 44, base - 190, 54), circle(cx + 44, base - 192, 52), circle(cx, base - 236, 56)]), 3), plant_c)
-        for k, (dx, dy) in enumerate(((-50, -180), (40, -206), (-6, -248)), 1):
-            page.add(f'{name}-lemon-{k}', ellipse(cx + dx, base + dy, 25, 22), bloom_c)
-        page.add(f'{name}-pot', rect(cx - 62, base - 90, 124, 90), pot_c)
-        page.detail([(cx - 62, base - 64), (cx + 62, base - 64)], inside=f'{name}-pot')
-    elif kind == 'ivy':
-        page.add(f'{name}-pot', Polygon(bezier((cx - 50, base - 120), (cx - 74, base - 70), (cx - 50, base), (cx, base))
-                                        + bezier((cx, base), (cx + 50, base), (cx + 74, base - 70), (cx + 50, base - 120))[1:]), pot_c)
-        leaves = [circle(cx + dx, base + dy, 26) for dx, dy in ((-40, -130), (0, -150), (40, -132), (-66, -100), (70, -96))]
-        leaves += [circle(cx + 86 + 6 * math.sin(k), base - 60 + k * 34, 22) for k in range(4)]
-        leaves += [LineString([(cx + 60, base - 110), (cx + 92, base - 60), (cx + 84, base + 50)]).buffer(10)]
-        page.add(f'{name}-plant', smooth(unary_union(leaves), 3), plant_c)
-        page.add(f'{name}-rim', rounded(cx - 58, base - 140, 116, 42, 10), pot_c)
-
-
-# ---- the second five pages ----
-
 def eid_street():
-    p = Page()
-    # The evening sky over the old town, the crescent, and little houses far down the street with a dome among them
-    p.add('r-sky', box(0, 0, W, H), LAVENDER)
-    p.add('r-moon', crescent(800, 86, 56, bite=0.45, tilt=-30), BUTTER_YELLOW)
-    for x, y in ((640, 60), (960, 50), (1040, 120), (560, 120)):
-        twinkle(p, x, y, 10)
-    p.add('r-far-dome', dome(800, 470, 120, 74), TEAL)
-    p.detail([(800, 396), (800, 372)])
-    for i, (x0, x1, top, c) in enumerate([(500, 690, 500, PEACH), (680, 920, 466, BUTTER_YELLOW), (910, 1100, 506, BLUSH_PINK)], 1):
-        p.add(f'r-far-house-{i}', rect(x0, top, x1 - x0, 610 - top), c)
-        dx = (x0 + x1) / 2
-        p.details.append((f'r-far-house-{i}', arch(dx - 22, 610, 44, 70).exterior))
-    # The street going away between the houses, its cobbles drawn in, and the pavement in front of the houses
-    p.add('r-pavement', box(0, 600, W, H), LIGHT_GREY)
+    p = Page(); p.add('r-sky', PAGE, LAVENDER); moon(p, 'r-moon', 800, 76, 58); twinkles(p, ((640, 50), (960, 44), (1050, 96), (550, 96)))
+    p.add('r-far-dome', full_dome(800, 474, 128, 82), TEAL); seams(p, 'r-far-dome', 800, 474, 128, 82, (-.5, 0, .5)); finial(p, 800, 390, .7)
+    for i, (x0, x1, t, c) in enumerate([(500, 690, 500, PEACH), (680, 920, 470, BUTTER_YELLOW), (910, 1100, 506, BLUSH_PINK)], 1):
+        rid = f'r-far-house-{i}'; p.add(rid, rect(x0, t, x1 - x0, 610 - t), c); p.detail([(x0, t + 16), (x1, t + 16)], inside=rid); m = (x0 + x1) / 2; [arch_line(p, rid, m + d, 606, 44, 72) for d in ((0,) if i != 2 else (-66, 0, 66))]
+    p.add('r-pavement', box(0, 600, W, H), LIGHT_GREY); [p.detail([(0, y), (W, y)], inside='r-pavement') for y in (770, 834)]; [p.detail([(x, a), (x, b)], inside='r-pavement') for x, a, b in ((210, 770, 834), (300, 834, 900), (1350, 770, 834), (1260, 834, 900), (1410, 834, 900))]
     p.add('r-street', poly((680, 600), (920, 600), (1270, 905), (330, 905)), SAND)
-    for y in (640, 690, 750, 820):
-        t = (y - 600) / 300
-        p.detail([(680 - 350 * t, y), (920 + 350 * t, y)], inside='r-street')
-    for y0, y1, xs in ((600, 640, (760, 840)), (640, 690, (700, 800, 900)), (690, 750, (660, 750, 850, 940)),
-                       (750, 820, (590, 700, 810, 920, 1020)), (820, 905, (520, 650, 800, 950, 1080))):
-        for x in xs:
-            p.detail([(x, y0 + 4), (800 + (x - 800) * 1.06, y1 - 4)], inside='r-street')
-    # The houses, two each side, with arched doors and windows, and a wooden balcony
-    house(p, 'r-house-1', 0, 290, 130, 745, BUTTER_YELLOW, ORANGE)
-    p.add('r-house-1-window', arch(90, 340, 120, 150), SKY_BLUE)
-    p.add('r-house-1-balcony', rect(40, 300, 220, 110), BROWN)
-    for x in range(78, 260, 38):
-        p.detail([(x, 316), (x, 410)], inside='r-house-1-balcony')
-    p.add('r-house-1-balcony-floor', rounded(26, 400, 248, 44, 8), CHOCOLATE)
-    p.add('r-house-1-door', arch(170, 745, 104, 220), TEAL)
-    house(p, 'r-house-2', 290, 515, 280, 745, BLUSH_PINK, BERRY)
-    p.add('r-house-2-window', arch(352, 480, 100, 120), BABY_BLUE)
-    p.add('r-house-2-door', arch(330, 745, 100, 200), PURPLE)
-    house(p, 'r-house-3', 1085, 1310, 270, 745, MINT, TEAL)
-    p.add('r-house-3-window', arch(1148, 470, 100, 120), BUTTER_YELLOW)
-    p.add('r-house-3-door', arch(1190, 745, 100, 200), ORANGE)
-    house(p, 'r-house-4', 1310, 1600, 140, 745, BABY_BLUE, NAVY)
-    for i, x in enumerate((1350, 1480), 1):
-        p.add(f'r-house-4-window-{i}', arch(x, 380, 90, 140), SUNFLOWER)
-    p.add('r-house-4-door', arch(1330, 745, 104, 220), RED)
-    # Two strings of stars and crescents across the street
-    upper = (290, 140, 1310, 150, 70)
-    hang(p, *upper)
+    rows = (600, 634, 680, 740, 812, 905); f = lambda x, y: 800 + x * (120 + (y - 600) * 1.148)
+    for y in rows[1:5]: p.detail([(0, y), (W, y)], inside='r-street')
+    for r in range(5): [p.detail([(f(u, rows[r]), rows[r]), (f(u, rows[r + 1]), rows[r + 1])], inside='r-street') for u in ((-.5, 0, .5) if r % 2 else (-.75, -.25, .25, .75))]
+    def house(n, x0, x1, t, wall, trim, bricks):
+        rid = f'r-house-{n}'; p.add(rid, rect(x0, t, x1 - x0, 745 - t), wall); p.add(f'{rid}-ledge', merlons(x0 - 8, x1 + 8, t - 4, max(6, round((x1 - x0) / 34)), 22, 44).intersection(PAGE), trim); p.detail([(x0 - 8, t + 14), (x1 + 8, t + 14)], inside=f'{rid}-ledge')
+        for x, y in bricks: p.detail([(x - 16, y), (x + 16, y)], inside=rid); p.detail([(x + 4, y), (x + 4, y + 14)], inside=rid)
+    def door(rid, c, w, h, col): p.add(rid, arch_at(c, 745, w, h), col); arch_line(p, rid, c, 730, w - 34, h - 46); p.detail([(c, 745), (c, 745 - h)], inside=rid); [p.detail(ring_pts(c + d, 745 - h * .36, 3.5, 8), inside=rid) for d in (-9, 9)]
+    def pane(rid, c, foot, w, h, col, wall): p.add(rid, arch_at(c, foot, w, h), col); arch_line(p, wall, c, foot, w + 28, h + 18); p.detail([(c, foot), (c, foot - h)], inside=rid); p.detail([(c - w, foot - h * .42), (c + w, foot - h * .42)], inside=rid)
+    house(1, 0, 290, 134, BUTTER_YELLOW, ORANGE, ((40, 214), (252, 236), (200, 486))); pane('r-house-1-window', 150, 320, 108, 132, SKY_BLUE, 'r-house-1')
+    p.add('r-house-1-balcony', rect(40, 314, 220, 100), BROWN); [p.detail(bezier((x, 330), (x - 9, 356), (x + 9, 378), (x, 402)), inside='r-house-1-balcony') for x in range(62, 250, 25)]; p.detail([(40, 328), (260, 328)], inside='r-house-1-balcony'); p.add('r-house-1-balcony-floor', rounded(26, 402, 248, 44, 8), CHOCOLATE); p.detail([(26, 422), (274, 422)], inside='r-house-1-balcony-floor')
+    door('r-house-1-door', 222, 100, 216, TEAL)
+    house(2, 290, 515, 328, BLUSH_PINK, BERRY, ((320, 392), (484, 412), (322, 520), (484, 520))); pane('r-house-2-window', 402, 512, 84, 110, BABY_BLUE, 'r-house-2'); door('r-house-2-door', 372, 96, 200, PURPLE)
+    house(3, 1085, 1310, 328, MINT, TEAL, ((1116, 392), (1280, 412), (1120, 550), (1276, 520))); pane('r-house-3-window', 1198, 506, 84, 110, BUTTER_YELLOW, 'r-house-3'); door('r-house-3-door', 1232, 96, 200, ORANGE)
+    house(4, 1310, 1600, 144, BABY_BLUE, NAVY, ((1350, 440), (1456, 470), (1570, 440), (1460, 210)))
+    for i, x in enumerate((1392, 1520), 1): pane(f'r-house-4-window-{i}', x, 380, 80, 132, SUNFLOWER, 'r-house-4')
+    door('r-house-4-door', 1382, 100, 216, RED)
+    # Stars and crescents on strings across the street
+    u = (282, 158, 1318, 166, 66); string(p, *u)
     for k in range(9):
-        x = 290 + 1020 * (k + 1) / 10
-        y = sag_y(*upper, x)
-        drop = (14, 30)[k % 2] if k not in (0, 8) else 10
-        p.detail([(x, y), (x, y + drop)])
-        if k % 2 == 0:
-            p.add(f'r-hang-a-{k + 1}', star5(x, y + drop + 30, 32, turn=(k * 11) % 20 - 10), SUNFLOWER)
-        else:
-            p.add(f'r-hang-a-{k + 1}', crescent(x, y + drop + 32, 34, bite=0.45, tilt=-30), [ROSE, SKY_BLUE, MINT, ORANGE][k // 2])
-    lower = (515, 330, 1085, 320, 34)
-    hang(p, *lower)
-    for k, x in enumerate((610, 700, 900, 990)):
-        y = sag_y(*lower, x)
-        p.detail([(x, y), (x, y + 14)])
-        if k in (1, 2):
-            p.add(f'r-hang-b-{k + 1}', crescent(x, y + 14 + 32, 34, bite=0.45, tilt=-30), [BUBBLEGUM, TURQUOISE][k - 1])
-        else:
-            p.add(f'r-hang-b-{k + 1}', star5(x, y + 14 + 30, 32), SUNFLOWER)
-    # In front: potted olive trees, a stack of gifts, and lanterns standing on the ground
-    olive_tree(p, 'r-olive-1', 100, 885, ORANGE, SOFT_GREEN)
-    olive_tree(p, 'r-olive-2', 1500, 885, CORAL, SOFT_GREEN)
-    gift(p, 'r-gift-1', 400, 775, 220, 110, ROSE, SUNFLOWER)
-    gift(p, 'r-gift-2', 435, 690, 150, 85, MINT, BERRY)
-    gift(p, 'r-gift-3', 455, 620, 110, 70, SUNFLOWER, ROSE, bow_c=ROSE, band=False, s=0.7)
-    ground_lantern(p, 'r-lantern-1', 1020, 885, TEAL, BUTTER_YELLOW, ORANGE, MUSTARD)
-    ground_lantern(p, 'r-lantern-2', 1160, 885, BERRY, BUTTER_YELLOW, SUNFLOWER, MUSTARD, s=0.8, star=True)
+        x = 290 + 1020 * (k + 1) / 10; y = sag_y(*u, x); d = (14, 28)[k % 2] if k not in (0, 8) else 10; p.detail([(x, y), (x, y + d)]); rid = f'r-hang-a-{k + 1}'
+        p.add(rid, star(x, y + d + 31, 34) if k % 2 == 0 else crescent(x, y + d + 33, 35), SUNFLOWER if k % 2 == 0 else [ROSE, SKY_BLUE, MINT, ORANGE][k // 2])
+    l = (507, 344, 1093, 344, 14); string(p, *l)
+    for k, x in enumerate((604, 690, 910, 996)): y = sag_y(*l, x); p.detail([(x, y), (x, y + 14)]); p.add(f'r-hang-b-{k + 1}', crescent(x, y + 47, 35) if k in (1, 2) else star(x, y + 45, 34), [SUNFLOWER, BUBBLEGUM, TURQUOISE, SUNFLOWER][k])
+    olive(p, 'r-olive-1', 100, 884, ORANGE); olive(p, 'r-olive-2', 1500, 884, CORAL)
+    def gift(n, x, y, w, h, c, rc, band=True):
+        rid = f'r-gift-{n}'; p.add(rid, rect(x, y, w, h), c); m = x + w / 2; g = [rect(m - 22, y, 44, h)] + ([rect(x, y + h / 2 - 20, w, 40)] if band else []); p.add(f'{rid}-ribbon', unary_union(g), rc)
+        [p.detail(ring_pts(m + sx * (w / 4 + 11), y + h / 2 + sy * (h / 4 + 10), 5, 10), inside=rid) for sx in (-1, 1) for sy in ((-1, 1) if band else (0,))]
+    gift(1, 392, 772, 236, 112, ROSE, SUNFLOWER); gift(2, 430, 684, 160, 88, MINT, BERRY); gift(3, 452, 612, 116, 72, SUNFLOWER, ROSE, False); bow(p, 'r-gift-3-bow', 510, 612, .82, ROSE)
+    ground_lantern(p, 'r-lantern-1', 1016, 884, TEAL, BUTTER_YELLOW, ORANGE, MUSTARD); ground_lantern(p, 'r-lantern-2', 1178, 884, BERRY, BUTTER_YELLOW, SUNFLOWER, MUSTARD, .84, True)
     return p
 
 
 def masjid_lights():
-    p = Page()
-    p.add('r-sky', box(0, 0, W, H), INDIGO)
-    for i, (x, y, r) in enumerate([(560, 70, 32), (1010, 70, 30), (1480, 90, 32), (1470, 450, 30), (240, 720, 30), (1480, 700, 30)], 1):
-        p.add(f'r-star-{i}', star5(x, y, r, turn=(i * 13) % 30 - 15), SUNFLOWER)
-    for x, y in ((460, 190), (1110, 190), (1550, 200), (130, 630), (330, 640)):
-        twinkle(p, x, y, 10)
-    # The masjid: its big dome on a drum, small corner domes, the hall with its arches, and a tall minaret
-    cx = 760
-    p.add('r-dome', onion_dome(cx, 440, 440, 300), CREAM)
-    p.detail([(cx, 140), (cx, 100)])
-    p.detail([(cx - 14, 98), (cx, 82), (cx + 14, 98)])
-    p.add('r-drum', rect(cx - 180, 430, 360, 76), SKY_BLUE)
-    for k, dx in enumerate((-110, 0, 110), 1):
-        p.add(f'r-drum-window-{k}', arch(cx + dx - 22, 496, 44, 56), BUTTER_YELLOW)
-    for k, dx in enumerate((-300, 300), 1):
-        p.add(f'r-small-dome-{k}', onion_dome(cx + dx, 512, 120, 90), CREAM)
-        p.detail([(cx + dx, 422), (cx + dx, 398)])
-    p.add('r-hall', rect(cx - 340, 506, 680, 290), CREAM)
-    p.add('r-hall-trim', rounded(cx - 352, 500, 704, 44, 8), SKY_BLUE)
-    p.add('r-door', pointed_arch(cx - 70, 796, 140, 190), BUTTER_YELLOW)
-    p.detail([(cx, 620), (cx, 796)], inside='r-door')
-    for k, dx in enumerate((-250, -140, 140, 250), 1):
-        p.add(f'r-window-{k}', pointed_arch(cx + dx - 36, 760, 72, 112), BUTTER_YELLOW)
-    mx = 1290
-    p.add('r-minaret-cap', onion_dome(mx, 200, 110, 110), CREAM)
-    p.detail([(mx, 92), (mx, 62)])
-    p.detail([(mx - 12, 60), (mx, 46), (mx + 12, 60)])
-    p.add('r-minaret', rect(mx - 46, 196, 92, 600), CREAM)
-    for k, y in enumerate((310, 540), 1):
-        p.add(f'r-minaret-balcony-{k}', rounded(mx - 68, y, 136, 44, 8), SKY_BLUE)
-    p.add('r-minaret-window', arch(mx - 20, 480, 40, 90), BUTTER_YELLOW)
-    # Strings of lights: from the top of the dome down to the small domes, on to the minaret and the edge of the page,
-    # and along the front of the hall
+    p = Page(); p.add('r-sky', PAGE, INDIGO); stars(p, [(546, 84, 35), (1010, 96, 33), (1490, 96, 35), (1494, 448, 32), (236, 700, 32), (1490, 690, 32)]); twinkles(p, ((470, 190), (1120, 180), (1560, 200), (120, 690), (350, 660), (640, 60), (1400, 660)))
+    cx = 760; p.add('r-dome', smooth(full_dome(cx, 442, 400, 288), 2), WARM_CREAM); seams(p, 'r-dome', cx, 442, 400, 288, (-.27, .27)); finial(p, cx, 142, 1.5)
+    p.add('r-drum', rect(cx - 186, 432, 372, 78), SKY_BLUE); [p.add(f'r-drum-window-{k}', arch_at(cx + d, 498, 46, 56), BUTTER_YELLOW) for k, d in enumerate((-116, 0, 116), 1)]; [p.detail(edge(diamond(cx + d, 474, 12, 16)), inside='r-drum') for d in (-160, -58, 58, 160)]
+    for k, d in enumerate((-284, 284), 1): p.add(f'r-small-dome-{k}', smooth(full_dome(cx + d, 512, 112, 88), 1.5), WARM_CREAM); seams(p, f'r-small-dome-{k}', cx + d, 512, 112, 88, (-.45, .45)); finial(p, cx + d, 422, .8)
+    p.add('r-hall', rect(cx - 340, 520, 680, 276), WARM_CREAM); p.add('r-hall-trim', merlons(cx - 352, cx + 352, 512, 20, 22, 46), SKY_BLUE); p.detail([(cx - 352, 534), (cx + 352, 534)], inside='r-hall-trim')
+    p.add('r-door', arch_at(cx, 796, 144, 186), BUTTER_YELLOW); arch_line(p, 'r-hall', cx, 796, 176, 206); p.detail([(cx, 600), (cx, 796)], inside='r-door'); [arch_line(p, 'r-door', cx + d, 784, 44, 110) for d in (-34, 34)]
+    for k, d in enumerate((-272, -160, 160, 272), 1): c = cx + d; p.add(f'r-window-{k}', arch_at(c, 768, 72, 112), BUTTER_YELLOW); arch_line(p, 'r-hall', c, 768, 96, 128); p.detail([(c, 768), (c, 640)], inside=f'r-window-{k}'); p.detail([(c - 40, 720), (c + 40, 720)], inside=f'r-window-{k}')
+    m = 1290; p.add('r-minaret-cap', smooth(full_dome(m, 204, 104, 104), 1.5), WARM_CREAM); seams(p, 'r-minaret-cap', m, 204, 104, 104, (-.4, .4)); finial(p, m, 97, 1.0); p.add('r-minaret', rect(m - 44, 200, 88, 596), WARM_CREAM)
+    for k, y in enumerate((308, 540), 1): p.add(f'r-minaret-balcony-{k}', collar(m, y, 72, 46, 58), SKY_BLUE); collar_lines(p, f'r-minaret-balcony-{k}', m, y, 72, 58, 4)
+    p.add('r-minaret-window', arch_at(m, 484, 48, 88), BUTTER_YELLOW); p.detail([(m - 44, 224), (m + 44, 224)], inside='r-minaret'); arch_line(p, 'r-minaret', m, 740, 44, 90)
     cols = [SUNFLOWER, ROSE, TURQUOISE, ORANGE, LIME]
-    light_string(p, 'r-light-a', cx - 4, 150, cx - 300, 400, 40, 4, cols)
-    light_string(p, 'r-light-b', cx + 4, 150, cx + 300, 400, 40, 4, cols[2:] + cols[:2])
-    light_string(p, 'r-light-c', cx - 300, 400, 0, 430, 50, 5, cols[1:] + cols[:1])
-    light_string(p, 'r-light-d', cx + 300, 400, mx - 46, 330, 30, 2, cols[3:] + cols[:3])
-    light_string(p, 'r-light-e', 0, 540, mx - 46, 550, 24, 12, cols[4:] + cols[:4])
-    light_string(p, 'r-light-f', mx + 46, 330, W, 270, 50, 3, cols[1:] + cols[:1])
-    light_string(p, 'r-light-g', mx + 46, 560, W, 510, 40, 3, cols[3:] + cols[:3])
-    # A palm frond reaching in from the corner
-    for k, (x, y, ln, ang, droop, c) in enumerate([(-40, 40, 560, 10, 150, LEAF_GREEN), (-50, 110, 360, 44, 30, FOREST)], 1):
-        shape, spine = frond(x, y, ln, ang, droop)
-        p.add(f'r-frond-{k}', shape, c)
-        p.detail(spine[:-5], inside=f'r-frond-{k}')
-    # The courtyard's tiles in front, and the steps up to the door
-    tw = W / 9
+    def lights(n, x0, y0, x1, y1, sag, k, c):
+        string(p, x0, y0, x1, y1, sag)
+        for i in range(k):
+            x = x0 + (x1 - x0) * (i + .5) / k; y = sag_y(x0, y0, x1, y1, sag, x); g = Polygon(bezier((x, y + 2), (x + 10, y + 16), (x + 26, y + 24), (x + 24, y + 42)) + bezier((x + 24, y + 42), (x + 20, y + 66), (x - 20, y + 66), (x - 24, y + 42))[1:] + bezier((x - 24, y + 42), (x - 26, y + 24), (x - 10, y + 16), (x, y + 2))[1:]).buffer(0); rid = f'r-light-{n}-{i + 1}'
+            p.add(rid, smooth(g, 1), cols[(i + c) % 5]); p.detail([(x + a, y + b) for a, b in bezier((-13, 42), (-14, 34), (-9, 28), (-5, 25), 6)], inside=rid)
+    lights('a', cx - 4, 148, cx - 284, 404, 40, 4, 0); lights('b', cx + 4, 148, cx + 284, 404, 40, 4, 2); lights('c', cx - 284, 404, 0, 424, 46, 5, 1); lights('d', cx + 284, 404, m - 72, 322, 30, 2, 3)
+    lights('e', 0, 548, m - 72, 556, 20, 12, 4); lights('f', m + 72, 322, W, 266, 46, 3, 1); lights('g', m + 72, 556, W, 506, 40, 3, 3)
+    for k, (x0, y0, x1, y1, sag, w, c) in enumerate([(-40, 70, 440, 150, 90, 58, LEAF_GREEN), (-40, 130, 250, 384, 60, 50, FOREST)], 1): q = Page(); frond(q, 'x', x0, y0, x1, y1, sag, w, c); p.add(f'r-frond-{k}', q.regions[0][1].intersection(PAGE), c); [p.detail(list(l.coords), inside=f'r-frond-{k}') for _, l in q.details]
+    t = W / 9
     for k in (0, 1, 2, 3, 5, 6, 7, 8):
-        x = k * tw
-        p.add(f'r-tile-{k + 1}', rect(x, 796, tw, 104), (SKY_BLUE, BABY_BLUE)[k % 2])
-        if k not in (3, 5):
-            p.detail([(x + tw / 2, 808), (x + tw / 2 + 54, 848), (x + tw / 2, 888), (x + tw / 2 - 54, 848), (x + tw / 2, 808)], inside=f'r-tile-{k + 1}')
-    p.add('r-step-1', rect(cx - 130, 796, 260, 48), LIGHT_GREY)
-    p.add('r-step-2', rect(cx - 170, 844, 340, 56), GREY)
+        rid = f'r-tile-{k + 1}'; p.add(rid, rect(k * t, 796, t, 104), SKY_BLUE if k % 2 == 0 else BABY_BLUE)
+        if k not in (3, 5): c = k * t + t / 2; p.detail(edge(diamond(c, 848, 66, 40)), inside=rid); p.detail(edge(diamond(c, 848, 32, 19)), inside=rid)
+    p.add('r-step-1', rect(cx - 130, 796, 260, 48), LIGHT_GREY); p.add('r-step-2', rect(cx - 174, 844, 348, 56), GREY)
     return p
-
-
-def scaled(page, s, origin, draw):
-    """Draws with `draw(page)` into a scratch page, then adds its regions and lines grown `s` times about `origin`"""
-    sub = Page()
-    draw(sub)
-    for rid, shape, colour, locked, note in sub.regions:
-        page.add(rid, affinity.scale(shape, s, s, origin=origin), colour, locked, note)
-    for inside, line in sub.details:
-        page.details.append((inside, affinity.scale(line, s, s, origin=origin)))
 
 
 def new_moon():
-    p = Page()
-    # The sunset sky in soft bands, a big thin new crescent low over the town with the evening star, and the sun just going down
-    p.add('r-sky', box(0, 0, W, H), LAVENDER)
-    p.add('r-sky-2', nat.land([(0, 150), (500, 170), (1000, 140), (1600, 160)]), BLUSH_PINK)
-    p.add('r-sky-3', nat.land([(0, 280), (600, 260), (1100, 290), (1600, 270)]), PEACH)
-    p.add('r-sky-4', nat.land([(0, 380), (500, 370), (1000, 390), (1600, 375)]), BUTTER_YELLOW)
-    p.add('r-sun', circle(700, 500, 100), ORANGE)
-    p.add('r-cloud-1', rounded(1150, 110, 300, 50, 25), BLUSH_PINK)
-    p.add('r-cloud-2', rounded(80, 80, 260, 50, 25), BLUSH_PINK)
-    p.add('r-moon', thin_crescent(560, 250, 125, 0.32, -112), CREAM)
-    p.add('r-star', star5(800, 120, 36), SUNFLOWER)
-    # The town far off in the gap between the roofs, and its minaret
-    town = [box(0, 470, W, 620)]
-    for x, w, h in ((480, 120, 50), (600, 110, 30), (760, 150, 60)):
-        town.append(rect(x, 470 - h, w, h + 2))
-    town.append(dome(835, 414, 100, 56))
-    p.add('r-town', unary_union(town), PURPLE)
-    mx = 1010
-    p.add('r-minaret-cap', onion_dome(mx, 236, 80, 74), INDIGO)
-    p.add('r-minaret', rect(mx - 28, 232, 56, 300), INDIGO)
-    p.add('r-minaret-balcony', rounded(mx - 48, 320, 96, 44, 8), PURPLE)
-    p.detail([(mx, 162), (mx, 134)])
-    # Two neighbours' flat roofs, one with a big water tank on its stand
-    p.add('r-roof-1', rect(0, 500, 520, 120), SAND)
-    p.add('r-roof-1-ledge', rounded(-10, 486, 540, 44, 8), BLUSH_PINK)
-    p.add('r-roof-2', rect(900, 460, 700, 160), LIGHT_GREY)
-    p.add('r-roof-2-ledge', rounded(890, 446, 720, 44, 8), PEACH)
-    tx, t = 1240, 446
-    p.add('r-tank-stand', unary_union([rect(tx - 76, t - 80, 24, 82), rect(tx + 52, t - 80, 24, 82), rect(tx - 76, t - 56, 152, 22)]), GREY)
-    p.add('r-tank', rounded(tx - 90, t - 220, 180, 146, 20), SKY_BLUE)
-    p.add('r-tank-lid', dome(tx, t - 214, 180, 64), NAVY)
-    p.detail([(tx - 90, t - 148), (tx + 90, t - 148)], inside='r-tank')
-    # Our own rooftop: the low wall round its edge, big pots of plants and a lantern on it, and the tiled floor
-    p.add('r-floor', box(0, 790, W, H), CORAL)
-    for x in range(-40, 1760, 200):
-        p.detail([(x, 790), (x - 50, 900)], inside='r-floor')
-    p.add('r-wall', rect(0, 640, W, 160), CREAM)
-    p.add('r-wall-top', rect(0, 604, W, 48), SAND)
-    for x in range(160, 1600, 320):
-        p.detail([(x - 24, 722), (x, 698), (x + 24, 722), (x, 746), (x - 24, 722)], inside='r-wall')
-    scaled(p, 1.5, (150, 608), lambda q: potted_plant(q, 'r-pot-1', 'leaves', 150, 608, ORANGE, LEAF_GREEN))
-    scaled(p, 1.35, (400, 608), lambda q: potted_plant(q, 'r-pot-2', 'ivy', 400, 608, MUSTARD, LEAF_GREEN))
-    ground_lantern(p, 'r-lantern', 880, 608, TEAL, BUTTER_YELLOW, ORANGE, SUNFLOWER, star=True)
-    scaled(p, 1.45, (1440, 608), lambda q: potted_plant(q, 'r-pot-3', 'flowers', 1440, 608, BROWN, FOREST, ROSE))
+    p = Page(); bands(p, (150, 280, 390), (LAVENDER, BLUSH_PINK, PEACH, BUTTER_YELLOW)); p.add('r-sun', circle(640, 500, 92), ORANGE); [p.detail([at(640, 500, 112, a), at(640, 500, 140 if k % 2 else 152, a)]) for k, a in enumerate(range(230, 311, 20))]
+    p.add('r-cloud-1', soft_cloud(1330, 150, 240), BLUSH_PINK); p.add('r-cloud-2', soft_cloud(180, 200, 230, -1), WARM_CREAM)
+    x, y = at(690, 176, 136 * .30, -112); p.add('r-moon', smooth(circle(690, 176, 136).difference(circle(x, y, 136 * .95)), 1), WARM_CREAM); p.add('r-star', star(880, 96, 38), SUNFLOWER); twinkles(p, ((440, 90), (1040, 110), (500, 200), (1090, 220)))
+    # The town below, with the sun going down behind it
+    g = [box(330, 500, 1120, 640)] + [rect(a, 500 - h, w, h + 4) for a, w, h in ((486, 80, 12), (724, 120, 34), (870, 90, 16))] + [full_dome(526, 490, 66, 44), full_dome(784, 468, 92, 62)]
+    p.add('r-town', smooth(unary_union(g), 1), PURPLE); finial(p, 526, 444, .6); finial(p, 784, 403, .7); [arch_line(p, 'r-town', a, 572, 30, 44) for a in (526, 610, 680, 754, 814)]
+    m = 1010; p.add('r-minaret-cap', smooth(full_dome(m, 300, 74, 70), 1.5), INDIGO); finial(p, m, 228, .8); p.add('r-minaret', rect(m - 27, 298, 54, 330), INDIGO); p.add('r-minaret-balcony', collar(m, 356, 48, 28, 50), PURPLE); collar_lines(p, 'r-minaret-balcony', m, 356, 48, 50, 3)
+    # Two neighbours' houses with flat roofs, one with a water tank
+    p.add('r-roof-1', rect(0, 470, 372, 160), SAND); p.add('r-roof-1-ledge', merlons(-24, 384, 462, 11, 20, 46).intersection(PAGE), BLUSH_PINK); p.detail([(0, 482), (384, 482)], inside='r-roof-1-ledge')
+    t = 1330; p.add('r-tank-stand', unary_union([rect(t - 78, 376, 24, 84), rect(t + 54, 376, 24, 84), rect(t - 78, 396, 156, 22)]), GREY); p.add('r-tank', rounded(t - 92, 246, 184, 144, 18), SKY_BLUE); p.add('r-tank-lid', smooth(half_dome(t, 256, 188, 56), 2), NAVY); [p.detail([(t - 92, y), (t + 92, y)], inside='r-tank') for y in (296, 340)]
+    p.add('r-roof-2', rect(1096, 460, 510, 170).intersection(PAGE), LIGHT_GREY); p.add('r-roof-2-ledge', merlons(1084, 1624, 452, 15, 20, 46).intersection(PAGE), PEACH); p.detail([(1084, 472), (1600, 472)], inside='r-roof-2-ledge'); [arch_line(p, 'r-roof-2', a, 604, 44, 72) for a in (1160, 1300)]
+    # Our own rooftop: its low wall with pots and a lantern on it, and the tiled floor
+    p.add('r-floor', box(0, 806, W, H), CORAL); [p.detail([(800 + 130 * k, 806), (800 + 176 * k, 902)], inside='r-floor') for k in range(-7, 8)]; p.detail([(0, 846), (W, 846)], inside='r-floor')
+    p.add('r-wall', rect(0, 660, W, 148), WARM_CREAM); p.add('r-wall-top', rect(0, 616, W, 50), SAND); p.detail([(0, 652), (W, 652)], inside='r-wall-top')
+    for a in range(80, 1600, 160): p.detail(edge(diamond(a, 736, 50, 44)), inside='r-wall'); p.detail(list(star(a, 736, 20).exterior.coords), inside='r-wall')
+    p.add('r-pot-1-plant', tuft(150, 520, 230, 5, 120), LEAF_GREEN); pot(p, 'r-pot-1-pot', 150, 626, 140, 128, ORANGE)
+    c = 356; p.add('r-pot-2-pot', smooth(Polygon(bezier((c - 62, 530), (c - 96, 566), (c - 60, 626), (c - 34, 626)) + bezier((c + 34, 626), (c + 60, 626), (c + 96, 566), (c + 62, 530))).buffer(0), 2), MUSTARD); zigzag(p, 'r-pot-2-pot', c - 78, 588, c + 78, 12, 8)
+    p.add('r-pot-2-rim', rounded(c - 76, 496, 152, 46, 11), MUSTARD); lf = [leaf_shape(c + a, 508, c + a + dx, 508 + dy, 17) for a, dx, dy in ((-40, -74, -26), (-24, -46, -78), (0, 6, -100), (24, 56, -74), (40, 78, -22))]
+    vine = bezier((c + 50, 504), (c + 118, 500), (c + 104, 590), (c + 116, 716), 24); lf += [leaf_shape(*vine[k], vine[k][0] + sg * 50, vine[k][1] + 26, 15) for k, sg in ((9, 1), (12, -1), (15, 1), (18, -1), (21, 1), (23, -1))]
+    p.add('r-pot-2-plant', smooth(unary_union([l for l, _ in lf] + [LineString(vine).buffer(5), rect(c - 46, 486, 92, 20)]), 1.5), LEAF_GREEN); [p.detail(q, inside='r-pot-2-plant') for _, q in lf]
+    ground_lantern(p, 'r-lantern', 904, 628, TEAL, BUTTER_YELLOW, ORANGE, SUNFLOWER, .94, True)
+    c = 1460; big_bush(p, 'r-pot-3-plant', c, 556, 270, 176, FOREST); [bloom(p, f'r-pot-3-bloom-{i}', x, y, .84, ROSE, i * 20) for i, (x, y) in enumerate(((c - 76, 462), (c + 8, 416), (c + 82, 474)), 1)]; pot(p, 'r-pot-3-pot', c, 626, 176, 116, BROWN)
     return p
 
 
-def mat(page, name, top_l, top_r, bot_r, bot_l, colour, motif=True):
-    """A prayer mat seen from behind, its head towards the qibla: the mat, with a border and an arch drawn in"""
-    page.add(name, poly(top_l, top_r, bot_r, bot_l), colour)
-    if not motif:
-        return
-    def at(u, v):
-        # A point on the mat: u across (0 to 1), v down (0 to 1)
-        lx, ly = top_l[0] + (bot_l[0] - top_l[0]) * v, top_l[1] + (bot_l[1] - top_l[1]) * v
-        rx, ry = top_r[0] + (bot_r[0] - top_r[0]) * v, top_r[1] + (bot_r[1] - top_r[1]) * v
-        return (lx + (rx - lx) * u, ly + (ry - ly) * u)
-    page.detail([at(0.14, 0.1), at(0.86, 0.1), at(0.86, 0.9), at(0.14, 0.9), at(0.14, 0.1)], inside=name)
-    # The arch near its head
-    arc_pts = [at(0.3, 0.62)] + [at(0.5 - 0.2 * math.cos(math.pi * k / 12), 0.38 - 0.18 * math.sin(math.pi * k / 12)) for k in range(13)] + [at(0.7, 0.62)]
-    page.detail(arc_pts, inside=name)
-
-
 def eid_prayer():
-    p = Page()
-    # Sunrise on Eid morning: a soft sky, the sun coming up, and two little clouds
-    p.add('r-sky', box(0, 0, W, H), LAVENDER)
-    p.add('r-sky-2', nat.land([(0, 140), (600, 160), (1100, 130), (1600, 150)]), PEACH)
-    p.add('r-sky-3', nat.land([(0, 250), (500, 240), (1000, 260), (1600, 245)]), BUTTER_YELLOW)
-    p.add('r-sun', circle(1170, 300, 110), SUNFLOWER)
-    for k in range(1, 6):
-        a = math.radians(-180 + k * 30)
-        p.detail([(1170 + 135 * math.cos(a), 300 + 135 * math.sin(a)), (1170 + 165 * math.cos(a), 300 + 165 * math.sin(a))])
-    p.add('r-cloud-1', nat.cumulus(620, 150, 220, 80), CREAM)
-    p.add('r-cloud-2', nat.cumulus(900, 90, 180, 66), CREAM)
-    palm(p, 'r-palm', 1405, 400, -20, 180)
-    # The wall at the front of the prayer ground, with the mihrab in its middle, a minaret and a small minbar
-    mx = 330
-    p.add('r-minaret-cap', onion_dome(mx, 134, 100, 90), TEAL)
-    p.detail([(mx, 44), (mx, 18)])
-    p.add('r-minaret', rect(mx - 40, 130, 80, 280), CREAM)
-    p.add('r-minaret-balcony', rounded(mx - 60, 220, 120, 44, 8), SUNFLOWER)
-    p.add('r-wall', rect(140, 300, 1320, 116), CREAM)
-    p.add('r-wall-top', rounded(130, 288, 1340, 40, 8), TEAL)
-    p.add('r-mihrab', pointed_arch(740, 412, 120, 100), SKY_BLUE)
-    p.add('r-mihrab-frame', pointed_arch(722, 412, 156, 120).difference(pointed_arch(740, 412, 120, 100)), SUNFLOWER)
-    steps = poly((900, 412), (900, 382), (926, 382), (926, 352), (952, 352), (952, 322), (978, 322), (978, 260), (1010, 260), (1010, 412))
-    p.add('r-minbar', steps, BROWN)
-    p.add('r-minbar-dome', onion_dome(994, 262, 56, 56), SUNFLOWER)
-    # The prayer ground: sand, and rows of mats laid out in lines towards the wall
-    p.add('r-ground', box(0, 412, W, H), SAND)
-    colours = [ROSE, TEAL, SKY_BLUE, BERRY, ORANGE, PURPLE, LEAF_GREEN, NAVY, CORAL]
-    rows = [(438, 500, 8, 0), (530, 630, 7, 3), (668, 838, 6, 5)]
-    for r, (y0, y1, n, shift) in enumerate(rows, 1):
-        def span(y):
-            k = 720 + (y - 430) * 0.22
-            return 800 - k, 800 + k
+    p = Page(); p.add('r-sky', PAGE, LAVENDER); [p.add(f'r-sky-{i}', wavy_band(y, 9, 1.4, phase=i), c) for i, y, c in ((2, 140, PEACH), (3, 246, BUTTER_YELLOW))]
+    p.add('r-sun', circle(1150, 290, 88), SUNFLOWER); [p.detail([at(1150, 290, 108, a), at(1150, 290, 142 if k % 2 else 130, a)]) for k, a in enumerate(range(228, 313, 21))]; p.add('r-cloud-1', soft_cloud(600, 150, 230), WARM_CREAM); p.add('r-cloud-2', soft_cloud(880, 118, 190, -1), WARM_CREAM); palm3(p, 'r-palm', 1420, 196, 1410, 420, .94)
+    m = 300; p.add('r-minaret-cap', smooth(full_dome(m, 150, 98, 88), 1.5), TEAL); seams(p, 'r-minaret-cap', m, 150, 98, 88, (-.4, .4)); finial(p, m, 60, .9); p.add('r-minaret', rect(m - 40, 146, 80, 270), WARM_CREAM); p.add('r-minaret-balcony', collar(m, 210, 64, 42, 54), SUNFLOWER); collar_lines(p, 'r-minaret-balcony', m, 210, 64, 54, 3)
+    p.add('r-wall', rect(130, 316, 1340, 112), WARM_CREAM); p.add('r-wall-top', merlons(120, 1480, 300, 40, 20, 46), TEAL); p.detail([(120, 322), (1480, 322)], inside='r-wall-top'); [arch_line(p, 'r-wall', x, 420, 62, 62) for x in (184, 270, 356, 442, 528, 614, 1080, 1166, 1252, 1338, 1424)]
+    p.add('r-mihrab', arch_at(780, 426, 106, 118), SKY_BLUE); p.add('r-mihrab-frame', arch_at(780, 426, 166, 160).difference(arch_at(780, 426, 106, 118)), SUNFLOWER); p.detail([(780, 308), (780, 340)], inside='r-mihrab'); p.detail(edge(diamond(780, 354, 12, 15)), inside='r-mihrab')
+    p.add('r-minbar', poly((896, 426), (896, 396), (922, 396), (922, 366), (948, 366), (948, 336), (974, 336), (974, 262), (1022, 262), (1022, 426)), BROWN); arch_line(p, 'r-minbar', 998, 336, 32, 58); p.detail([(974, 336), (1022, 336)], inside='r-minbar'); p.add('r-minbar-dome', smooth(full_dome(998, 266, 62, 56), 1), SUNFLOWER); finial(p, 998, 209, .7)
+    p.add('r-ground', box(0, 426, W, H), SAND)
+    col = [ROSE, TEAL, SKY_BLUE, BERRY, ORANGE, PURPLE, LEAF_GREEN, NAVY, CORAL]
+    for r, (y0, y1, n, sh) in enumerate([(448, 518, 8, 0), (546, 654, 7, 3), (690, 866, 6, 5)], 1):
+        sp = lambda y: 716 + (y - 430) * .20
         for i in range(n):
-            pts = []
-            for y in (y0, y1):
-                l, rr = span(y)
-                w = (rr - l) / n
-                g = w * 0.2
-                pts.append((l + w * i + g, l + w * (i + 1) - g))
-            (a0, b0), (a1, b1) = pts
-            mat(p, f'r-mat-{r}-{i + 1}', (a0, y0), (b0, y0), (b1, y1), (a1, y1), colours[(i + shift) % len(colours)], motif=r > 1)
+            q = []
+            for y in (y0, y1): k = sp(y); w = 2 * k / n; q.append((800 - k + w * (i + .17), 800 - k + w * (i + .83)))
+            (a0, b0), (a1, b1) = q; T = lambda u, v: ((a0 + (a1 - a0) * v) + ((b0 + (b1 - b0) * v) - (a0 + (a1 - a0) * v)) * u, y0 + (y1 - y0) * v); rid = f'r-mat-{r}-{i + 1}'; p.add(rid, poly(T(0, 0), T(1, 0), T(1, 1), T(0, 1)), col[(i + sh) % 9])
+            e = .10 if r > 1 else .12; f = [T(.24 + .52 * a / 100, .90 - .74 * b / 130) for a, b in curve_arch(100, 130, 10)]; p.detail(f + f[:1], inside=rid)
+            if r > 1: p.detail([T(e * .8, e * .8), T(1 - e * .8, e * .8), T(1 - e * .8, 1 - e * .8), T(e * .8, 1 - e * .8), T(e * .8, e * .8)], inside=rid)
+            if r == 3: p.detail([T(.5 + .11 * a, .58 + .11 * b) for a, b in ((0, -1), (1, 0), (0, 1), (-1, 0), (0, -1))], inside=rid)
+            h = 5 + r * 3; [p.detail([T(u, v), (T(u, v)[0], T(u, v)[1] + (h if v else -h))]) for v in (0, 1) for u in [(j + .5) / (5 + r * 2) for j in range(5 + r * 2)]]
     return p
 
 
 def sharing_basket():
-    p = Page()
-    # The front of the house: its wall, the arched front door with a star wreath, a lantern beside it, and a window
-    p.add('r-wall', box(0, 0, W, H), BUTTER_YELLOW)
-    # The edge of the roof along the top, its tiles drawn in
-    p.add('r-eave', smooth(unary_union([box(0, 0, W, 60)] + [circle(x, 60, 34) for x in range(34, W, 68)]), 2), CORAL)
-    for x in range(68, W, 68):
-        p.detail([(x, 0), (x, 70)], inside='r-eave')
-    p.add('r-door-frame', arch(170, 780, 380, 560), SAND)
-    door = arch(212, 780, 296, 520)
-    p.add('r-door-left', door.intersection(box(212, 0, 360, 780)), BROWN)
-    p.add('r-door-right', door.intersection(box(360, 0, 510, 780)), CHOCOLATE)
-    for x0 in (236, 384):
-        p.detail([(x0, 560), (x0 + 100, 560), (x0 + 100, 740), (x0, 740), (x0, 560)])
-    p.detail([(346, 640), (346, 668)])
-    p.detail([(374, 640), (374, 668)])
-    # The wreath: a ring of leaves with little stars on it and a bow at the top, hanging from a nail
-    p.detail([(360, 350), (360, 376)])
-    p.add('r-wreath', circle(360, 450, 74).difference(circle(360, 450, 44)), LEAF_GREEN)
-    for a in range(0, 360, 36):
-        r = math.radians(a)
-        p.detail([(360 + 50 * math.cos(r), 450 + 50 * math.sin(r)), (360 + 68 * math.cos(r + 0.2), 450 + 68 * math.sin(r + 0.2))], inside='r-wreath')
-    for k, a in enumerate((150, 30, 90), 1):
-        r = math.radians(a)
-        p.add(f'r-wreath-star-{k}', star5(360 + 60 * math.cos(r), 450 + 60 * math.sin(r), 28), SUNFLOWER)
-    p.add('r-wreath-bow', smooth(unary_union([ellipse(332, 376, 30, 18, rot=-20), ellipse(388, 376, 30, 18, rot=20), circle(360, 380, 14)]), 2), RED)
-    p.detail([(560, 330), (640, 330), (640, 352)])
-    ground_lantern(p, 'r-lantern', 640, 596, TEAL, BUTTER_YELLOW, ORANGE, MUSTARD, s=0.8)
-    p.add('r-window-frame', arch(1310, 520, 240, 300), CREAM)
-    p.add('r-window', arch(1334, 500, 192, 256), BABY_BLUE)
-    p.detail([(1430, 250), (1430, 500)], inside='r-window')
-    p.detail([(1334, 380), (1526, 380)], inside='r-window')
-    p.add('r-window-sill', rounded(1290, 506, 280, 44, 8), SAND)
-    # The ground: the doorstep with its mat, a pot of leaves, and flagstones down to the front
-    p.add('r-ground', box(0, 780, W, H), SOFT_GREEN)
-    p.add('r-step', rounded(140, 770, 440, 56, 6), LIGHT_GREY)
-    p.add('r-mat', rounded(250, 778, 220, 42, 8), ROSE)
-    p.detail([(276, 799), (444, 799)], inside='r-mat')
-    for i, (x, y, w, h) in enumerate([(210, 842, 130, 58), (370, 846, 140, 54), (40, 852, 120, 48), (560, 850, 110, 50)], 1):
-        p.add(f'r-stone-{i}', rounded(x, y, w, h, 20), GREY if i % 2 else LIGHT_GREY)
-    potted_plant(p, 'r-pot', 'leaves', 80, 830, ORANGE, LEAF_GREEN)
-    # The basket's handle, the food piled in it, and the basket in front
-    bx = 1010
-    p.add('r-basket-handle', ellipse(bx, 620, 272, 300).difference(ellipse(bx, 620, 228, 256)).intersection(box(0, 0, W, 620)), BROWN)
-    # An open sack of rice, its top rolled down, the rice heaped up with a few grains drawn in
-    p.add('r-rice-sack', Polygon(bezier((760, 650), (740, 560), (770, 480), (790, 450)) + bezier((920, 450), (940, 480), (970, 560), (950, 650))), SAND)
-    p.add('r-rice', dome(855, 430, 160, 70), WARM_CREAM)
-    for x, y, a in ((820, 400, 20), (850, 384, -10), (884, 404, 30), (838, 418, -30), (872, 420, 0), (800, 418, 40), (910, 418, -40), (856, 400, 60)):
-        g = affinity.rotate(LineString([(x - 5, y), (x + 5, y)]), a)
-        p.detail(list(g.coords), inside='r-rice')
-    p.add('r-rice-sack-rim', rounded(766, 424, 178, 46, 18), PEACH)
-    # A round loaf with slashes across its top, and a jar of honey
-    p.add('r-bread', smooth(unary_union([ellipse(1060, 560, 100, 72).intersection(box(940, 470, 1180, 580)), rounded(960, 560, 200, 50, 20)]), 6), PEACH)
-    for dx in (-44, 0, 44):
-        p.detail([(1060 + dx - 16, 524), (1060 + dx + 16, 570)], inside='r-bread')
-    p.add('r-jar', rounded(1160, 470, 110, 160, 24), BUTTER_YELLOW)
-    p.add('r-jar-lid', rounded(1150, 440, 130, 48, 10), RED)
-    p.detail([(1180, 536), (1250, 536)], inside='r-jar')
-    p.add('r-orange', circle(990, 610, 50), ORANGE)
-    p.detail([(990, 562), (1000, 572)], inside='r-orange')
-    p.add('r-apple', smooth(unary_union([circle(1086, 612, 44), circle(1120, 612, 42)]), 4), RED)
-    p.add('r-apple-leaf', ellipse(1128, 558, 30, 16, rot=-30), LEAF_GREEN)
-    p.add('r-basket', Polygon(bezier((740, 640), (750, 760), (790, 870), (870, 880)) + bezier((1150, 880), (1230, 870), (1270, 760), (1280, 640))), MUSTARD)
-    for y in (700, 760, 820):
-        p.detail([(700, y), (1320, y)], inside='r-basket')
-    for x in range(790, 1250, 52):
-        p.detail([(x, 660), (x + (x - bx) * 0.1, 880)], inside='r-basket')
-    p.add('r-basket-rim', rounded(720, 620, 580, 48, 22), BROWN)
-    # A bunch of dates hanging over the front of the basket on its stalk, and grapes over the side
-    p.detail(nat.spline([(836, 644), (850, 660), (856, 690)]))
-    for i, (x, y) in enumerate([(806, 706), (856, 714), (906, 706), (830, 766), (880, 766)], 1):
-        p.add(f'r-date-{i}', ellipse(x, y, 24, 34), CHOCOLATE)
-    p.detail([(1250, 644), (1252, 670)])
-    p.add('r-grapes', smooth(unary_union([circle(1252 + dx, 690 + dy, 22) for dx, dy in ((-40, 0), (0, 0), (40, 0), (-20, 34), (20, 34), (0, 68))]), 1), PURPLE)
-    p.add('r-grape-leaf', ellipse(1290, 640, 36, 20, rot=-30), LEAF_GREEN)
+    p = Page(); p.add('r-wall', PAGE, BUTTER_YELLOW)
+    for x, y in ((90, 200), (70, 420), (620, 180), (760, 260), (1200, 170), (900, 160), (1560, 620), (650, 680)): p.detail([(x - 34, y), (x + 34, y)], inside='r-wall'); p.detail([(x + 8, y), (x + 8, y + 22)], inside='r-wall')
+    p.add('r-eave', smooth(unary_union([box(0, -5, W, 62)] + [ellipse(x, 60, 35, 38) for x in range(32, W + 40, 64)]), 1.5).intersection(PAGE), CORAL); [p.detail([(x, 24), (x, 72)], inside='r-eave') for x in range(64, W, 64)]; [p.detail(bezier((x, 24), (x + 4, 44), (x + 60, 44), (x + 64, 24), 8), inside='r-eave') for x in range(-32, W, 64)]
+    # The front door, with a crescent and three stars hung on it for Eid
+    c = 360; p.add('r-door-frame', arch_at(c, 780, 396, 610), SAND); d = arch_at(c, 780, 300, 540); arch_line(p, 'r-door-frame', c, 780, 348, 576)
+    p.add('r-door-left', d.intersection(box(0, 0, c, 900)), BROWN); p.add('r-door-right', d.intersection(box(c, 0, 900, 900)), CHOCOLATE)
+    for sg, rid in ((-1, 'r-door-left'), (1, 'r-door-right')): a, b = sorted((c + sg * 24, c + sg * 128)); p.detail(edge(rect(a, 632, b - a, 124)), inside=rid); p.detail(edge(diamond((a + b) / 2, 694, 34, 42)), inside=rid); p.detail(ring_pts(c + sg * 14, 604, 6, 12), inside=rid)
+    p.detail([(c, 296), (c, 340)]); p.add('r-wreath', crescent(c, 436, 96, .40, -60, .80), MUSTARD); [p.detail(ring_pts(*at(c, 436, 78, a), 6, 12), inside='r-wreath') for a in (80, 108, 136, 164, 192)]
+    for k, (x, y0, y, r) in enumerate(((c - 52, 512, 556, 29), (c + 48, 512, 556, 29), (c + 14, 376, 424, 32)), 1): p.detail([(x, y0), (x, y - r * .8)]); p.add(f'r-wreath-star-{k}', star(x, y, r), SUNFLOWER)
+    bow(p, 'r-wreath-bow', c, 352, .76, TEAL, knot=False)
+    p.detail([(566, 316), (644, 316)]); p.detail(bezier((566, 346), (590, 346), (606, 336), (616, 316))); p.detail([(644, 316), (644, 366)]); ground_lantern(p, 'r-lantern', 644, 588, TEAL, BUTTER_YELLOW, ORANGE, MUSTARD, .82)
+    w = 1432; p.add('r-window-frame', arch_at(w, 520, 256, 330), WARM_CREAM); p.add('r-window', arch_at(w, 512, 196, 280), BABY_BLUE); p.detail([(w, 200), (w, 520)], inside='r-window'); p.detail([(1300, 392), (1560, 392)], inside='r-window'); p.detail(bezier((w - 98, 330), (w - 60, 330), (w - 44, 300), (w - 40, 262)), inside='r-window'); p.detail(bezier((w + 98, 330), (w + 60, 330), (w + 44, 300), (w + 40, 262)), inside='r-window')
+    p.add('r-window-sill', rounded(1284, 508, 296, 46, 8), SAND); p.detail([(1284, 526), (1580, 526)], inside='r-window-sill')
+    p.add('r-ground', box(0, 780, W, H), SOFT_GREEN); grass_marks(p, 'r-ground', [(690, 830), (740, 880), (1340, 830), (1420, 880), (1500, 830), (1560, 880)]); p.add('r-step', rounded(130, 766, 460, 58, 6), LIGHT_GREY); p.add('r-mat', rounded(246, 772, 228, 46, 8), ROSE); zigzag(p, 'r-mat', 262, 795, 458, 14, 8)
+    for i, (x, y, w_, h) in enumerate([(204, 838, 136, 60), (366, 842, 144, 56), (34, 846, 140, 54), (540, 838, 124, 58)], 1): p.add(f'r-stone-{i}', rounded(x, y, w_, h, 22), GREY if i in (1, 4) else LIGHT_GREY)
+    p.add('r-pot-plant', tuft(76, 730, 170, 5, 96), LEAF_GREEN); pot(p, 'r-pot-pot', 76, 836, 104, 116, ORANGE)
+    # The basket and the food heaped in it
+    bx = 1010; h = LineString(bezier((bx - 246, 640), (bx - 250, 230), (bx + 250, 230), (bx + 246, 640), 40)); hg = h.buffer(23); p.add('r-basket-handle', hg, BROWN)
+    for k in range(2, 24): q = h.interpolate(k / 25, normalized=True); r = h.interpolate(k / 25 + .012, normalized=True); dx, dy = r.x - q.x, r.y - q.y; l = math.hypot(dx, dy); nx, ny = -dy / l * 23, dx / l * 23; p.detail([(q.x - nx, q.y - ny), (r.x + nx + dx, r.y + ny + dy)], inside='r-basket-handle')
+    p.add('r-rice-sack', smooth(Polygon(bezier((776, 660), (746, 580), (776, 500), (790, 456)) + bezier((924, 456), (940, 500), (968, 580), (940, 660))).buffer(0), 2), SAND); g = leaf_shape(856, 600, 856, 508, 15)[0]; p.detail([(856, 606), (856, 510)], inside='r-rice-sack'); [p.detail(edge(ellipse(856 + sg * 14, 528 + k * 20, 11, 6, rot=-sg * 40)), inside='r-rice-sack') for sg in (-1, 1) for k in range(4)]
+    p.add('r-rice', smooth(half_dome(857, 442, 162, 78), 2), WARM_CREAM)
+    for x, y, a in ((820, 408, 20), (850, 388, -10), (886, 404, 30), (838, 424, -30), (872, 424, 0), (804, 424, 40), (908, 424, -40), (862, 406, 60)): p.detail([at(x, y, 5, a + 180), at(x, y, 5, a)], inside='r-rice')
+    p.add('r-rice-sack-rim', rounded(766, 428, 182, 46, 20), PEACH); [p.detail(bezier((x, 432), (x - 6, 446), (x + 6, 456), (x, 470), 6), inside='r-rice-sack-rim') for x in range(794, 940, 25)]
+    p.add('r-bread', smooth(Polygon(bezier((950, 600), (930, 500), (1010, 470), (1062, 470)) + bezier((1062, 470), (1120, 470), (1190, 500), (1172, 600))[1:]).buffer(0), 5), PEACH); [p.detail(bezier((1062 + d - 14, 494), (1062 + d + 6, 510), (1062 + d + 12, 526), (1062 + d + 12, 544)), inside='r-bread') for d in (-62, -20, 22, 64)]
+    p.add('r-jar', smooth(unary_union([rounded(1156, 482, 116, 160, 26)]), 2), SUNFLOWER); p.add('r-jar-lid', rounded(1150, 440, 128, 50, 10), RED); p.detail([(1150, 472), (1278, 472)], inside='r-jar-lid'); [p.detail([at(1214 + a, 562 + b, 15, 60 * j) for j in range(7)], inside='r-jar') for a, b in ((-23, 0), (0, -13.5), (23, 0), (0, 13.5))]
+    p.add('r-orange', circle(994, 606, 54), ORANGE); p.detail([(988, 566), (994, 572), (1000, 566)], inside='r-orange'); p.detail(ring_pts(994, 606, 40, 10, 190, 245), inside='r-orange')
+    q = 1104; p.add('r-apple', smooth(Polygon(bezier((q, 570), (q + 24, 548), (q + 68, 562), (q + 56, 614)) + bezier((q + 56, 614), (q + 46, 668), (q - 46, 668), (q - 56, 614))[1:] + bezier((q - 56, 614), (q - 68, 562), (q - 24, 548), (q, 570))[1:]).buffer(0), 2), RED); p.detail(bezier((q, 572), (q, 558), (q + 4, 550), (q + 6, 542))); l, mm = leaf_shape(q + 4, 556, q + 64, 516, 17); p.add('r-apple-leaf', l, LEAF_GREEN); p.detail(mm, inside='r-apple-leaf')
+    b = Polygon(bezier((740, 640), (750, 770), (780, 880), (850, 884)) + bezier((1170, 884), (1240, 880), (1270, 770), (1280, 640))).buffer(0); p.add('r-basket', smooth(b, 2), MUSTARD)
+    ys = (668, 712, 756, 800, 844, 890)
+    for r in range(5):
+        p.detail([(700, ys[r + 1]), (1320, ys[r + 1])], inside='r-basket')
+        for k in range(-7, 8): x = bx + (k + (r % 2) * .5) * 44; p.detail([(x, ys[r]), (x, ys[r + 1])], inside='r-basket')
+    p.add('r-basket-rim', rounded(716, 626, 588, 50, 24), BROWN); [p.detail([(x, 672), (x + 22, 630)], inside='r-basket-rim') for x in range(734, 1290, 32)]
+    p.detail(bezier((856, 668), (860, 684), (858, 700), (856, 712)))
+    for i, (x, y) in enumerate([(804, 724), (856, 736), (908, 724), (830, 796), (882, 796)], 1): p.add(f'r-date-{i}', ellipse(x, y, 25, 36), CHOCOLATE); p.detail(bezier((x - 10, y - 16), (x - 14, y - 4), (x - 13, y + 6), (x - 9, y + 14), 6), inside=f'r-date-{i}')
+    p.detail(bezier((1226, 660), (1232, 676), (1230, 684), (1228, 696))); g = [circle(1228 + a, 712 + b, 22) for a, b in ((-38, 0), (0, -6), (38, 0), (-20, 32), (19, 32), (0, 64))]; p.add('r-grapes', smooth(unary_union(g), 1), PURPLE); [p.details.append(('r-grapes', k.exterior.difference(unary_union([Point(0, 0).buffer(.1)] + g[i + 1:]).buffer(.5)))) for i, k in enumerate(g)]
+    l, mm = leaf_shape(1232, 692, 1322, 652, 32); p.add('r-grape-leaf', l, LEAF_GREEN); p.detail(mm, inside='r-grape-leaf')
     return p
 
-PAGES = {'ramadan-night': ramadan_night, 'iftar-table': iftar_table, 'lanterns': lanterns, 'eid-morning': eid_morning, 'eid-al-adha': eid_al_adha,
-         'eid-street': eid_street, 'masjid-lights': masjid_lights, 'new-moon': new_moon, 'eid-prayer': eid_prayer,
-         'sharing-basket': sharing_basket}
+
+PAGES = {'ramadan-night': ramadan_night, 'iftar-table': iftar_table, 'lanterns': lanterns, 'eid-morning': eid_morning, 'eid-al-adha': eid_al_adha, 'eid-street': eid_street, 'masjid-lights': masjid_lights, 'new-moon': new_moon, 'eid-prayer': eid_prayer, 'sharing-basket': sharing_basket}
 
 if __name__ == '__main__':
     for name, draw in PAGES.items():
+        if sys.argv[1:] and name not in sys.argv[1:]:
+            continue
         with open(os.path.join(HERE, f'{name}.svg'), 'w') as f:
             f.write(draw().svg())
         print('wrote', name)

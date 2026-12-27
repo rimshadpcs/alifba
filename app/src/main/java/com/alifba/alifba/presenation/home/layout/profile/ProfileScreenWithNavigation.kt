@@ -18,10 +18,12 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.alifba.alifba.presenation.activities.ActivitiesScreen
 import com.alifba.alifba.presenation.home.HomeViewModel
+import com.alifba.alifba.presenation.garden.MyGardenScreen
 import com.alifba.alifba.presenation.home.layout.ProfileViewModel
 import com.alifba.alifba.ui_components.dialogs.ParentGate
 import com.alifba.alifba.presenation.stories.AudioPlayerViewModel
 import com.alifba.alifba.presenation.stories.StoriesWithAudioPlayerScreen
+import com.alifba.alifba.presenation.write.WriteScreen
 import com.alifba.alifba.ui_components.navigation.BottomNavigationBar
 import com.alifba.alifba.ui_components.navigation.BottomNavDestination
 import com.alifba.alifba.ui_components.theme.white
@@ -70,6 +72,12 @@ fun ProfileScreenWithNavigation(
                         }
                     }
                 }
+                BottomNavDestination.Write -> WriteScreen(
+                    profileViewModel = profileViewModel,
+                    navController = navController,
+                    onShowBottomNav = { show -> showBottomNav = show },
+                    onGarden = { currentDestination = BottomNavDestination.Account }
+                )
                 BottomNavDestination.Stories -> {
                     StoriesWithAudioPlayerScreen(
                         navController = navController,
@@ -86,9 +94,11 @@ fun ProfileScreenWithNavigation(
                     )
                 }
                 BottomNavDestination.Account -> {
-                    ProfileScreen(
+                    MyGardenScreen(
                         navController = navController,
-                        profileViewModel = profileViewModel
+                        profileViewModel = profileViewModel,
+                        open = { currentDestination = it },
+                        showTabs = { showBottomNav = it }
                     )
                 }
             }

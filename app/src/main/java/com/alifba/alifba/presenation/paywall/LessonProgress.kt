@@ -70,10 +70,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil.compose.AsyncImage
 import com.alifba.alifba.R
-import com.alifba.alifba.data.models.Badge
 import com.alifba.alifba.presenation.chapters.models.Chapter
+import com.alifba.alifba.presenation.garden.GardenThingPicture
+import com.alifba.alifba.presenation.garden.MyGardenKeeper
 import kotlinx.coroutines.delay
 
 // ---------------------------------------------------------------------------------------------
@@ -83,7 +83,7 @@ import kotlinx.coroutines.delay
 /**
  * The progress pre-paywall after each of the first three steps on the path, on the free plan.
  * LessonScreen records the chapter just finished; Home shows the page for it once the lesson
- * and any badge screen have closed. Shown once for each step and child.
+ * and its new plant have been seen. Shown once for each step and child.
  */
 object LessonProgressPrompt {
     /** Lessons 1 to 3 are free */
@@ -108,7 +108,7 @@ object LessonProgressPrompt {
      * [chapters] is the path in order; [completedIds] the child's finished chapters.
      *
      * It shows the furthest free step done, counting redos: a child who has done all three and
-     * redoes lesson 1 sees "after lesson 3", so the title matches the badges and numbers.
+     * redoes lesson 1 sees "after lesson 3", so the title matches the garden and numbers.
      */
     fun summary(
         chapterId: Int,
@@ -116,8 +116,7 @@ object LessonProgressPrompt {
         completedIds: List<String>,
         parentName: String?,
         childName: String?,
-        earnedBadgeIds: List<String>,
-        earnedBadges: List<Badge>,
+        garden: List<String>,
         quizzes: Int,
         xp: Int
     ): LessonProgressSummary? {
@@ -127,14 +126,13 @@ object LessonProgressPrompt {
         val done = free.map { it.id == chapterId || it.isCompleted || completedIds.contains(it.id.toString()) }
         val furthest = maxOf(done.lastIndexOf(true), index)
         val topics = free.take(furthest + 1).filterIndexed { i, _ -> done[i] }.map { it.title }
-        val badges = newestBadges(earnedBadgeIds, earnedBadges)
         return LessonProgressSummary(
             step = furthest + 1,
             topics = topics,
             markNewest = index == furthest,
             parentName = parentName.orEmpty(),
             childName = childName.orEmpty(),
-            badges = badges,
+            garden = garden,
             quizzes = quizzes,
             xp = xp
         )
@@ -150,8 +148,7 @@ fun LessonProgressPrompt.current(
     completedIds: List<String>,
     parentName: String?,
     childName: String?,
-    earnedBadgeIds: List<String>,
-    earnedBadges: List<Badge>,
+    garden: List<String>,
     quizzes: Int,
     xp: Int
 ): LessonProgressSummary? {
@@ -166,16 +163,10 @@ fun LessonProgressPrompt.current(
         markNewest = false,
         parentName = parentName.orEmpty(),
         childName = childName.orEmpty(),
-        badges = newestBadges(earnedBadgeIds, earnedBadges),
+        garden = garden,
         quizzes = quizzes,
         xp = xp
     )
-}
-
-/** Newest first (earnedBadges is in the order they were earned), stamps left out */
-private fun newestBadges(earnedBadgeIds: List<String>, earnedBadges: List<Badge>): List<Badge> {
-    val position = earnedBadgeIds.withIndex().associate { it.value to it.index }
-    return earnedBadges.filterNot { it.isStamp }.sortedByDescending { position[it.id] ?: -1 }
 }
 
 /** Everything the progress pre-paywall shows */
@@ -187,8 +178,8 @@ data class LessonProgressSummary(
     val markNewest: Boolean,
     val parentName: String,
     val childName: String,
-    /** Newest first, stamps left out */
-    val badges: List<Badge>,
+    /** The plants and other things in the child's garden (MyGardenKeeper.earned) */
+    val garden: List<String>,
     val quizzes: Int,
     val xp: Int
 ) {
@@ -207,9 +198,8 @@ data class LessonProgressSummary(
 
 private object ProgressColors {
     val cream = Color(0xFFFFF6DE)
-    val amber = Color(0xFFD08A0A)
-    val amberText = Color(0xFF8A5A00)
-    val amberTint = Color(0xFFFFF1CC)
+    val gardenText = Color(0xFF2E6B2C)
+    val gardenTint = Color(0xFFE3F2D8)
     val green = Color(0xFF22A35A)
     val divider = Color(0xFFF0F2F7)
     val edge = Color(0x1A2F3350)
@@ -270,7 +260,7 @@ internal fun LessonProgressHero(summary: LessonProgressSummary) {
 // Progress section
 // ---------------------------------------------------------------------------------------------
 
-/** Badges, the three numbers, the journey chart and the topics learned, on cream */
+/** The garden, the three numbers, the journey chart and the topics learned, on cream */
 @Composable
 internal fun LessonProgressSection(summary: LessonProgressSummary) {
     val subject = summary.name ?: "Your child"
@@ -283,7 +273,7 @@ internal fun LessonProgressSection(summary: LessonProgressSummary) {
         verticalArrangement = Arrangement.spacedBy(14.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        if (summary.badges.isNotEmpty()) BadgesCard(summary, subject)
+        if (summary.garden.isNotEmpty()) GardenCard(summary, subject)
         val lessons = summary.topics.size
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             ProgressStat("$lessons", if (lessons == 1) "lesson" else "lessons", Modifier.weight(1f))
@@ -302,64 +292,68 @@ internal fun LessonProgressSection(summary: LessonProgressSummary) {
 }
 
 @Composable
-private fun BadgesCard(summary: LessonProgressSummary, subject: String) {
-    val count = summary.badges.size
-    val shown = summary.badges.take(4)
+private fun GardenCard(summary: LessonProgressSummary, subject: String) {
+    val table = MyGardenKeeper.table
+    val count = summary.garden.size
+    val shown = summary.garden.take(4)
     val extra = count - shown.size
-    val noun = if (count == 1) "badge" else "badges"
+    val onlyPlants = summary.garden.all { it in table.living }
+    val noun = if (onlyPlants) { if (count == 1) "plant" else "plants" } else if (count == 1) "thing" else "things"
+    val verb = if (onlyPlants) "grew" else "earned"
+    val ending = if (onlyPlants) "" else " for the garden"
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .progressCard()
             .padding(horizontal = 14.dp, vertical = 16.dp)
             .clearAndSetSemantics {
-                contentDescription = "$subject earned $count $noun: ${summary.badges.joinToString { it.name.ifBlank { it.title } }}"
+                contentDescription = "$subject $verb $count $noun$ending: ${summary.garden.joinToString { table.name(it) }}"
             },
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         val title = buildAnnotatedString {
-            append("$subject earned ")
-            withStyle(SpanStyle(color = ProgressColors.amber)) { append("$count $noun") }
-            append(" 🎉")
+            append("$subject $verb ")
+            withStyle(SpanStyle(color = ProgressColors.green)) { append("$count $noun") }
+            append("$ending 🌷")
         }
         Text(title, style = pwText(21.sp, align = TextAlign.Center))
         Row(
-            modifier = Modifier.height(50.dp),
-            horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+            modifier = Modifier.height(62.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            shown.forEachIndexed { index, badge ->
-                AsyncImage(
-                    model = badge.imageUrl,
-                    contentDescription = null,
-                    contentScale = ContentScale.Fit,
-                    modifier = Modifier
+            shown.forEachIndexed { index, kind ->
+                GardenThingPicture(
+                    kind,
+                    Modifier
                         .weight(1f, fill = false)
                         .widthIn(max = 62.dp)
-                        .height(48.dp)
-                        .aspectRatio(450f / 333f)
-                        .badgePopIn(index)
+                        .fillMaxWidth()
+                        .height(62.dp)
+                        .popIn(index)
+                        .background(ProgressColors.gardenTint, RoundedCornerShape(14.dp))
+                        .padding(5.dp)
                 )
             }
             if (extra > 0) {
                 Box(
                     modifier = Modifier
                         .size(42.dp)
-                        .badgePopIn(shown.size)
-                        .background(ProgressColors.amberTint, CircleShape),
+                        .popIn(shown.size)
+                        .background(ProgressColors.gardenTint, CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text("+$extra", style = pwText(15.sp, color = ProgressColors.amberText))
+                    Text("+$extra", style = pwText(15.sp, color = ProgressColors.gardenText))
                 }
             }
         }
     }
 }
 
-/** Each badge grows in from small, overshoots a little and settles, 0.2s after the one before */
+/** Each thing grows in from small, overshoots a little and settles, 0.2s after the one before */
 @Composable
-private fun Modifier.badgePopIn(order: Int): Modifier {
+private fun Modifier.popIn(order: Int): Modifier {
     val scale = remember { Animatable(0.2f) }
     val alpha = remember { Animatable(0f) }
     LaunchedEffect(Unit) {
@@ -594,7 +588,8 @@ internal fun LessonProgressUnlockBar(modifier: Modifier = Modifier, onUnlock: ()
                 onClick = onUnlock
             ) {
                 Text(
-                    "Unlock every lesson",
+                    cheer("Unlock every lesson"),
+                    modifier = Modifier.semantics { contentDescription = "Unlock every lesson" },
                     style = pwText(21.sp, color = Color.White, align = TextAlign.Center),
                     maxLines = 1,
                     overflow = TextOverflow.Clip

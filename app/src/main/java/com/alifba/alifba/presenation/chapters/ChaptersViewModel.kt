@@ -261,9 +261,11 @@ class ChaptersViewModel @Inject constructor(
         earnedXP: Int,
         chapterType: String
     ): List<Badge> {
+        com.alifba.alifba.presenation.garden.MyGardenNews.expectLesson()
         if (QaMode.enabled) {
             // QA build: mark it done for this run only (Home shows the tick), no Firestore writes
             QaMode.markChapterCompleted(chapterId)
+            com.alifba.alifba.presenation.garden.MyGardenKeeper.finished("lesson:$chapterId", _chapters.value?.firstOrNull { it.id.toString() == chapterId }?.title)
             return emptyList()
         }
         return try {
@@ -376,6 +378,7 @@ class ChaptersViewModel @Inject constructor(
             }.await()
 
             android.util.Log.d("ChaptersViewModel", "Fast chapter completion completed")
+            com.alifba.alifba.presenation.garden.MyGardenKeeper.finished("lesson:$chapterId", _chapters.value?.firstOrNull { it.id.toString() == chapterId }?.title)
 
             // Increment local daily completion counter only when a new limited chapter is completed
             if (isNewLimitedCompletion && profileIdForLimit != null) {

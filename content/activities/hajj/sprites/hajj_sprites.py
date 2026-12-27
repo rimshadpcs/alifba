@@ -16,7 +16,7 @@ Every picture fills its box the way the old drawing did, because the apps fit it
   so they lie exactly over the figure: feet, waist, body, shoulders, head, in that order
 
 Flat fills, no outlines, no text, shaded on the left. The figures are children (a boy and a girl) and, with the dua family, have
-simple faces (two eyes, a smile, rosy cheeks); no hands.
+simple faces. The boy, the girl and their clothes are in hajj_kids.py.
 """
 import json
 import math
@@ -26,6 +26,8 @@ import subprocess
 import tempfile
 
 from PIL import Image
+
+import hajj_kids
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RENDER = os.path.join(HERE, '../../../games/render_svg.mjs')
@@ -608,68 +610,7 @@ def face(cx, cy, s=1.0, beard=False):
     return ''.join(out)
 
 
-# A child's shape: a big round head (centre 25, 17, radius 14), a short round body and short legs, filling the same
-# 1:2 box. The clothes below are drawn to this shape.
-HEAD_Y, HEAD_R, FACE_Y, FACE_S = 17, 14, 18.6, 1.35
-
-
-def man_body():
-    return ''.join([
-        R(16.5, 60, 7, 35, 3.5, SKIN), R(26.5, 60, 7, 35, 3.5, SKIN), E(19.5, 96, 5, 2.8, SKIN_D), E(30.5, 96, 5, 2.8, SKIN_D),
-        R(5, 32, 7.5, 24, 3.75, SKIN), R(37.5, 32, 7.5, 24, 3.75, SKIN), C(8.75, 56, 3.8, SKIN), C(41.25, 56, 3.8, SKIN),
-        R(14, 51, 22, 15, 4, '#B9A27C'), R(14, 51, 6, 15, 3, '#A68E68'),
-        R(4.5, 31, 8.5, 12, 4, WHITE_D), R(37, 31, 8.5, 12, 4, WHITE), R(12, 29, 26, 26, 8, WHITE), R(12, 29, 7, 26, 6, WHITE_D), R(12, 42, 26, 1.2, 0, WHITE_DD, op(0.6)),
-        C(25, HEAD_Y, HEAD_R, SKIN), C(11.5, 19, 2.4, SKIN_D), C(38.5, 19, 2.4, SKIN_D),
-        P('M11 16 Q11 3 25 3 Q39 3 39 16 Q34 9.5 25 10 Q16 9.5 11 16 Z', HAIR), P('M22 4 Q26 1 29 4.5 Q25 3.6 22 4 Z', HAIR),
-        face(25, FACE_Y, FACE_S),
-    ])
-
-
-def woman_body():
-    return ''.join([
-        R(17.5, 76, 6.5, 19, 3.2, SKIN), R(26, 76, 6.5, 19, 3.2, SKIN), E(20.5, 96, 4.6, 2.6, SKIN_D), E(29.5, 96, 4.6, 2.6, SKIN_D),
-        C(8.5, 57, 3.6, SKIN), C(41.5, 57, 3.6, SKIN),
-        P('M14 52 L36 52 L40 79 L10 79 Z', '#B79AD9'), P('M14 52 L20 52 L17 79 L10 79 Z', '#A487C8'),
-        R(4.5, 31, 8, 25, 4, '#8BB7E8'), R(37.5, 31, 8, 25, 4, '#8BB7E8'), R(12, 29, 26, 25, 8, '#9CC4EE'), R(12, 29, 7, 25, 6, '#8BB7E8'),
-        P('M10.5 17 Q9 37 15 38 L35 38 Q41 37 39.5 17 Z', HAIR),
-        C(25, HEAD_Y, HEAD_R, SKIN),
-        P('M11 17 Q11 3 25 3 Q39 3 39 17 Q34 9 25 9.5 Q16 9 11 17 Z', HAIR),
-        face(25, FACE_Y, FACE_S),
-    ])
-
-
-def wear_man_feet():
-    out = []
-    for cx in (19.5, 30.5):
-        out += [E(cx, 97.2, 6, 2.2, WOOD_D), R(cx - 5, 93.4, 10, 2.6, 1.3, WOOD), R(cx - 1, 92, 2, 3, 1, WOOD_D)]
-    return ''.join(out)
-
-
-def wear_man_waist():
-    d = 'M11 52 L39 52 L41 88 Q25 91 9 88 Z'
-    return clipped(d, WHITE, [P('M0 40 L18 40 L16 100 L0 100 Z', WHITE_D), R(0, 52, 50, 4.5, 0, WHITE_D),
-                              P('M29 57 L33 87 L31 87 L27 57 Z', WHITE_DD)])
-
-
-def wear_man_shoulders():
-    d = 'M12 30.5 Q25 31.5 38 30.5 Q47 31.5 46 39 L46 49 Q38 53 34 48 L33 57 Q25 59 17 57 L16 48 Q12 53 4 49 L4 39 Q3 31.5 12 30.5 Z'
-    return clipped(d, WHITE, [P('M0 20 L16 20 L17 60 L0 60 Z', WHITE_D), P('M15 31 L38 56 L35 58 L13 34 Z', WHITE_DD)])
-
-
-def wear_woman_body():
-    d = 'M13 30.5 L37 30.5 Q46 31.5 46 39 L46 55 L39 55 L38 46 L43 93 L7 93 L12 46 L11 55 L4 55 L4 39 Q4 31.5 13 30.5 Z'
-    return clipped(d, DRESS, [P('M0 20 L17 20 L16 100 L0 100 Z', DRESS_D), R(0, 86, 50, 8, 0, DRESS_D),
-                              R(0, 53, 50, 4, 0, DRESS_D, op(0.6))])
-
-
-def wear_woman_head():
-    d = 'M25 1 Q41.5 1 42 18 Q42.5 31 46.5 38 Q25 46 3.5 38 Q7.5 31 8 18 Q8.5 1 25 1 Z'
-    return (clipped(d, NAVY, [P('M0 0 L17 0 L15 46 L0 46 Z', '#24315A')]) + E(25, 19.2, 10.6, 12.4, SKIN)
-            + face(25, FACE_Y, FACE_S))
-
-
-def wear_woman_feet():
-    return ''.join(E(cx, 96.4, 5.6, 3, NAVY) + E(cx + 1, 95.6, 2.6, 1.4, NAVY_L) for cx in (20.5, 29.5))
+# The boy, the girl and the clothes they put on are drawn in hajj_kids.py
 
 
 SQUARE = 384
@@ -690,11 +631,11 @@ PICTURES = {
     'pillar': (pillar, 218), 'meat_portion': (meat_portion, SQUARE),
     'basket_house': (basket_house, SQUARE), 'basket_heart': (basket_heart, SQUARE), 'basket_hands': (basket_hands, SQUARE),
     'scissors': (scissors, SQUARE),
-    'figure_man': (lambda: (50, 100, man_body()), 320), 'figure_woman': (lambda: (50, 100, woman_body()), 320),
-    'wear_man_feet': (lambda: (50, 100, wear_man_feet()), 320), 'wear_man_waist': (lambda: (50, 100, wear_man_waist()), 320),
-    'wear_man_shoulders': (lambda: (50, 100, wear_man_shoulders()), 320),
-    'wear_woman_body': (lambda: (50, 100, wear_woman_body()), 320), 'wear_woman_head': (lambda: (50, 100, wear_woman_head()), 320),
-    'wear_woman_feet': (lambda: (50, 100, wear_woman_feet()), 320),
+    'figure_man': (lambda: (50, 100, hajj_kids.boy()), 320), 'figure_woman': (lambda: (50, 100, hajj_kids.girl()), 320),
+    'wear_man_feet': (lambda: (50, 100, hajj_kids.boy_feet()), 320), 'wear_man_waist': (lambda: (50, 100, hajj_kids.boy_waist()), 320),
+    'wear_man_shoulders': (lambda: (50, 100, hajj_kids.boy_shoulders()), 320),
+    'wear_woman_body': (lambda: (50, 100, hajj_kids.girl_body()), 320), 'wear_woman_head': (lambda: (50, 100, hajj_kids.girl_head()), 320),
+    'wear_woman_feet': (lambda: (50, 100, hajj_kids.girl_feet()), 320),
 }
 
 

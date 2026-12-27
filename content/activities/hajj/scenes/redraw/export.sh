@@ -1,0 +1,1 @@
+J=(); for f in "$@"; do echo "<body style='margin:0'><img src='$PWD/new/svg/$f.svg' style='display:block;width:1920px;height:1080px'>" > png/$f.html; J+=("png/$f.html,png/$f.png,1920,1080"); done; node page.mjs "${J[@]}"; for f in "$@"; do cwebp -quiet -q 90 -noalpha png/$f.png -o new/${f%%-*}/${f#*-}.webp; done

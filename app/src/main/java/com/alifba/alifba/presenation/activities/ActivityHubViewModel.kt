@@ -116,7 +116,7 @@ class ActivityHubViewModel : ViewModel() {
             // The copy shipped in the app wins: it needs no download and works offline
             art = when {
                 bundled != null -> CardArt.Bundled(bundled)
-                remotePath != null -> CardArt.Remote(storageUrl(remotePath))
+                remotePath != null -> CardArt.Remote(storageUrl(remotePath, doc.getLong("cardArtVersion")?.toInt()))
                 else -> CardArt.Missing
             },
             isNew = doc.getString("badge") == "new",
@@ -134,10 +134,10 @@ class ActivityHubViewModel : ViewModel() {
         return hex.toLongOrNull(16)?.let { Color(0xFF000000 or it) }
     }
 
-    /** Public download address of a file in the project's Storage bucket. */
-    private fun storageUrl(path: String): String {
+    /** Public download address of a file in the project's Storage bucket. [version] is raised when the picture is redrawn. */
+    private fun storageUrl(path: String, version: Int?): String {
         val bucket = FirebaseApp.getInstance().options.storageBucket ?: DEFAULT_BUCKET
-        return "https://firebasestorage.googleapis.com/v0/b/$bucket/o/${Uri.encode(path)}?alt=media"
+        return "https://firebasestorage.googleapis.com/v0/b/$bucket/o/${Uri.encode(path)}?alt=media${PictureVersions.suffix(version)}"
     }
 
     private companion object {

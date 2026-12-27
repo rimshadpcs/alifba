@@ -233,7 +233,7 @@ class CollectionStore(private val context: Context) {
         if (all) {
             prefs.edit().putBoolean(key, true).apply()
             if (collection.finalBadgeId.isNotEmpty()) {
-                (context.applicationContext as? Application)?.let { JourneyAchievements(it).award(listOf(collection.finalBadgeId)) }
+                (context.applicationContext as? Application)?.let { JourneyAchievements(it).award(listOf(collection.finalBadgeId), collection.title) }
             }
         }
         return CollectionLoaded(collection, chapterStates(collection.chapters, existing, earned), justCompleted = all && !alreadyAwarded)
@@ -286,7 +286,8 @@ fun ActivityCollectionScreen(
 ) {
     val context = LocalContext.current
     val subscriptionViewModel: SubscriptionViewModel = hiltViewModel()
-    val isPremium by subscriptionViewModel.isPremium.collectAsState()
+    val paid by subscriptionViewModel.isPremium.collectAsState()
+    val isPremium = paid || PLAY_OPEN_ALL
     var loaded by remember(collectionId) { mutableStateOf<CollectionLoaded?>(null) }
     var failed by remember(collectionId) { mutableStateOf(false) }
     var celebrate by remember(collectionId) { mutableStateOf(false) }
@@ -552,6 +553,7 @@ private fun CollectionCelebration(collection: ActivityCollection, alifbaFont: Fo
         contentAlignment = Alignment.Center
     ) {
         val arrived = arrive.value.coerceIn(0f, 1f)
+        val gift = remember(collection.finalBadgeId) { com.alifba.alifba.presenation.garden.MyGardenNews.gift(collection.finalBadgeId) } ?: com.alifba.alifba.presenation.garden.MyGardenNews.newGift(collection.finalBadgeId)
         if (arrive.value > 0f) Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier
@@ -568,9 +570,11 @@ private fun CollectionCelebration(collection: ActivityCollection, alifbaFont: Fo
             Box(modifier = Modifier.padding(vertical = 2.dp).size(128.dp), contentAlignment = Alignment.Center) {
                 // The sun beams turning behind it, as on every badge the child earns
                 BadgeRays(Modifier.requiredSize(180.dp))
-                AsyncImage(model = badgeUrl(collection.finalBadgeId), contentDescription = collection.finalBadgeLabel, modifier = Modifier.size(100.dp))
+                // What it gives the child's garden, in the badge's place
+                if (gift != null) com.alifba.alifba.presenation.garden.GardenThingPicture(gift, Modifier.size(118.dp))
+                else AsyncImage(model = badgeUrl(collection.finalBadgeId), contentDescription = collection.finalBadgeLabel, modifier = Modifier.size(100.dp))
             }
-            Text(collection.finalBadgeLabel, fontFamily = alifbaFont, fontWeight = FontWeight.Bold, fontSize = 18.sp, color = activityInk, textAlign = TextAlign.Center)
+            Text(gift?.let { "For your garden: " + com.alifba.alifba.presenation.garden.MyGardenKeeper.table.name(it) } ?: collection.finalBadgeLabel, fontFamily = alifbaFont, fontWeight = FontWeight.Bold, fontSize = 18.sp, color = activityInk, textAlign = TextAlign.Center)
             Spacer(Modifier.height(8.dp))
             Text(
                 CollectionCopy.COMPLETE_BUTTON, fontFamily = alifbaFont, fontWeight = FontWeight.Bold, fontSize = 17.sp, color = Color.White,

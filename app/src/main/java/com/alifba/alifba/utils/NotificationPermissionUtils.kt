@@ -33,65 +33,6 @@ fun Context.shouldAskNotifications(): Boolean {
 
 
 /**
- * Composable Rationale Dialog explaining the benefits of enabling notifications.
- */
-@Composable
-fun NotificationPermissionRationale(
-    onDismiss: () -> Unit,
-    onAccept: () -> Unit
-) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        // Set a light background for the dialog
-        containerColor = white,
-        // Slight elevation to differentiate from the background
-        tonalElevation = 4.dp,
-        title = {
-            Text(
-                text = "Enable Notifications",
-                // Use a larger title style and a primary color for emphasis
-                style = MaterialTheme.typography.titleLarge,
-                color = black
-            )
-        },
-        text = {
-            Text(
-                text = "Alifba wants to send you daily reminders on lessons.",
-                // Use a body style and a lighter on-surface color variant
-                style = MaterialTheme.typography.bodyLarge,
-                color = black
-            )
-        },
-        confirmButton = {
-            TextButton(
-                onClick = onAccept,
-                // Make the 'Yes' button stand out with the primary color
-                colors = ButtonDefaults.textButtonColors(
-                    containerColor = lightNavyBlue,
-                    contentColor = white
-                )
-            ) {
-                Text("Yes")
-            }
-        },
-        dismissButton = {
-            TextButton(
-                onClick = onDismiss,
-                // Use a secondary or surface variant color for the 'No' button
-                colors = ButtonDefaults.textButtonColors(
-                    containerColor = lightRed,
-                    contentColor = white
-                )
-            ) {
-                Text("No")
-            }
-        }
-    )
-}
-
-
-
-/**
  * Actual function that requests notification permission on Android 13+.
  * On older Android versions, no permission needed for push notifications.
  */

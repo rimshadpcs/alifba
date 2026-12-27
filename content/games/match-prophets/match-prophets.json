@@ -1,6 +1,7 @@
 {
   "type": "match-lines",
   "version": 3,
+  "artVersion": 2,
   "premium": true,
   "storagePath": "games/match-prophets/v1/",
   "cardArt": "match-prophets",

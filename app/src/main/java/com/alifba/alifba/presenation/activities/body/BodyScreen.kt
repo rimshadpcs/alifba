@@ -104,6 +104,9 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
+import com.alifba.alifba.presenation.activities.ScenePictures
+import com.alifba.alifba.presenation.activities.firstPictures
+import com.alifba.alifba.presenation.activities.laterPictures
 import com.alifba.alifba.presenation.activities.CloseButton
 import com.alifba.alifba.presenation.activities.activityInk
 import com.alifba.alifba.presenation.activities.books.Book
@@ -244,8 +247,11 @@ fun BodyScreen(activityId: String, alifbaFont: FontFamily, isTablet: Boolean, on
             null
         }
         if (loaded == null) { failed = true; return@LaunchedEffect }
+        // Its pictures first, behind the spinner, so the place comes up whole
+        ScenePictures.ready(context, loaded.firstPictures)
         progress = store.load(activityId)
         body = loaded
+        ScenePictures.fetchAhead(context, loaded.laterPictures)
         // The explorer first, while there's none; then the intro, the first time only, just before the first touch
         val wantsIntro = !store.introSeen(activityId) && progress.found.isEmpty() && !progress.finaleDone && loaded.introLines.isNotEmpty()
         if (progress.character == null) { introAfterChoosing = wantsIntro; chooserSkin = false; chooserFromRoom = false; chooser = true }
@@ -497,7 +503,7 @@ fun BodyScreen(activityId: String, alifbaFont: FontFamily, isTablet: Boolean, on
         if (p.badge != a.badgeId && a.badgeId.isNotEmpty()) {
             p = p.copy(badge = a.badgeId)
             celebrate = true
-            scope.launch { (context.applicationContext as? Application)?.let { JourneyAchievements(it).award(listOf(a.badgeId)) } }
+            scope.launch { (context.applicationContext as? Application)?.let { JourneyAchievements(it).award(listOf(a.badgeId), a.title) } }
         }
         save(p)
     }

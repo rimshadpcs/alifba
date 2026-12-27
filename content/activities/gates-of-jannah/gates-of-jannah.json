@@ -1,6 +1,7 @@
 {
   "type": "gates",
   "version": 5,
+  "artVersion": 3,
   "premium": true,
   "storagePath": "activities/gates-of-jannah/v2/",
   "cardArt": "gates-of-jannah",

@@ -8,24 +8,26 @@ import java.util.Currency
 import java.util.Locale
 import kotlin.math.roundToInt
 
-/** Where the paywall was opened from; picks the banner, the title and the skip link */
+/** The skip link on every paywall, and on the Why Alifba page before it */
+internal const val PaywallSkipText = "Continue with limited features"
+
+/** Phones before Android 12L can't draw the heart hands, so they get a heart instead of an empty box */
+private val heartHands: String by lazy { if (android.graphics.Paint().hasGlyph("🫶")) "🫶" else "💛" }
+
+/** The paywall buttons' words with two happy hands at the end. TalkBack should get the plain words instead. */
+internal fun cheer(title: String): String = "$title $heartHands🙌"
+
+/** Where the paywall was opened from; picks the banner and the title */
 enum class PaywallVariant(val analyticsName: String) {
     Onboarding("onboarding"),
     AddProfile("add_profile"),
     Lessons("lessons"),
     Stories("stories"),
-    Games("games");
+    Games("games"),
+    /** A locked letter in the Write tab */
+    Letters("letters");
 
     val isTrigger: Boolean get() = this != Onboarding
-
-    val skipText: String
-        get() = when (this) {
-            Onboarding -> "Continue with limited access"
-            AddProfile -> "Not now, keep one profile"
-            Lessons -> "Not now, back to free lessons"
-            Stories -> "Not now, back to free stories"
-            Games -> "Not now, back to free activities"
-        }
 
     /** Title as (plain text before, highlighted text, plain text after) */
     fun title(name: PaywallName): Triple<String, String, String> = when (this) {
@@ -34,6 +36,7 @@ enum class PaywallVariant(val analyticsName: String) {
         Lessons -> Triple("Keep ${name.possessive(sentenceStart = false)} ", "path going", "")
         Stories -> Triple("Listen to ", "every story", "")
         Games -> Triple("Play ", "every activity", "")
+        Letters -> Triple("Write ", "all 28 letters", "")
     }
 
     val subtitle: String
@@ -43,6 +46,7 @@ enum class PaywallVariant(val analyticsName: String) {
             Lessons -> "Unlock every lesson, story and mini game."
             Stories -> "Every story, plus all lessons and mini games."
             Games -> "Every activity, plus all lessons and stories."
+            Letters -> "Every letter, plus all lessons, stories and games."
         }
 }
 
@@ -93,6 +97,22 @@ data class PaywallOffer(
             val pct = ((1.0 - y.amountMicros.toDouble() / (12.0 * m.amountMicros)) * 100).roundToInt()
             return pct.takeIf { it >= 1 }
         }
+
+    /** Twelve months of monthly, to cross out beside the yearly price; null when yearly saves nothing */
+    val yearlyFullPrice: String?
+        get() {
+            if (savePercent == null) return null
+            val m = monthly ?: return null
+            return formatMoney(m.amountMicros * 12 / 1_000_000.0, m.currencyCode)
+        }
+
+    /** The big word on the picture for [plan]: FREE! while the free week can be claimed */
+    fun sticker(plan: PaywallPlan): Pair<String, String> = when (plan) {
+        PaywallPlan.Yearly -> trialDays?.let { "FREE!" to "TRY $it DAYS" }
+            ?: ("BEST\nVALUE" to (savePercent?.let { "SAVE $it%" } ?: "ONE YEAR"))
+        PaywallPlan.Monthly -> "START\nTODAY" to "CANCEL ANYTIME"
+        PaywallPlan.Lifetime -> "YOURS\nFOREVER" to "PAY ONCE"
+    }
 
     /** The yearly price spread over 12 months, in the store's currency */
     val yearlyPerMonth: String?

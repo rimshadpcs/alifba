@@ -5,13 +5,7 @@ import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.StrokeCap
-import coil.request.ImageRequest
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.ui.graphics.ColorMatrix
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.foundation.Image
-import coil.compose.AsyncImagePainter
-import coil.compose.rememberAsyncImagePainter
 import kotlin.math.atan2
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.graphics.graphicsLayer
@@ -525,15 +519,9 @@ internal const val SAY_LESS = "Show less"
  * and the success haptic. It happens once; after that the stamp just sits there.
  */
 @Composable
-internal fun StampStep(pressed: Boolean, imageUrl: String, compact: Boolean, alifbaFont: FontFamily, onPress: () -> Unit) {
-    // The stamp's own picture, once it has loaded; until then (or with none) a gold star stands in
-    // Asked for at its own size: without that the loader waits to be drawn before it starts, and
-    // the picture is not drawn until it has loaded, so it would never arrive
-    val artContext = androidx.compose.ui.platform.LocalContext.current
-    val art = rememberAsyncImagePainter(
-        remember(imageUrl) { ImageRequest.Builder(artContext).data(imageUrl).size(coil.size.Size.ORIGINAL).build() }
-    )
-    val hasArt = art.state is AsyncImagePainter.State.Success
+internal fun StampStep(pressed: Boolean, compact: Boolean, alifbaFont: FontFamily, gift: String? = null, onPress: () -> Unit) {
+    // [gift]: what it gives the child's garden; the stamp turns into it when pressed. With none it stays a gold star.
+    val hasArt = gift != null && pressed
     val stampFeedback = rememberStepFeedback()
     val stampContext = androidx.compose.ui.platform.LocalContext.current
     val haptics = LocalHapticFeedback.current
@@ -583,14 +571,7 @@ internal fun StampStep(pressed: Boolean, imageUrl: String, compact: Boolean, ali
                     },
                 contentAlignment = Alignment.Center
             ) {
-                // The picture is always in the tree, or it would never start loading; it is
-                // invisible until it has arrived. Pale and grey until pressed, then full colour.
-                Image(
-                    painter = art, contentDescription = null,
-                    alpha = if (!hasArt) 0f else if (pressed) 1f else 0.55f,
-                    colorFilter = if (pressed) null else ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0f) }),
-                    modifier = Modifier.fillMaxSize()
-                )
+                if (gift != null && pressed) com.alifba.alifba.presenation.garden.GardenThingPicture(gift, Modifier.fillMaxSize())
                 if (!hasArt) {
                     Icon(
                         Icons.Rounded.Star, contentDescription = null,
@@ -600,6 +581,16 @@ internal fun StampStep(pressed: Boolean, imageUrl: String, compact: Boolean, ali
                 }
             }
             if (hint.visible && !pressed) HintHandIcon(Modifier.align(Alignment.Center).offset(x = 34.dp, y = 34.dp))
+        }
+        if (pressed) Column(
+            Modifier.shadow(3.dp, CircleShape).background(Color.White, CircleShape).padding(horizontal = 18.dp, vertical = 6.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            if (gift != null) Text(com.alifba.alifba.presenation.garden.FOR_GARDEN, fontFamily = alifbaFont, fontSize = 14.sp, lineHeight = 17.sp, color = journeyInk)
+            Text(
+                gift?.let { com.alifba.alifba.presenation.garden.MyGardenKeeper.table.name(it) } ?: com.alifba.alifba.presenation.activities.safari.SafariCopy.WELL_DONE,
+                fontFamily = alifbaFont, fontWeight = FontWeight.Bold, fontSize = 18.sp, lineHeight = 22.sp, color = journeyInk
+            )
         }
     }
 }

@@ -1,5 +1,6 @@
 package com.alifba.alifba.presenation.activities.body
 
+import com.alifba.alifba.presenation.activities.PictureVersions
 import android.content.Context
 import android.util.Log
 import androidx.compose.ui.geometry.Offset
@@ -124,6 +125,7 @@ data class Body(
 
     companion object {
         fun fromFirestore(id: String, data: Map<String, Any?>): Body? {
+            PictureVersions.note(data)
             if (data["type"] != BODY_TYPE) return null
             fun str(m: Map<*, *>?, k: String) = m?.get(k) as? String
             fun int(m: Map<*, *>?, k: String) = (m?.get(k) as? Number)?.toInt()

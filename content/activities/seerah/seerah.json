@@ -20,13 +20,6 @@
       "scene": "scenes/birth.webp", "land": "valley",
       "steps": [
         {
-          "id": "madinah-0", "type": "sail", "narration": {
-              "intro_0": { "tts": "Cross the desert with the caravan, all the way to المَدِينَة!", "audio": "audio/madinah-0_intro_0.mp3" }
-            },
- 
-          "fromAge": 53, "toAge": 53, "intro": "Cross the desert with the caravan, all the way to Madinah!", "mode": "caravan"
-        },
-        {
           "id": "birth-1", "type": "explain", "narration": {
               "lines_0": { "tts": "Our journey begins in مَكَّة, more than one thousand four hundred years ago.", "audio": "audio/birth-1_lines_0.mp3" },
               "lines_1": { "tts": "مُحَمَّد صَلَّى اللَّهُ عَلَيْهِ وَسَلَّم was born in a year called the Year of the Elephant.", "audio": "audio/birth-1_lines_1.mp3" }
@@ -586,6 +579,13 @@
       "virtue": { "id": "brotherhood", "label": "Brotherhood" },
       "scene": "scenes/madinah.webp", "land": "oasis",
       "steps": [
+        {
+          "id": "madinah-0", "type": "sail", "narration": {
+              "intro_0": { "tts": "Cross the desert with the caravan, all the way to المَدِينَة!", "audio": "audio/madinah-0_intro_0.mp3" }
+            },
+ 
+          "fromAge": 53, "toAge": 53, "intro": "Cross the desert with the caravan, all the way to Madinah!", "mode": "caravan"
+        },
         {
           "id": "madinah-1", "type": "explain", "narration": {
               "lines_0": { "tts": "On the way, he stopped at قُبَاء and built the very first مَسْجِد in Islam.", "audio": "audio/madinah-1_lines_0.mp3" }

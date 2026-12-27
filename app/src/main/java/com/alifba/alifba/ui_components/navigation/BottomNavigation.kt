@@ -82,6 +82,18 @@ fun BottomNavigationBar(
                 }
             )
 
+            // Write — single icon asset (write.png), same pill selection treatment.
+            NavItem(
+                icon = R.drawable.write,
+                label = stringResource(id = R.string.write),
+                isSelected = currentDestination == BottomNavDestination.Write,
+                isTablet = isTablet,
+                onClick = {
+                    SoundEffectManager.playClickSound()
+                    onDestinationClick(BottomNavDestination.Write)
+                }
+            )
+
             // Activities (Play) — single icon asset (activities.png), same pill selection treatment.
             NavItem(
                 icon = R.drawable.activities,
@@ -218,6 +230,7 @@ private val navTextInactive = Color(0xFF9E9E9E)
 
 enum class BottomNavDestination {
     Home,
+    Write,
     Stories,
     Activities,
     Account

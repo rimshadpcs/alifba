@@ -35,7 +35,6 @@ import com.alifba.alifba.presenation.chapters.ChaptersViewModel
 import com.alifba.alifba.presenation.chapters.layout.LevelInfoScreen
 import com.alifba.alifba.presenation.lessonScreens.LessonScreenViewModel
 import com.alifba.alifba.presenation.lessonScreens.LessonScreen
-import com.alifba.alifba.presenation.lessonScreens.BadgeEarnedScreen
 import com.alifba.alifba.presenation.home.HomeViewModel
 import com.alifba.alifba.presenation.home.layout.profile.ChangeAvatarScreen
 import com.alifba.alifba.presenation.home.layout.HomeScreen
@@ -44,7 +43,6 @@ import com.alifba.alifba.presenation.home.layout.HomeTopBar
 import com.alifba.alifba.ui_components.dialogs.ParentGate
 import com.alifba.alifba.presenation.home.layout.profile.ProfileScreenWithNavigation
 import com.alifba.alifba.presenation.home.layout.ProfileViewModel
-import com.alifba.alifba.presenation.home.layout.profile.AllBadgesScreen
 import com.alifba.alifba.presenation.home.layout.settings.AccountScreen
 import com.alifba.alifba.presenation.home.layout.settings.SubscriptionDetailsScreen
 import com.alifba.alifba.presenation.home.layout.settings.SettingsScreen
@@ -216,9 +214,6 @@ fun AlifbaMainScreen(lessonViewModel: LessonScreenViewModel, homeViewModel: Home
                     }
                 )
             }
-            composable("allBadges") {
-                AllBadgesScreen(navController = navController, profileViewModel = profileViewModel)
-            }
             // Removed lessonPathScreen route - chapters are now displayed directly in HomeScreen
             composable("lessonScreen/{lessonId}/{levelId}") { backStackEntry ->
                 val lessonId = backStackEntry.arguments?.getString("lessonId")?.toIntOrNull()
@@ -232,12 +227,6 @@ fun AlifbaMainScreen(lessonViewModel: LessonScreenViewModel, homeViewModel: Home
                         navController.navigate("homeScreen")
                     },
                     viewModel = lessonViewModel,
-                    chaptersViewModel = chaptersViewModel
-                )
-            }
-            composable("badgeEarned") {
-                BadgeEarnedScreen(
-                    navController = navController,
                     chaptersViewModel = chaptersViewModel
                 )
             }
@@ -282,29 +271,6 @@ fun AlifbaMainScreenPreview(authViewModel: AuthViewModel) {
         )
     }
 }
-@Composable
-fun LottieAnimationScreen() {
-    val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.skybackground))
-
-    Box(modifier = Modifier.fillMaxSize()) {
-        // Background Image
-        Image(
-            painter = painterResource(id = R.drawable.homebg), // Ensure this resource is available
-            contentDescription = "Background Image",
-            modifier = Modifier.fillMaxSize(),
-            contentScale = ContentScale.Crop // This scales the image to fill the size of its container
-        )
-
-        // Lottie Animation
-//        LottieAnimation(
-//            composition = composition,
-//            iterations = LottieConstants.IterateForever,
-//            modifier = Modifier.fillMaxSize() // Ensures the Lottie animation covers the full area of the box
-//        )
-    }
-}
-
-
 @Composable
 fun MockHomeScreen() {
     // This is a placeholder for preview purposes, adjust as needed.

@@ -1,5 +1,6 @@
 package com.alifba.alifba.presenation.activities.gates
 
+import com.alifba.alifba.presenation.activities.PictureVersions
 import android.content.Context
 import android.util.Log
 import com.alifba.alifba.presenation.activities.books.BookQuestion
@@ -103,6 +104,7 @@ data class GatesActivity(
 
     companion object {
         fun fromFirestore(id: String, data: Map<String, Any?>): GatesActivity? {
+            PictureVersions.note(data)
             if (data["type"] != GATES_TYPE) return null
             fun str(m: Map<*, *>?, k: String) = m?.get(k) as? String
             fun strs(v: Any?) = (v as? List<*>).orEmpty().filterIsInstance<String>()

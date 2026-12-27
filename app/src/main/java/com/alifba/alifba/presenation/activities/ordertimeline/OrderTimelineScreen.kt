@@ -75,6 +75,7 @@ import androidx.compose.ui.unit.sp
 import com.alifba.alifba.R
 import com.alifba.alifba.presenation.activities.activityInk
 import com.alifba.alifba.presenation.activities.journey.JourneyAudio
+import com.alifba.alifba.presenation.activities.journey.SpriteImages
 import com.alifba.alifba.presenation.activities.journey.drawNamedSprite
 import com.alifba.alifba.presenation.activities.play.PlayCelebration
 import com.alifba.alifba.presenation.activities.play.PlayCopy
@@ -251,6 +252,7 @@ fun OrderTimelineScreen(
     onClose: () -> Unit
 ) {
     val context = LocalContext.current
+    SpriteImages.init(context) // the stickers are bundled pictures
     val scope = rememberCoroutineScope()
     val store = remember { OrderTimelineStore(context) }
     val theme = CardTheme.JOURNEY
@@ -344,7 +346,7 @@ fun OrderTimelineScreen(
             if (last) {
                 celebrating = true
                 sounds.play(OrderSound.FINISH)
-                store.recordCompleted(g.id)
+                store.recordCompleted(g.id, g.title)
                 line = OrderLine(++lines, g.doneText, g.doneAudio)
                 say(g.doneAudio)
                 delay(OrderTiming.END_CARD_AFTER_MS)
@@ -438,7 +440,7 @@ fun OrderTimelineScreen(
             }
             val g = game
             if (endCard && g != null) {
-                PlayEndCard(theme, alifbaFont, g.title, onPlayAgain = ::playAgain, onClose = onClose) {
+                PlayEndCard(theme, alifbaFont, g.title, onPlayAgain = ::playAgain, onClose = onClose, gameId = g.id) {
                     if (g.doneText.isNotBlank()) {
                         Text(g.doneText, fontFamily = alifbaFont, fontSize = 17.sp, lineHeight = 22.sp, color = activityInk, textAlign = TextAlign.Center)
                         Spacer(Modifier.height(12.dp))

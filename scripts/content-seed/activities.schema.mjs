@@ -28,6 +28,9 @@ const count = z.number().int().positive();
 const scenePath = z.string().regex(/^scenes\/([a-z0-9]+\/)?[a-z0-9-]+\.webp$/, 'use scenes/{stop id}.webp');
 
 // A position in the scene, as a fraction of its width and height (0,0 is the top-left corner)
+// Raised each time an activity's pictures are redrawn under the same names (upload-activity-art.mjs does it), so phones
+// that kept the old ones download them again. `version` would download every voice clip again too.
+const artVersion = z.number().int().min(1).optional();
 const point = z.object({ x: z.number().min(0).max(1), y: z.number().min(0).max(1) }).strict();
 
 export const stepTypes = ['explain', 'explore', 'say', 'stamp', 'trace', 'drag', 'dress', 'sort', 'throw', 'tap', 'hold', 'sail', 'walk', 'chop', 'wash', 'pour', 'cook'];
@@ -264,6 +267,7 @@ const duplicates = (values) => [...new Set(values.filter((v, i) => values.indexO
 export const journeySchema = z.object({
   type: z.literal('journey'),
   version: z.number().int().positive(),
+  artVersion,
   // What the content needs from the app. Raise CONTENT_FORMAT, and the apps' own number with it, whenever a change to the
   // content would not work in a build that has not got the matching code. A build older than a journey's format
   // tells the child to update the app, where an unmarked change would just fail. Left out: 1.
@@ -431,6 +435,7 @@ const badge = z.object({ id: activityId, label: text }).strict();
 export const collectionSchema = z.object({
   type: z.literal('collection'),
   version: z.number().int().positive(),
+  artVersion,
   storagePath: z.string().regex(/^activities\/[a-z0-9_]+\/v\d+\/$/, 'use activities/{activity id}/v{n}/'),
   cardArt: text,
   title: text,
@@ -493,6 +498,7 @@ const safariClip = z.object({ tts: z.string(), audio: z.string().optional() }).s
 export const safariSchema = z.object({
   type: z.literal('safari'),
   version: z.number().int().positive(),
+  artVersion,
   premium: z.boolean(),
   storagePath: z.string().regex(/^activities\/[a-z0-9]+(-[a-z0-9]+)*\/v\d+\/$/, 'use activities/{activity id}/v{n}/'),
   cardArt: text,
@@ -556,6 +562,7 @@ const voyageClip = z.object({ tts: z.string(), audio: z.string().optional() }).s
 export const voyageSchema = z.object({
   type: z.literal('voyage'),
   version: z.number().int().positive(),
+  artVersion,
   format: z.number().int().min(1).max(CONTENT_FORMAT).optional(),
   premium: z.boolean(),
   storagePath: z.string().regex(/^activities\/[a-z0-9]+(-[a-z0-9]+)*\/v\d+\/$/, 'use activities/{activity id}/v{n}/'),
@@ -627,6 +634,7 @@ export const voyageSchema = z.object({
 export const gardenSchema = z.object({
   type: z.literal('garden'),
   version: z.number().int().positive(),
+  artVersion,
   premium: z.boolean(),
   storagePath: z.string().regex(/^activities\/[a-z0-9]+(-[a-z0-9]+)*\/v\d+\/$/, 'use activities/{activity id}/v{n}/'),
   cardArt: text,
@@ -681,6 +689,7 @@ export const KITCHEN_PLACES = ['fruit', 'stove', 'bread', 'cupboard', 'oven', 'd
 export const kitchenSchema = z.object({
   type: z.literal('kitchen'),
   version: z.number().int().positive(),
+  artVersion,
   // As a journey's: a build older than this shows "Please update Alifba" in place of the kitchen
   format: z.number().int().min(1).max(CONTENT_FORMAT).optional(),
   premium: z.boolean(),
@@ -754,6 +763,7 @@ const gatesArt = z.string().regex(/^art\/[a-z0-9_/-]+\.webp$/, 'a picture in art
 export const gatesSchema = z.object({
   type: z.literal('gates'),
   version: z.number().int().positive(),
+  artVersion,
   premium: z.boolean(),
   storagePath: z.string().regex(/^activities\/[a-z0-9]+(-[a-z0-9]+)*\/v\d+\/$/, 'use activities/{activity id}/v{n}/'),
   cardArt: text,
@@ -841,6 +851,7 @@ export const PLAYGROUND_ART = ['landscape', 'skyDome', 'fieldDry', 'fieldGreen',
 export const playgroundSchema = z.object({
   type: z.literal('playground'),
   version: z.number().int().positive(),
+  artVersion,
   premium: z.boolean(),
   storagePath: z.string().regex(/^activities\/[a-z0-9]+(-[a-z0-9]+)*\/v\d+\/$/, 'use activities/{activity id}/v{n}/'),
   cardArt: text,
@@ -930,6 +941,7 @@ const treasureInteraction = z.discriminatedUnion('type', [
 export const treasureRoomSchema = z.object({
   type: z.literal('treasure-room'),
   version: z.number().int().positive(),
+  artVersion,
   premium: z.boolean(),
   storagePath: z.string().regex(/^activities\/[a-z0-9]+(-[a-z0-9]+)*\/v\d+\/$/, 'use activities/{activity id}/v{n}/'),
   cardArt: text,
@@ -1026,6 +1038,7 @@ const workshopInteraction = z.discriminatedUnion('type', [
 export const workshopSchema = z.object({
   type: z.literal('workshop'),
   version: z.number().int().positive(),
+  artVersion,
   premium: z.boolean(),
   storagePath: z.string().regex(/^activities\/[a-z0-9]+(-[a-z0-9]+)*\/v\d+\/$/, 'use activities/{activity id}/v{n}/'),
   cardArt: text,
@@ -1151,6 +1164,7 @@ const skyInteraction = z.discriminatedUnion('type', [
 export const skySchema = z.object({
   type: z.literal('sky'),
   version: z.number().int().positive(),
+  artVersion,
   premium: z.boolean(),
   storagePath: z.string().regex(/^activities\/[a-z0-9]+(-[a-z0-9]+)*\/v\d+\/$/, 'use activities/{activity id}/v{n}/'),
   cardArt: text,
@@ -1236,6 +1250,7 @@ const bodyInteraction = z.discriminatedUnion('type', [
 export const bodySchema = z.object({
   type: z.literal('body'),
   version: z.number().int().positive(),
+  artVersion,
   premium: z.boolean(),
   storagePath: z.string().regex(/^activities\/[a-z0-9]+(-[a-z0-9]+)*\/v\d+\/$/, 'use activities/{activity id}/v{n}/'),
   cardArt: text,

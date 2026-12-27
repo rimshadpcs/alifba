@@ -88,6 +88,9 @@ import com.alifba.alifba.presenation.home.layout.ProfileViewModel
 import com.alifba.alifba.presenation.stories.AudioPlayerViewModel
 import com.alifba.alifba.ui_components.dialogs.DailyLessonLimitDialog
 import com.alifba.alifba.utils.ReminderPreferences
+import com.alifba.alifba.presenation.garden.MyGardenKeeper
+import com.alifba.alifba.presenation.garden.MyGardenLinks
+import com.alifba.alifba.presenation.garden.MyGardenNews
 import com.alifba.alifba.utils.QaMode
 import com.alifba.alifba.presenation.paywall.LessonProgressPrompt
 import com.alifba.alifba.presenation.paywall.LessonProgressSummary
@@ -356,7 +359,6 @@ fun HomeScreen(
 
     // Observe badges from ChaptersViewModel (where badge awarding logic exists)
     val earnedBadges by chaptersViewModel.badgeEarnedEvent.collectAsState()
-    var didNavigateToBadges by remember { mutableStateOf(false) }
 
     // Track the currently selected chapter (for the bottom sheet)
     var selectedChapter by remember { mutableStateOf<Chapter?>(null) }
@@ -386,32 +388,32 @@ fun HomeScreen(
         chaptersViewModel.clearReviewPromptTrigger()
     }
 
-    // Back from a lesson: the progress page, unless the badge screen comes first (it returns
-    // to a fresh Home, which runs this again)
+    // Back from a lesson: the progress page, after the garden's new plant has been shown. If the
+    // child goes to the garden with it, this runs when they come back to the Learn tab.
     val parentAccountForProgress by profileViewModel.parentAccountState.collectAsState()
-    val earnedBadgeList by profileViewModel.earnedBadges.collectAsState()
     val pendingProgressChapter = LessonProgressPrompt.pendingChapterId
     val completionInFlight by chaptersViewModel.completionInFlight.collectAsState()
-    LaunchedEffect(pendingProgressChapter, earnedBadges, chapters, completionInFlight) {
+    LaunchedEffect(pendingProgressChapter, earnedBadges, chapters, completionInFlight, MyGardenNews.waiting, MyGardenNews.lesson) {
         val chapterId = pendingProgressChapter ?: return@LaunchedEffect
-        // Wait until the lesson is saved and its badges checked: any new badges get their own
-        // screen first, and this runs again on the fresh Home it returns to
-        if (completionInFlight || earnedBadges.isNotEmpty() || chapters.isEmpty() || lessonProgress != null) return@LaunchedEffect
+        // Wait until the lesson is saved and its new plant has been seen
+        if (completionInFlight || MyGardenNews.waiting || MyGardenNews.lesson != null || earnedBadges.isNotEmpty() || chapters.isEmpty() || lessonProgress != null) return@LaunchedEffect
         // Let the profile listener catch up with the new badges, quizzes and XP
         kotlinx.coroutines.delay(600)
-        if (chaptersViewModel.completionInFlight.value || chaptersViewModel.badgeEarnedEvent.value.isNotEmpty()) return@LaunchedEffect
+        if (MyGardenNews.waiting || MyGardenNews.lesson != null || chaptersViewModel.completionInFlight.value || chaptersViewModel.badgeEarnedEvent.value.isNotEmpty()) return@LaunchedEffect
+        // Read before the chapter is cleared: clearing it ends this effect at its next wait
+        val child = profileViewModel.currentChildProfile.value
+        val garden = child?.let { MyGardenKeeper.earned(it.profileId, it.chaptersCompleted, it.earnedBadges) }.orEmpty()
         LessonProgressPrompt.pendingChapterId = null
         if (DEV_DISABLE_PAYWALL_AND_GATE || QaMode.enabled || isPremium) return@LaunchedEffect
         if (com.google.firebase.auth.FirebaseAuth.getInstance().currentUser?.isAnonymous != false) return@LaunchedEffect
-        val profile = profileViewModel.currentChildProfile.value ?: return@LaunchedEffect
+        val profile = child ?: return@LaunchedEffect
         val summary = LessonProgressPrompt.summary(
             chapterId = chapterId,
             chapters = chapters,
             completedIds = profile.chaptersCompleted,
             parentName = parentAccountForProgress?.parentName,
             childName = profile.childName,
-            earnedBadgeIds = profile.earnedBadges,
-            earnedBadges = earnedBadgeList,
+            garden = garden,
             quizzes = profile.quizzesAttended,
             xp = profile.xp
         ) ?: return@LaunchedEffect
@@ -420,17 +422,19 @@ fun HomeScreen(
         lessonProgress = summary
     }
 
-    LaunchedEffect(earnedBadges, lessonProgress) {
-        if (earnedBadges.isEmpty()) {
-            didNavigateToBadges = false
-        } else if (lessonProgress != null) {
-            // Never over the progress page: the badges wait until it closes
-        } else if (!didNavigateToBadges) {
-            didNavigateToBadges = true
-            navController.navigate("badgeEarned") {
-                launchSingleTop = true
-            }
-        }
+    // Badges are still earned and saved, but what the child is shown is their garden's new plant
+    LaunchedEffect(earnedBadges) { if (earnedBadges.isNotEmpty()) chaptersViewModel.clearBadgeEvent() }
+
+    // A lesson the child asked to replay from their garden opens as if it was tapped here
+    LaunchedEffect(MyGardenLinks.lesson, chapters) {
+        val id = MyGardenLinks.lesson ?: return@LaunchedEffect
+        val index = chapters.indexOfFirst { it.id == id }
+        if (index < 0) return@LaunchedEffect
+        MyGardenLinks.lesson = null
+        if (!isPremium && index > 2) {
+            lockedChapter = chapters[index]
+            showPremiumUnlock = true
+        } else selectedChapter = chapters[index]
     }
 
     // If a chapter is selected, show a bottom sheet
@@ -493,19 +497,20 @@ fun HomeScreen(
                                 // "Unlock every lesson", past the parent gate) the paywall.
                                 // Straight to the paywall before any free lesson is done.
                                 val profile = profileViewModel.currentChildProfile.value
-                                val summary = profile?.let {
-                                    LessonProgressPrompt.current(
-                                        chapters = chapters,
-                                        completedIds = it.chaptersCompleted,
-                                        parentName = parentAccountForProgress?.parentName,
-                                        childName = it.childName,
-                                        earnedBadgeIds = it.earnedBadges,
-                                        earnedBadges = earnedBadgeList,
-                                        quizzes = it.quizzesAttended,
-                                        xp = it.xp
-                                    )
+                                coroutineScope.launch {
+                                    val summary = profile?.let {
+                                        LessonProgressPrompt.current(
+                                            chapters = chapters,
+                                            completedIds = it.chaptersCompleted,
+                                            parentName = parentAccountForProgress?.parentName,
+                                            childName = it.childName,
+                                            garden = MyGardenKeeper.earned(it.profileId, it.chaptersCompleted, it.earnedBadges),
+                                            quizzes = it.quizzesAttended,
+                                            xp = it.xp
+                                        )
+                                    }
+                                    if (summary != null) lessonProgress = summary else showPremiumUnlock = true
                                 }
-                                if (summary != null) lessonProgress = summary else showPremiumUnlock = true
                             } else if (chapter.isUnlocked || chapter.isCompleted) {
                                 coroutineScope.launch {
                                     // Only "new" lesson/story chapters count toward the daily limit.
@@ -935,7 +940,7 @@ fun getAvatarImages(avatarName: String): Int {
         "Imamoth" -> R.drawable.imamoth
         "Khilafox" -> R.drawable.khilafox
         "Shukraf" -> R.drawable.shukraf
-        "Jannahbee" -> R.drawable.jannahbee
+        "Jannah Bee", "Jannahbee" -> R.drawable.jannahbee
         "Qadragon" -> R.drawable.qadragon
         "Sabracorn" -> R.drawable.sabracorn
         "Sadiqling" -> R.drawable.sadiqling
@@ -952,13 +957,3 @@ sealed class DownloadState {
     object Error : DownloadState()
 }
 
-// Keep this function for backward compatibility if needed elsewhere
-@Composable
-fun HomeScreenLegacy(
-    viewModel: HomeViewModel,
-    navController: NavController,
-    isUserLoggedIn: Boolean
-) {
-    // This is the old implementation with level selection
-    // Can be removed once all references are updated
-}

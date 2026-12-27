@@ -1,0 +1,2764 @@
+{
+ "about": "Made by garden-mock/export-rules.mjs. The same file in both apps.",
+ "thirstyDays": 2,
+ "dyingDays": 3,
+ "tasks": [
+  {
+   "id": "lesson:101",
+   "kind": "daisy",
+   "title": "Who is Allah?"
+  },
+  {
+   "id": "lesson:102",
+   "kind": "poppy",
+   "title": "Allah Sees and Hears Everything"
+  },
+  {
+   "id": "lesson:103",
+   "kind": "dandelion",
+   "title": "Prophet Nuh’s Ark"
+  },
+  {
+   "id": "lesson:104",
+   "kind": "tulip",
+   "title": "Allah’s Beautiful Creations"
+  },
+  {
+   "id": "lesson:105",
+   "kind": "aster",
+   "title": "Be Grateful: Everything is a Gift from Allah"
+  },
+  {
+   "id": "lesson:106",
+   "kind": "blueberry",
+   "title": "Prophet Yunus and the Whale"
+  },
+  {
+   "id": "lesson:107",
+   "kind": "sunflower",
+   "title": "Islam and Muslims"
+  },
+  {
+   "id": "lesson:108",
+   "kind": "waterlily",
+   "title": "The Five Pillars of Islam"
+  },
+  {
+   "id": "lesson:109",
+   "kind": "forget",
+   "title": "Prophet Musa and the Parting of the Sea"
+  },
+  {
+   "id": "lesson:110",
+   "kind": "marigold",
+   "title": "The Qur’an: Allah’s Special Book"
+  },
+  {
+   "id": "lesson:111",
+   "kind": "iris",
+   "title": "Pillars of Iman (Faith): Part 1"
+  },
+  {
+   "id": "lesson:112",
+   "kind": "rose",
+   "title": "Pillars of Iman (Faith): Part 2"
+  },
+  {
+   "id": "lesson:113",
+   "kind": "pansy",
+   "title": "Sulaiman and the Ants"
+  },
+  {
+   "id": "lesson:114",
+   "kind": "daffodil",
+   "title": "Duas for Kids: Simple Prayers We Say"
+  },
+  {
+   "id": "lesson:115",
+   "kind": "jasmine",
+   "title": "Duas for Kids (Part 2): Daily Remembrances"
+  },
+  {
+   "id": "lesson:116",
+   "kind": "lavender",
+   "title": "Prophet Dawood and the Giant"
+  },
+  {
+   "id": "lesson:117",
+   "kind": "carnation",
+   "title": "Good Manners Make Allah Happy"
+  },
+  {
+   "id": "lesson:118",
+   "kind": "strawberry",
+   "title": "Angels Watch Our Deeds"
+  },
+  {
+   "id": "lesson:119",
+   "kind": "cosmos",
+   "title": "The First Revelation"
+  },
+  {
+   "id": "lesson:120",
+   "kind": "bluebell",
+   "title": "Angels and Their Duties"
+  },
+  {
+   "id": "lesson:121",
+   "kind": "hydrangea",
+   "title": "Jannah: The Beautiful Place We All Want to Go"
+  },
+  {
+   "id": "lesson:122",
+   "kind": "crocus",
+   "title": "Prophet Ibrahim and Isma’il: Building the Kaaba"
+  },
+  {
+   "id": "lesson:123",
+   "kind": "lilium",
+   "title": "Our Special Prayer: Talking to Allah"
+  },
+  {
+   "id": "lesson:124",
+   "kind": "basil",
+   "title": "Halal and Haram: Simple Choices"
+  },
+  {
+   "id": "lesson:125",
+   "kind": "pampas",
+   "title": "Prophet Yusuf and the Well"
+  },
+  {
+   "id": "colouring:kind-hearts",
+   "kind": "pot1",
+   "title": "Colouring: Kind hearts"
+  },
+  {
+   "id": "stamp:little_chef_1",
+   "kind": "milkjug",
+   "title": "Sunnah kitchen: 4 recipes"
+  },
+  {
+   "id": "stamp:book_signs_nature",
+   "kind": "vane",
+   "title": "Signs in nature"
+  },
+  {
+   "id": "game:memory-masjid",
+   "kind": "pot5",
+   "title": "Memory: Masjid treasures"
+  },
+  {
+   "id": "stamp:zoo_desert",
+   "kind": "cactus",
+   "title": "Quran zoo: the desert"
+  },
+  {
+   "id": "stamp:hajj_umrah",
+   "kind": "pebbles",
+   "title": "Umrah, on the Hajj journey"
+  },
+  {
+   "id": "stamp:little_chef_2",
+   "kind": "honey",
+   "title": "Sunnah kitchen: 8 recipes"
+  },
+  {
+   "id": "colouring:nature",
+   "kind": "pot3",
+   "title": "Colouring: Nature"
+  },
+  {
+   "id": "stamp:zoo_garden",
+   "kind": "hive",
+   "title": "Quran zoo: the garden"
+  },
+  {
+   "id": "stamp:star_guide",
+   "kind": "telescope",
+   "title": "The night sky"
+  },
+  {
+   "id": "stamp:prophets_ch1",
+   "kind": "boatpot",
+   "title": "The first prophets"
+  },
+  {
+   "id": "stamps:wonders-of-water",
+   "kind": "paperboat",
+   "title": "Wonders of water: 2 seas",
+   "of": [
+    "water_coast",
+    "water_surface",
+    "water_underwater",
+    "water_deep"
+   ],
+   "need": 2
+  },
+  {
+   "id": "stamp:zoo_sky",
+   "kind": "birdbath",
+   "title": "Quran zoo: the sky"
+  },
+  {
+   "id": "colouring:ramadan-eid",
+   "kind": "pot4",
+   "title": "Colouring: Ramadan and Eid"
+  },
+  {
+   "id": "stamp:seerah_complete",
+   "kind": "bridge",
+   "title": "Seerah river"
+  },
+  {
+   "id": "stamp:little_hajji",
+   "kind": "tent",
+   "title": "The whole Hajj journey"
+  },
+  {
+   "id": "game:memory-water",
+   "kind": "pot8",
+   "title": "Memory: Wonders of water"
+  },
+  {
+   "id": "stamps:sunnah-garden",
+   "kind": "trellis",
+   "title": "Sunnah garden: 2 beds",
+   "of": [
+    "garden_trees",
+    "garden_vines",
+    "garden_herbs",
+    "garden_field"
+   ],
+   "need": 2
+  },
+  {
+   "id": "stamp:sunnah_chef",
+   "kind": "picnictable",
+   "title": "All of Sunnah kitchen"
+  },
+  {
+   "id": "stamp:prophets_ch2",
+   "kind": "well",
+   "title": "Ibrahim’s family"
+  },
+  {
+   "id": "stamp:zoo_farm",
+   "kind": "hay",
+   "title": "Quran zoo: the farm"
+  },
+  {
+   "id": "colouring:holy-places",
+   "kind": "pot0",
+   "title": "Colouring: Holy places"
+  },
+  {
+   "id": "game:memory-zoo",
+   "kind": "pot7",
+   "title": "Memory: Quran zoo"
+  },
+  {
+   "id": "stamp:umrah_done",
+   "kind": "jug",
+   "title": "Umrah journey"
+  },
+  {
+   "id": "stamp:zoo_hills",
+   "kind": "hollowlog",
+   "title": "Quran zoo: the hills"
+  },
+  {
+   "id": "stamp:jannah_wudu",
+   "kind": "basin",
+   "title": "Wudu ready"
+  },
+  {
+   "id": "game:match-prophets",
+   "kind": "pot10",
+   "title": "Prophets and their signs"
+  },
+  {
+   "id": "colouring:patterns",
+   "kind": "pot2",
+   "title": "Colouring: Patterns and prayer mats"
+  },
+  {
+   "id": "stamp:sunnah_gardener",
+   "kind": "barrow",
+   "title": "All of Sunnah garden"
+  },
+  {
+   "id": "stamp:book_jannah_gates",
+   "kind": "cushion2",
+   "title": "Gates of Jannah"
+  },
+  {
+   "id": "stamp:little_discoverer",
+   "kind": "sundial",
+   "title": "Muslim discoverers"
+  },
+  {
+   "id": "game:memory-ramadan",
+   "kind": "pot9",
+   "title": "Memory: Ramadan nights"
+  },
+  {
+   "id": "stamp:prophets_complete",
+   "kind": "storycorner",
+   "title": "All of the Prophets’ trail"
+  },
+  {
+   "id": "stamp:quran_facts",
+   "kind": "chest",
+   "title": "Amazing Quran"
+  },
+  {
+   "id": "game:memory-hajj",
+   "kind": "pot6",
+   "title": "Memory: Hajj journey"
+  },
+  {
+   "id": "stamp:water_explorer",
+   "kind": "fountain",
+   "title": "All of Wonders of water"
+  },
+  {
+   "id": "game:order-prophets",
+   "kind": "pot11",
+   "title": "Prophets in order"
+  },
+  {
+   "id": "stamp:body_wonders",
+   "kind": "hopscotch",
+   "title": "My amazing body"
+  },
+  {
+   "id": "letter:1",
+   "kind": "letter0",
+   "title": "The letter ا"
+  },
+  {
+   "id": "letter:2",
+   "kind": "letter1",
+   "title": "The letter ب"
+  },
+  {
+   "id": "letter:3",
+   "kind": "letter2",
+   "title": "The letter ت"
+  },
+  {
+   "id": "letter:4",
+   "kind": "letter3",
+   "title": "The letter ث"
+  },
+  {
+   "id": "letter:5",
+   "kind": "letter4",
+   "title": "The letter ج"
+  },
+  {
+   "id": "letter:6",
+   "kind": "letter5",
+   "title": "The letter ح"
+  },
+  {
+   "id": "letter:7",
+   "kind": "letter6",
+   "title": "The letter خ"
+  },
+  {
+   "id": "letter:8",
+   "kind": "letter7",
+   "title": "The letter د"
+  },
+  {
+   "id": "letter:9",
+   "kind": "letter8",
+   "title": "The letter ذ"
+  },
+  {
+   "id": "letter:10",
+   "kind": "letter9",
+   "title": "The letter ر"
+  },
+  {
+   "id": "letter:11",
+   "kind": "letter10",
+   "title": "The letter ز"
+  },
+  {
+   "id": "letter:12",
+   "kind": "letter11",
+   "title": "The letter س"
+  },
+  {
+   "id": "letter:13",
+   "kind": "letter12",
+   "title": "The letter ش"
+  },
+  {
+   "id": "letter:14",
+   "kind": "letter13",
+   "title": "The letter ص"
+  },
+  {
+   "id": "letter:15",
+   "kind": "letter14",
+   "title": "The letter ض"
+  },
+  {
+   "id": "letter:16",
+   "kind": "letter15",
+   "title": "The letter ط"
+  },
+  {
+   "id": "letter:17",
+   "kind": "letter16",
+   "title": "The letter ظ"
+  },
+  {
+   "id": "letter:18",
+   "kind": "letter17",
+   "title": "The letter ع"
+  },
+  {
+   "id": "letter:19",
+   "kind": "letter18",
+   "title": "The letter غ"
+  },
+  {
+   "id": "letter:20",
+   "kind": "letter19",
+   "title": "The letter ف"
+  },
+  {
+   "id": "letter:21",
+   "kind": "letter20",
+   "title": "The letter ق"
+  },
+  {
+   "id": "letter:22",
+   "kind": "letter21",
+   "title": "The letter ك"
+  },
+  {
+   "id": "letter:23",
+   "kind": "letter22",
+   "title": "The letter ل"
+  },
+  {
+   "id": "letter:24",
+   "kind": "letter23",
+   "title": "The letter م"
+  },
+  {
+   "id": "letter:25",
+   "kind": "letter24",
+   "title": "The letter ن"
+  },
+  {
+   "id": "letter:26",
+   "kind": "letter25",
+   "title": "The letter ه"
+  },
+  {
+   "id": "letter:27",
+   "kind": "letter26",
+   "title": "The letter و"
+  },
+  {
+   "id": "letter:28",
+   "kind": "letter27",
+   "title": "The letter ي"
+  },
+  {
+   "id": "mark:29",
+   "kind": "mushroom",
+   "title": "Fatha"
+  },
+  {
+   "id": "mark:30",
+   "kind": "rock",
+   "title": "Kasra"
+  },
+  {
+   "id": "mark:31",
+   "kind": "stump",
+   "title": "Damma"
+  },
+  {
+   "id": "mark:32",
+   "kind": "lantern",
+   "title": "Sukoon"
+  },
+  {
+   "id": "join:33",
+   "kind": "raspberry",
+   "title": "Baa’s group"
+  },
+  {
+   "id": "join:34",
+   "kind": "bench",
+   "title": "Jeem’s group"
+  },
+  {
+   "id": "join:35",
+   "kind": "shells",
+   "title": "Seen’s group"
+  },
+  {
+   "id": "join:36",
+   "kind": "fruitbasket",
+   "title": "Ain’s group"
+  },
+  {
+   "id": "join:37",
+   "kind": "herbbox",
+   "title": "Qaaf’s group"
+  },
+  {
+   "id": "join:38",
+   "kind": "sheaf",
+   "title": "Meem and Haa"
+  },
+  {
+   "id": "join:39",
+   "kind": "anthill",
+   "title": "Raa’s group"
+  },
+  {
+   "id": "sound:40",
+   "kind": "coral",
+   "title": "Long aa"
+  },
+  {
+   "id": "sound:41",
+   "kind": "pearl",
+   "title": "Long ee"
+  },
+  {
+   "id": "sound:42",
+   "kind": "gourd",
+   "title": "Long oo"
+  },
+  {
+   "id": "sound:43",
+   "kind": "clover",
+   "title": "Shadda"
+  },
+  {
+   "id": "sound:44",
+   "kind": "snapdragon",
+   "title": "Shadda’s friends"
+  },
+  {
+   "id": "sound:45",
+   "kind": "hyacinth",
+   "title": "Two Fathas"
+  },
+  {
+   "id": "sound:46",
+   "kind": "hollyhock",
+   "title": "Kasras, Dammas"
+  },
+  {
+   "id": "sound:47",
+   "kind": "threadballs",
+   "title": "Taa and Hamza"
+  },
+  {
+   "id": "sound:48",
+   "kind": "scratchpost",
+   "title": "Sun and moon"
+  },
+  {
+   "id": "sound:49",
+   "kind": "catchair",
+   "title": "Little words"
+  },
+  {
+   "id": "sound:50",
+   "kind": "rainboots",
+   "title": "First sentence"
+  },
+  {
+   "id": "review:1",
+   "kind": "koi",
+   "title": "Unit 1 review"
+  },
+  {
+   "id": "review:2",
+   "kind": "frog",
+   "title": "Unit 2 review"
+  },
+  {
+   "id": "review:3",
+   "kind": "koi2",
+   "title": "Unit 3 review"
+  },
+  {
+   "id": "review:4",
+   "kind": "boat",
+   "title": "Unit 4 review"
+  },
+  {
+   "id": "review:5",
+   "kind": "stringlights",
+   "title": "Unit 5 review"
+  },
+  {
+   "id": "review:6",
+   "kind": "greenhouse",
+   "title": "Unit 6 review"
+  },
+  {
+   "id": "review:7",
+   "kind": "hammock",
+   "title": "Unit 7 review"
+  },
+  {
+   "id": "review:8",
+   "kind": "picnic",
+   "title": "Unit 8 review"
+  },
+  {
+   "id": "review:9",
+   "kind": "balloon",
+   "title": "Unit 9 review"
+  }
+ ],
+ "spares": [
+  "peony",
+  "cornflower",
+  "camellia",
+  "gerbera",
+  "mint",
+  "azalea",
+  "zinnia",
+  "chamomile",
+  "primrose",
+  "blackberry",
+  "dahlia",
+  "fern",
+  "petunia",
+  "delphinium",
+  "gardenia",
+  "buttercup",
+  "thyme",
+  "geranium",
+  "freesia",
+  "bougainvillea",
+  "begonia",
+  "trough",
+  "birdhouse",
+  "sandpit",
+  "bicycle"
+ ],
+ "playSpares": [
+  "gardenswing",
+  "kite",
+  "blocks",
+  "easel",
+  "slide",
+  "wagon",
+  "skittles",
+  "trampoline",
+  "pencils",
+  "train",
+  "balls",
+  "seesaw"
+ ],
+ "nothing": [
+  "stamp:quran_zoo_keeper"
+ ],
+ "plain": [
+  "stamp:garden_trees",
+  "stamp:garden_vines",
+  "stamp:garden_herbs",
+  "stamp:garden_field",
+  "stamp:water_coast",
+  "stamp:water_surface",
+  "stamp:water_underwater",
+  "stamp:water_deep",
+  "stamp:prophets_ch3",
+  "stamp:prophets_ch4"
+ ],
+ "free": [
+  "lesson:101",
+  "lesson:102",
+  "lesson:103",
+  "letter:1",
+  "letter:2",
+  "letter:3",
+  "stamp:little_chef_1",
+  "stamp:little_chef_2",
+  "stamp:sunnah_chef",
+  "stamp:hajj_umrah",
+  "stamp:little_hajji",
+  "stamp:book_signs_nature",
+  "game:memory-masjid",
+  "colouring:kind-hearts",
+  "colouring:nature",
+  "colouring:ramadan-eid",
+  "colouring:holy-places",
+  "colouring:patterns"
+ ],
+ "guests": [
+  {
+   "kind": "bee",
+   "week": 1,
+   "total": 0
+  },
+  {
+   "kind": "bird",
+   "week": 2,
+   "total": 0
+  },
+  {
+   "kind": "blue",
+   "week": 3,
+   "total": 0
+  },
+  {
+   "kind": "squirrel",
+   "week": 4,
+   "total": 20
+  },
+  {
+   "kind": "bee2",
+   "week": 5,
+   "total": 0
+  },
+  {
+   "kind": "yellow",
+   "week": 5,
+   "total": 0
+  },
+  {
+   "kind": "ducks",
+   "week": 5,
+   "total": 40
+  },
+  {
+   "kind": "rabbit",
+   "week": 6,
+   "total": 0
+  },
+  {
+   "kind": "pink",
+   "week": 7,
+   "total": 0
+  },
+  {
+   "kind": "violet",
+   "week": 7,
+   "total": 0
+  },
+  {
+   "kind": "squirrel2",
+   "week": 8,
+   "total": 30
+  },
+  {
+   "kind": "hoopoe",
+   "week": 10,
+   "total": 0
+  }
+ ],
+ "names": {
+  "peony": "Peonies",
+  "cornflower": "Cornflowers",
+  "camellia": "Camellia bush",
+  "gerbera": "Gerberas",
+  "mint": "Mint",
+  "snapdragon": "Snapdragons",
+  "hyacinth": "Hyacinths",
+  "azalea": "Azalea bush",
+  "zinnia": "Zinnias",
+  "chamomile": "Chamomile",
+  "hollyhock": "Hollyhocks",
+  "primrose": "Primroses",
+  "blackberry": "Blackberry bush",
+  "dahlia": "Dahlias",
+  "fern": "Fern",
+  "petunia": "Petunias",
+  "delphinium": "Delphiniums",
+  "gardenia": "Gardenia bush",
+  "buttercup": "Buttercups",
+  "thyme": "Thyme",
+  "geranium": "Geraniums",
+  "freesia": "Freesias",
+  "bougainvillea": "Bougainvillea bush",
+  "begonia": "Begonias",
+  "clover": "Clover",
+  "jug": "Clay water jug",
+  "pebbles": "Ring of pebbles",
+  "tent": "White tent",
+  "bridge": "Wooden bridge",
+  "boatpot": "Boat planter",
+  "well": "Stone well",
+  "anthill": "Anthill",
+  "gourd": "Gourd vine",
+  "storycorner": "Story corner",
+  "cactus": "Flowering cactus",
+  "hay": "Hay bale",
+  "hive": "Beehive",
+  "birdbath": "Bird bath",
+  "hollowlog": "Hollow log",
+  "trough": "Feeding trough",
+  "fruitbasket": "Fruit basket",
+  "trellis": "Grape trellis",
+  "herbbox": "Herb box",
+  "sheaf": "Sheaf of wheat",
+  "barrow": "Wheelbarrow",
+  "milkjug": "Milk jug",
+  "honey": "Honey pot",
+  "picnictable": "Picnic table",
+  "shells": "Seashells",
+  "paperboat": "Paper boat",
+  "coral": "Coral rock",
+  "pearl": "Pearl in a shell",
+  "fountain": "Small fountain",
+  "cushion2": "Reading cushion",
+  "basin": "Stone wudu basin",
+  "vane": "Weather vane",
+  "chest": "Treasure chest",
+  "sundial": "Sundial",
+  "telescope": "Telescope",
+  "hopscotch": "Hopscotch stones",
+  "stringlights": "String lights",
+  "picnic": "Picnic blanket",
+  "hammock": "Hammock",
+  "greenhouse": "Small greenhouse",
+  "balloon": "Hot-air balloon",
+  "threadballs": "Basket of thread balls",
+  "scratchpost": "Scratching post",
+  "catchair": "Cat armchair",
+  "rainboots": "Flower boots",
+  "birdhouse": "Birdhouse",
+  "sandpit": "Sandpit",
+  "bicycle": "Flower bicycle",
+  "gardenswing": "Garden swing",
+  "kite": "Kite",
+  "blocks": "Building blocks",
+  "easel": "Painting easel",
+  "slide": "Slide",
+  "wagon": "Little red wagon",
+  "skittles": "Skittles",
+  "trampoline": "Trampoline",
+  "pencils": "Pencil fence",
+  "train": "Flower train",
+  "balls": "Play balls",
+  "seesaw": "Seesaw",
+  "pot0": "Painted pot",
+  "pot1": "Painted pot",
+  "pot2": "Painted pot",
+  "pot3": "Painted pot",
+  "pot4": "Painted pot",
+  "pot5": "Painted pot",
+  "pot6": "Painted pot",
+  "pot7": "Painted pot",
+  "pot8": "Painted pot",
+  "pot9": "Painted pot",
+  "pot10": "Painted pot",
+  "pot11": "Painted pot",
+  "letter0": "Violets ا",
+  "letter1": "Violets ب",
+  "letter2": "Violets ت",
+  "letter3": "Violets ث",
+  "letter4": "Damask roses ج",
+  "letter5": "Damask roses ح",
+  "letter6": "Damask roses خ",
+  "letter7": "Damask roses د",
+  "letter8": "Lilies ذ",
+  "letter9": "Lilies ر",
+  "letter10": "Lilies ز",
+  "letter11": "Lilies س",
+  "letter12": "Anemones ش",
+  "letter13": "Anemones ص",
+  "letter14": "Anemones ض",
+  "letter15": "Anemones ط",
+  "letter16": "Arabian jasmine ظ",
+  "letter17": "Arabian jasmine ع",
+  "letter18": "Arabian jasmine غ",
+  "letter19": "Arabian jasmine ف",
+  "letter20": "Hibiscus ق",
+  "letter21": "Hibiscus ك",
+  "letter22": "Hibiscus ل",
+  "letter23": "Hibiscus م",
+  "letter24": "Narcissus ن",
+  "letter25": "Narcissus ه",
+  "letter26": "Narcissus و",
+  "letter27": "Narcissus ي",
+  "aster": "Asters",
+  "sunflower": "Sunflowers",
+  "poppy": "Poppies",
+  "iris": "Irises",
+  "pansy": "Pansies",
+  "carnation": "Carnations",
+  "bluebell": "Bluebells",
+  "lilium": "Lilies",
+  "crocus": "Crocuses",
+  "strawberry": "Strawberries",
+  "waterlily": "Water lilies",
+  "hydrangea": "Hydrangea",
+  "jasmine": "Jasmine",
+  "basil": "Basil",
+  "mushroom": "Mushrooms",
+  "raspberry": "Raspberry bush",
+  "boat": "Wooden boat",
+  "daisy": "Daisies",
+  "dandelion": "Dandelions",
+  "tulip": "Tulips",
+  "cosmos": "Cosmos",
+  "marigold": "Marigolds",
+  "forget": "Forget-me-nots",
+  "daffodil": "Daffodils",
+  "lavender": "Lavender",
+  "pampas": "Pampas grass",
+  "rose": "Rose bush",
+  "blueberry": "Blueberry bush",
+  "rock": "Mossy rock",
+  "stump": "Tree stump",
+  "bench": "Bench",
+  "lantern": "Lantern",
+  "koi": "Koi fish",
+  "koi2": "Golden koi",
+  "frog": "Little frog",
+  "bee": "Bee",
+  "bird": "Little bird",
+  "blue": "Blue butterfly",
+  "squirrel": "Squirrel",
+  "bee2": "Bee",
+  "yellow": "Yellow butterfly",
+  "ducks": "Duck family",
+  "rabbit": "Rabbit",
+  "pink": "Pink butterfly",
+  "violet": "Violet butterfly",
+  "squirrel2": "Squirrel",
+  "hoopoe": "Hoopoe",
+  "kitten": "Rumi",
+  "cabin": "Garden cabin",
+  "treehouse": "Treehouse"
+ },
+ "petals": {
+  "peony": [
+   "#ee93b2",
+   "#fbc3d4"
+  ],
+  "cornflower": [
+   "#5b80e0",
+   "#7d9df0"
+  ],
+  "camellia": [
+   "#ea6a80",
+   "#fff5f3"
+  ],
+  "gerbera": [
+   "#f47a63",
+   "#fbd962"
+  ],
+  "mint": [
+   "#6dbb6b",
+   "#93d48a"
+  ],
+  "snapdragon": [
+   "#f390b1",
+   "#f9d05f"
+  ],
+  "hyacinth": [
+   "#939be6",
+   "#fcd5e3"
+  ],
+  "azalea": [
+   "#ee69ab",
+   "#fbb9d8"
+  ],
+  "zinnia": [
+   "#ee6c95",
+   "#f89a5b"
+  ],
+  "chamomile": [
+   "#fffef8",
+   "#eceadd"
+  ],
+  "hollyhock": [
+   "#e26c92",
+   "#f9c9d6"
+  ],
+  "primrose": [
+   "#fcf1b4",
+   "#b09ce4"
+  ],
+  "blackberry": [
+   "#54406e",
+   "#fffdf8"
+  ],
+  "dahlia": [
+   "#d64f6d",
+   "#ad63c6"
+  ],
+  "fern": [
+   "#7bb861",
+   "#58984c"
+  ],
+  "petunia": [
+   "#a965cc",
+   "#f0719d"
+  ],
+  "delphinium": [
+   "#5d7bdc",
+   "#8cc2ee"
+  ],
+  "gardenia": [
+   "#ffffff",
+   "#f3ecd6"
+  ],
+  "buttercup": [
+   "#f4c21f",
+   "#fbd94e"
+  ],
+  "thyme": [
+   "#c99be0",
+   "#e2c3f0"
+  ],
+  "geranium": [
+   "#ea5f55",
+   "#f593b0"
+  ],
+  "freesia": [
+   "#f9d265",
+   "#cc9be4"
+  ],
+  "bougainvillea": [
+   "#e4559d",
+   "#f388be"
+  ],
+  "begonia": [
+   "#f8988a",
+   "#f9b3c6"
+  ],
+  "clover": [
+   "#f5bdd4",
+   "#74b15a"
+  ],
+  "gourd": [
+   "#b5cb66",
+   "#fffdf4"
+  ],
+  "letter0": [
+   "#5b3f9e",
+   "#7a5cc0"
+  ],
+  "letter1": [
+   "#e3dcef",
+   "#fbf8ff"
+  ],
+  "letter2": [
+   "#3f62b8",
+   "#6b8cdc"
+  ],
+  "letter3": [
+   "#d2689c",
+   "#ee94bd"
+  ],
+  "letter4": [
+   "#d95878",
+   "#ec7d96"
+  ],
+  "letter5": [
+   "#b3263f",
+   "#d3465c"
+  ],
+  "letter6": [
+   "#e9dcc6",
+   "#fbf3e4"
+  ],
+  "letter7": [
+   "#ee9460",
+   "#f8b58a"
+  ],
+  "letter8": [
+   "#ffffff",
+   "#ece9da"
+  ],
+  "letter9": [
+   "#f7b3c9",
+   "#fbd5e1"
+  ],
+  "letter10": [
+   "#fbe27c",
+   "#fdefb0"
+  ],
+  "letter11": [
+   "#f59a58",
+   "#fbbd8c"
+  ],
+  "letter12": [
+   "#d32f38",
+   "#e6525a"
+  ],
+  "letter13": [
+   "#4a56b8",
+   "#7480da"
+  ],
+  "letter14": [
+   "#f1ecf4",
+   "#ffffff"
+  ],
+  "letter15": [
+   "#d8528f",
+   "#ee80b0"
+  ],
+  "letter16": [
+   "#ffffff",
+   "#efecdc"
+  ],
+  "letter17": [
+   "#fdeeb6",
+   "#fff8dc"
+  ],
+  "letter18": [
+   "#fbd3dc",
+   "#feecef"
+  ],
+  "letter19": [
+   "#e4dcf8",
+   "#f5f1fd"
+  ],
+  "letter20": [
+   "#d8323f",
+   "#ee5f68"
+  ],
+  "letter21": [
+   "#f3bb2c",
+   "#fad566"
+  ],
+  "letter22": [
+   "#ec7432",
+   "#f79b64"
+  ],
+  "letter23": [
+   "#e8608c",
+   "#f797b8"
+  ],
+  "letter24": [
+   "#ffffff",
+   "#efecdf"
+  ],
+  "letter25": [
+   "#fbe27c",
+   "#fdf0b4"
+  ],
+  "letter26": [
+   "#ffffff",
+   "#f3efe6"
+  ],
+  "letter27": [
+   "#fff3cf",
+   "#fffaea"
+  ],
+  "raspberry": [
+   "#e0557a",
+   "#f7a3b7"
+  ],
+  "aster": [
+   "#a98be0",
+   "#8b6bcb"
+  ],
+  "sunflower": [
+   "#fbcb37",
+   "#eaa31c"
+  ],
+  "poppy": [
+   "#e8564a",
+   "#f2776a"
+  ],
+  "iris": [
+   "#7b76d2",
+   "#c6a3e6"
+  ],
+  "pansy": [
+   "#f6cf45",
+   "#6b4bb0"
+  ],
+  "carnation": [
+   "#f08cae",
+   "#fbd4df"
+  ],
+  "bluebell": [
+   "#8aa0e6",
+   "#6f86d6"
+  ],
+  "lilium": [
+   "#f9a45c",
+   "#fff4f2"
+  ],
+  "crocus": [
+   "#9c79d4",
+   "#f7c94a"
+  ],
+  "strawberry": [
+   "#fffdf4",
+   "#d93a35"
+  ],
+  "waterlily": [
+   "#fbd3e0",
+   "#ffffff"
+  ],
+  "hydrangea": [
+   "#a3bdee",
+   "#f2bcd5"
+  ],
+  "jasmine": [
+   "#fffef8",
+   "#f3f2e4"
+  ],
+  "basil": [
+   "#8ccb66",
+   "#5a9d45"
+  ],
+  "daisy": [
+   "#fffdf6",
+   "#f3efdd"
+  ],
+  "dandelion": [
+   "#f5c526",
+   "#fbdc55",
+   "#ffffff"
+  ],
+  "tulip": [
+   "#f4897b",
+   "#f8a154",
+   "#bd97dc"
+  ],
+  "cosmos": [
+   "#f08bb0",
+   "#f7c9d8"
+  ],
+  "marigold": [
+   "#f09a2c",
+   "#fbb847"
+  ],
+  "forget": [
+   "#8ec5e8",
+   "#a9d8f0"
+  ],
+  "daffodil": [
+   "#fadb3f",
+   "#f3c71d"
+  ],
+  "lavender": [
+   "#a98fda",
+   "#c1abea"
+  ],
+  "rose": [
+   "#ec7d96",
+   "#fdd3d8"
+  ],
+  "blueberry": [
+   "#82ad69",
+   "#659456"
+  ],
+  "pampas": [
+   "#f7edcf",
+   "#ecdcb4"
+  ]
+ },
+ "size": {
+  "daisy": [
+   84,
+   96
+  ],
+  "marigold": [
+   84,
+   90
+  ],
+  "dandelion": [
+   84,
+   108
+  ],
+  "forget": [
+   84,
+   90
+  ],
+  "tulip": [
+   84,
+   112
+  ],
+  "cosmos": [
+   84,
+   108
+  ],
+  "lantern": [
+   58,
+   120
+  ],
+  "blueberry": [
+   76,
+   118
+  ],
+  "stump": [
+   62,
+   60
+  ],
+  "daffodil": [
+   84,
+   108
+  ],
+  "pampas": [
+   84,
+   186
+  ],
+  "rock": [
+   66,
+   66
+  ],
+  "lavender": [
+   84,
+   112
+  ],
+  "rose": [
+   76,
+   118
+  ],
+  "bench": [
+   68,
+   74
+  ],
+  "boat": [
+   74,
+   40
+  ],
+  "mushroom": [
+   62,
+   72
+  ],
+  "raspberry": [
+   78,
+   118
+  ],
+  "aster": [
+   84,
+   100
+  ],
+  "sunflower": [
+   84,
+   150
+  ],
+  "poppy": [
+   84,
+   104
+  ],
+  "iris": [
+   84,
+   112
+  ],
+  "pansy": [
+   84,
+   78
+  ],
+  "carnation": [
+   84,
+   104
+  ],
+  "bluebell": [
+   84,
+   106
+  ],
+  "lilium": [
+   84,
+   116
+  ],
+  "crocus": [
+   84,
+   80
+  ],
+  "strawberry": [
+   84,
+   78
+  ],
+  "waterlily": [
+   76,
+   46
+  ],
+  "hydrangea": [
+   78,
+   118
+  ],
+  "jasmine": [
+   78,
+   118
+  ],
+  "basil": [
+   78,
+   118
+  ],
+  "peony": [
+   88,
+   106
+  ],
+  "cornflower": [
+   84,
+   108
+  ],
+  "camellia": [
+   78,
+   118
+  ],
+  "gerbera": [
+   84,
+   108
+  ],
+  "mint": [
+   80,
+   100
+  ],
+  "snapdragon": [
+   84,
+   124
+  ],
+  "hyacinth": [
+   84,
+   104
+  ],
+  "azalea": [
+   78,
+   118
+  ],
+  "zinnia": [
+   84,
+   108
+  ],
+  "chamomile": [
+   84,
+   98
+  ],
+  "hollyhock": [
+   84,
+   186
+  ],
+  "primrose": [
+   84,
+   76
+  ],
+  "blackberry": [
+   78,
+   118
+  ],
+  "dahlia": [
+   86,
+   108
+  ],
+  "fern": [
+   80,
+   80
+  ],
+  "petunia": [
+   84,
+   78
+  ],
+  "delphinium": [
+   84,
+   174
+  ],
+  "gardenia": [
+   78,
+   118
+  ],
+  "buttercup": [
+   84,
+   98
+  ],
+  "thyme": [
+   76,
+   66
+  ],
+  "geranium": [
+   84,
+   100
+  ],
+  "freesia": [
+   90,
+   122
+  ],
+  "bougainvillea": [
+   84,
+   124
+  ],
+  "begonia": [
+   84,
+   74
+  ],
+  "clover": [
+   80,
+   66
+  ],
+  "letter0": [
+   84,
+   72
+  ],
+  "letter1": [
+   84,
+   72
+  ],
+  "letter2": [
+   84,
+   72
+  ],
+  "letter3": [
+   84,
+   72
+  ],
+  "letter4": [
+   84,
+   104
+  ],
+  "letter5": [
+   84,
+   104
+  ],
+  "letter6": [
+   84,
+   104
+  ],
+  "letter7": [
+   84,
+   104
+  ],
+  "letter8": [
+   84,
+   122
+  ],
+  "letter9": [
+   84,
+   122
+  ],
+  "letter10": [
+   84,
+   122
+  ],
+  "letter11": [
+   84,
+   122
+  ],
+  "letter12": [
+   84,
+   98
+  ],
+  "letter13": [
+   84,
+   98
+  ],
+  "letter14": [
+   84,
+   98
+  ],
+  "letter15": [
+   84,
+   98
+  ],
+  "letter16": [
+   78,
+   118
+  ],
+  "letter17": [
+   78,
+   118
+  ],
+  "letter18": [
+   78,
+   118
+  ],
+  "letter19": [
+   78,
+   118
+  ],
+  "letter20": [
+   80,
+   120
+  ],
+  "letter21": [
+   80,
+   120
+  ],
+  "letter22": [
+   80,
+   120
+  ],
+  "letter23": [
+   80,
+   120
+  ],
+  "letter24": [
+   84,
+   108
+  ],
+  "letter25": [
+   84,
+   108
+  ],
+  "letter26": [
+   84,
+   108
+  ],
+  "letter27": [
+   84,
+   108
+  ],
+  "jug": [
+   27.72,
+   44.88
+  ],
+  "pebbles": [
+   56,
+   46
+  ],
+  "tent": [
+   86,
+   106
+  ],
+  "bridge": [
+   90,
+   72
+  ],
+  "boatpot": [
+   66,
+   64
+  ],
+  "well": [
+   56,
+   126
+  ],
+  "anthill": [
+   47.6,
+   47.6
+  ],
+  "gourd": [
+   74,
+   62
+  ],
+  "storycorner": [
+   84,
+   116
+  ],
+  "cactus": [
+   34,
+   69.7
+  ],
+  "hay": [
+   66,
+   58
+  ],
+  "hive": [
+   42.5,
+   81.6
+  ],
+  "birdbath": [
+   48,
+   92
+  ],
+  "hollowlog": [
+   74,
+   64
+  ],
+  "trough": [
+   72,
+   68
+  ],
+  "fruitbasket": [
+   38.88,
+   59.04
+  ],
+  "trellis": [
+   56,
+   114
+  ],
+  "herbbox": [
+   59.4,
+   63
+  ],
+  "sheaf": [
+   40.8,
+   88.4
+  ],
+  "barrow": [
+   90,
+   74
+  ],
+  "milkjug": [
+   26.4,
+   42
+  ],
+  "honey": [
+   26.68,
+   52.2
+  ],
+  "picnictable": [
+   90,
+   82
+  ],
+  "shells": [
+   44.8,
+   35.2
+  ],
+  "paperboat": [
+   39.2,
+   43.4
+  ],
+  "coral": [
+   44.8,
+   68.8
+  ],
+  "pearl": [
+   30,
+   46.8
+  ],
+  "fountain": [
+   72,
+   108
+  ],
+  "cushion2": [
+   52.7,
+   39.1
+  ],
+  "basin": [
+   58,
+   118
+  ],
+  "vane": [
+   46.8,
+   122.4
+  ],
+  "chest": [
+   46.4,
+   62.4
+  ],
+  "sundial": [
+   50,
+   84
+  ],
+  "telescope": [
+   49.2,
+   101.68
+  ],
+  "hopscotch": [
+   50,
+   66
+  ],
+  "stringlights": [
+   92,
+   118
+  ],
+  "picnic": [
+   82,
+   66
+  ],
+  "hammock": [
+   96,
+   102
+  ],
+  "greenhouse": [
+   80,
+   116
+  ],
+  "balloon": [
+   66,
+   188
+  ],
+  "threadballs": [
+   62,
+   72
+  ],
+  "scratchpost": [
+   50,
+   94
+  ],
+  "catchair": [
+   58,
+   84
+  ],
+  "rainboots": [
+   58,
+   86
+  ],
+  "birdhouse": [
+   46,
+   130
+  ],
+  "sandpit": [
+   74,
+   68
+  ],
+  "bicycle": [
+   74,
+   90
+  ],
+  "slide": [
+   80,
+   122
+  ],
+  "seesaw": [
+   80,
+   70
+  ],
+  "gardenswing": [
+   72,
+   130
+  ],
+  "trampoline": [
+   72,
+   60
+  ],
+  "kite": [
+   62,
+   142
+  ],
+  "skittles": [
+   60,
+   74
+  ],
+  "train": [
+   86,
+   88
+  ],
+  "wagon": [
+   82,
+   76
+  ],
+  "easel": [
+   50,
+   116
+  ],
+  "pencils": [
+   66,
+   90
+  ],
+  "balls": [
+   52,
+   58
+  ],
+  "blocks": [
+   60,
+   92
+  ],
+  "pot0": [
+   29.64,
+   63.96
+  ],
+  "pot1": [
+   29.64,
+   63.96
+  ],
+  "pot2": [
+   29.64,
+   63.96
+  ],
+  "pot3": [
+   29.64,
+   63.96
+  ],
+  "pot4": [
+   29.64,
+   63.96
+  ],
+  "pot5": [
+   29.64,
+   63.96
+  ],
+  "pot6": [
+   29.64,
+   63.96
+  ],
+  "pot7": [
+   29.64,
+   63.96
+  ],
+  "pot8": [
+   29.64,
+   63.96
+  ],
+  "pot9": [
+   29.64,
+   63.96
+  ],
+  "pot10": [
+   29.64,
+   63.96
+  ],
+  "pot11": [
+   29.64,
+   63.96
+  ]
+ },
+ "perch": {
+  "daisy": 48,
+  "poppy": 52,
+  "dandelion": 54,
+  "tulip": 56,
+  "aster": 50,
+  "blueberry": 59,
+  "sunflower": 75,
+  "waterlily": 23,
+  "forget": 45,
+  "marigold": 45,
+  "iris": 56,
+  "rose": 59,
+  "pansy": 39,
+  "daffodil": 54,
+  "jasmine": 59,
+  "lavender": 56,
+  "carnation": 52,
+  "strawberry": 39,
+  "cosmos": 54,
+  "bluebell": 53,
+  "hydrangea": 59,
+  "crocus": 40,
+  "lilium": 58,
+  "basil": 59,
+  "pampas": 93,
+  "peony": 53,
+  "cornflower": 54,
+  "camellia": 59,
+  "gerbera": 54,
+  "mint": 50,
+  "azalea": 59,
+  "zinnia": 54,
+  "chamomile": 49,
+  "primrose": 38,
+  "blackberry": 59,
+  "dahlia": 54,
+  "fern": 40,
+  "petunia": 39,
+  "delphinium": 87,
+  "gardenia": 59,
+  "buttercup": 49,
+  "thyme": 33,
+  "geranium": 50,
+  "freesia": 61,
+  "bougainvillea": 62,
+  "begonia": 37,
+  "pot1": 31.98,
+  "milkjug": 21,
+  "vane": 61.2,
+  "pot5": 31.98,
+  "cactus": 34.85,
+  "pebbles": 23,
+  "honey": 26.1,
+  "pot3": 31.98,
+  "hive": 40.8,
+  "telescope": 50.84,
+  "boatpot": 32,
+  "paperboat": 21.7,
+  "birdbath": 46,
+  "pot4": 31.98,
+  "bridge": 36,
+  "tent": 98,
+  "pot8": 31.98,
+  "trellis": 57,
+  "picnictable": 58,
+  "well": 118,
+  "hay": 44,
+  "pot0": 31.98,
+  "pot7": 31.98,
+  "jug": 22.44,
+  "hollowlog": 42,
+  "basin": 59,
+  "pot10": 31.98,
+  "pot2": 31.98,
+  "barrow": 37,
+  "cushion2": 19.55,
+  "sundial": 42,
+  "pot9": 31.98,
+  "storycorner": 58,
+  "chest": 66,
+  "pot6": 31.98,
+  "fountain": 54,
+  "pot11": 31.98,
+  "hopscotch": 33,
+  "letter0": 36,
+  "letter1": 36,
+  "letter2": 36,
+  "letter3": 36,
+  "letter4": 52,
+  "letter5": 52,
+  "letter6": 52,
+  "letter7": 52,
+  "letter8": 61,
+  "letter9": 61,
+  "letter10": 61,
+  "letter11": 61,
+  "letter12": 49,
+  "letter13": 49,
+  "letter14": 49,
+  "letter15": 49,
+  "letter16": 59,
+  "letter17": 59,
+  "letter18": 59,
+  "letter19": 59,
+  "letter20": 60,
+  "letter21": 60,
+  "letter22": 60,
+  "letter23": 60,
+  "letter24": 54,
+  "letter25": 54,
+  "letter26": 54,
+  "letter27": 54,
+  "mushroom": 36,
+  "rock": 54,
+  "stump": 42,
+  "lantern": 60,
+  "raspberry": 59,
+  "bench": 44,
+  "shells": 17.6,
+  "fruitbasket": 29.52,
+  "herbbox": 31.5,
+  "sheaf": 44.2,
+  "anthill": 23.8,
+  "coral": 34.4,
+  "pearl": 23.4,
+  "gourd": 31,
+  "clover": 33,
+  "snapdragon": 62,
+  "hyacinth": 52,
+  "hollyhock": 93,
+  "threadballs": 36,
+  "scratchpost": 84,
+  "catchair": 78,
+  "rainboots": 43,
+  "boat": 20,
+  "stringlights": 59,
+  "greenhouse": 104,
+  "hammock": 51,
+  "picnic": 33,
+  "balloon": 94,
+  "trough": 46,
+  "birdhouse": 120,
+  "sandpit": 34,
+  "bicycle": 45,
+  "gardenswing": 117,
+  "kite": 108,
+  "blocks": 78,
+  "easel": 108,
+  "slide": 82,
+  "wagon": 60,
+  "skittles": 60,
+  "trampoline": 32,
+  "pencils": 58,
+  "train": 67,
+  "balls": 43,
+  "seesaw": 39
+ },
+ "wet": [
+  "waterlily",
+  "paperboat",
+  "boat"
+ ],
+ "living": [
+  "daisy",
+  "poppy",
+  "dandelion",
+  "tulip",
+  "aster",
+  "blueberry",
+  "sunflower",
+  "waterlily",
+  "forget",
+  "marigold",
+  "iris",
+  "rose",
+  "pansy",
+  "daffodil",
+  "jasmine",
+  "lavender",
+  "carnation",
+  "strawberry",
+  "cosmos",
+  "bluebell",
+  "hydrangea",
+  "crocus",
+  "lilium",
+  "basil",
+  "pampas",
+  "peony",
+  "cornflower",
+  "camellia",
+  "gerbera",
+  "mint",
+  "azalea",
+  "zinnia",
+  "chamomile",
+  "primrose",
+  "blackberry",
+  "dahlia",
+  "fern",
+  "petunia",
+  "delphinium",
+  "gardenia",
+  "buttercup",
+  "thyme",
+  "geranium",
+  "freesia",
+  "bougainvillea",
+  "begonia",
+  "letter0",
+  "letter1",
+  "letter2",
+  "letter3",
+  "letter4",
+  "letter5",
+  "letter6",
+  "letter7",
+  "letter8",
+  "letter9",
+  "letter10",
+  "letter11",
+  "letter12",
+  "letter13",
+  "letter14",
+  "letter15",
+  "letter16",
+  "letter17",
+  "letter18",
+  "letter19",
+  "letter20",
+  "letter21",
+  "letter22",
+  "letter23",
+  "letter24",
+  "letter25",
+  "letter26",
+  "letter27",
+  "raspberry",
+  "gourd",
+  "clover",
+  "snapdragon",
+  "hyacinth",
+  "hollyhock"
+ ],
+ "items": [
+  "milkjug",
+  "vane",
+  "cactus",
+  "pebbles",
+  "honey",
+  "hive",
+  "telescope",
+  "boatpot",
+  "paperboat",
+  "birdbath",
+  "bridge",
+  "tent",
+  "trellis",
+  "picnictable",
+  "well",
+  "hay",
+  "jug",
+  "hollowlog",
+  "basin",
+  "barrow",
+  "cushion2",
+  "sundial",
+  "storycorner",
+  "chest",
+  "fountain",
+  "hopscotch",
+  "shells",
+  "fruitbasket",
+  "herbbox",
+  "sheaf",
+  "anthill",
+  "coral",
+  "pearl",
+  "gourd",
+  "threadballs",
+  "scratchpost",
+  "catchair",
+  "rainboots",
+  "stringlights",
+  "greenhouse",
+  "hammock",
+  "picnic",
+  "balloon",
+  "trough",
+  "birdhouse",
+  "sandpit",
+  "bicycle",
+  "gardenswing",
+  "kite",
+  "blocks",
+  "easel",
+  "slide",
+  "wagon",
+  "skittles",
+  "trampoline",
+  "pencils",
+  "train",
+  "balls",
+  "seesaw"
+ ],
+ "pages": {
+  "feeding-birds": "kind-hearts",
+  "helping-grandma": "kind-hearts",
+  "smile": "kind-hearts",
+  "planting": "kind-hearts",
+  "dua-night": "kind-hearts",
+  "water-for-cat": "kind-hearts",
+  "neighbour": "kind-hearts",
+  "salam": "kind-hearts",
+  "clear-the-path": "kind-hearts",
+  "gift": "kind-hearts",
+  "by-the-sea": "nature",
+  "river-valley": "nature",
+  "mountain-lake": "nature",
+  "golden-hill": "nature",
+  "sunset-hills": "nature",
+  "oasis": "nature",
+  "flower-meadow": "nature",
+  "blossom-masjid": "nature",
+  "orchard": "nature",
+  "honey-bees": "nature",
+  "ramadan-night": "ramadan-eid",
+  "iftar-table": "ramadan-eid",
+  "lanterns": "ramadan-eid",
+  "eid-morning": "ramadan-eid",
+  "eid-al-adha": "ramadan-eid",
+  "eid-street": "ramadan-eid",
+  "masjid-lights": "ramadan-eid",
+  "new-moon": "ramadan-eid",
+  "eid-prayer": "ramadan-eid",
+  "sharing-basket": "ramadan-eid",
+  "kaaba": "holy-places",
+  "madinah": "holy-places",
+  "al-aqsa": "holy-places",
+  "quba": "holy-places",
+  "qiblatayn": "holy-places",
+  "blue-mosque": "holy-places",
+  "djenne": "holy-places",
+  "sheikh-zayed": "holy-places",
+  "putra": "holy-places",
+  "hassan-ii": "holy-places",
+  "prayer-mat": "patterns",
+  "star-tile": "patterns",
+  "the-arch": "patterns",
+  "lantern": "patterns",
+  "fountain": "patterns",
+  "cordoba-arches": "patterns",
+  "mosaic-wheel": "patterns",
+  "mashrabiya": "patterns",
+  "iznik-tile": "patterns",
+  "dome-ceiling": "patterns"
+ },
+ "stream": [
+  [
+   1344,
+   -36,
+   28
+  ],
+  [
+   1343.41,
+   -29.21,
+   28
+  ],
+  [
+   1342.78,
+   -20.96,
+   28
+  ],
+  [
+   1342.08,
+   -11.4,
+   28
+  ],
+  [
+   1341.33,
+   -0.7,
+   28
+  ],
+  [
+   1340.51,
+   10.96,
+   28
+  ],
+  [
+   1339.62,
+   23.43,
+   28
+  ],
+  [
+   1338.66,
+   36.54,
+   28
+  ],
+  [
+   1337.63,
+   50.13,
+   28
+  ],
+  [
+   1336.51,
+   64.02,
+   28
+  ],
+  [
+   1335.3,
+   78.05,
+   28
+  ],
+  [
+   1334,
+   92.07,
+   28
+  ],
+  [
+   1332.61,
+   105.89,
+   28
+  ],
+  [
+   1331.12,
+   119.36,
+   28
+  ],
+  [
+   1329.52,
+   132.31,
+   28
+  ],
+  [
+   1327.82,
+   144.58,
+   28
+  ],
+  [
+   1326,
+   156,
+   28
+  ],
+  [
+   1324.2,
+   166.79,
+   28
+  ],
+  [
+   1322.51,
+   177.31,
+   28
+  ],
+  [
+   1320.88,
+   187.59,
+   28
+  ],
+  [
+   1319.27,
+   197.66,
+   28
+  ],
+  [
+   1317.64,
+   207.55,
+   28
+  ],
+  [
+   1315.92,
+   217.3,
+   28
+  ],
+  [
+   1314.08,
+   226.94,
+   28
+  ],
+  [
+   1312.06,
+   236.5,
+   28
+  ],
+  [
+   1309.83,
+   246.01,
+   28
+  ],
+  [
+   1307.32,
+   255.51,
+   28
+  ],
+  [
+   1304.5,
+   265.03,
+   28
+  ],
+  [
+   1301.32,
+   274.59,
+   28
+  ],
+  [
+   1297.73,
+   284.24,
+   28
+  ],
+  [
+   1293.67,
+   294,
+   28
+  ],
+  [
+   1289.11,
+   303.91,
+   28
+  ],
+  [
+   1284,
+   314,
+   28
+  ],
+  [
+   1277.91,
+   324.22,
+   28
+  ],
+  [
+   1270.58,
+   334.49,
+   28
+  ],
+  [
+   1262.22,
+   344.82,
+   28
+  ],
+  [
+   1253.03,
+   355.2,
+   28
+  ],
+  [
+   1243.22,
+   365.63,
+   28
+  ],
+  [
+   1233,
+   376.09,
+   28
+  ],
+  [
+   1222.57,
+   386.59,
+   28
+  ],
+  [
+   1212.13,
+   397.13,
+   28
+  ],
+  [
+   1201.88,
+   407.68,
+   28
+  ],
+  [
+   1192.05,
+   418.27,
+   28
+  ],
+  [
+   1182.82,
+   428.87,
+   28
+  ],
+  [
+   1174.41,
+   439.48,
+   28
+  ],
+  [
+   1167.01,
+   450.11,
+   28
+  ],
+  [
+   1160.84,
+   460.74,
+   28
+  ],
+  [
+   1156.1,
+   471.37,
+   28
+  ],
+  [
+   1153,
+   482,
+   28
+  ],
+  [
+   1151.82,
+   492.66,
+   28
+  ],
+  [
+   1152.53,
+   503.38,
+   28
+  ],
+  [
+   1154.87,
+   514.15,
+   28
+  ],
+  [
+   1158.58,
+   524.95,
+   28
+  ],
+  [
+   1163.38,
+   535.79,
+   28
+  ],
+  [
+   1169.03,
+   546.65,
+   28
+  ],
+  [
+   1175.24,
+   557.51,
+   28
+  ],
+  [
+   1181.75,
+   568.38,
+   28
+  ],
+  [
+   1188.3,
+   579.23,
+   28
+  ],
+  [
+   1194.63,
+   590.06,
+   28
+  ],
+  [
+   1200.47,
+   600.85,
+   28
+  ],
+  [
+   1205.55,
+   611.61,
+   28
+  ],
+  [
+   1209.61,
+   622.31,
+   28
+  ],
+  [
+   1212.38,
+   632.95,
+   28
+  ],
+  [
+   1213.6,
+   643.52,
+   28
+  ],
+  [
+   1213,
+   654,
+   28
+  ],
+  [
+   1210.64,
+   664.37,
+   28
+  ],
+  [
+   1206.88,
+   674.61,
+   28
+  ],
+  [
+   1201.87,
+   684.74,
+   28
+  ],
+  [
+   1195.8,
+   694.78,
+   28
+  ],
+  [
+   1188.83,
+   704.76,
+   28
+  ],
+  [
+   1181.13,
+   714.69,
+   28
+  ],
+  [
+   1172.88,
+   724.6,
+   28
+  ],
+  [
+   1164.25,
+   734.5,
+   28
+  ],
+  [
+   1155.41,
+   744.42,
+   28
+  ],
+  [
+   1146.53,
+   754.37,
+   28
+  ],
+  [
+   1137.78,
+   764.38,
+   28
+  ],
+  [
+   1129.33,
+   774.47,
+   28
+  ],
+  [
+   1121.36,
+   784.65,
+   28
+  ],
+  [
+   1114.03,
+   794.96,
+   28
+  ],
+  [
+   1107.52,
+   805.4,
+   28
+  ],
+  [
+   1102,
+   816,
+   28.01
+  ],
+  [
+   1097.18,
+   827.09,
+   28.01
+  ],
+  [
+   1092.66,
+   838.87,
+   28.03
+  ],
+  [
+   1088.42,
+   851.21,
+   28.05
+  ],
+  [
+   1084.45,
+   863.95,
+   28.1
+  ],
+  [
+   1080.74,
+   876.96,
+   28.2
+  ],
+  [
+   1077.28,
+   890.09,
+   28.38
+  ],
+  [
+   1074.06,
+   903.19,
+   28.75
+  ],
+  [
+   1071.06,
+   916.13,
+   29.44
+  ],
+  [
+   1068.29,
+   928.74,
+   30.71
+  ],
+  [
+   1065.72,
+   940.89,
+   32.99
+  ],
+  [
+   1063.34,
+   952.44,
+   36.89
+  ],
+  [
+   1061.15,
+   963.23,
+   43.27
+  ],
+  [
+   1059.13,
+   973.13,
+   53.08
+  ],
+  [
+   1057.27,
+   981.99,
+   58
+  ],
+  [
+   1055.57,
+   989.66,
+   58
+  ],
+  [
+   1054,
+   996,
+   58
+  ]
+ ],
+ "buildings": [
+  {
+   "kind": "cabin",
+   "x": 799,
+   "y": 835,
+   "box": [
+    799,
+    755,
+    100,
+    138
+   ]
+  },
+  {
+   "kind": "treehouse",
+   "x": 1572,
+   "y": 574,
+   "box": [
+    1572,
+    416,
+    128,
+    172
+   ]
+  }
+ ]
+}

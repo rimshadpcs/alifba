@@ -78,7 +78,7 @@ import kotlin.math.sin
 // with (the fruit basket, the stove, the bread basket, the cupboard, the oven, the door); tapping it
 // opens it and its recipes come out. The dishes cooked so far stand on the shelf on the wall, which
 // fills up and gets a decoration with each badge. Now and then someone knocks at the door, asking
-// for a dish. A ginger cat sleeps by the oven. iOS has the same in KitchenHome.swift.
+// for a dish. Rumi, the kitten from the garden, sleeps by the oven. iOS has the same in KitchenHome.swift.
 
 /** The things in the room a recipe can live in (the content's "place") */
 internal object KitchenPlace {

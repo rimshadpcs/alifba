@@ -552,6 +552,7 @@ for n in {list(scenes)!r}:
 
 if __name__ == '__main__':
     import sys
+    if '--old-art' not in sys.argv: sys.exit('These are the scenes from before 2026-12-25. The live ones are drawn by redraw/hajj.py (see its README); --old-art writes the old ones over them.')
     if 'umrah' in sys.argv[1:]:
         write(UMRAH_NIGHT, UMRAH_DIR, time='night')
     else:

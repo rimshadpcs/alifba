@@ -1,5 +1,6 @@
 package com.alifba.alifba.presenation.activities.voyage
 
+import com.alifba.alifba.presenation.activities.ScenePictures
 import com.alifba.alifba.presenation.activities.safari.albumBook
 import com.alifba.alifba.presenation.activities.safari.AlbumBookView
 import android.app.Application
@@ -308,6 +309,10 @@ fun VoyageScreen(activityId: String, alifbaFont: FontFamily, isTablet: Boolean, 
         if (loaded == null) { failed = true; return@LaunchedEffect }
         progress = store.load(activityId)
         boat = progress.boatPosition
+        // The scene the boat is in first, behind the spinner, and the others onto the device
+        val scenes = loaded.segments.map { storageFileUrl(loaded.storagePath + it.scene) }
+        val here = loaded.segments.indexOfLast { it.from <= boat }.coerceAtLeast(0)
+        ScenePictures.ready(context, listOfNotNull(scenes.getOrNull(here)), onDevice = scenes)
         voyage = loaded
         // The voyage opens with its spoken intro the first time; a tap moves it on
         if (!progress.introSeen && loaded.introLines.isNotEmpty()) introAt = 0
@@ -431,8 +436,8 @@ fun VoyageScreen(activityId: String, alifbaFont: FontFamily, isTablet: Boolean, 
             progress = progress.copy(badges = progress.badges + earned)
             val saved = progress
             scope.launch { store.save(v.id, saved) }
-            celebrate = celebrate + earned
-            scope.launch { (context.applicationContext as? Application)?.let { JourneyAchievements(it).award(earned) } }
+            celebrate = celebrate + com.alifba.alifba.presenation.garden.MyGardenNews.toShow(earned, progress.badges)
+            scope.launch { (context.applicationContext as? Application)?.let { JourneyAchievements(it).award(earned, v.title) } }
         }
 
         fun tapWonder(w: VoyageWonder) {
@@ -846,7 +851,7 @@ fun VoyageScreen(activityId: String, alifbaFont: FontFamily, isTablet: Boolean, 
         }
 
         celebrate.firstOrNull()?.let { badgeId ->
-            SafariBadge(badgeId, v.badgeLabel(badgeId), alifbaFont) { celebrate = celebrate.drop(1) }
+            SafariBadge(badgeId, v.badgeLabel(badgeId), alifbaFont, progress.badges - celebrate.drop(1).toSet()) { celebrate = celebrate.drop(1) }
         }
     }
 }

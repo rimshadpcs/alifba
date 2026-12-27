@@ -158,7 +158,10 @@ fun AvatarCarousels(
     val avatarsSize = avatars.size
 
     // Find the index of the current avatar (defaulting to 0 if not found)
-    val currentAvatarIndex = avatars.indexOfFirst { it.name == currentAvatarName }
+    val currentAvatarIndex = avatars.indexOfFirst {
+        // iOS saves "Jannahbee", Android "Jannah Bee"
+        it.name.replace(" ", "") == currentAvatarName.replace(" ", "")
+    }
         .takeIf { it >= 0 } ?: 0
 
     // Prepare an "infinite" list for smooth scrolling

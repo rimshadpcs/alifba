@@ -37,6 +37,9 @@ import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.CollectionsBookmark
 import androidx.compose.material.icons.rounded.Replay
+import com.alifba.alifba.presenation.activities.ScenePictures
+import com.alifba.alifba.presenation.activities.firstPictures
+import com.alifba.alifba.presenation.activities.laterPictures
 import com.alifba.alifba.presenation.activities.safari.RoundIcon
 import com.alifba.alifba.presenation.activities.safari.SafariConfirm
 import androidx.compose.material3.CircularProgressIndicator
@@ -201,8 +204,11 @@ fun TreasureScreen(activityId: String, alifbaFont: FontFamily, isTablet: Boolean
             null
         }
         if (loaded == null) { failed = true; return@LaunchedEffect }
+        // Its pictures first, behind the spinner, so the place comes up whole
+        ScenePictures.ready(context, loaded.firstPictures)
         progress = store.load(activityId, loaded.gems.map { it.id }, loaded.badgeId)
         room = loaded
+        ScenePictures.fetchAhead(context, loaded.laterPictures)
         // The intro, the first time only
         if (!store.introSeen(activityId) && progress.found.isEmpty() && !progress.finaleDone && loaded.introLines.isNotEmpty()) intro = true
     }
@@ -288,7 +294,7 @@ fun TreasureScreen(activityId: String, alifbaFont: FontFamily, isTablet: Boolean
         save(progress.copy(finaleDone = true, badge = a.badgeId))
         if (first && a.badgeId.isNotEmpty()) {
             celebrate = true
-            scope.launch { (context.applicationContext as? Application)?.let { JourneyAchievements(it).award(listOf(a.badgeId)) } }
+            scope.launch { (context.applicationContext as? Application)?.let { JourneyAchievements(it).award(listOf(a.badgeId), a.title) } }
         }
     }
 

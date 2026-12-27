@@ -51,9 +51,11 @@ lists every asset the Hajj journey needs, taken from `content/activities/hajj/ha
 
 ## 3. Figures
 
-- Faceless. A rounded head and a rounded body. No eyes, nose, mouth, eyebrows or ears, and no
-  shapes that suggest them.
-- Simple limbs or none. Hands are mitten shapes at most.
+- Hajj and Umrah's two figures are a boy and a girl with friendly faces (big eyes, brows, a small nose, a smile, rosy
+  cheeks), hair, hands and feet, by the owner's request; redrawn on 2026-12-25 by
+  `content/activities/hajj/sprites/hajj_kids.py`. The body and each piece of clothing (`hajj_figure_*`, `hajj_wear_*`) are
+  separate 320 x 640 pictures of the same box, bundled in both apps. A worn piece must hide all of the everyday clothes
+  under it, and the face is drawn the same on the girl and in her headscarf.
 - `viewBox="0 0 200 400"`, standing, facing the viewer, feet on the bottom edge, so two figures
   placed side by side line up.
 - Figures are generic pilgrims. Prophets, their families and companions are never depicted, in
@@ -67,6 +69,9 @@ lists every asset the Hajj journey needs, taken from `content/activities/hajj/ha
 chosen, placeholders use a darker step of sand. Decide this before figures are generated.
 
 ## 4. Scenes
+
+Hajj's 14 scenes and Umrah's 5 night scenes were redrawn on 2026-12-25 by `content/activities/hajj/scenes/redraw/hajj.py`
+(layered mountains, date palms, the Haram's pointed arches, the Kaaba from its corner); the placement rules below still hold.
 
 - 1920 x 1080 WebP, drawn edge to edge, in the same flat style as the vector art (no outlines,
   no gradients, no texture, no text). Generated images drift on exactly these points, so each
@@ -103,6 +108,14 @@ chosen, placeholders use a darker step of sand. Decide this before figures are g
 
 Until an asset passes, the apps draw a placeholder in code that follows this guide, and the
 asset stays on the missing list at the end of section 7.
+
+### Redrawing a picture that is already live
+
+Phones keep downloaded pictures by their address, so a picture redrawn under the same name needs a new address.
+`upload-activity-art.mjs` raises `artVersion` in the activity's file when it replaces a picture; seed that activity
+afterwards (`seed-activities.mjs` or `seed-games.mjs`). Both apps put the number on the end of each picture's address
+(`PictureVersions`), so it is downloaded once more. Don't raise `version` for this: it downloads every voice clip again.
+For a hosted hub card, raise its `cardArtVersion` by hand. Colouring pages refresh on their own.
 
 ## 7. Hajj asset list
 
@@ -330,8 +343,12 @@ side; the slide then leaves the old land behind.
 | `plain` | Sandy plain, a hill, white tents | The Farewell Hajj |
 | (none) | Meadow: grass, grey rocks, yellow flowers | any river journey that names no land |
 
-Today the sail step always draws the apps' own stand-in riverside, because a painted scene that
-does not tile cannot slide. When tiling scenes exist, the sail step can slide them instead.
+**The 7 lands are painted (2026-12-26).** They are bundled in both apps like the Prophets' trail's, as
+`land_{land}_{sky|far|front}.webp`, and drawn by `LandPictures.kt` / `.swift` in every step. In a sail the sky changes in
+place, the far bank goes by at half speed and the ground slides, the two lands melting into each other. Each land has a sky
+now, with the horizon at y 324 of 1080. The apps draw the river on top (bank, a line of wet sand, three blues, a few white
+glints, darker at night), then the docks and the boat. The meadow is still drawn in code, and so is any land whose picture is
+missing. Because of this the 14 server scenes above are not needed. Sources: `content/activities/seerah/redraw/`.
 
 ### Sprites (18)
 
@@ -345,7 +362,7 @@ does not tile cannot slide. When tiling scenes exist, the sail step can slide th
 | `camel_caravan` | Al-Amin | A loaded camel |
 | `tribe_banner` | The Black Stone | A banner on a pole |
 | `small_boat` | The just king | A small wooden boat with one sail |
-| `cloak` | The Black Stone | A cloak held taut by its four corners. **Nothing lies on it: the Black Stone is not drawn.** |
+| `cloak` | The Black Stone | A plain brown cloak with cream stripes, held taut by its four corners; the picture is stretched to the step's box. **Nothing lies on it: the Black Stone is not drawn.** |
 | `masjid_build` | Arriving in Madinah (backdrop) | Makes the drag step a building step. A pale outline of the masjid stands on the near bank, below the river; the mud-brick wall rises half a course per brick, each palm trunk becomes a pillar, the arched windows light when the walls are whole, and the palm-thatch roof goes on when the pillars are up. No dome or minaret: the first masjid had neither. The first target is the walls, the second the pillars. |
 | `kaaba` | Born in Makkah (lantern) | The Kaaba from the side: black cube, gold band and door |
 | `bird_flock` | Born in Makkah (lantern) | Small birds over a cloud, for the Year of the Elephant. The army is not drawn |
@@ -364,7 +381,7 @@ does not tile cannot slide. When tiling scenes exist, the sail step can slide th
 | `prayer_maghrib` | Isra and Mi'raj | The sun setting in an orange sky |
 | `prayer_isha` | Isra and Mi'raj | A crescent and stars in a night sky |
 | `river_boat` | every sail step | The boat the child sails: two sails, no one aboard |
-| `river_dock` | every sail step | A wooden dock: planks on two posts |
+| `river_dock` | every sail step | A wooden jetty seen from above, planks on posts |
 
 ### Stamp and card
 
@@ -375,10 +392,11 @@ does not tile cannot slide. When tiling scenes exist, the sail step can slide th
 
 ### Missing today
 
-- All 14 scenes. Until a scene is uploaded the apps draw their stand-in: a green riverside with
-  grass and rocks, no sky, the river across the upper part (clear of the dialog) and the boat at
-  a dock.
-- Final art for all 18 sprites. Both apps draw a simple placeholder for each.
+- Nothing for the lands or the sprites. 17 pictures are bundled as `seerah_{name}` and the masjid that builds up is made of six
+  more (`seerah_masjid_{shade|ghost|walls|lit|trunk|roof}`), drawn by `drawMasjidPictures` (`TrailPictures.kt` / `.swift`): each brick
+  uncovers its piece of the wall. The masjid's windows have upright bars only, so that they never make a cross. The other sprites are
+  the Prophets' trail's and Hajj's pictures. The old code drawings stay as a fallback.
+  `kaaba`, `cave`, `three_lamps`, `message_light` and the rest are shared, so they change in every journey that uses them.
 - Nothing for the stamp: `seerah_complete` is in `content/stamps/` and seeded. Its picture has small
   faceless pilgrims in it. That is an agreed exception to the rule above, for the stamp only:
   they are generic pilgrims of today at the Kaaba and the Green Dome, not anyone from the story.
@@ -400,6 +418,40 @@ a tree for the garden, the ark, a wind, a she-camel, pillars, homes cut in rock.
 - Animals are fine. Buildings, tools, plants, weather and landscape are fine.
 - A footprint on the trail is the walker (the child), never a prophet.
 - If a moment can't be told without a figure, tell it in words and show the place.
+
+### The 25 stickers (redrawn 2026-12-25)
+
+Every `sticker_*` in the four chapters below is now a bundled picture, 384 × 384, a small scene in a gold ring (Android
+`drawable-nodpi`, iOS `ProphetStickers`), no longer drawn in code; "Prophets and their signs" and "Prophets in order"
+show the same ones. Sources and a README: `content/activities/prophets/stickers/redraw/`. They count as real art, so
+the "Missing" notes below no longer mean them. Read at 44 points: one big object, a sky that stands off from it.
+
+### The trail's other pictures (redrawn 2026-12-25)
+
+Everything dragged, tapped, carrying the child or standing beside the way is now a bundled picture in the stickers' style,
+`trail_{name}` (Android `drawable-nodpi`, iOS `ProphetTrail`; 384 × 384, the toys' parts 512 × 512), wherever its sprite is
+used, so the lantern, signpost, footsteps, houses, tents, trees and hills change in Seerah and the other journeys too. The
+list is `trailPictures` in TrailPictures.kt / .swift; with a picture missing, the old drawing in JourneySprites shows.
+
+The eight toys (`scales`, `chain`, `anthill`, `kaaba_build`, `camel_drink`, `storehouse_fill`, `cup_fill`, `star_rise`) are
+put together from loose parts by `drawToyPictures`, moving as they did; new here: as the last ring goes in, Dawud's rings
+become part of the finished armour. Still drawn in code: the river, the sea that opens, the flood, the family tree's
+branches, glows. Sources: `content/activities/prophets/trail/redraw/`.
+
+### The trail's 25 lands (painted 2026-12-25)
+
+All four chapters are `"view": "diorama"`, so their scene pictures (the "Scenes" sections below, on the server) are not
+loaded. Behind the trail is the stop's `land`: a painted picture in three layers, `land_{land}_{sky|far|front}.webp`,
+bundled in both apps and drawn by `drawLandPictures` in LandPictures.kt / .swift, called from `drawRiverside`. On a walk the
+sky changes in place, the far hills go by at half speed and the ground slides, the two lands melting into each other half-way.
+The apps draw the track, signposts and walker on top. With a picture missing, the land is drawn in
+code as before. Only the last three lands are kept in memory; the next stop's is unpacked while the child plays this one.
+
+- A land never shows what its stop's steps show or build: no finished ark, she-camel, Kaaba, spring, star, sea or whale.
+- 'Isa's land is only date palms, a stream, bushes and low sand hills, with no symbol of any kind. Muhammad's ﷺ is calm
+  green country with palms and a soft sunrise: no building and no figure. No people in any land.
+- Big things stay clear of the two signposts (x 200 to 330 and 1580 to 1720) and of the title (y 165 to 225 in the middle).
+- Sources, sizes and how to make them again: `content/activities/prophets/scenes/redraw/README.md`.
 
 ### Scenes (5, Chapter 1)
 
@@ -423,7 +475,7 @@ way down the image, with one bend for every 72 % of the width.
 - **The trail path**: a sandy track 7.5 % of the image's height wide (`#F4E7C6`, with a soft
   brown edge), and a dotted brown line (`#B07A4A`) down its middle. Drawn in code.
 - **`trail_sign`**: a wooden signpost beside the track where each stop is (the river's docks).
-- **`footsteps`**: the walker, two brown footprints on a white disc with a gold ring. In a
+- **`footsteps`**: the walker, two sandals on a cream disc with a gold ring. In a
   `walk` step the child drags it along the trail to the next signpost; the walked part turns gold.
   There is no age badge.
 
@@ -545,11 +597,9 @@ Musa's stop carries its own `anchors`: "home" (10 %, 50 %), "palace" (85 %, 45 %
 - **The dry path (musa-8).** A trace line with `"backdrop": "split_sea"`: the same sea, open,
   with the default footsteps walking the path.
 
-**Owner's exception, 15 Nov 2026: the people who cross the sea.** In musa-8 the marker that
-crosses the dry path is `people_marker`: three small walkers in robes and head cloths, with no
-faces, hands or features. The owner asked for people in place of footsteps here. They stand for
-the believers; none of them is Musa or any prophet, and none is ever named or shown alone. This
-is the only place in the trail where people are drawn.
+**Who crosses the sea (changed 2026-12-25).** In musa-8 the marker that crosses the dry path is `people_marker`: a donkey
+loaded with bundles and a small sheep, standing for the travellers. The owner chose them in place of the three robed walkers
+of 15 Nov 2026, so no people are drawn anywhere in the trail. (The three walkers are still the fallback drawing in code.)
 
 In musa-7 and musa-8 the sea fills the whole screen, over the land and the sky, with a strip of
 shore down each side; the staff and the dry path are in the middle of the screen.
@@ -1003,15 +1053,14 @@ colours: the kitchen's for a recipe, the journeys' gold otherwise.
 ## 16. Albums
 
 `activity_icon_albums` (64 by 64, in the hub icons' style: thick `#2B2622` outline, warm flat colours): a polaroid
-with a sunny hill picture and a pink strip of tape over a tilted second photo. It sits on a white "My albums" pill
-just left of the hub's close button.
+with a sunny hill picture and a pink strip of tape over a tilted second photo. It sits on a white "My colouring" pill
+just left of the hub's close button, which opens the colouring album straight away (the "My albums" shelf of books
+was taken out on 2026-12-25: the garden's gifts are the reward for finishing things).
 
-Every activity with things to find keeps an album book: Quran zoo (by habitat), Sunnah garden (by bed), Wonders of
-water (by zone) and Sunnah kitchen (its dishes). The same book opens from the activity's own "My album" button
-(tapping a found polaroid opens its card again) and from the hub's "My albums" shelf.
+Three activities with things to find keep an album book: Quran zoo (by habitat), Sunnah garden (by bed) and Wonders
+of water (by zone). It opens from the activity's own "My album" button, and tapping a found polaroid opens its card
+again. Sunnah kitchen has no album: its wall shelf shows the cooked dishes.
 
-- The shelf: each book stands on a wooden shelf (`#A7744A`), its cover in the activity's ring colour with a darker
-  spine, its title on a tinted label, a polaroid of the first thing found, and "N / M found".
 - The book opens flat across the screen, two cream pages (`#FFFBF1`) at a time with a soft shadow down the spine.
   The first page is the title page (the icon, the title, the count and a gold bar of how full the book is). Then
   each group gets pages of six polaroids, three across and two down, starting from the top. If the pages end on
@@ -1030,8 +1079,8 @@ The colouring album ("My colouring"), in colouring's pink:
   in your album."; the album keeps up to 60 pictures.
 - Only the colours are kept (users/{uid}/colouring_album/{id}: bookId, pageId, fills, addedAt), and each picture is
   drawn again from its page. A picture taken out offline stays out; one added offline goes up next time.
-- The book stands on the "My albums" shelf after the activities' books, counted "N pictures", and opens from the blue
-  "My album" button in each colouring book. Its pages hold four wide polaroids, two across, grouped by colouring
+- The book opens from the hub's "My colouring" button and from the blue "My album" button in each colouring book. It
+  counts "N pictures". Its pages hold four wide polaroids, two across, grouped by colouring
   book, oldest first; the title page shows the count with no bar. An empty album's last page says how to fill it.
 - A picture can carry a message, typed straight onto its polaroid's white strip ("Tap to write a message", up to 60
   letters, saved a moment after the last change, on the device and in the account as `caption`). The album shows the
@@ -1201,6 +1250,10 @@ the end of the book, but its celebration shows an empty stamp.
 
 ## 19. Explore → Gates of Jannah
 
+Redrawn a second time on 2026-12-25 (`content/activities/gates-of-jannah/redraw/gates2.py`, then `gates2_doors.py`): a sunrise
+garden, each door in its own solid colour with one big picture across both halves, ringed signs. Keep the doors' solid colours:
+a shared pearl leaf was tried and made the gates harder to tell apart.
+
 The Gates of Jannah book turned into an Explore activity: `activities/gates-of-jannah`, type `gates`, made to
 `gatesSchema` in `scripts/content-seed/activities.schema.mjs` from `content/activities/gates-of-jannah/gates-of-jannah.json`.
 Its words are the book's, word for word, and so are its clips: they keep the book's names (`intro_text`,
@@ -1344,8 +1397,8 @@ Once all eight are found: the scene glows softly, the dialog says the dua's line
 every tool keeps working and nothing resets. "Start again" asks first, then puts the land back as it was and plays the
 intro again; the badge stays.
 
-Wonder → Signs in nature, pictures (WebP, in `content/activities/signs-in-nature/art/`; clean placeholders drawn by
-`placeholders.py`, using the book's drawing helpers, until the art arrives). The keys are the document's `art`:
+Wonder → Signs in nature, pictures (WebP, in `content/activities/signs-in-nature/art/`; redrawn December 2026 by
+`redraw/signs.py`, which replaces `placeholders.py`). The keys are the document's `art`:
 
 | Picture | Key and file | Size |
 |---|---|---|
@@ -1418,8 +1471,8 @@ scroll open; its length matches its value: 286 against 3), `fill` (three taps fi
 letter opens on a glowing decoration), `world-lights` (spin the globe one full turn: lights appear across every
 continent).
 
-**Pictures** (WebP, in `content/activities/amazing-quran/art/`; placeholders drawn by
-`content/activities/amazing-quran/placeholders.py` until the art arrives; uploaded with `upload-activity-art.mjs
+**Pictures** (WebP, in `content/activities/amazing-quran/art/`; drawn by
+`content/activities/amazing-quran/redraw/quran.py` since 2026-12-25, in place of `placeholders.py`; uploaded with `upload-activity-art.mjs
 amazing-quran`). No people, faces or hands. No lettering of any kind, Arabic or Quran text above all: decorative
 shapes stand in for it (an eight-point star rosette on the Mushaf, curved strokes and dots on the cards and the letter).
 
@@ -1515,6 +1568,14 @@ All pictures live in Storage under `activities/muslim-discoverers/v1/`; placehol
 | Stamp | `content/stamps/little_discoverer.png` (the night city by the river) | 512 × 512 |
 | Hub card | `activity_read_discoverers` (bundled) until a card of its own | — |
 
+Redrawn 2026-12-25 (67 pictures and `scenes/city`, same names and sizes; scripts in `content/activities/muslim-discoverers/redraw/`). Both apps place these pieces from the picture **as drawn (fitted)**, not from the panel's width, so they line up on a phone's long, low panel too (iOS `fitted`, Android `fittedWidth` in WorkshopGames). A new picture must keep these spots, as shares of the picture:
+
+- `pinhole_box` (600 × 512): front wall at 2% across, back wall at 96%; the upside-down object sits at 67%.
+- `library_frame` (800 × 900): two rows of three shelves from 8% to 50% down, the wall for the bricks from 50% to 92%, both from 5% to 95% across.
+- `balance_scale` (600 × 600): the pole's top at the picture's top, in the middle; drawn 62% of the panel's height so it meets the beam.
+- `flask_muddy` (400 × 520): the beak at (90%, 9%), where `cooling_tube` starts. The tube is stretched to fit: its middle line runs from 20% of the height on the left to 80% on the right.
+- `hill` (700 × 520): the stand at 342 of 700 across, on the top; the glider waits over it.
+
 Card colours (`CardTheme.WORKSHOP`): header `#FBE3C4`, ink `#6A3A12`, ring `#E8B57C`, photo `#F2CDA0`. The card adds a
 "Try at home" page: numbered steps, and a yellow safety box (`#FFF4C2`, border `#F2C94C`, text `#7A5A00`) when the
 safety line isn't empty.
@@ -1528,8 +1589,8 @@ Tapping one dims the sky and plays its little interaction right there on the sky
 (title, lines, the ayah). Found wonders become small gold stars. Once all nine are found, "Help the caravan" opens the
 finale, a scene of its own: find the Pole Star, lead the caravan north to the town gate, dawn breaks, SubhanAllah, the
 outro, then the stamp `star_guide` ("Star guide"). Progress: `users/{uid}/activity_progress/night-sky` (`found`,
-`finaleDone`, `badge`, `updatedAt`). No moon mascot, and **no faces**: caravan riders and the ship's crew are tiny faceless
-figures.
+`finaleDone`, `badge`, `updatedAt`). No moon mascot, and **no people**: the caravan's camels carry packs, without
+riders, and the ship has no crew. The camels have faces.
 
 **The panorama** (`scenes/night-panorama.webp`, 5760 × 1080, three screens): sky to 72% of the height, full of faint stars
 (the apps add twinkling stars over it); the horizon from left to right: desert dunes with a small sleeping caravan camp,
@@ -1537,8 +1598,8 @@ open ground in the middle (the apps draw the town there: `art/town_lights_on`, 0
 centred at half the width, so leave that spot empty), and a calm sea with a sailing ship on the right. The wonders' glows
 sit in the sky at their `position` across it.
 
-All pictures live in Storage under `activities/night-sky/v1/`; placeholders until the art arrives:
-`content/activities/night-sky/placeholders.py` (run with `/usr/bin/python3`). Transparent WebP except the panorama and the
+All pictures live in Storage under `activities/night-sky/v1/`; drawn since 2026-12-25 by
+`content/activities/night-sky/redraw/night.py`, in place of `placeholders.py` (see its README). Transparent WebP except the panorama and the
 finale desert.
 
 | Asset | Names | Size |
@@ -1546,14 +1607,14 @@ finale desert.
 | Panorama | `scenes/night-panorama` | 5760 × 1080 |
 | Wonder glow, found star | `art/glow` (soft light, a small four-point star in the middle), `art/star_gold` | 300, 200 square |
 | Moon, sun, Earth (reveal-moon) | `art/moon`, `art/sun`, `art/earth` (the apps draw the light beams) | 300, 320, 240 square |
-| Clock dial (time-spin) | `art/clock_dial` (no hand: the apps draw it) | 300 square |
+| Clock dial (time-spin) | `art/clock_dial` (a pale face; no hand: the apps draw a dark one) | 300 square |
 | Bright star (Pole Star, labelled stars, guiding stars) | `art/star_bright` | 160 square |
 | Telescope lens, planets | `art/telescope_lens` (a ring, see-through middle); `art/planet_venus`, `planet_mars` (red), `planet_jupiter` (stripes), `planet_saturn` (rings) | 400; 240 square |
 | Shooting star | `art/shooting_star` (its head at the right end) | 500 × 100 |
 | The town, lights on and off | `art/town_lights_on`, `art/town_lights_off` (the same buildings; windows lit or dark) | 972 × 324 |
 | Milky Way | `art/milky_way` (a soft band of stars, see-through round it) | 1600 × 500 |
 | Horizon targets | `art/ship`, `art/caravan_camp` | 300 × 260, 320 × 260 |
-| The finale | `art/finale_desert` (night dunes looking north, horizon at 40% of the height), `art/caravan` (camels and faceless riders, facing right), `art/town_gate` | 1920 × 1080, 360 × 200, 300 square |
+| The finale | `art/finale_desert` (night dunes looking north, horizon at 40% of the height), `art/caravan` (camels with packs, facing right), `art/town_gate` | 1920 × 1080, 360 × 200, 300 square |
 | Stamp | `content/stamps/star_guide.png` | 512 × 512 |
 | Hub card | `activity_read_nature` (bundled) until a card of its own | — |
 
@@ -1584,9 +1645,9 @@ and the blink at fixed shares of that box, so keep: the eyes at (0.44, 0.165) an
 the head's top near 0.05, the left hand at (0.14, 0.56), the chest at 0.36 high, the tummy at 0.50, the legs below 0.6.
 The skeleton is drawn in the same box and pose, so it lines up under the x-ray glass.
 
-All pictures live in Storage under `activities/my-amazing-body/v1/`; placeholders until the art arrives:
-`content/activities/my-amazing-body/placeholders.py` (run with `/usr/bin/python3`). Transparent WebP except the room and
-the colour scene.
+All pictures live in Storage under `activities/my-amazing-body/v1/`. They were redrawn in December 2026:
+`content/activities/my-amazing-body/redraw/` has the scripts and a README with what the apps count on (the old
+`placeholders.py` brings the old art back). Transparent WebP except the room and the colour scene.
 
 | Asset | Names | Size |
 |---|---|---|
@@ -1596,7 +1657,7 @@ the colour scene.
 | X-ray | `art/xray_bubble` (a round ring, see-through middle), `art/xray_glass` (a magnifier ring), `art/skeleton_2` (the explorer's box, standing still with both arms down; it doesn't wave) | 500, 400 square; 400 × 800 |
 | Heart, lungs | `art/heart`, `art/lungs` (cartoon) | 300 square, 400 × 360 |
 | Fingerprint | `art/fingerprint_pad` (the apps draw the print) | 400 square |
-| Colour scene | `art/colour_scene`: a red balloon (0.16, 0.62), an orange (0.32, 0.36), a yellow sun (0.52, 0.14), a green tree (0.72, 0.56), a blue bird (0.86, 0.30), a purple flower (0.42, 0.78), a pink ball (0.62, 0.80), a brown box (0.24, 0.86), at those shares | 1920 × 1080 |
+| Colour scene | `art/colour_scene`: a red balloon (0.16, 0.62), an orange kite (0.32, 0.36), a yellow sun (0.52, 0.14), a green tree (0.72, 0.56), a blue bird (0.86, 0.30), a purple flower (0.42, 0.78), a pink ball (0.62, 0.80), a brown box (0.24, 0.86), at those shares | 1920 × 1080 |
 | Sounds | `art/sound_bird`, `sound_bell`, `sound_drum` (pictures); `audio/sfx_bird.mp3`, `sfx_bell.mp3`, `sfx_drum.mp3` (the sounds, mono; the apps play them left or right) | 300 square |
 | Memory | `art/memory_apple`, `memory_key`, `memory_ball`, `art/cup` | 300 square, 300 × 320 |
 | Plate | `art/plate` (a round plate in three, left food, middle drink, right air), `art/food_dates`, `food_bread`, `food_fruit`, `food_water` | 600 square, 240 square |
@@ -1607,6 +1668,11 @@ the colour scene.
 Card colours (`CardTheme.BODY`): header `#FDE2E4`, ink `#7A2E3B`, ring `#F4A9B8`, photo `#F9C9D2`.
 
 ## 25. Play → Memory: Masjid treasures
+
+Redrawn 2026-12-25, with the other four memory games and the name card (section 26): same names and sizes; scripts and a
+README in `content/games/redraw/`, in place of each `placeholders.py` and `journey_sprites.py`. Every front is now a full
+tile with a soft light disc, a ground (carpet, sand, grass, sea or night) and the object on it. Every back has a pattern
+to the edges, a double frame and a medallion on an eight-point star.
 
 The first card of the Play section ("Memory: Masjid treasures", "Lanterns, mats, domes and more", "20 cards"). Content:
 `content/games/memory-masjid/memory-masjid.json` (type `memory`, stored as `games/memory-masjid`), played by the memory
@@ -1633,6 +1699,8 @@ rounded corners.
 | Hub card | `memory-masjid` (bundled), hosted copy `activities/memory-masjid/card.svg` | as the other Play cards |
 
 ## 26. Play → Prophets and their signs
+
+The name card background was redrawn 2026-12-25 (`content/games/redraw/backs.py`): the left stays clear for the name.
 
 The second card of the Play section ("Prophets and their signs", "Match each prophet to his story", "12 pairs").
 Content: `content/games/match-prophets/match-prophets.json` (type `match-lines`, stored as `games/match-prophets`),
@@ -1685,6 +1753,8 @@ game's fanfare, bundled in the apps.
 
 ## 28. Play → Memory: Hajj journey
 
+Redrawn 2026-12-25 (`content/games/redraw/hajj.py`): the same things as below, drawn anew and no longer taken from the journey's sprites.
+
 A memory game on the memory engine (section 25): `content/games/memory-hajj/memory-hajj.json` (type `memory`, stored
 as `games/memory-hajj`), "20 cards": 10 pairs in two rows of ten. No intro, facts or done line: a match just glows and
 stays up, and the end card shows the stars (3 at 14 moves or fewer, 2 at 20 or fewer) and the moves. No voice.
@@ -1710,6 +1780,8 @@ Card fronts are 512 × 512, each sprite big and centred on a soft sand, sky or g
 `games/memory-hajj/v1/art/`; placeholders from `content/games/memory-hajj/placeholders.py` until the art arrives.
 
 ## 29. Play → Memory: Ramadan nights
+
+Redrawn 2026-12-25 (`content/games/redraw/ramadan.py`). The soup is the Sunnah kitchen's broth.
 
 A memory game on the memory engine (section 25): `content/games/memory-ramadan/memory-ramadan.json` (type `memory`,
 stored as `games/memory-ramadan`), "20 cards": 10 pairs in two rows of ten. No intro, facts or done line; stars as in

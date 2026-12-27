@@ -1,0 +1,391 @@
+{
+  "units": [
+    {
+      "id": 1,
+      "title": "First letters · Alif to Khaa",
+      "endsWith": "unit review (all letters in the unit)"
+    },
+    {
+      "id": 2,
+      "title": "Daal to Sheen",
+      "endsWith": "unit review (all letters in the unit)"
+    },
+    {
+      "id": 3,
+      "title": "Saad to Ghain",
+      "endsWith": "unit review (all letters in the unit)"
+    },
+    {
+      "id": 4,
+      "title": "Faa to Yaa",
+      "endsWith": "unit review (all letters in the unit)"
+    }
+  ],
+  "letters": [
+    {
+      "order": 1,
+      "unit": 1,
+      "letter": "ا",
+      "name": "Alif",
+      "sound": "a",
+      "shapeFamily": null,
+      "pictureWord": {
+        "arabic": "أسد",
+        "transliteration": "asad",
+        "english": "lion"
+      }
+    },
+    {
+      "order": 2,
+      "unit": 1,
+      "letter": "ب",
+      "name": "Baa",
+      "sound": "b",
+      "shapeFamily": "ba",
+      "pictureWord": {
+        "arabic": "بطة",
+        "transliteration": "batta",
+        "english": "duck"
+      }
+    },
+    {
+      "order": 3,
+      "unit": 1,
+      "letter": "ت",
+      "name": "Taa",
+      "sound": "t",
+      "shapeFamily": "ba",
+      "pictureWord": {
+        "arabic": "تفاحة",
+        "transliteration": "tuffaha",
+        "english": "apple"
+      }
+    },
+    {
+      "order": 4,
+      "unit": 1,
+      "letter": "ث",
+      "name": "Thaa",
+      "sound": "th",
+      "shapeFamily": "ba",
+      "pictureWord": {
+        "arabic": "ثعلب",
+        "transliteration": "tha'lab",
+        "english": "fox"
+      }
+    },
+    {
+      "order": 5,
+      "unit": 1,
+      "letter": "ج",
+      "name": "Jeem",
+      "sound": "j",
+      "shapeFamily": "jeem",
+      "pictureWord": {
+        "arabic": "جمل",
+        "transliteration": "jamal",
+        "english": "camel"
+      }
+    },
+    {
+      "order": 6,
+      "unit": 1,
+      "letter": "ح",
+      "name": "Haa",
+      "sound": "h (from the throat)",
+      "shapeFamily": "jeem",
+      "pictureWord": {
+        "arabic": "حصان",
+        "transliteration": "hisan",
+        "english": "horse"
+      }
+    },
+    {
+      "order": 7,
+      "unit": 1,
+      "letter": "خ",
+      "name": "Khaa",
+      "sound": "kh",
+      "shapeFamily": "jeem",
+      "pictureWord": {
+        "arabic": "خروف",
+        "transliteration": "kharoof",
+        "english": "sheep"
+      }
+    },
+    {
+      "order": 8,
+      "unit": 2,
+      "letter": "د",
+      "name": "Daal",
+      "sound": "d",
+      "shapeFamily": "dal",
+      "pictureWord": {
+        "arabic": "دب",
+        "transliteration": "dubb",
+        "english": "bear"
+      }
+    },
+    {
+      "order": 9,
+      "unit": 2,
+      "letter": "ذ",
+      "name": "Dhaal",
+      "sound": "dh",
+      "shapeFamily": "dal",
+      "pictureWord": {
+        "arabic": "ذرة",
+        "transliteration": "dhura",
+        "english": "corn"
+      }
+    },
+    {
+      "order": 10,
+      "unit": 2,
+      "letter": "ر",
+      "name": "Raa",
+      "sound": "r",
+      "shapeFamily": "ra",
+      "pictureWord": {
+        "arabic": "رمان",
+        "transliteration": "rumman",
+        "english": "pomegranate"
+      }
+    },
+    {
+      "order": 11,
+      "unit": 2,
+      "letter": "ز",
+      "name": "Zay",
+      "sound": "z",
+      "shapeFamily": "ra",
+      "pictureWord": {
+        "arabic": "زرافة",
+        "transliteration": "zarafa",
+        "english": "giraffe"
+      }
+    },
+    {
+      "order": 12,
+      "unit": 2,
+      "letter": "س",
+      "name": "Seen",
+      "sound": "s",
+      "shapeFamily": "seen",
+      "pictureWord": {
+        "arabic": "سمكة",
+        "transliteration": "samaka",
+        "english": "fish"
+      }
+    },
+    {
+      "order": 13,
+      "unit": 2,
+      "letter": "ش",
+      "name": "Sheen",
+      "sound": "sh",
+      "shapeFamily": "seen",
+      "pictureWord": {
+        "arabic": "شمس",
+        "transliteration": "shams",
+        "english": "sun"
+      }
+    },
+    {
+      "order": 14,
+      "unit": 3,
+      "letter": "ص",
+      "name": "Saad",
+      "sound": "s (heavy)",
+      "shapeFamily": "sad",
+      "pictureWord": {
+        "arabic": "صقر",
+        "transliteration": "saqr",
+        "english": "falcon"
+      }
+    },
+    {
+      "order": 15,
+      "unit": 3,
+      "letter": "ض",
+      "name": "Daad",
+      "sound": "d (heavy)",
+      "shapeFamily": "sad",
+      "pictureWord": {
+        "arabic": "ضفدع",
+        "transliteration": "difda'",
+        "english": "frog"
+      }
+    },
+    {
+      "order": 16,
+      "unit": 3,
+      "letter": "ط",
+      "name": "Taa (heavy)",
+      "sound": "t (heavy)",
+      "shapeFamily": "ta",
+      "pictureWord": {
+        "arabic": "طائرة",
+        "transliteration": "ta'ira",
+        "english": "aeroplane"
+      }
+    },
+    {
+      "order": 17,
+      "unit": 3,
+      "letter": "ظ",
+      "name": "Dhaa",
+      "sound": "dh (heavy)",
+      "shapeFamily": "ta",
+      "pictureWord": {
+        "arabic": "ظرف",
+        "transliteration": "dharf",
+        "english": "envelope"
+      }
+    },
+    {
+      "order": 18,
+      "unit": 3,
+      "letter": "ع",
+      "name": "Ain",
+      "sound": "'a",
+      "shapeFamily": "ain",
+      "pictureWord": {
+        "arabic": "عنب",
+        "transliteration": "'inab",
+        "english": "grapes"
+      }
+    },
+    {
+      "order": 19,
+      "unit": 3,
+      "letter": "غ",
+      "name": "Ghain",
+      "sound": "gh",
+      "shapeFamily": "ain",
+      "pictureWord": {
+        "arabic": "غيمة",
+        "transliteration": "ghayma",
+        "english": "cloud"
+      }
+    },
+    {
+      "order": 20,
+      "unit": 4,
+      "letter": "ف",
+      "name": "Faa",
+      "sound": "f",
+      "shapeFamily": "fa",
+      "pictureWord": {
+        "arabic": "فيل",
+        "transliteration": "feel",
+        "english": "elephant"
+      }
+    },
+    {
+      "order": 21,
+      "unit": 4,
+      "letter": "ق",
+      "name": "Qaaf",
+      "sound": "q",
+      "shapeFamily": "fa",
+      "pictureWord": {
+        "arabic": "قمر",
+        "transliteration": "qamar",
+        "english": "moon"
+      }
+    },
+    {
+      "order": 22,
+      "unit": 4,
+      "letter": "ك",
+      "name": "Kaaf",
+      "sound": "k",
+      "shapeFamily": null,
+      "pictureWord": {
+        "arabic": "كتاب",
+        "transliteration": "kitab",
+        "english": "book"
+      }
+    },
+    {
+      "order": 23,
+      "unit": 4,
+      "letter": "ل",
+      "name": "Laam",
+      "sound": "l",
+      "shapeFamily": null,
+      "pictureWord": {
+        "arabic": "ليمون",
+        "transliteration": "laymoon",
+        "english": "lemon"
+      }
+    },
+    {
+      "order": 24,
+      "unit": 4,
+      "letter": "م",
+      "name": "Meem",
+      "sound": "m",
+      "shapeFamily": null,
+      "pictureWord": {
+        "arabic": "مسجد",
+        "transliteration": "masjid",
+        "english": "masjid"
+      }
+    },
+    {
+      "order": 25,
+      "unit": 4,
+      "letter": "ن",
+      "name": "Noon",
+      "sound": "n",
+      "shapeFamily": null,
+      "pictureWord": {
+        "arabic": "نخلة",
+        "transliteration": "nakhla",
+        "english": "palm tree"
+      }
+    },
+    {
+      "order": 26,
+      "unit": 4,
+      "letter": "ه",
+      "name": "Haa (soft)",
+      "sound": "h",
+      "shapeFamily": null,
+      "pictureWord": {
+        "arabic": "هلال",
+        "transliteration": "hilal",
+        "english": "crescent moon"
+      }
+    },
+    {
+      "order": 27,
+      "unit": 4,
+      "letter": "و",
+      "name": "Waaw",
+      "sound": "w",
+      "shapeFamily": null,
+      "pictureWord": {
+        "arabic": "وردة",
+        "transliteration": "warda",
+        "english": "rose"
+      }
+    },
+    {
+      "order": 28,
+      "unit": 4,
+      "letter": "ي",
+      "name": "Yaa",
+      "sound": "y",
+      "shapeFamily": null,
+      "pictureWord": {
+        "arabic": "يد",
+        "transliteration": "yad",
+        "english": "hand"
+      }
+    }
+  ],
+  "note": "Draft. Every sound, name and picture word must be checked by a qualified teacher and recorded by a native speaker. Picture words are heard and seen only; kids do not read or write words yet."
+}

@@ -1,5 +1,9 @@
 package com.alifba.alifba.presenation.activities
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.Modifier
 import android.content.pm.ActivityInfo
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -37,6 +41,12 @@ import com.alifba.alifba.presenation.activities.ordertimeline.OrderTimelineStore
 import com.alifba.alifba.presenation.activities.memory.MemoryScreen
 import com.alifba.alifba.presenation.activities.memory.MemoryStore
 import androidx.compose.runtime.remember
+
+/**
+ * TEMPORARY, for testing by hand: everything in the Play tab opens without premium, and no paywall shows. Debug and QA builds
+ * only, so it can't reach the Play Store. Set it to false to see the locks and the paywall again.
+ */
+internal val PLAY_OPEN_ALL = com.alifba.alifba.BuildConfig.DEBUG
 
 /**
  * The Activities (Play) tab. It's a full-screen landscape screen of activity sections: while it's up
@@ -90,14 +100,15 @@ fun ActivitiesScreen(
     var openMemoryId by rememberSaveable { mutableStateOf<String?>(null) }
     var openLinesId by rememberSaveable { mutableStateOf<String?>(null) }
     var openOrderId by rememberSaveable { mutableStateOf<String?>(null) }
-    var albumsOpen by rememberSaveable { mutableStateOf(false) }
+    var colouringAlbumOpen by rememberSaveable { mutableStateOf(false) }
     var openColouringId by rememberSaveable { mutableStateOf<String?>(null) }
     // The Bookshelf, opened from a book card: the id of the section whose books stand on it
     var openShelfSection by rememberSaveable { mutableStateOf<String?>(null) }
 
     // A step's link button opens another activity; a premium one shows the paywall to a child without premium
     val subscriptionViewModel: SubscriptionViewModel = hiltViewModel()
-    val isPremium by subscriptionViewModel.isPremium.collectAsState()
+    val paid by subscriptionViewModel.isPremium.collectAsState()
+    val isPremium = paid || PLAY_OPEN_ALL
     var linkPaywall by rememberSaveable { mutableStateOf(false) }
     // What the child tapped, opened straight after a purchase on the paywall
     var openAfterPurchase by remember { mutableStateOf<(() -> Unit)?>(null) }
@@ -307,16 +318,11 @@ fun ActivitiesScreen(
         return
     }
 
-    // "My albums": every activity's album book on a shelf. It covers the hub; closing it shows the hub again.
-    if (albumsOpen) {
-        val albumItems = (hubState as? ActivityHubState.Ready)?.sections.orEmpty().flatMap { it.items }.filter { it.type in com.alifba.alifba.presenation.activities.safari.ALBUM_TYPES }
-        // The colouring album stands on the shelf too, when the hub has colouring books
-        val colouring = (hubState as? ActivityHubState.Ready)?.sections.orEmpty().any { sec -> sec.items.any { it.type == "colouring" } }
-        val albumContext = androidx.compose.ui.platform.LocalContext.current
-        com.alifba.alifba.presenation.activities.safari.AlbumsScreen(
-            albumItems, alifbaFont, isTablet, onClose = { albumsOpen = false },
-            extra = if (colouring) ({ com.alifba.alifba.presenation.activities.colouring.colouringExtraAlbum(albumContext, alifbaFont, isTablet) }) else null
-        )
+    // "My colouring": the colouring album. It covers the hub; closing it shows the hub again.
+    if (colouringAlbumOpen) {
+        Box(Modifier.fillMaxSize().background(activitySky)) {
+            com.alifba.alifba.presenation.activities.colouring.ColouringAlbumScreen(alifbaFont, isTablet, onClose = { colouringAlbumOpen = false })
+        }
         return
     }
 
@@ -353,7 +359,7 @@ fun ActivitiesScreen(
             if (item.premium && !isPremium) { openAfterPurchase = open; linkPaywall = true } else open()
         },
         onClose = onClose,
-        onAlbums = { albumsOpen = true },
+        onColouringAlbum = { colouringAlbumOpen = true },
         memoryStars = memoryStars,
         completedGames = linesDone,
         isPremium = isPremium

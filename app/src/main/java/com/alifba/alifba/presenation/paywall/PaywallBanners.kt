@@ -1,5 +1,9 @@
 package com.alifba.alifba.presenation.paywall
 
+import androidx.compose.foundation.layout.Row
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import com.alifba.alifba.ui_components.widgets.LessonTheme
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -533,6 +537,39 @@ internal fun GamesBanner() {
                     contentScale = ContentScale.FillWidth,
                     modifier = Modifier.padding(top = 8.dp).width(118.dp).rotate(tilt)
                 )
+            }
+        }
+    }
+}
+
+/** The Write tab's cream lined paper, with Alif, Baa, Taa and Thaa and how many more wait behind the lock */
+@Composable
+internal fun LettersBanner() {
+    val paper = Color(0xFFFFF8EC)
+    BannerFrame(236.dp, paper, Modifier.background(paper)) {
+        Canvas(Modifier.fillMaxSize()) {
+            var y = 38.dp.toPx()
+            while (y < size.height) {
+                drawRect(Color(0xFFF0E2C4), Offset(0f, y), Size(size.width, 2.dp.toPx()))
+                y += 38.dp.toPx()
+            }
+        }
+        DesignGrid {
+            Row(
+                modifier = Modifier.align(Alignment.CenterStart).padding(start = 26.dp, bottom = 46.dp),
+                horizontalArrangement = Arrangement.spacedBy(18.dp)
+            ) {
+                listOf("ث" to 0xFF5B7BF5, "ت" to 0xFF21B35B, "ب" to 0xFFE0563F, "ا" to 0xFFF0A92A).forEach { (letter, colour) ->
+                    Text(letter, fontSize = 78.sp, fontWeight = FontWeight.Bold, color = Color(colour))
+                }
+            }
+            Row(
+                modifier = Modifier.align(Alignment.TopEnd).padding(top = 14.dp, end = 20.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Icon(Icons.Filled.Lock, contentDescription = null, tint = Color(0xFF8A7A55), modifier = Modifier.size(15.dp))
+                Text("24 more letters", style = TextStyle(fontFamily = LessonTheme.font, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = Color(0xFF8A7A55)))
             }
         }
     }

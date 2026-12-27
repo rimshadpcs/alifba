@@ -1,5 +1,15 @@
 package com.alifba.alifba.presenation.onboarding
 
+import android.graphics.BitmapFactory
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
+import coil.compose.AsyncImage
+import com.alifba.alifba.presenation.paywall.Marquee
+import com.alifba.alifba.presenation.write.WriteBook
+import com.alifba.alifba.presenation.write.WriteMeetStep
+import com.alifba.alifba.presenation.write.WriteTraceStep
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
@@ -54,18 +64,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.outlined.Book
-import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Person
-import androidx.compose.material.icons.outlined.StarBorder
-import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -87,22 +92,19 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
@@ -118,6 +120,31 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import com.alifba.alifba.presenation.write.writeWiggle
+import com.alifba.alifba.presenation.write.writeTap
+import com.alifba.alifba.presenation.write.writeCard
+import com.alifba.alifba.presenation.write.WriteWord
+import com.alifba.alifba.presenation.write.WriteTheme
+import com.alifba.alifba.presenation.write.WriteSoundButton
+import kotlinx.coroutines.launch
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import androidx.compose.animation.core.Animatable
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.DisposableEffect
+import com.alifba.alifba.presenation.write.WriteSounds
+import com.alifba.alifba.presenation.write.WriteDarkBar
+import com.alifba.alifba.presenation.write.WriteArabic
+import androidx.compose.material.icons.rounded.FormatQuote
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.BiasAlignment
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -136,7 +163,6 @@ import com.alifba.alifba.ui_components.widgets.LessonButtonKind
 import com.alifba.alifba.ui_components.widgets.LessonCircleButton
 import com.alifba.alifba.ui_components.widgets.LessonPrimaryButton
 import com.alifba.alifba.ui_components.widgets.LessonTheme
-import com.alifba.alifba.ui_components.widgets.MoonProgressBar
 import com.alifba.alifba.ui_components.widgets.buttons.SoundEffectManager
 import com.alifba.alifba.utils.ReminderPreferences
 import kotlinx.coroutines.delay
@@ -156,7 +182,9 @@ data class OnboardingQuestion(
     val correctAnswer: String,
     val valueBanner: String,
     val showAudioHint: Boolean = false,
-    val pictureResources: List<Int> = emptyList()
+    val pictureResources: List<Int> = emptyList(),
+    /** One picture above the answers (the picture question has one on each answer instead) */
+    val picture: Int? = null
 )
 
 data class HabitTimeOption(
@@ -167,23 +195,81 @@ data class HabitTimeOption(
 
 data class Testimonial(val quote: String, val author: String)
 
+enum class PlayKind(val text: String, val ink: Color) {
+    Journey("Journey", Color(0xFF2F48B8)),
+    Game("Mini game", Color(0xFF146C38)),
+    Colouring("Colouring", Color(0xFF5B3BB8))
+}
+
+data class PlayTile(val kind: PlayKind, val image: Int, val title: String)
+
 // title doubles as the stored selection key (OnboardingUiState.selectedMotivations), so keep
 // the wording stable even if the icon or description changes.
-data class MotivationOption(val title: String, val description: String, val emoji: String)
+data class MotivationOption(val title: String, val description: String, val picture: OnboardingPicture)
+
+/**
+ * The small picture at the start of a row: a drawable, or one of the garden's own files. No [tile] colour behind a round
+ * sticker, which brings its own. [fills]: a photo-like picture that covers its tile, instead of sitting inside it.
+ */
+data class OnboardingPicture(val image: Int = 0, val garden: String? = null, val tile: Color? = null, val fills: Boolean = false)
 
 object OnboardingCopy {
-    // 20 screens in all; the mini games and stamps-and-albums screens are 14 and 15
-    const val lastStepIndex = 19
-    const val miniGamesStep = 14
-    const val stampsAndAlbumsStep = 15
+    // 16 screens in all, the same order as iOS (OnboardingView.swift)
+    const val lastStepIndex = 15
+    const val howItWorksStep = 2
+    const val baaStep = 6
+    const val storiesStep = 7
+    const val playStep = 8
+    const val gardenStep = 9
+    const val testimonialStep = 10
+    const val loadingStep = 11
+    const val planStep = 12
+    const val quoteStep = 13
+    const val habitStep = 14
+    const val notificationStep = 15
 
-    // Quiz questions sit at these two non-contiguous stepIndex ranges (screens 5-7 and 10-11
-    // in the 18-screen flow), with 3 new non-quiz screens — Busy Families, Bedtime, and the
-    // Sarah K. testimonial — inserted between them. Keyed explicitly rather than computed by
-    // arithmetic (as the old contiguous 2..6 range was) since the ranges no longer line up.
-    val quizStepToQuestionIndex: Map<Int, Int> = mapOf(
-        4 to 0, 5 to 1, 6 to 2,
-        9 to 3, 10 to 4
+    // The three quiz questions are screens 4 to 6
+    val quizStepToQuestionIndex: Map<Int, Int> = mapOf(3 to 0, 4 to 1, 5 to 2)
+
+    /**
+     * Nine of the Write tab's words with their pictures, right to left, so each row is listed from its left end.
+     * iOS: arabicWords.
+     */
+    val arabicWords: List<List<Pair<String, Int>>> = listOf(
+        listOf("shams" to R.drawable.write_join_sun, "masjid" to R.drawable.write_join_masjid, "kitaab" to R.drawable.write_join_book),
+        listOf("samak" to R.drawable.write_join_fish, "tuffaah" to R.drawable.write_join_apple, "qamar" to R.drawable.write_join_moon),
+        listOf("qittah" to R.drawable.write_join_cat, "qalb" to R.drawable.write_join_heart, "feel" to R.drawable.write_join_elephant)
+    )
+
+    /** The Arabic step's pages: meet Baa, trace it, the letters, build a word, the words */
+    const val arabicPages = 5
+
+    /** The Play cards on the "Play and learn" screen, two rows drifting in opposite directions */
+    val playRows: List<List<PlayTile>> = listOf(
+        listOf(
+            PlayTile(PlayKind.Journey, R.drawable.onboarding_play_hajj, "Hajj walk-through"),
+            PlayTile(PlayKind.Game, R.drawable.onboarding_play_kitchen, "Sunnah kitchen"),
+            PlayTile(PlayKind.Journey, R.drawable.onboarding_play_seerah, "Seerah river"),
+            PlayTile(PlayKind.Game, R.drawable.onboarding_play_nature, "Signs in nature"),
+            PlayTile(PlayKind.Colouring, R.drawable.onboarding_play_holy_places, "Colour holy places"),
+            PlayTile(PlayKind.Game, R.drawable.onboarding_play_gates, "Gates of Jannah")
+        ),
+        listOf(
+            PlayTile(PlayKind.Game, R.drawable.onboarding_play_zoo, "Quran zoo"),
+            PlayTile(PlayKind.Game, R.drawable.onboarding_play_water, "Wonders of water"),
+            PlayTile(PlayKind.Journey, R.drawable.onboarding_play_umrah, "Umrah walk-through"),
+            PlayTile(PlayKind.Game, R.drawable.onboarding_play_discoverers, "Muslim discoverers"),
+            PlayTile(PlayKind.Colouring, R.drawable.onboarding_play_kind_hearts, "Colour kind hearts"),
+            PlayTile(PlayKind.Journey, R.drawable.onboarding_play_prophets, "Prophets' trail")
+        )
+    )
+
+    /** The plan on screen 13, under the big Arabic card: everything else the app offers, with no dates or promises */
+    fun planRows(childName: String): List<Triple<OnboardingPicture, String, String>> = listOf(
+        Triple(OnboardingPicture(R.drawable.sticker_quran), "Short daily lessons", "Islamic lessons in a few minutes a day"),
+        Triple(OnboardingPicture(R.drawable.onboarding_story_ark, fills = true), "Audio stories", "Stories of the Prophets, perfect for bedtime"),
+        Triple(OnboardingPicture(R.drawable.zoo_elephant, tile = Color(0xFFDFF1FB)), "Mini games", "Journeys, games and colouring"),
+        Triple(OnboardingPicture(garden = "garden_tulip", tile = Color(0xFFE6F7EC)), "$childName's garden", "It grows with every lesson")
     )
 
     const val bedtimeHadith = "The Prophet ﷺ said: 'Whoever recites the last two verses of " +
@@ -196,12 +282,6 @@ object OnboardingCopy {
         author = "Sarah K., parent of two"
     )
 
-    val testimonialAisha = Testimonial(
-        quote = "The quizzes are actually fun. Like, my daughter doesn't even realize she's " +
-            "being tested. She just wants to earn the next badge.",
-        author = "Aisha M."
-    )
-
     val quoteScreenAttribution = "Qur'an 31:17"
     const val quoteScreenVerse = "O my dear son! Establish prayer, encourage what is good and " +
         "forbid what is evil, and endure patiently whatever befalls you. Surely this is a " +
@@ -209,29 +289,34 @@ object OnboardingCopy {
 
     val motivationOptions: List<MotivationOption> = listOf(
         MotivationOption(
-            title = "Reduce passive screen time",
-            description = "Swap mindless scrolling for learning",
-            emoji = "📱"
-        ),
-        MotivationOption(
             title = "Build a daily Islamic routine",
             description = "Make a little learning part of every day",
-            emoji = "🌙"
-        ),
-        MotivationOption(
-            title = "Teach Prophets' stories",
-            description = "Audio stories they'll remember",
-            emoji = "📖"
+            picture = OnboardingPicture(R.drawable.sticker_lantern)
         ),
         MotivationOption(
             title = "Build better Islamic habits",
             description = "Kindness, gratitude and good manners",
-            emoji = "🌱"
+            picture = OnboardingPicture(R.drawable.dish_iftar_dates, tile = Color(0xFFFFF3D6))
+        ),
+        MotivationOption(
+            title = "Read and write Arabic",
+            description = "Letters, real words, then a first sentence",
+            picture = OnboardingPicture(R.drawable.write_shape_02, tile = Color(0xFFFFF3D6))
+        ),
+        MotivationOption(
+            title = "Teach Prophets' stories",
+            description = "Audio stories they'll remember",
+            picture = OnboardingPicture(R.drawable.sticker_ark)
+        ),
+        MotivationOption(
+            title = "Reduce passive screen time",
+            description = "Swap mindless scrolling for learning",
+            picture = OnboardingPicture(garden = "garden_kite", tile = Color(0xFFDFF1FB))
         ),
         MotivationOption(
             title = "All of the above",
             description = "Show me everything Alifba offers",
-            emoji = "✨"
+            picture = OnboardingPicture(garden = "garden_tulip", tile = Color(0xFFE6F7EC))
         )
     )
 
@@ -257,32 +342,18 @@ object OnboardingCopy {
             options = listOf("Musa (AS)", "Nuh (AS)", "Isa (AS)"),
             correctAnswer = "Nuh (AS)",
             valueBanner = "Kids learn through memorable Islamic audio stories.",
-            showAudioHint = true
-        ),
-        OnboardingQuestion(
-            id = "thankful",
-            type = OnboardingQuestionType.TextMcq,
-            speech = "What do we say when we feel thankful to Allah?",
-            options = listOf("Alhamdulillah", "SubhanAllah", "Allahu Akbar"),
-            correctAnswer = "Alhamdulillah",
-            valueBanner = "Bite-sized real-life scenarios help kids apply Islam every day."
+            showAudioHint = true,
+            picture = R.drawable.onboarding_story_ark
         ),
         OnboardingQuestion(
             id = "eid_adha",
             type = OnboardingQuestionType.FillBlank,
             speech = "Complete the sentence!",
-            prompt = "We celebrate Eid ul-Adha after Hajj in the month of [ ______ ].",
+            prompt = "We celebrate Eid ul-Adha in the month of [ ______ ].",
             options = listOf("Ramadan", "Dhul Hijjah", "Muharram"),
             correctAnswer = "Dhul Hijjah",
-            valueBanner = "Interactive activities keep little learners focused and engaged."
-        ),
-        OnboardingQuestion(
-            id = "share_snack",
-            type = OnboardingQuestionType.FillBlank,
-            prompt = "If a friend drops their snack, a good Muslim will [ ______ ] theirs with them.",
-            options = listOf("Laugh at", "Ignore", "Share"),
-            correctAnswer = "Share",
-            valueBanner = "Alifba helps build kindness, gratitude, and good manners step by step."
+            valueBanner = "Interactive activities keep little learners focused and engaged.",
+            picture = R.drawable.sticker_kaaba
         )
     )
 
@@ -293,7 +364,7 @@ object OnboardingCopy {
         "Setting up a gentle daily habit...",
         "Finding lessons that match your goals...",
         "Adding Prophet stories to the path...",
-        "Preparing badges and achievements to celebrate progress...",
+        "Getting a garden ready to grow...",
         "Making the first week easy to start..."
     )
 
@@ -308,6 +379,8 @@ object OnboardingCopy {
 fun OnboardingScreen(
     onComplete: (childName: String) -> Unit,
     onExit: () -> Unit,
+    /** QA only: open the flow at this screen, for screenshots */
+    startStep: Int = 0,
     viewModel: OnboardingViewModel = hiltViewModel(),
     audioPlayerViewModel: AudioPlayerViewModel = hiltViewModel()
 ) {
@@ -318,26 +391,35 @@ fun OnboardingScreen(
     val audioError by audioPlayerViewModel.error.collectAsState()
 
     LaunchedEffect(Unit) {
-        // TODO analytics: onboarding_started
+        if (startStep > 0) viewModel.jumpTo(startStep)
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
-        // Alternates per screen (even stepIndex -> clouds, odd -> grass hill), cross-fading so the
-        // change reads as a soft transition. Matches iOS's OnboardingView.
+        // One place on every screen, by day; the bedtime screen is the same place at night
+        val night = state.stepIndex == OnboardingCopy.storiesStep
+        // On leaving a page with the story: also when it is still loading, so it can't start on a later one
+        val quietStory: () -> Unit = {
+            if (audioPlayerViewModel.isPlaying.value) audioPlayerViewModel.pause()
+            else if (audioPlayerViewModel.isLoading.value) audioPlayerViewModel.stopAndClearAudio()
+        }
+        var arabicPage by rememberSaveable { mutableIntStateOf(0) }
+        val arabicNow = if (state.stepIndex == OnboardingCopy.baaStep) arabicPage else 0
+        LaunchedEffect(state.stepIndex, arabicNow) { viewModel.stepViewed(state.stepIndex, arabicNow) }
+        // The voice for the Arabic pages, fetched while the first screens are filled in
+        val appContext = LocalContext.current.applicationContext
+        LaunchedEffect(Unit) {
+            val book = WriteBook.get(appContext)
+            WriteSounds.load(appContext, book.voice)
+            val bayt = book.word("bayt")
+            val words = listOf(bayt, book.word("moonsentence")) + OnboardingCopy.arabicWords.flatten().map { book.word(it.first) }
+            WriteSounds.prefetch(listOf(book.letter(2)), others = words.map { it.clip } + bayt.letters(book).map { it.letterClip })
+        }
+        WriteDarkBar(night)
         Crossfade(
-            targetState = state.stepIndex % 2 == 0,
+            targetState = night,
             animationSpec = tween(durationMillis = 350),
             label = "onboardingBackground"
-        ) { clouds ->
-            Image(
-                painter = painterResource(
-                    id = if (clouds) R.drawable.onboardingbgone else R.drawable.onboardingbgtwo
-                ),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize()
-            )
-        }
+        ) { OnboardingBackground(night = it) }
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -348,13 +430,16 @@ fun OnboardingScreen(
                 )
         ) {
             val quizQuestionIndex = OnboardingCopy.quizStepToQuestionIndex[state.stepIndex]
-            // Round back button, the Moon riding the bar, and "N of 20" on the right.
+            // Round back button and a plain progress bar.
             OnboardingTopBar(
                 current = state.stepIndex + 1,
                 total = OnboardingCopy.lastStepIndex + 1,
+                within = if (state.stepIndex == OnboardingCopy.baaStep) arabicPage.toFloat() / OnboardingCopy.arabicPages else 0f,
                 onBack = {
-                    val handled = viewModel.previousStep()
-                    if (!handled) {
+                    if (state.stepIndex == OnboardingCopy.baaStep && arabicPage > 0) {
+                        WriteSounds.stop()
+                        arabicPage -= 1
+                    } else if (!viewModel.previousStep()) {
                         onExit()
                     }
                 }
@@ -371,13 +456,9 @@ fun OnboardingScreen(
                         onMotivationSelected = viewModel::toggleMotivation,
                         onContinue = viewModel::nextStep
                     )
-                    state.stepIndex == 2 -> BusyFamiliesScreen(
+                    state.stepIndex == OnboardingCopy.howItWorksStep -> HowItWorksScreen(
                         childName = state.childName,
                         onContinue = viewModel::nextStep
-                    )
-                    state.stepIndex == 3 -> ParentChallengeIntroScreen(
-                        childName = state.childName,
-                        onTakeChallenge = viewModel::nextStep
                     )
                     quizQuestionIndex != null -> {
                         val question = OnboardingCopy.questions[quizQuestionIndex]
@@ -385,6 +466,7 @@ fun OnboardingScreen(
                             LaunchedEffect(question.id) {
                                 viewModel.loadAudioPreviewStory()
                             }
+                            DisposableEffect(question.id) { onDispose(quietStory) }
                         }
                         OnboardingQuizScreen(
                             question = question,
@@ -406,54 +488,68 @@ fun OnboardingScreen(
                                     audioPlayerViewModel.loadStory(story, autoPlay = true)
                                 }
                             },
+                            onAudioPreviewRetry = viewModel::loadAudioPreviewStory,
                             onAnswered = { isCorrect ->
                                 viewModel.answerQuestion(question.id, isCorrect)
                             },
                             onNext = {
-                                if (state.stepIndex == 10) {
-                                    // TODO analytics: onboarding_challenge_completed
-                                }
                                 viewModel.nextStep()
                             }
                         )
                     }
-                    state.stepIndex == 7 -> BedtimeScreen(
+                    state.stepIndex == OnboardingCopy.baaStep -> BaaScreen(
+                        childName = state.childName,
+                        page = arabicPage,
+                        onPage = { arabicPage = it },
+                        onContinue = viewModel::nextStep
+                    )
+                    state.stepIndex == OnboardingCopy.storiesStep -> {
+                        LaunchedEffect(Unit) { viewModel.loadAudioPreviewStory() }
+                        DisposableEffect(Unit) { onDispose(quietStory) }
+                        val current = currentStory?.documentId == state.audioPreviewStory?.documentId
+                        OnboardingStoriesScreen(
+                            story = state.audioPreviewStory,
+                            isLoading = state.isAudioPreviewLoading || (isAudioLoading && current),
+                            isPlaying = isAudioPlaying && current,
+                            error = state.audioPreviewError ?: if (current) audioError else null,
+                            onPlay = { story ->
+                                if (currentStory?.documentId == story.documentId) {
+                                    if (isAudioPlaying) audioPlayerViewModel.pause() else audioPlayerViewModel.play()
+                                } else {
+                                    audioPlayerViewModel.loadStory(story, autoPlay = true)
+                                }
+                            },
+                            onRetry = viewModel::loadAudioPreviewStory,
+                            onContinue = {
+                                if (isAudioPlaying) audioPlayerViewModel.pause()
+                                viewModel.nextStep()
+                            }
+                        )
+                    }
+                    state.stepIndex == OnboardingCopy.playStep -> OnboardingPlayScreen(
+                        onContinue = viewModel::nextStep
+                    )
+                    state.stepIndex == OnboardingCopy.gardenStep -> OnboardingGardenScreen(
                         childName = state.childName,
                         onContinue = viewModel::nextStep
                     )
-                    state.stepIndex == 8 -> TestimonialScreen(
+                    state.stepIndex == OnboardingCopy.testimonialStep -> TestimonialScreen(
                         testimonial = OnboardingCopy.testimonialSarah,
                         onContinue = viewModel::nextStep
                     )
-                    state.stepIndex == 11 -> TestimonialScreen(
-                        testimonial = OnboardingCopy.testimonialAisha,
-                        onContinue = viewModel::nextStep
-                    )
-                    state.stepIndex == 12 -> OnboardingLoadingScreen(
+                    state.stepIndex == OnboardingCopy.loadingStep -> OnboardingLoadingScreen(
                         childName = state.childName,
                         onFinished = viewModel::nextStep
                     )
-                    state.stepIndex == 13 -> OnboardingResultsScreen(
-                        childName = state.childName,
-                        score = state.score,
-                        onContinue = viewModel::nextStep
-                    )
-                    state.stepIndex == OnboardingCopy.miniGamesStep -> MiniGamesScreen(
-                        onContinue = viewModel::nextStep
-                    )
-                    state.stepIndex == OnboardingCopy.stampsAndAlbumsStep -> StampsAndAlbumsScreen(
+                    state.stepIndex == OnboardingCopy.planStep -> PlanScreen(
                         childName = state.childName,
                         onContinue = viewModel::nextStep
                     )
-                    state.stepIndex == 16 -> ThanksForSharingScreen(
+                    state.stepIndex == OnboardingCopy.quoteStep -> QuoteScreen(
                         childName = state.childName,
                         onContinue = viewModel::nextStep
                     )
-                    state.stepIndex == 17 -> QuoteScreen(
-                        childName = state.childName,
-                        onContinue = viewModel::nextStep
-                    )
-                    state.stepIndex == 18 -> HabitBuilderScreen(
+                    state.stepIndex == OnboardingCopy.habitStep -> HabitBuilderScreen(
                         childName = state.childName,
                         selectedHabitTime = state.selectedHabitTime,
                         selectedReminderHour = state.selectedReminderHour,
@@ -461,17 +557,18 @@ fun OnboardingScreen(
                         onHabitSelected = viewModel::selectHabitTime,
                         onContinue = viewModel::nextStep
                     )
-                    state.stepIndex == 19 -> NotificationPrePromptScreen(
+                    state.stepIndex == OnboardingCopy.notificationStep -> NotificationPrePromptScreen(
                         childName = state.childName,
                         reminderHour = state.selectedReminderHour,
                         reminderMinute = state.selectedReminderMinute,
                         // Onboarding ends here and goes straight to sign-up. Why Alifba and the
                         // paywall come after sign-up, from Home (HomeScreenGate)
                         onRemindMe = {
-                            // TODO analytics: onboarding_completed
+                            viewModel.finished(remind = true)
                             onComplete(state.childName)
                         },
                         onSkip = {
+                            viewModel.finished(remind = false)
                             // No permission prompt and no reminder scheduled
                             onComplete(state.childName)
                         }
@@ -487,9 +584,33 @@ fun OnboardingScreen(
 // ---------------------------------------------------------------------------------------------
 
 @Composable
+private fun OnboardingBackground(night: Boolean) {
+    val screen = LocalConfiguration.current
+    // The wide pictures are for tablets, where the phone ones would be nearly all meadow
+    val wide = screen.screenWidthDp.toFloat() / screen.screenHeightDp > 0.62f
+    Image(
+        painter = painterResource(
+            id = when {
+                night && wide -> R.drawable.onboarding_bg_night_wide
+                night -> R.drawable.onboarding_bg_night
+                wide -> R.drawable.onboarding_bg_day_wide
+                else -> R.drawable.onboarding_bg_day
+            }
+        ),
+        contentDescription = null,
+        contentScale = ContentScale.Crop,
+        // From the bottom, so the meadow always shows and only sky is cut off
+        alignment = Alignment.BottomCenter,
+        modifier = Modifier.fillMaxSize()
+    )
+}
+
+@Composable
 private fun OnboardingTopBar(
     current: Int,
     total: Int,
+    /** How far through a step of several pages, 0 to 1 */
+    within: Float = 0f,
     onBack: () -> Unit
 ) {
     val k = LessonTheme.scale()
@@ -505,14 +626,17 @@ private fun OnboardingTopBar(
             contentDescription = "Back",
             onClick = onBack
         )
-        MoonProgressBar(
-            progress = current.toFloat() / total.coerceAtLeast(1),
-            modifier = Modifier.weight(1f)
-        )
-        Text(
-            text = "$current of $total",
-            style = LessonTheme.answer().copy(fontSize = (17 * k).sp)
-        )
+        val part by animateFloatAsState((current + within) / total.coerceAtLeast(1), tween(350), label = "onboardingProgress")
+        Box(
+            modifier = Modifier
+                .weight(1f)
+                .height((14 * k).dp)
+                .clip(CircleShape)
+                .background(LessonTheme.track)
+                .clearAndSetSemantics { contentDescription = "Step $current of $total" }
+        ) {
+            Box(Modifier.fillMaxWidth(part).fillMaxHeight().background(LessonTheme.primary, CircleShape))
+        }
     }
 }
 
@@ -571,6 +695,88 @@ private fun OnboardingScaffold(
     }
 }
 
+/**
+ * The size for a big picture that is [height] tall on a 912dp phone: smaller on short phones, so the words and the button
+ * still fit, and bigger on tablets. iOS: OnboardingFit.
+ */
+@Composable
+private fun fitTall(height: Float, least: Float = 0.5f): Float {
+    val k = LessonTheme.scale()
+    val room = (LocalConfiguration.current.screenHeightDp / k - 330f) / 582f
+    return height * k * maxOf(room, least).coerceAtMost(1.05f)
+}
+
+/** The Moon beside a speech bubble; narrower phones leave more of the row for the words */
+@Composable
+private fun moonSize(): Float {
+    val k = LessonTheme.scale()
+    return (LocalConfiguration.current.screenWidthDp / k - 308f).coerceIn(84f, 112f) * k
+}
+
+/** One of the garden's own pictures */
+@Composable
+private fun gardenPicture(name: String): ImageBitmap? {
+    val context = LocalContext.current
+    return remember(name) {
+        runCatching { context.assets.open("garden/$name.webp").use { BitmapFactory.decodeStream(it)?.asImageBitmap() } }.getOrNull()
+    }
+}
+
+/** White frame and raised edge round a big picture */
+private fun Modifier.pictureFrame(radius: Dp = 28.dp): Modifier {
+    val shape = RoundedCornerShape(radius)
+    return this
+        .drawBehind {
+            drawRoundRect(
+                color = LessonTheme.lineEdge,
+                topLeft = Offset(0f, LessonTheme.answerEdge.toPx()),
+                cornerRadius = CornerRadius(radius.toPx())
+            )
+        }
+        .clip(shape)
+        .border(5.dp, Color.White, shape)
+}
+
+/** Small picture at the start of a row */
+@Composable
+private fun PictureTile(picture: OnboardingPicture, size: Float = 50f) {
+    val k = LessonTheme.scale()
+    val shape = if (picture.tile == null && !picture.fills) CircleShape else RoundedCornerShape(15.dp)
+    val modifier = Modifier.fillMaxSize().padding(if (picture.tile == null) 0.dp else 3.dp)
+    Box(Modifier.size((size * k).dp).clip(shape).background(picture.tile ?: Color.Transparent), contentAlignment = Alignment.Center) {
+        if (picture.garden != null) {
+            gardenPicture(picture.garden)?.let { Image(bitmap = it, contentDescription = null, modifier = modifier) }
+        } else {
+            Image(
+                painter = painterResource(id = picture.image),
+                contentDescription = null,
+                contentScale = if (picture.fills) ContentScale.Crop else ContentScale.Fit,
+                alignment = BiasAlignment(0f, if (picture.fills) -0.24f else 0f),
+                modifier = modifier
+            )
+        }
+    }
+}
+
+/** The empty or ticked circle at the end of a card */
+@Composable
+private fun ChoiceMark(selected: Boolean, ticks: Boolean = true) {
+    val k = LessonTheme.scale()
+    Box(
+        modifier = Modifier
+            .size((28 * k).dp)
+            .background(if (selected) LessonTheme.primary else Color.White, CircleShape)
+            .border(2.5.dp, if (selected) LessonTheme.primary else Color(0xFFB7C3DC), CircleShape),
+        contentAlignment = Alignment.Center
+    ) {
+        if (selected && ticks) {
+            Icon(Icons.Default.Check, contentDescription = null, tint = Color.White, modifier = Modifier.size((17 * k).dp))
+        } else if (selected) {
+            Box(Modifier.size((10 * k).dp).background(Color.White, CircleShape))
+        }
+    }
+}
+
 /** White card with a 2dp border and a raised bottom edge */
 @Composable
 private fun RaisedPanel(
@@ -622,12 +828,12 @@ private fun MascotSpeech(
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(14.dp)
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         if (mascotName != null) {
             DotLottieView(
                 name = mascotName,
-                modifier = Modifier.size(((if (compact) 78 else 100) * k).dp)
+                modifier = Modifier.size(moonSize().dp)
             )
         }
         Box(modifier = Modifier.weight(1f)) {
@@ -723,19 +929,6 @@ private fun QuestionPill(text: String) {
     )
 }
 
-@Composable
-private fun EmojiTile(emoji: String, size: Int = 44) {
-    val k = LessonTheme.scale()
-    Box(
-        modifier = Modifier
-            .size((size * k).dp)
-            .background(LessonTheme.sky, RoundedCornerShape(12.dp)),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(text = emoji, fontSize = (size * 0.5f * k).sp, textAlign = TextAlign.Center)
-    }
-}
-
 // ---------------------------------------------------------------------------------------------
 // Screens
 // ---------------------------------------------------------------------------------------------
@@ -795,9 +988,10 @@ fun MotivationOnboardingScreen(
         Spacer(modifier = Modifier.height(10.dp))
         MascotSpeech(
             mascotName = "moon_thinking",
-            text = "What are you hoping to achieve with Alifba for your little one?"
+            text = "What are you hoping to achieve with Alifba for your little one?",
+            compact = true
         )
-        Spacer(modifier = Modifier.height(22.dp))
+        Spacer(modifier = Modifier.height(18.dp))
         OnboardingCopy.motivationOptions.forEach { option ->
             MotivationOptionCard(
                 option = option,
@@ -806,142 +1000,35 @@ fun MotivationOnboardingScreen(
             )
             Spacer(modifier = Modifier.height(5.dp))
         }
+        Spacer(modifier = Modifier.height(8.dp))
     }
 }
 
 @Composable
-fun BusyFamiliesScreen(childName: String, onContinue: () -> Unit) {
-    val k = LessonTheme.scale()
-    OnboardingScaffold(
-        bottom = { PrimaryOnboardingButton(text = "Continue", onClick = onContinue) }
-    ) {
-        Spacer(modifier = Modifier.height(10.dp))
-        MascotSpeech(
-            mascotName = "moon_waiting",
-            text = "Made for busy families: just a few minutes a day."
-        )
-        Spacer(modifier = Modifier.height(30.dp))
-        SettingsGroup {
-            FeatureRow(icon = Icons.Outlined.Timer, text = "Short, bite-sized lessons")
-            SettingsDivider()
-            FeatureRow(icon = Icons.Outlined.Book, text = "Stories, quizzes and duas")
-            SettingsDivider()
-            FeatureRow(icon = Icons.Outlined.FavoriteBorder, text = "A lasting connection to faith")
-        }
-        Text(
-            text = "Alifba will guide you and $childName every step of the way.",
-            style = LessonTheme.story().copy(fontSize = (19 * k).sp, lineHeight = 1.35.em),
-            modifier = Modifier.padding(top = 14.dp, start = 4.dp, end = 4.dp)
-        )
-    }
-}
-
-@Composable
-private fun FeatureRow(icon: ImageVector, text: String) {
+private fun FeatureRow(picture: OnboardingPicture?, text: String) {
     val k = LessonTheme.scale()
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+            .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        Box(
-            modifier = Modifier
-                .size((44 * k).dp)
-                .background(LessonTheme.sky, RoundedCornerShape(12.dp)),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = LessonTheme.primary,
-                modifier = Modifier.size((24 * k).dp)
-            )
+        if (picture != null) {
+            PictureTile(picture)
+        } else {
+            Box(
+                modifier = Modifier.size((50 * k).dp).background(Color(0xFFFFF3D6), RoundedCornerShape(15.dp)),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(Icons.Filled.Star, contentDescription = null, tint = Color(0xFFF5B800), modifier = Modifier.size((34 * k).dp))
+            }
         }
         Text(
             text = text,
-            style = LessonTheme.answer().copy(fontSize = (21 * k).sp, textAlign = TextAlign.Start),
+            style = LessonTheme.answer().copy(fontSize = (19 * k).sp, textAlign = TextAlign.Start),
             modifier = Modifier.weight(1f)
         )
-    }
-}
-
-@Composable
-fun ParentChallengeIntroScreen(childName: String, onTakeChallenge: () -> Unit) {
-    val k = LessonTheme.scale()
-    OnboardingScaffold(
-        bottom = { PrimaryOnboardingButton(text = "Let's try", onClick = onTakeChallenge) }
-    ) {
-        Spacer(modifier = Modifier.height(10.dp))
-        MascotSpeech(
-            mascotName = "moon_excited_jump",
-            text = "Let's see what $childName will learn inside Alifba!"
-        )
-        Text(
-            text = "Try ${OnboardingCopy.questions.size} quick questions from our lessons, together.",
-            style = LessonTheme.question().copy(fontSize = (29 * k).sp, lineHeight = 1.3.em),
-            modifier = Modifier.padding(top = 34.dp)
-        )
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 26.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            StepCard(number = 1, text = "Pick a picture", modifier = Modifier.weight(1f))
-            StepCard(number = 2, text = "Choose an answer", modifier = Modifier.weight(1f))
-            StepCard(number = 3, text = "Fill the gap", modifier = Modifier.weight(1f))
-        }
-        Row(
-            modifier = Modifier
-                .padding(top = 24.dp)
-                .background(Color.White.copy(alpha = 0.9f), CircleShape)
-                .padding(horizontal = 20.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Icon(
-                imageVector = Icons.Filled.Star,
-                contentDescription = null,
-                tint = Color(0xFFF5B800),
-                modifier = Modifier.size((20 * k).dp)
-            )
-            Text(
-                text = "Trusted by 10,000+ Muslim families",
-                style = LessonTheme.answer().copy(fontSize = (18 * k).sp)
-            )
-        }
-    }
-}
-
-@Composable
-private fun StepCard(number: Int, text: String, modifier: Modifier = Modifier) {
-    val k = LessonTheme.scale()
-    OnboardingCard(modifier = modifier, padding = 12.dp) {
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            Box(
-                modifier = Modifier
-                    .size((42 * k).dp)
-                    .background(Color(0xFFFFF3D6), CircleShape),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = "$number",
-                    style = LessonTheme.answer().copy(fontSize = (22 * k).sp, color = AuthTheme.badgeInk)
-                )
-            }
-            Text(
-                text = text,
-                style = LessonTheme.answer().copy(fontSize = (17 * k).sp),
-                minLines = 2,
-                maxLines = 2
-            )
-        }
     }
 }
 
@@ -960,6 +1047,7 @@ fun OnboardingQuizScreen(
     isAudioPreviewPlaying: Boolean = false,
     audioPreviewError: String? = null,
     onAudioPreviewClick: (Story) -> Unit = {},
+    onAudioPreviewRetry: () -> Unit = {},
     onAnswered: (Boolean) -> Unit,
     onNext: () -> Unit
 ) {
@@ -1016,17 +1104,43 @@ fun OnboardingQuizScreen(
                 }
             }
 
+            if (question.picture != null) {
+                if (question.type == OnboardingQuestionType.FillBlank) {
+                    // A round sticker
+                    Image(
+                        painter = painterResource(id = question.picture),
+                        contentDescription = null,
+                        modifier = Modifier.padding(top = 16.dp).size(fitTall(176f).dp)
+                    )
+                } else {
+                    Image(
+                        painter = painterResource(id = question.picture),
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        alignment = BiasAlignment(0f, -0.24f),
+                        modifier = Modifier
+                            .padding(top = 18.dp)
+                            .size(fitTall(280f, least = 0.75f).dp, fitTall(184f).dp)
+                            .pictureFrame(24.dp)
+                    )
+                }
+            }
+
             if (question.showAudioHint) {
                 AudioHintButton(
                     story = audioPreviewStory,
                     isLoading = isAudioPreviewLoading,
                     isPlaying = isAudioPreviewPlaying,
                     error = audioPreviewError,
-                    onClick = onAudioPreviewClick
+                    onClick = { if (audioPreviewStory != null) onAudioPreviewClick(audioPreviewStory) else onAudioPreviewRetry() }
                 )
             }
 
-            Spacer(modifier = Modifier.height(if (question.type == OnboardingQuestionType.FillBlank) 18.dp else 26.dp))
+            Spacer(
+                modifier = Modifier.height(
+                    if (question.picture != null) 22.dp else if (question.type == OnboardingQuestionType.FillBlank) 18.dp else 26.dp
+                )
+            )
 
             val onSelected: (String?) -> Unit = { if (!isChecked) selectedAnswer = it }
             when (question.type) {
@@ -1391,17 +1505,16 @@ private fun AudioHintButton(
     isLoading: Boolean,
     isPlaying: Boolean,
     error: String?,
-    onClick: (Story) -> Unit
+    onClick: () -> Unit
 ) {
     val k = LessonTheme.scale()
-    val enabled = story != null && !isLoading
     Row(
         modifier = Modifier
             .padding(top = 14.dp)
             .clip(CircleShape)
             .background(Color.White.copy(alpha = 0.92f))
             .border(2.dp, LessonTheme.line, CircleShape)
-            .clickable(enabled = enabled) { story?.let(onClick) }
+            .clickable(enabled = !isLoading, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -1414,7 +1527,7 @@ private fun AudioHintButton(
             )
         } else {
             Icon(
-                imageVector = if (enabled && isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
+                imageVector = if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
                 contentDescription = null,
                 tint = LessonTheme.primary,
                 modifier = Modifier.size((22 * k).dp)
@@ -1437,61 +1550,33 @@ private fun AudioHintButton(
 // Content screens
 // ---------------------------------------------------------------------------------------------
 
+/** Three audio story covers, fanned out behind the quote */
 @Composable
-fun BedtimeScreen(childName: String, onContinue: () -> Unit) {
-    val k = LessonTheme.scale()
-    OnboardingScaffold(
-        bottom = { PrimaryOnboardingButton(text = "Continue", onClick = onContinue) }
-    ) {
-        Spacer(modifier = Modifier.height(10.dp))
-        MascotSpeech(
-            mascotName = "moonwave",
-            text = "Bedtime is the perfect time for faith 😴"
-        )
-        Spacer(modifier = Modifier.height(28.dp))
-        OnboardingCard(padding = 22.dp) {
-            QuoteMark()
-            Text(
-                text = OnboardingCopy.bedtimeHadith,
-                style = LessonTheme.answer().copy(
-                    fontSize = (21 * k).sp,
-                    textAlign = TextAlign.Start,
-                    lineHeight = 1.3.em
-                ),
-                modifier = Modifier.padding(top = 10.dp)
-            )
-            Text(
-                text = OnboardingCopy.bedtimeHadithAttribution,
-                style = LessonTheme.answer().copy(
-                    fontSize = (16 * k).sp,
-                    color = AuthTheme.secondaryText,
-                    textAlign = TextAlign.Start
-                ),
-                modifier = Modifier.padding(top = 14.dp)
-            )
-        }
-        Text(
-            text = "Let Alifba guide you and $childName through peaceful bedtime stories and dua each night.",
-            style = LessonTheme.story().copy(fontSize = (19 * k).sp, lineHeight = 1.35.em),
-            modifier = Modifier.padding(top = 14.dp, start = 4.dp, end = 4.dp)
+private fun FannedCovers() {
+    val s = fitTall(1f, least = 0.6f)
+    @Composable
+    fun Cover(image: Int, width: Float, modifier: Modifier = Modifier) {
+        val shape = RoundedCornerShape((20 * s).dp)
+        Image(
+            painter = painterResource(id = image),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = modifier
+                .size((width * s).dp, (width * 1.4f * s).dp)
+                .shadow(8.dp, shape)
+                .clip(shape)
+                .border(5.dp, Color.White, shape)
         )
     }
-}
-
-/** Big pale quotation mark that opens quote cards */
-@Composable
-private fun QuoteMark() {
-    val k = LessonTheme.scale()
-    Text(
-        text = "“",
-        style = LessonTheme.question().copy(
-            fontSize = (64 * k).sp,
-            color = LessonTheme.blankLine,
-            textAlign = TextAlign.Start,
-            lineHeight = 0.8.em
-        ),
-        modifier = Modifier.height((38 * k).dp)
-    )
+    // Shorter than the covers, so the card sits over their lower edge
+    Box(
+        modifier = Modifier.fillMaxWidth().height((200 * s).dp).wrapContentHeight(Alignment.Top, unbounded = true),
+        contentAlignment = Alignment.TopCenter
+    ) {
+        Cover(R.drawable.onboarding_story_night, 138f, Modifier.offset((-97 * s).dp, (32 * s).dp).rotate(-11f))
+        Cover(R.drawable.onboarding_story_elephant, 138f, Modifier.offset((97 * s).dp, (32 * s).dp).rotate(11f))
+        Cover(R.drawable.onboarding_story_ark, 156f)
+    }
 }
 
 @Composable
@@ -1501,26 +1586,59 @@ fun TestimonialScreen(testimonial: Testimonial, onContinue: () -> Unit) {
         centered = true,
         bottom = { PrimaryOnboardingButton(text = "Continue", onClick = onContinue) }
     ) {
-        OnboardingCard(padding = 24.dp) {
-            QuoteMark()
-            Text(
-                text = testimonial.quote,
-                style = LessonTheme.answer().copy(
-                    fontSize = (23 * k).sp,
-                    textAlign = TextAlign.Start,
-                    lineHeight = 1.35.em
-                ),
-                modifier = Modifier.padding(top = 14.dp)
-            )
-            Text(
-                text = testimonial.author,
-                style = LessonTheme.answer().copy(
-                    fontSize = (18 * k).sp,
-                    color = AuthTheme.secondaryText,
-                    textAlign = TextAlign.Start
-                ),
-                modifier = Modifier.padding(top = 14.dp)
-            )
+        Spacer(modifier = Modifier.height(12.dp))
+        FannedCovers()
+        Box {
+            OnboardingCard(padding = 24.dp) {
+                Text(
+                    text = testimonial.quote,
+                    style = LessonTheme.answer().copy(
+                        fontSize = (23 * k).sp,
+                        textAlign = TextAlign.Start,
+                        lineHeight = 1.35.em
+                    ),
+                    modifier = Modifier.padding(top = 8.dp)
+                )
+                Text(
+                    text = testimonial.author,
+                    style = LessonTheme.answer().copy(
+                        fontSize = (18 * k).sp,
+                        color = AuthTheme.secondaryText,
+                        textAlign = TextAlign.Start
+                    ),
+                    modifier = Modifier.padding(top = 14.dp)
+                )
+            }
+            Box(
+                modifier = Modifier
+                    .offset(x = 22.dp, y = (-22 * k).dp)
+                    .size((50 * k).dp)
+                    .background(Color.White, CircleShape)
+                    .padding(5.dp)
+                    .background(LessonTheme.primary, CircleShape),
+                contentAlignment = Alignment.Center
+            ) {
+                // The icon is a closing mark, so it is turned round to open the quote
+                Icon(
+                    Icons.Rounded.FormatQuote,
+                    contentDescription = null,
+                    tint = Color.White,
+                    modifier = Modifier.size((30 * k).dp).rotate(180f)
+                )
+            }
+        }
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier
+                .padding(top = fitTall(40f).dp, bottom = 12.dp)
+                .background(Color.White, CircleShape)
+                .border(2.dp, LessonTheme.line, CircleShape)
+                .padding(horizontal = 18.dp, vertical = 12.dp)
+                .clearAndSetSemantics { contentDescription = "Rated 4.7 out of 5 on Google Play" }
+        ) {
+            Text("★★★★★", style = LessonTheme.answer().copy(fontSize = (19 * k).sp, color = Color(0xFFF5B800)), maxLines = 1)
+            Text("4.7 on Google Play", style = LessonTheme.answer().copy(fontSize = (17 * k).sp), maxLines = 1)
         }
     }
 }
@@ -1564,10 +1682,11 @@ fun OnboardingLoadingScreen(
     }
 
     val steps = listOf(
+        "28 letters and 40+ Arabic words",
         "Bite-sized lessons for $childName",
         "Bedtime stories and duas",
         "Fun quizzes to practise",
-        "Badges to celebrate progress"
+        "A garden that grows as they learn"
     )
     val doneUpTo = (progress.coerceIn(0f, 1f) * steps.size).toInt()
 
@@ -1576,7 +1695,7 @@ fun OnboardingLoadingScreen(
         DotLottieView(
             name = "moon_thinking",
             modifier = Modifier
-                .height((230 * k).dp)
+                .height(fitTall(212f).dp)
                 .fillMaxWidth(0.6f)
                 .scale(scale)
         )
@@ -1623,7 +1742,7 @@ private fun LoadingStepRow(text: String, done: Boolean, working: Boolean) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 14.dp, vertical = 14.dp),
+            .padding(horizontal = 14.dp, vertical = 13.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {
@@ -1669,596 +1788,799 @@ private fun LoadingStepRow(text: String, done: Boolean, working: Boolean) {
     }
 }
 
-@Composable
-fun OnboardingResultsScreen(childName: String, score: Int, onContinue: () -> Unit) {
-    LaunchedEffect(Unit) {
-        // TODO analytics: onboarding_results_viewed
-    }
-    val k = LessonTheme.scale()
-    val total = OnboardingCopy.questions.size
+// ---------------------------------------------------------------------------------------------
+// The app, one part at a time (same screens as iOS)
+// ---------------------------------------------------------------------------------------------
 
+/** "Just 5 minutes a day": the real Learn path, and what a lesson holds */
+@Composable
+fun HowItWorksScreen(childName: String, onContinue: () -> Unit) {
     OnboardingScaffold(
         bottom = { PrimaryOnboardingButton(text = "Continue", onClick = onContinue) }
     ) {
-        DotLottieView(
-            name = "moon_victory",
+        Spacer(modifier = Modifier.height(10.dp))
+        MascotSpeech(mascotName = "moon_waiting", text = "Just 5 minutes a day!")
+        Image(
+            painter = painterResource(id = R.drawable.onboarding_learn_path),
+            contentDescription = "$childName's path of lessons, one step at a time",
+            contentScale = ContentScale.Crop,
+            alignment = BiasAlignment(0f, -0.28f),
             modifier = Modifier
-                .padding(top = 4.dp)
-                .fillMaxWidth(0.6f)
-                .height((190 * k).dp)
+                .padding(top = 20.dp, bottom = LessonTheme.answerEdge)
+                .fillMaxWidth()
+                .height(fitTall(330f).dp)
+                .pictureFrame()
         )
-        Row(
-            modifier = Modifier.padding(top = 4.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        Spacer(modifier = Modifier.height(14.dp))
+        SettingsGroup {
+            FeatureRow(picture = OnboardingPicture(R.drawable.sticker_quran), text = "A short lesson each day")
+            SettingsDivider()
+            FeatureRow(picture = null, text = "Quizzes inside every lesson")
+        }
+        Spacer(modifier = Modifier.height(12.dp))
+    }
+}
+
+/**
+ * Meet Baa, then trace it, with the Write tab's own steps. Continue comes once Baa is traced, and leads to what comes after
+ * it: the other letters, a word to build with Baa, and more words with a sentence. All one step of the bar, which moves a
+ * little with each page.
+ */
+@Composable
+fun BaaScreen(childName: String, page: Int, onPage: (Int) -> Unit, onContinue: () -> Unit) {
+    val context = LocalContext.current
+    // The voice is turned on here too, as the first page speaks at once
+    val baa = remember { WriteBook.get(context).let { WriteSounds.load(context, it.voice); it.letter(2) } }
+    var traced by remember { mutableStateOf(false) }
+    DisposableEffect(Unit) { onDispose { WriteSounds.stop() } }
+    // Stopped first, so one page's voice doesn't run on into the next
+    val next = { WriteSounds.stop(); onPage(page + 1) }
+    when (page) {
+        2 -> { LettersAheadPage(childName, next); return }
+        3 -> { BuildWordPage(childName, next); return }
+        4 -> { ArabicWordsPage(onContinue); return }
+    }
+    BoxWithConstraints(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        Column(
+            modifier = Modifier
+                .fillMaxHeight()
+                .widthIn(max = if (maxWidth > 600.dp) 720.dp else 560.dp)
+                .padding(horizontal = LessonTheme.margin)
+                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom))
+                .padding(top = 14.dp, bottom = 8.dp)
         ) {
-            repeat(total) { index ->
-                Icon(
-                    imageVector = if (index < score) Icons.Filled.Star else Icons.Outlined.StarBorder,
-                    contentDescription = null,
-                    tint = if (index < score) Color(0xFFF5B800) else Color(0xFFB7C3DC),
-                    modifier = Modifier.size((34 * k).dp)
+            if (page == 0) {
+                WriteMeetStep(baa, Modifier.weight(1f), title = "Learn to read and write Arabic", onDone = next)
+            } else {
+                WriteTraceStep(baa, Modifier.weight(1f), rounds = 1) {
+                    // The trace step plays the right-answer sound itself
+                    traced = true
+                }
+                PrimaryOnboardingButton(
+                    text = if (traced) "Continue" else "Trace Baa to continue",
+                    enabled = traced,
+                    onClick = { if (traced) next() }
                 )
             }
         }
-        Text(
-            text = if (score >= 3) "$childName got $score out of $total!" else "Great effort, $childName!",
-            style = LessonTheme.question().copy(fontSize = (31 * k).sp),
-            modifier = Modifier.padding(top = 16.dp)
-        )
-        Text(
-            text = "Here's what $childName can achieve in 3 months:",
-            style = LessonTheme.story().copy(
-                fontSize = (19 * k).sp,
-                color = AuthTheme.secondaryText,
-                lineHeight = 1.3.em
-            ),
-            modifier = Modifier.padding(top = 8.dp)
-        )
-        Spacer(modifier = Modifier.height(22.dp))
-        SettingsGroup {
-            ValueListItem("🕌 Build a daily Islamic routine — meaningful 5-minute lessons.")
-            SettingsDivider()
-            ValueListItem("📖 Remember Prophet stories — through audio and visual learning.")
-            SettingsDivider()
-            ValueListItem("💖 Develop strong character — kindness, gratitude, and good manners.")
+    }
+}
+
+/** After Baa is traced: some of the letters still to come */
+@Composable
+private fun LettersAheadPage(childName: String, onContinue: () -> Unit) {
+    val book = WriteBook.get(LocalContext.current)
+    OnboardingScaffold(
+        bottom = { PrimaryOnboardingButton(text = "Continue", onClick = onContinue) }
+    ) {
+        Spacer(modifier = Modifier.height(6.dp))
+        MascotSpeech(mascotName = "moon_victory", text = "$childName wrote Baa! 27 more letters to go", compact = true)
+        Column(
+            modifier = Modifier
+                // Room for the last badge, which sticks out of its tile
+                .padding(top = 30.dp, end = 8.dp)
+                .clearAndSetSemantics { contentDescription = "The Arabic letters, each with its own picture. Baa is done." },
+            verticalArrangement = Arrangement.spacedBy(fitTall(28f, least = 0.7f).dp)
+        ) {
+            // Right to left, as Arabic is read, so each row is listed from its left end
+            listOf(
+                listOf(14 to R.drawable.write_shape_14, 8 to R.drawable.write_shape_08, 5 to R.drawable.write_shape_05, 2 to R.drawable.write_shape_02),
+                listOf(21 to R.drawable.write_shape_21, 20 to R.drawable.write_shape_20, 18 to R.drawable.write_shape_18, 16 to R.drawable.write_shape_16),
+                listOf(28 to R.drawable.write_shape_28, 25 to R.drawable.write_shape_25, 24 to R.drawable.write_shape_24, 23 to R.drawable.write_shape_23)
+            ).forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(13.dp)) {
+                    row.forEach { (order, image) -> LetterTile(book.letter(order).letter, image, done = order == 2, Modifier.weight(1f)) }
+                }
+            }
         }
         Spacer(modifier = Modifier.height(16.dp))
     }
 }
 
 @Composable
-private fun ValueListItem(text: String) {
+private fun LetterTile(letter: String, image: Int, done: Boolean, modifier: Modifier) {
     val k = LessonTheme.scale()
-    // The text starts with an emoji; it goes in the tile, the rest is the sentence
-    val emoji = text.substringBefore(" ")
-    val rest = text.substringAfter(" ", text)
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 14.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(14.dp)
-    ) {
-        EmojiTile(emoji)
-        Text(
-            text = rest,
-            style = LessonTheme.answer().copy(
-                fontSize = (18 * k).sp,
-                textAlign = TextAlign.Start,
-                lineHeight = 1.3.em
-            )
-        )
-    }
-}
-
-// ---------------------------------------------------------------------------------------------
-// Mini games, stamps and albums
-// ---------------------------------------------------------------------------------------------
-
-/** Four-point sparkle, the same shape as the iOS screens use */
-@Composable
-private fun Sparkle(color: Color, size: Dp) {
-    Canvas(modifier = Modifier.size(size)) {
-        val w = this.size.width
-        val h = this.size.height
-        val path = Path().apply {
-            moveTo(w / 2f, 0f)
-            quadraticTo(w * 0.58f, h * 0.42f, w, h / 2f)
-            quadraticTo(w * 0.58f, h * 0.58f, w / 2f, h)
-            quadraticTo(w * 0.42f, h * 0.58f, 0f, h / 2f)
-            quadraticTo(w * 0.42f, h * 0.42f, w / 2f, 0f)
-            close()
-        }
-        drawPath(path, color)
-    }
-}
-
-/** White rounded fill with a soft darker edge underneath, for the small pills */
-private fun Modifier.onboardingRaisedFill(radius: Dp, edge: Dp): Modifier = drawBehind {
-    val corner = CornerRadius(radius.toPx())
-    drawRoundRect(
-        color = LessonTheme.ink.copy(alpha = 0.1f),
-        topLeft = Offset(0f, edge.toPx()),
-        size = size,
-        cornerRadius = corner
-    )
-    drawRoundRect(color = Color.White, size = size, cornerRadius = corner)
-}
-
-/** A picture from the onboarding handoff, shown slightly tilted */
-private data class OnboardingPicture(val image: Int, val label: String, val tilt: Float)
-
-/** Tilted picture with a flat shadow of its own shape underneath; [modifier] sets the size */
-@Composable
-private fun TiltedPicture(
-    picture: OnboardingPicture,
-    modifier: Modifier,
-    shadowColor: Color = LessonTheme.ink,
-    shadowAlpha: Float = 0.12f,
-    shadowOffset: Dp = 4.dp
-) {
-    Box(modifier = modifier.rotate(picture.tilt)) {
+    val shape = RoundedCornerShape(20.dp)
+    val height = fitTall(128f, least = 0.7f)
+    val badge = maxOf(height * 0.29f, 28f * k)
+    Box(modifier.height(height.dp)) {
+        Box(Modifier.matchParentSize().offset(y = 4.dp).background(if (done) LessonTheme.primaryEdge else LessonTheme.lineEdge, shape))
         Image(
-            painter = painterResource(id = picture.image),
+            painter = painterResource(id = image),
             contentDescription = null,
-            contentScale = ContentScale.Fit,
-            colorFilter = ColorFilter.tint(shadowColor.copy(alpha = shadowAlpha)),
             modifier = Modifier
                 .matchParentSize()
-                .offset(y = shadowOffset)
+                .background(if (done) LessonTheme.sky else Color(0xFFF1F8FE), shape)
+                .border(2.dp, if (done) LessonTheme.primary else LessonTheme.line, shape)
+                .padding(start = 6.dp, end = 6.dp, top = (height * 0.16f).dp, bottom = (height * 0.08f).dp)
         )
-        Image(
-            painter = painterResource(id = picture.image),
-            contentDescription = picture.label,
-            contentScale = ContentScale.Fit,
-            modifier = Modifier.matchParentSize()
-        )
-    }
-}
-
-private val miniGameCards = listOf(
-    OnboardingPicture(R.drawable.onboarding_game_hajj_walk_through, "Hajj walk-through", -3f),
-    OnboardingPicture(R.drawable.onboarding_game_seerah_river, "Seerah river", 2f),
-    OnboardingPicture(R.drawable.onboarding_game_sunnah_kitchen, "Sunnah kitchen", -2f),
-    OnboardingPicture(R.drawable.onboarding_game_quran_zoo, "Quran zoo", 2f),
-    OnboardingPicture(R.drawable.onboarding_game_signs_in_nature, "Signs in nature", -2f),
-    OnboardingPicture(R.drawable.onboarding_game_muslim_discoverers, "Muslim discoverers", 3f),
-    OnboardingPicture(R.drawable.onboarding_game_holy_places_colouring, "Holy places colouring", -2f),
-    OnboardingPicture(R.drawable.onboarding_game_kind_hearts_colouring, "Kind hearts colouring", 2f),
-    OnboardingPicture(R.drawable.onboarding_game_prophets_in_order, "Prophets in order", -3f)
-)
-
-@Composable
-fun MiniGamesScreen(onContinue: () -> Unit) {
-    val k = LessonTheme.scale()
-    OnboardingScaffold(
-        bottom = { PrimaryOnboardingButton(text = "Continue", onClick = onContinue) }
-    ) {
-        Row(
-            modifier = Modifier
-                .padding(top = 12.dp)
-                .onboardingRaisedFill(radius = 12.dp, edge = 2.dp)
-                .padding(horizontal = 12.dp, vertical = 5.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            Sparkle(color = Color(0xFFC9881A), size = (12 * k).dp)
-            Text(
-                text = "NEW: MINI GAMES",
-                style = LessonTheme.answer().copy(
-                    fontSize = (14 * k).sp,
-                    letterSpacing = 1.1.sp,
-                    color = Color(0xFFC9881A)
-                )
-            )
-        }
-        Text(
-            text = buildAnnotatedString {
-                append("Our brand new\n")
-                withStyle(SpanStyle(color = LessonTheme.primary)) { append("& best feature") }
-            },
-            style = LessonTheme.question().copy(fontSize = (30 * k).sp),
-            modifier = Modifier.padding(top = 14.dp)
-        )
-        Text(
-            text = "Walk through Hajj, cook in the Sunnah kitchen, colour holy places and more.",
-            style = LessonTheme.story().copy(
-                fontSize = (17 * k).sp,
-                lineHeight = 1.35.em,
-                color = Color(0xFF3E4360)
-            ),
-            modifier = Modifier.padding(top = 10.dp, start = 4.dp, end = 4.dp)
-        )
-        Spacer(modifier = Modifier.height(22.dp))
-        miniGameCards.chunked(3).forEachIndexed { rowIndex, row ->
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = if (rowIndex == 0) 0.dp else (14 * k).dp),
-                horizontalArrangement = Arrangement.spacedBy((10 * k).dp)
-            ) {
-                row.forEach { card ->
-                    TiltedPicture(
-                        picture = card,
-                        modifier = Modifier
-                            .weight(1f)
-                            .aspectRatio(106f / 108f)
-                    )
-                }
-            }
-        }
-        Row(
-            modifier = Modifier
-                .padding(top = 22.dp)
-                .onboardingRaisedFill(radius = 16.dp, edge = 3.dp)
-                .padding(horizontal = 14.dp, vertical = 9.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Sparkle(color = LessonTheme.correct, size = (15 * k).dp)
-            Text(
-                text = "New games added all the time",
-                style = LessonTheme.answer().copy(fontSize = (16 * k).sp)
-            )
-        }
-        Spacer(modifier = Modifier.height(24.dp))
-    }
-}
-
-private val albumPaper = Color(0xFFFFFCF2)
-private val albumBrown = Color(0xFF5A3D00)
-private val albumTan = Color(0xFF7A5200)
-private val albumDash = Color(0xFFD9CDB0)
-private val albumFold = Color(0xFFE9DFC8)
-
-private val albumPolaroids = listOf(
-    OnboardingPicture(R.drawable.onboarding_polaroid_date_palm, "Date palm", -2f),
-    OnboardingPicture(R.drawable.onboarding_polaroid_camel, "Camel", 2f),
-    OnboardingPicture(R.drawable.onboarding_polaroid_olive_tree, "Olive tree", -1f),
-    OnboardingPicture(R.drawable.onboarding_polaroid_elephant, "Elephant", 1f),
-    OnboardingPicture(R.drawable.onboarding_polaroid_pomegranate, "Pomegranate", -2f),
-    OnboardingPicture(R.drawable.onboarding_polaroid_horse, "Horse", 2f)
-)
-
-@Composable
-fun StampsAndAlbumsScreen(childName: String, onContinue: () -> Unit) {
-    val k = LessonTheme.scale()
-    OnboardingScaffold(
-        bottom = { PrimaryOnboardingButton(text = "Continue", onClick = onContinue) }
-    ) {
-        Text(
-            text = buildAnnotatedString {
-                append("Collect as ")
-                withStyle(SpanStyle(color = LessonTheme.primary)) { append("$childName plays") }
-            },
-            style = LessonTheme.question().copy(fontSize = (30 * k).sp),
-            modifier = Modifier.padding(top = 14.dp)
-        )
-        Text(
-            text = "Every mini game earns stamps and fills $childName's albums with real finds.",
-            style = LessonTheme.story().copy(
-                fontSize = (17 * k).sp,
-                lineHeight = 1.35.em,
-                color = Color(0xFF3E4360)
-            ),
-            modifier = Modifier.padding(top = 12.dp, start = 4.dp, end = 4.dp)
-        )
-        OnboardingAlbum(childName = childName, modifier = Modifier.padding(top = (32 * k).dp))
-        Spacer(modifier = Modifier.height(24.dp))
-    }
-}
-
-/** An open album: the stamps page on top, a soft fold, then the albums page */
-@Composable
-private fun OnboardingAlbum(childName: String, modifier: Modifier = Modifier) {
-    val k = LessonTheme.scale()
-    val shape = RoundedCornerShape(22.dp)
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(bottom = 6.dp)
-    ) {
-        // Raised edge under the album, with the soft drop shadow
         Box(
             modifier = Modifier
-                .matchParentSize()
-                .offset(y = 6.dp)
-                .shadow(
-                    elevation = 12.dp,
-                    shape = shape,
-                    ambientColor = LessonTheme.ink.copy(alpha = 0.3f),
-                    spotColor = LessonTheme.ink.copy(alpha = 0.3f)
-                )
-                .background(Color(0xFFE3D7BC), shape)
-        )
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(shape)
-                .background(albumPaper, shape)
-                .border(2.dp, Color(0xFFEADFC6), shape)
+                .align(Alignment.TopEnd)
+                .offset(x = 6.dp, y = (-9).dp)
+                .size((badge + 4).dp)
+                .background(Color.White, CircleShape)
+                .padding(3.dp)
+                .background(if (done) LessonTheme.correct else Color(0xFFFFC83D), CircleShape),
+            contentAlignment = Alignment.Center
         ) {
-            // Stamps page
-            Column(
-                modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 22.dp),
-                verticalArrangement = Arrangement.spacedBy(18.dp)
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    AlbumPageTitle(
-                        emoji = "📮",
-                        text = "$childName's stamps",
-                        modifier = Modifier.weight(1f)
-                    )
-                    Text(
-                        text = "2 collected",
-                        style = LessonTheme.answer().copy(fontSize = (14 * k).sp, color = albumTan)
-                    )
-                }
-                Row(
+            WriteArabic(letter, badge * 0.6f, if (done) Color.White else Color(0xFF5B3B00))
+        }
+    }
+}
+
+/**
+ * Baa, just traced, starts a word. The other two letters are tapped into place, then the word joins up, its picture appears
+ * and it is said aloud.
+ */
+@Composable
+private fun BuildWordPage(childName: String, onContinue: () -> Unit) {
+    val book = WriteBook.get(LocalContext.current)
+    val word = remember { book.word("bayt") }
+    var placed by remember { mutableIntStateOf(1) }
+    var built by remember { mutableStateOf(false) }
+    LaunchedEffect(placed) {
+        if (placed < word.parts.size || built) return@LaunchedEffect
+        // Long enough to see the last letter land and hear its name
+        delay(1000)
+        SoundEffectManager.tapHaptic()
+        WriteSounds.play(WriteSounds.Effect.Done)
+        WriteSounds.say(word.clip)
+        built = true
+    }
+    OnboardingScaffold(
+        bottom = {
+            PrimaryOnboardingButton(
+                text = if (built) "Continue" else "Build the word to continue",
+                enabled = built,
+                onClick = { if (built) onContinue() }
+            )
+        }
+    ) {
+        Spacer(modifier = Modifier.height(6.dp))
+        MascotSpeech(
+            mascotName = if (built) "moon_victory" else "moon_waiting",
+            text = if (built) "$childName built a word! It means ${word.means.lowercase()}" else "Baa starts a word! Build it with me",
+            compact = true
+        )
+        Spacer(modifier = Modifier.height(26.dp))
+        if (built) {
+            BuiltWord(word)
+        } else {
+            WordPuzzle(word, word.letters(book).map { it.name }, placed) { i ->
+                WriteSounds.play(WriteSounds.Effect.Snap)
+                WriteSounds.say(book.letter(word.sounds[i].letter).letterClip)
+                placed += 1
+            }
+        }
+        Spacer(modifier = Modifier.height(16.dp))
+    }
+}
+
+@Composable
+private fun WordPuzzle(word: WriteWord, names: List<String>, placed: Int, onPlaced: (Int) -> Unit) {
+    val k = LessonTheme.scale()
+    val slot = fitTall(116f, least = 0.75f)
+    val tile = fitTall(104f, least = 0.75f)
+    val shape = RoundedCornerShape(22.dp)
+    val wrong = remember { mutableStateMapOf<Int, Int>() }
+    // Arabic starts on the right, so the last letter comes first here
+    val order = word.parts.indices.reversed().toList()
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .writeCard(RoundedCornerShape(LessonTheme.imageRadius), WriteTheme.paper, WriteTheme.paperLine, 5.dp)
+            .padding(horizontal = 20.dp, vertical = fitTall(44f).dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Row(horizontalArrangement = Arrangement.spacedBy((18 * k).dp, Alignment.CenterHorizontally), modifier = Modifier.fillMaxWidth()) {
+            order.forEach { i ->
+                val filled = i < placed
+                val dashes = LessonTheme.blankLine
+                Box(
                     modifier = Modifier
+                        .weight(1f, fill = false)
+                        .widthIn(max = (110 * k).dp)
                         .fillMaxWidth()
-                        .padding(horizontal = 2.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    // Each slot shares the width, so the row still fits on a narrow phone
-                    Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                        Box(
-                            modifier = Modifier
-                                .widthIn(max = (76 * k).dp)
-                                .fillMaxWidth()
-                                .aspectRatio(76f / 75f)
-                                .rotate(-5f)
-                        ) {
-                            TiltedPicture(
-                                picture = OnboardingPicture(
-                                    R.drawable.onboarding_stamp_kaaba_night,
-                                    "Kaaba at night stamp, new",
-                                    0f
-                                ),
-                                modifier = Modifier.matchParentSize(),
-                                shadowColor = albumBrown,
-                                shadowAlpha = 0.16f,
-                                shadowOffset = 3.dp
-                            )
-                            NewBadge(
-                                modifier = Modifier
-                                    .align(Alignment.TopEnd)
-                                    .offset(x = (14 * k).dp, y = (-10 * k).dp)
-                            )
-                        }
-                    }
-                    Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                        TiltedPicture(
-                            picture = OnboardingPicture(
-                                R.drawable.onboarding_stamp_nuh_ark,
-                                "Prophet Nuh's ark stamp",
-                                4f
-                            ),
-                            modifier = Modifier
-                                .widthIn(max = (76 * k).dp)
-                                .fillMaxWidth()
-                                .aspectRatio(76f / 75f),
-                            shadowColor = albumBrown,
-                            shadowAlpha = 0.16f,
-                            shadowOffset = 3.dp
+                        .height(slot.dp)
+                        .then(
+                            if (filled) {
+                                Modifier
+                                    .drawBehind {
+                                        drawRoundRect(LessonTheme.primaryEdge, topLeft = Offset(0f, 5.dp.toPx()), cornerRadius = CornerRadius(22.dp.toPx()))
+                                    }
+                                    .background(Color.White, shape)
+                                    .border(2.dp, LessonTheme.primary, shape)
+                            } else {
+                                Modifier.drawBehind {
+                                    drawRoundRect(
+                                        dashes,
+                                        cornerRadius = CornerRadius(22.dp.toPx()),
+                                        style = Stroke(3.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(8.dp.toPx(), 6.dp.toPx())))
+                                    )
+                                }
+                            }
                         )
-                    }
-                    Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                        EmptyStampSlot(tilt = -3f)
-                    }
-                    Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                        EmptyStampSlot(tilt = 3f)
-                    }
+                        .clearAndSetSemantics { contentDescription = if (filled) "${names[i]}, in its place" else "Empty, for ${names[i]}" },
+                    contentAlignment = Alignment.Center
+                ) {
+                    WriteArabic(word.parts[i], slot * 0.48f, if (filled) LessonTheme.primaryEdge else Color(0xFFD3DAF8))
                 }
             }
-            // The fold between the two pages
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(16.dp)
-                    .background(
-                        Brush.verticalGradient(
-                            0f to albumPaper,
-                            0.45f to albumFold,
-                            0.5f to albumDash,
-                            0.55f to albumFold,
-                            1f to albumPaper
-                        )
-                    )
-            )
-            // Albums page
-            Column(
-                modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 18.dp, bottom = 22.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
-            ) {
-                AlbumPageTitle(emoji = "📸", text = "$childName's albums")
-                AlbumProgressRow(
-                    name = "Sunnah garden", found = 6, total = 14,
-                    ink = Color(0xFF2E5A1C), chip = Color(0xFFE3F2D8)
-                )
-                AlbumProgressRow(
-                    name = "Quran zoo", found = 5, total = 22,
-                    ink = Color(0xFF6B4410), chip = Color(0xFFF3E3C2)
-                )
-                Spacer(Modifier.height(4.dp))
-                albumPolaroids.chunked(3).forEach { row ->
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        row.forEach { photo ->
-                            Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                                TiltedPicture(
-                                    picture = photo,
-                                    modifier = Modifier
-                                        .widthIn(max = (86 * k).dp)
-                                        .fillMaxWidth()
-                                        .aspectRatio(86f / 110f),
-                                    shadowAlpha = 0.10f,
-                                    shadowOffset = 3.dp
-                                )
+        }
+        Text(
+            "Tap the letters, starting on the right",
+            style = LessonTheme.answer().copy(fontSize = (19 * k).sp, color = AuthTheme.secondaryText),
+            modifier = Modifier.padding(top = fitTall(40f).dp)
+        )
+    }
+    Row(
+        horizontalArrangement = Arrangement.spacedBy((28 * k).dp),
+        modifier = Modifier.padding(top = fitTall(36f).dp)
+    ) {
+        order.dropLast(1).forEach { i ->
+            // Its place stays, so the other tile doesn't move under a finger
+            if (i < placed) {
+                Spacer(Modifier.size(tile.dp))
+            } else {
+                Box(
+                    modifier = Modifier
+                        .writeWiggle(wrong[i] ?: 0)
+                        .writeTap("Put it in place") {
+                            SoundEffectManager.tapHaptic()
+                            if (i == placed) {
+                                onPlaced(i)
+                            } else {
+                                WriteSounds.play(WriteSounds.Effect.Miss)
+                                wrong[i] = (wrong[i] ?: 0) + 1
                             }
                         }
-                    }
+                        .semantics { contentDescription = names[i] }
+                        .writeCard(shape, edge = 5.dp)
+                        .size(tile.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    WriteArabic(word.parts[i], tile * 0.5f, LessonTheme.ink)
                 }
             }
         }
     }
 }
 
+/** The finished word with its picture and voice, popping in */
 @Composable
-private fun AlbumPageTitle(emoji: String, text: String, modifier: Modifier = Modifier) {
+private fun BuiltWord(word: WriteWord) {
     val k = LessonTheme.scale()
-    Row(
-        modifier = modifier,
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    val pop = remember { Animatable(0.85f) }
+    LaunchedEffect(Unit) { pop.animateTo(1f, spring(dampingRatio = 0.6f, stiffness = 260f)) }
+    Column(
+        modifier = Modifier
+            .graphicsLayer { scaleX = pop.value; scaleY = pop.value }
+            .fillMaxWidth()
+            .writeCard(RoundedCornerShape(LessonTheme.imageRadius), WriteTheme.paper, WriteTheme.paperLine, 5.dp)
+            .padding(vertical = fitTall(26f).dp),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(text = emoji, fontSize = (18 * k).sp, modifier = Modifier.clearAndSetSemantics { })
+        Image(
+            painter = painterResource(id = R.drawable.write_join_house),
+            contentDescription = word.means,
+            modifier = Modifier.height(fitTall(196f).dp)
+        )
+        Box(Modifier.height(fitTall(118f, least = 0.7f).dp), contentAlignment = Alignment.Center) {
+            // One text in one colour, so the letters stay joined
+            WriteArabic(word.text, fitTall(80f, least = 0.65f), LessonTheme.primary)
+        }
+        WriteSoundButton(word.say, word.clip, Modifier.padding(top = (10 * k).dp))
+    }
+}
+
+/**
+ * Real words from the lessons, each with its picture and voice, then the first sentence. The Write tab teaches 48 different
+ * words.
+ */
+@Composable
+private fun ArabicWordsPage(onContinue: () -> Unit) {
+    val k = LessonTheme.scale()
+    val book = WriteBook.get(LocalContext.current)
+    val sentence = remember { book.word("moonsentence") }
+    OnboardingScaffold(
+        bottom = { PrimaryOnboardingButton(text = "Continue", onClick = onContinue) }
+    ) {
+        Spacer(modifier = Modifier.height(6.dp))
+        MascotSpeech(mascotName = "moonwave", text = "Over 40 real words to read and hear", compact = true)
+        Column(modifier = Modifier.padding(top = 20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            OnboardingCopy.arabicWords.forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(13.dp)) {
+                    row.forEach { (name, picture) -> WordTile(book.word(name), picture, Modifier.weight(1f)) }
+                }
+            }
+        }
+        Row(
+            modifier = Modifier
+                .padding(top = 16.dp)
+                .fillMaxWidth()
+                .writeTap("Hear it") { SoundEffectManager.tapHaptic(); WriteSounds.say(sentence.clip) }
+                .semantics(mergeDescendants = true) {}
+                .writeCard(RoundedCornerShape(24.dp), LessonTheme.sky, LessonTheme.blankLine)
+                .heightIn(min = (72 * k).dp)
+                .padding(horizontal = 16.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Text("Then a first sentence", style = LessonTheme.answer().copy(fontSize = (14 * k).sp, color = AuthTheme.secondaryText, textAlign = TextAlign.Start))
+                Text(sentence.means, style = LessonTheme.answer().copy(fontSize = (18 * k).sp, color = LessonTheme.skyText, textAlign = TextAlign.Start))
+            }
+            WriteArabic(sentence.text, 28f * k, LessonTheme.primaryEdge)
+        }
+        Spacer(modifier = Modifier.height(14.dp))
+    }
+}
+
+/** One word: its picture, the Arabic and what it means. A tap says it. */
+@Composable
+private fun WordTile(word: WriteWord, picture: Int, modifier: Modifier) {
+    val k = LessonTheme.scale()
+    val scope = rememberCoroutineScope()
+    val pop = remember { Animatable(1f) }
+    val height = fitTall(126f, least = 0.8f)
+    Box(
+        modifier = modifier
+            .graphicsLayer { scaleX = pop.value; scaleY = pop.value }
+            .writeTap("Hear it") {
+                SoundEffectManager.tapHaptic()
+                WriteSounds.say(word.clip)
+                scope.launch { pop.snapTo(1.08f); pop.animateTo(1f, spring(dampingRatio = 0.45f, stiffness = 440f)) }
+            }
+            .clearAndSetSemantics { contentDescription = "${word.say}, ${word.means}" }
+            .writeCard(RoundedCornerShape(20.dp))
+            .fillMaxWidth()
+            .height(height.dp)
+    ) {
+        Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+            Image(painter = painterResource(id = picture), contentDescription = null, modifier = Modifier.height((height * 0.41f).dp))
+            Box(Modifier.height((height * 0.29f).dp), contentAlignment = Alignment.Center) {
+                WriteArabic(word.text, height * 0.22f, LessonTheme.primaryEdge)
+            }
+            // The lessons say "A cat"; beside the others it is "Cat"
+            Text(word.means.removePrefix("A ").replaceFirstChar { it.uppercase() }, style = LessonTheme.answer().copy(fontSize = (13.5f * k).sp, color = AuthTheme.secondaryText), maxLines = 1)
+        }
+        Box(
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(6.dp)
+                .size((24 * k).dp)
+                .background(LessonTheme.sky, CircleShape),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = null, tint = LessonTheme.primary, modifier = Modifier.size((14 * k).dp))
+        }
+    }
+}
+
+/** Bedtime: the Nuh and the ark audio story, with its cover and a play button */
+@Composable
+fun OnboardingStoriesScreen(
+    story: Story?,
+    isLoading: Boolean,
+    isPlaying: Boolean,
+    error: String?,
+    onPlay: (Story) -> Unit,
+    onContinue: () -> Unit,
+    /** The play button when the story couldn't be found, such as with no internet */
+    onRetry: () -> Unit = {}
+) {
+    val k = LessonTheme.scale()
+    val shape = RoundedCornerShape(30.dp)
+    val moon = moonSize()
+    OnboardingScaffold(
+        bottom = { PrimaryOnboardingButton(text = "Continue", onClick = onContinue) }
+    ) {
+        Spacer(modifier = Modifier.height(14.dp))
+        Box {
+            MascotSpeech(mascotName = "moon_thinking", text = "Bedtime is the perfect time for faith", compact = true)
+            Box(Modifier.offset(x = (moon * 0.82f).dp, y = (-8).dp).clearAndSetSemantics {}) {
+                val z = LessonTheme.answer().copy(color = Color(0xFFFFE9A8))
+                Text("z", style = z.copy(fontSize = (19 * k).sp), modifier = Modifier.offset(y = (15 * k).dp).rotate(-8f))
+                Text("z", style = z.copy(fontSize = (25 * k).sp), modifier = Modifier.offset(x = (13 * k).dp).rotate(6f))
+            }
+        }
+        Box(
+            modifier = Modifier
+                .padding(top = 18.dp)
+                .fillMaxWidth()
+                .height(fitTall(432f).dp)
+                .shadow(14.dp, shape)
+                .clip(shape)
+        ) {
+            // The ark's cover is in the app, so it is there at once. Should the server ever give another story, that one's
+            // own cover goes on top.
+            Image(
+                painter = painterResource(id = R.drawable.onboarding_story_ark),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                alignment = BiasAlignment(0f, -0.2f),
+                modifier = Modifier.matchParentSize()
+            )
+            if (story != null && !story.name.contains("ark", ignoreCase = true) && !story.name.contains("nuh", ignoreCase = true)) {
+                AsyncImage(
+                    model = story.thumbnail.ifBlank { story.background },
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.matchParentSize()
+                )
+            }
+            Box(
+                Modifier
+                    .matchParentSize()
+                    .background(Brush.verticalGradient(0.5f to Color.Transparent, 0.9f to Color(0xE61A2055), 1f to Color(0xE61A2055)))
+                    .border(4.dp, Color.White, shape)
+            )
+            Row(
+                modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(20.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = error ?: "Audio story",
+                        style = LessonTheme.answer().copy(fontSize = (15 * k).sp, color = Color(0xFFFFE9A8), textAlign = TextAlign.Start),
+                        maxLines = 2
+                    )
+                    Text(
+                        text = story?.name ?: "Nuh and the ark",
+                        style = LessonTheme.answer().copy(fontSize = (26 * k).sp, color = Color.White, textAlign = TextAlign.Start, lineHeight = 1.15.em),
+                        maxLines = 2
+                    )
+                }
+                StoryPlayButton(isLoading, isPlaying) { if (story != null) onPlay(story) else onRetry() }
+            }
+        }
         Text(
-            text = text,
-            style = LessonTheme.answer().copy(
-                fontSize = (19 * k).sp,
-                color = albumBrown,
-                textAlign = TextAlign.Start
-            ),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+            text = "Calm audio stories of the Prophets, told for children.",
+            style = LessonTheme.answer().copy(fontSize = (18 * k).sp, color = Color.White, lineHeight = 1.3.em),
+            modifier = Modifier.padding(top = 18.dp, bottom = 10.dp, start = 20.dp, end = 20.dp)
         )
     }
 }
 
+/** Big round play button on the cover: play, pause, or a spinner while the story loads */
 @Composable
-private fun NewBadge(modifier: Modifier = Modifier) {
-    val k = LessonTheme.scale()
-    Text(
-        text = "NEW!",
-        style = LessonTheme.answer().copy(
-            fontSize = (11 * k).sp,
-            letterSpacing = 0.7.sp,
-            color = albumBrown
-        ),
-        modifier = modifier
-            .rotate(12f)
-            .drawBehind {
-                val corner = CornerRadius(8.dp.toPx())
-                drawRoundRect(
-                    color = Color(0xFFD9A21F),
-                    topLeft = Offset(0f, 2.dp.toPx()),
-                    size = size,
-                    cornerRadius = corner
-                )
-                drawRoundRect(color = Color(0xFFFFC93C), size = size, cornerRadius = corner)
-            }
-            .padding(horizontal = 8.dp, vertical = 2.dp)
-    )
-}
-
-@Composable
-private fun EmptyStampSlot(tilt: Float) {
+private fun StoryPlayButton(isLoading: Boolean, isPlaying: Boolean, onClick: () -> Unit) {
     val k = LessonTheme.scale()
     Box(
         modifier = Modifier
-            .widthIn(max = (70 * k).dp)
-            .fillMaxWidth()
-            .aspectRatio(1f)
-            .rotate(tilt)
-            .background(Color.White, RoundedCornerShape(10.dp))
-            .drawBehind {
-                val stroke = 3.dp.toPx()
-                drawRoundRect(
-                    color = albumDash,
-                    topLeft = Offset(stroke / 2f, stroke / 2f),
-                    size = Size(size.width - stroke, size.height - stroke),
-                    cornerRadius = CornerRadius(10.dp.toPx()),
-                    style = Stroke(
-                        width = stroke,
-                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(7.dp.toPx(), 5.dp.toPx()))
-                    )
-                )
-            }
-            .clearAndSetSemantics { },
+            .size((80 * k).dp)
+            .background(Color.White.copy(alpha = 0.25f), CircleShape)
+            .padding(5.dp)
+            .clip(CircleShape)
+            .clickable(enabled = !isLoading, onClick = onClick)
+            .semantics { contentDescription = if (isLoading) "Loading the story" else if (isPlaying) "Pause the story" else "Play the story" }
+            .background(LessonTheme.primaryEdge)
+            .padding(bottom = 5.dp)
+            .background(LessonTheme.primary, CircleShape),
         contentAlignment = Alignment.Center
     ) {
-        Text(
-            text = "?",
-            style = LessonTheme.answer().copy(fontSize = (26 * k).sp, color = Color(0xFFC9BC98))
-        )
+        if (isLoading) {
+            CircularProgressIndicator(color = Color.White, strokeWidth = 3.dp, modifier = Modifier.size((28 * k).dp))
+        } else {
+            Icon(
+                imageVector = if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
+                contentDescription = null,
+                tint = Color.White,
+                modifier = Modifier.size((46 * k).dp)
+            )
+        }
     }
 }
 
+/** One Play card: the activity's own picture with its kind on it, and its name below */
 @Composable
-private fun AlbumProgressRow(name: String, found: Int, total: Int, ink: Color, chip: Color) {
-    val k = LessonTheme.scale()
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .semantics(mergeDescendants = true) { },
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        Image(
-            painter = painterResource(id = R.drawable.onboarding_album_icon),
-            contentDescription = null,
-            modifier = Modifier.size(width = (34 * k).dp, height = (33 * k).dp)
-        )
+private fun PlayTileView(t: PlayTile) {
+    val s = fitTall(1f, least = 0.7f)
+    val shape = RoundedCornerShape((24 * s).dp)
+    Box(modifier = Modifier.padding(top = 4.dp, bottom = 10.dp)) {
+        Box(Modifier.matchParentSize().offset(y = 5.dp).background(LessonTheme.lineEdge, shape))
         Column(
-            modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
+            modifier = Modifier
+                .background(Color.White, shape)
+                .border(2.dp, LessonTheme.line, shape)
+                .padding((8 * s).dp)
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = name,
-                    style = LessonTheme.answer().copy(
-                        fontSize = (18 * k).sp,
-                        color = ink,
-                        textAlign = TextAlign.Start
-                    ),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f)
+            Box {
+                Image(
+                    painter = painterResource(id = t.image),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.size((190 * s).dp, (148 * s).dp).clip(RoundedCornerShape((18 * s).dp))
                 )
                 Text(
-                    text = "$found / $total found",
-                    style = LessonTheme.answer().copy(fontSize = (13 * k).sp, color = ink),
+                    t.kind.text,
+                    style = LessonTheme.answer().copy(fontSize = maxOf(13 * s, 11f).sp, color = t.kind.ink),
+                    maxLines = 1,
                     modifier = Modifier
-                        .padding(start = 6.dp)
-                        .background(chip, CircleShape)
-                        .padding(horizontal = 9.dp, vertical = 2.dp)
+                        .padding((8 * s).dp)
+                        .background(Color.White, CircleShape)
+                        .padding(horizontal = (10 * s).dp, vertical = (4 * s).dp)
                 )
             }
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(7.dp)
-                    .background(Color(0xFFEDE3CB), CircleShape)
-            ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth(found.toFloat() / total.coerceAtLeast(1))
-                        .fillMaxHeight()
-                        .background(Color(0xFFE2B84E), CircleShape)
-                )
+            Box(Modifier.size((190 * s).dp, (44 * s).dp).padding(horizontal = (6 * s).dp), contentAlignment = Alignment.CenterStart) {
+                Text(t.title, style = LessonTheme.answer().copy(fontSize = maxOf(17 * s, 14f).sp, textAlign = TextAlign.Start), maxLines = 1)
             }
         }
     }
 }
 
+/**
+ * "Learning that feels like play": two rows of Play cards drifting past, from one edge of the
+ * screen to the other. Its own layout, as the scaffold keeps everything inside the centred column.
+ */
 @Composable
-fun ThanksForSharingScreen(childName: String, onContinue: () -> Unit) {
+fun OnboardingPlayScreen(onContinue: () -> Unit) {
+    val k = LessonTheme.scale()
+    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+        val column = Modifier
+            .widthIn(max = if (maxWidth > 600.dp) 720.dp else 560.dp)
+            .fillMaxWidth()
+            .padding(horizontal = LessonTheme.margin)
+        Column(modifier = Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState()),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Column(modifier = column, horizontalAlignment = Alignment.CenterHorizontally) {
+                    Spacer(modifier = Modifier.height(10.dp))
+                    MascotSpeech(mascotName = "moon_excited_jump", text = "Learning that feels like play", compact = true)
+                    Text(
+                        text = "Walk through Hajj, cook in the Sunnah kitchen, colour holy places and more.",
+                        style = LessonTheme.story().copy(fontSize = (18 * k).sp, lineHeight = 1.3.em),
+                        modifier = Modifier.padding(top = 14.dp, start = 4.dp, end = 4.dp)
+                    )
+                }
+                Column(
+                    modifier = Modifier
+                        .padding(top = 12.dp)
+                        .fillMaxWidth()
+                        .semantics { contentDescription = "Journeys, mini games and colouring: Hajj walk-through, Sunnah kitchen, Seerah river and more" },
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    Marquee(durationMillis = 38_000, spacing = 14.dp) {
+                        OnboardingCopy.playRows[0].forEach { PlayTileView(it) }
+                    }
+                    Marquee(durationMillis = 32_000, spacing = 14.dp, reverse = true) {
+                        OnboardingCopy.playRows[1].forEach { PlayTileView(it) }
+                    }
+                }
+            }
+            Column(
+                modifier = column
+                    .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom))
+                    .padding(top = 8.dp, bottom = 8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                PrimaryOnboardingButton(text = "Continue", onClick = onContinue)
+            }
+        }
+    }
+}
+
+/** The child's own garden, with a new plant popping in */
+@Composable
+fun OnboardingGardenScreen(childName: String, onContinue: () -> Unit) {
+    val k = LessonTheme.scale()
+    var planted by remember { mutableStateOf(false) }
+    val grow by animateFloatAsState(if (planted) 1f else 0.2f, spring(dampingRatio = 0.55f, stiffness = 260f), label = "tulip")
+    LaunchedEffect(Unit) {
+        delay(700)
+        planted = true
+    }
     OnboardingScaffold(
         bottom = { PrimaryOnboardingButton(text = "Continue", onClick = onContinue) }
     ) {
         Spacer(modifier = Modifier.height(10.dp))
-        MascotSpeech(
-            mascotName = "moonwave",
-            text = "🙌 Thanks for sharing! Wherever you're starting from, Alifba is here to " +
-                "help you and $childName grow 🌱 in faith 🌙, with lessons 📖 that fit your life."
+        MascotSpeech(mascotName = "moonwave", text = "Every lesson grows $childName's garden", compact = true)
+        BoxWithConstraints(
+            modifier = Modifier
+                .padding(top = 20.dp, bottom = LessonTheme.answerEdge)
+                .fillMaxWidth()
+                .height(fitTall(400f).dp)
+                .pictureFrame()
+                .clearAndSetSemantics { contentDescription = "$childName's garden, with a cabin, flowers, a pond and a cat. A new tulip appears." }
+        ) {
+            Image(
+                painter = painterResource(id = R.drawable.onboarding_garden),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                alignment = BiasAlignment(-0.7f, 0f),
+                modifier = Modifier.matchParentSize()
+            )
+            // Just above the garden's own tulips, wherever the 1216 x 816 picture is cut
+            val fill = maxOf(maxWidth / 1216f, maxHeight / 816f)
+            val x = fill * 1216f * 0.18f + (maxWidth - fill * 1216f) * 0.15f
+            val y = fill * 816f * 0.71f + (maxHeight - fill * 816f) * 0.5f
+            Box(
+                Modifier.offset(x - 80.dp * k, y - 30.dp * k).size(160.dp * k, 60.dp * k),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    "+1 tulip",
+                    style = LessonTheme.answer().copy(fontSize = (18 * k).sp, color = Color.White),
+                    maxLines = 1,
+                    modifier = Modifier
+                        .graphicsLayer {
+                            scaleX = grow; scaleY = grow
+                            alpha = if (planted) 1f else 0f
+                        }
+                        .background(LessonTheme.correctEdge, CircleShape)
+                        .padding(bottom = 4.dp)
+                        .background(LessonTheme.correct, CircleShape)
+                        .padding(horizontal = 15.dp, vertical = 7.dp)
+                )
+            }
+        }
+        OnboardingCard(modifier = Modifier.padding(top = 18.dp), padding = 14.dp) {
+            Text(
+                text = "New plants with each lesson, and animals come to visit as $childName keeps learning.",
+                style = LessonTheme.answer().copy(fontSize = (17 * k).sp, lineHeight = 1.3.em),
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
+        Spacer(modifier = Modifier.height(8.dp))
+    }
+}
+
+/**
+ * The child's plan: everything Alifba offers, Arabic first, on a sheet in front of their garden. Follows the "building the
+ * plan" screen.
+ */
+@Composable
+fun PlanScreen(childName: String, onContinue: () -> Unit) {
+    val k = LessonTheme.scale()
+    val top = fitTall(158f)
+    BoxWithConstraints(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        val column = Modifier
+            .widthIn(max = if (maxWidth > 600.dp) 720.dp else 560.dp)
+            .fillMaxWidth()
+            .padding(horizontal = LessonTheme.margin)
+        // How far down the 1216 x 816 picture to start, so Rumi (whose feet are 430 down) sits just above the sheet on every
+        // screen. Wide and short screens need it lower than tall phones.
+        val height = top + 80f * k
+        val fill = maxOf(maxWidth.value / 1216f, height / 816f)
+        val hidden = 816f * fill - height
+        val gardenY = if (hidden > 0f) ((430f * fill - 22f - (top - 14f)) / hidden).coerceIn(0.1f, 1f) else 0.1f
+        // Starts behind the progress bar, where it fades into the sky
+        Image(
+            painter = painterResource(id = R.drawable.onboarding_garden),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            alignment = BiasAlignment(-0.8f, gardenY * 2f - 1f),
+            modifier = Modifier
+                .offset(y = (-22).dp)
+                .fillMaxWidth()
+                .height(height.dp)
+                // The fade needs the picture on a layer of its own
+                .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+                .drawWithContent {
+                    drawContent()
+                    drawRect(Brush.verticalGradient(0f to Color.Transparent, 0.2f to Color.Black), blendMode = BlendMode.DstIn)
+                }
         )
+        Box(modifier = column.padding(top = (top * 0.14f).dp), contentAlignment = Alignment.TopEnd) {
+            DotLottieView(name = "moon_victory", modifier = Modifier.size((top * 0.95f).dp))
+        }
+        val sheet = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp)
+        Column(
+            modifier = Modifier
+                .padding(top = top.dp)
+                .fillMaxSize()
+                .shadow(14.dp, sheet)
+                .background(Color.White, sheet)
+                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom)),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Column(
+                modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()).then(column),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(
+                    text = buildAnnotatedString {
+                        append("$childName's plan is ")
+                        withStyle(SpanStyle(color = LessonTheme.primary)) { append("ready") }
+                    },
+                    style = LessonTheme.question().copy(fontSize = (28 * k).sp),
+                    modifier = Modifier.padding(top = 18.dp, bottom = 14.dp)
+                )
+                ArabicPlanCard()
+                Spacer(modifier = Modifier.height(6.dp))
+                OnboardingCopy.planRows(childName).forEachIndexed { index, (picture, title, detail) ->
+                    if (index > 0) SettingsDivider()
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 7.dp)
+                            .semantics(mergeDescendants = true) {},
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(14.dp)
+                    ) {
+                        PictureTile(picture)
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(title, style = LessonTheme.answer().copy(fontSize = (18 * k).sp, textAlign = TextAlign.Start))
+                            Text(detail, style = LessonTheme.story().copy(fontSize = (15 * k).sp, color = AuthTheme.secondaryText, textAlign = TextAlign.Start))
+                        }
+                    }
+                }
+            }
+            Box(modifier = column.padding(vertical = 8.dp)) {
+                PrimaryOnboardingButton(text = "Continue", onClick = onContinue)
+            }
+        }
+    }
+}
+
+/** The first and biggest thing in the plan */
+@Composable
+private fun ArabicPlanCard() {
+    val k = LessonTheme.scale()
+    val shape = RoundedCornerShape(22.dp)
+    val book = WriteBook.get(LocalContext.current)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(LessonTheme.sky, shape)
+            .border(2.dp, LessonTheme.blankLine, shape)
+            .padding(14.dp)
+            .clearAndSetSemantics { contentDescription = "Read and write Arabic. 28 letters, 40+ words and a first sentence" },
+        verticalArrangement = Arrangement.spacedBy(4.dp)
+    ) {
+        Text("Read and write Arabic", style = LessonTheme.answer().copy(fontSize = (20 * k).sp, color = LessonTheme.skyText, textAlign = TextAlign.Start))
+        Text(
+            "28 letters, 40+ words and a first sentence",
+            style = LessonTheme.story().copy(fontSize = (15 * k).sp, color = AuthTheme.secondaryText, textAlign = TextAlign.Start, lineHeight = 1.25.em)
+        )
+        // Right to left: Baa, then words
+        Row(modifier = Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+            listOf(
+                R.drawable.write_join_moon to book.word("qamar").text,
+                R.drawable.write_join_book to book.word("kitaab").text,
+                R.drawable.write_join_house to book.word("bayt").text,
+                R.drawable.write_shape_02 to book.letter(2).letter
+            ).forEach { (picture, text) ->
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .background(Color.White, RoundedCornerShape(16.dp))
+                        .border(2.dp, LessonTheme.blankLine, RoundedCornerShape(16.dp))
+                        .padding(vertical = 6.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Image(painter = painterResource(id = picture), contentDescription = null, modifier = Modifier.height((38 * k).dp))
+                    Box(Modifier.height((32 * k).dp), contentAlignment = Alignment.Center) { WriteArabic(text, 23f * k, LessonTheme.primaryEdge) }
+                }
+            }
+        }
     }
 }
 
@@ -2269,23 +2591,15 @@ fun QuoteScreen(childName: String, onContinue: () -> Unit) {
         centered = true,
         bottom = { PrimaryOnboardingButton(text = "Continue", onClick = onContinue) }
     ) {
-        Box(
-            modifier = Modifier
-                .size((80 * k).dp)
-                .background(Color(0xFFFFF3D6), CircleShape),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                imageVector = Icons.Filled.Star,
-                contentDescription = null,
-                tint = Color(0xFFF5B800),
-                modifier = Modifier.size((40 * k).dp)
-            )
-        }
+        Image(
+            painter = painterResource(id = R.drawable.sticker_quran),
+            contentDescription = null,
+            modifier = Modifier.padding(top = 8.dp).size(fitTall(154f).dp)
+        )
         Text(
             text = "You're doing something beautiful for $childName",
             style = LessonTheme.question().copy(fontSize = (30 * k).sp, lineHeight = 1.3.em),
-            modifier = Modifier.padding(top = 24.dp, start = 6.dp, end = 6.dp)
+            modifier = Modifier.padding(top = 18.dp, start = 6.dp, end = 6.dp)
         )
         OnboardingCard(modifier = Modifier.padding(top = 26.dp), padding = 22.dp) {
             Column(
@@ -2371,6 +2685,11 @@ fun HabitBuilderScreen(
             val selected = selectedHabitTime == optionLabel ||
                 (isCustom && selectedHabitTime?.startsWith("Custom Time") == true)
             RadioOptionRow(
+                picture = when (option.label) {
+                    "After School - 6:00 PM" -> OnboardingPicture(garden = "garden_kite", tile = Color(0xFFDFF1FB))
+                    "Before Bedtime - 9:00 PM" -> OnboardingPicture(R.drawable.sticker_lantern)
+                    else -> OnboardingPicture(garden = "garden_sundial", tile = Color(0xFFFFF3D6))
+                },
                 title = when (option.label) {
                     "After School - 6:00 PM" -> "After school"
                     "Before Bedtime - 9:00 PM" -> "Before bedtime"
@@ -2381,7 +2700,6 @@ fun HabitBuilderScreen(
                     isCustom -> null
                     else -> formatReminderTime(option.hour, option.minute)
                 },
-                showsChevron = isCustom && !selected,
                 selected = selected,
                 onClick = {
                     if (isCustom) {
@@ -2401,70 +2719,43 @@ fun HabitBuilderScreen(
             )
             Spacer(modifier = Modifier.height(7.dp))
         }
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 16.dp, start = 4.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            Icon(
-                imageVector = Icons.Outlined.Notifications,
-                contentDescription = null,
-                tint = LessonTheme.primary,
-                modifier = Modifier.size((20 * k).dp)
-            )
+        OnboardingCard(modifier = Modifier.padding(top = 14.dp), padding = 14.dp) {
             Text(
                 text = "We'll send one gentle reminder at this time. You can change it any time in Settings.",
-                style = LessonTheme.answer().copy(
-                    fontSize = (17 * k).sp,
-                    textAlign = TextAlign.Start,
-                    lineHeight = 1.3.em
-                )
+                style = LessonTheme.answer().copy(fontSize = (16 * k).sp, lineHeight = 1.3.em),
+                modifier = Modifier.fillMaxWidth()
             )
         }
+        Spacer(modifier = Modifier.height(8.dp))
     }
 }
 
 @Composable
 private fun RadioOptionRow(
+    picture: OnboardingPicture,
     title: String,
     trailing: String?,
-    showsChevron: Boolean,
     selected: Boolean,
     onClick: () -> Unit
 ) {
     val k = LessonTheme.scale()
     AnswerCard(
         state = if (selected) AnswerState.Selected else AnswerState.Normal,
-        modifier = Modifier.fillMaxWidth().heightIn(min = (66 * k).dp),
+        modifier = Modifier.fillMaxWidth().heightIn(min = (78 * k).dp),
         onClick = onClick
     ) { labelColor ->
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 18.dp),
+                .padding(horizontal = 12.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(14.dp)
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Box(
-                modifier = Modifier
-                    .size((26 * k).dp)
-                    .border(2.5.dp, if (selected) LessonTheme.primary else Color(0xFFB7C3DC), CircleShape)
-                    .then(if (selected) Modifier.background(LessonTheme.primary, CircleShape) else Modifier),
-                contentAlignment = Alignment.Center
-            ) {
-                if (selected) {
-                    Box(
-                        modifier = Modifier
-                            .size((9 * k).dp)
-                            .background(Color.White, CircleShape)
-                    )
-                }
-            }
+            PictureTile(picture)
             Text(
                 text = title,
                 style = LessonTheme.answer().copy(
-                    fontSize = (22 * k).sp,
+                    fontSize = (20 * k).sp,
                     textAlign = TextAlign.Start,
                     color = labelColor
                 ),
@@ -2474,19 +2765,13 @@ private fun RadioOptionRow(
                 Text(
                     text = trailing,
                     style = LessonTheme.answer().copy(
-                        fontSize = (20 * k).sp,
+                        fontSize = (18 * k).sp,
                         color = if (selected) labelColor else AuthTheme.secondaryText
-                    )
+                    ),
+                    maxLines = 1
                 )
             }
-            if (showsChevron) {
-                Icon(
-                    imageVector = Icons.Filled.ChevronRight,
-                    contentDescription = null,
-                    tint = Color(0xFFA3A9BC),
-                    modifier = Modifier.size((22 * k).dp)
-                )
-            }
+            ChoiceMark(selected, ticks = false)
         }
     }
 }
@@ -2517,33 +2802,27 @@ fun NotificationPrePromptScreen(
             OnboardingGhostButton(text = "Not now", onClick = onSkip)
         }
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
+        Box(modifier = Modifier.padding(top = 12.dp)) {
+            val moon = fitTall(232f)
+            val bell = fitTall(84f, least = 0.7f)
+            DotLottieView(name = "moonwave", modifier = Modifier.size(moon.dp))
             Box(
                 modifier = Modifier
-                    .size((104 * k).dp)
-                    .background(Color.White.copy(alpha = 0.9f), CircleShape),
+                    .align(Alignment.TopEnd)
+                    .offset(x = 14.dp, y = 4.dp)
+                    .size((bell + 12).dp)
+                    .background(Color.White, CircleShape)
+                    .padding(6.dp)
+                    .background(LessonTheme.primary, CircleShape),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(
-                    imageVector = Icons.Default.Notifications,
-                    contentDescription = null,
-                    tint = LessonTheme.primary,
-                    modifier = Modifier.size((52 * k).dp)
-                )
+                Icon(Icons.Default.Notifications, contentDescription = null, tint = Color.White, modifier = Modifier.size((bell * 0.6f).dp))
             }
-            // Small wave mascot beside the bell — not replacing it, per spec.
-            DotLottieView(
-                name = "moonwave",
-                modifier = Modifier.size((70 * k).dp)
-            )
         }
         Text(
             text = "Want a gentle reminder for $childName's daily lesson?",
             style = LessonTheme.question().copy(fontSize = (29 * k).sp, lineHeight = 1.3.em),
-            modifier = Modifier.padding(top = 26.dp, start = 6.dp, end = 6.dp)
+            modifier = Modifier.padding(top = 18.dp, start = 6.dp, end = 6.dp)
         )
         Text(
             text = "We'll only remind you at the time you choose.",
@@ -2578,22 +2857,22 @@ private fun MotivationOptionCard(
     val k = LessonTheme.scale()
     AnswerCard(
         state = if (selected) AnswerState.Selected else AnswerState.Normal,
-        modifier = Modifier.fillMaxWidth().heightIn(min = (72 * k).dp),
+        modifier = Modifier.fillMaxWidth().heightIn(min = fitTall(70f, least = 0.86f).dp),
         onClick = onToggle
     ) { labelColor ->
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 14.dp, vertical = 10.dp),
+                .padding(horizontal = 12.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            EmojiTile(option.emoji)
+            PictureTile(option.picture)
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = option.title,
                     style = LessonTheme.answer().copy(
-                        fontSize = (19 * k).sp,
+                        fontSize = (18 * k).sp,
                         textAlign = TextAlign.Start,
                         color = labelColor
                     )
@@ -2601,30 +2880,14 @@ private fun MotivationOptionCard(
                 Text(
                     text = option.description,
                     style = LessonTheme.story().copy(
-                        fontSize = (15 * k).sp,
+                        fontSize = (14 * k).sp,
                         textAlign = TextAlign.Start,
                         color = AuthTheme.secondaryText,
                         lineHeight = 1.25.em
                     )
                 )
             }
-            val checkSize = (28 * k).dp
-            Box(
-                modifier = Modifier
-                    .size(checkSize)
-                    .background(if (selected) LessonTheme.primary else Color.White, CircleShape)
-                    .border(2.dp, if (selected) LessonTheme.primary else Color(0xFFB7C3DC), CircleShape),
-                contentAlignment = Alignment.Center
-            ) {
-                if (selected) {
-                    Icon(
-                        imageVector = Icons.Default.Check,
-                        contentDescription = null,
-                        tint = Color.White,
-                        modifier = Modifier.size(checkSize * 0.62f)
-                    )
-                }
-            }
+            ChoiceMark(selected)
         }
     }
 }
@@ -2683,12 +2946,6 @@ private fun MotivationPreview() {
 
 @Preview(showBackground = true, widthDp = 360, heightDp = 800)
 @Composable
-private fun ChallengeIntroPreview() {
-    ParentChallengeIntroScreen(childName = "Rim", onTakeChallenge = {})
-}
-
-@Preview(showBackground = true, widthDp = 360, heightDp = 800)
-@Composable
 private fun PictureQuizPreview() {
     OnboardingQuizScreen(
         question = OnboardingCopy.questions[0],
@@ -2703,8 +2960,8 @@ private fun PictureQuizPreview() {
 @Composable
 private fun FillBlankQuizPreview() {
     OnboardingQuizScreen(
-        question = OnboardingCopy.questions[3],
-        questionNumber = 4,
+        question = OnboardingCopy.questions[2],
+        questionNumber = 3,
         childName = "Rim",
         onAnswered = {},
         onNext = {}
@@ -2715,12 +2972,6 @@ private fun FillBlankQuizPreview() {
 @Composable
 private fun LoadingPreview() {
     OnboardingLoadingScreen(childName = "Rim", onFinished = {})
-}
-
-@Preview(showBackground = true, widthDp = 360, heightDp = 800)
-@Composable
-private fun ResultsPreview() {
-    OnboardingResultsScreen(childName = "Rim", score = 4, onContinue = {})
 }
 
 @Preview(showBackground = true, widthDp = 360, heightDp = 800)

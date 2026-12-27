@@ -1,5 +1,6 @@
 package com.alifba.alifba.presenation.activities.sky
 
+import com.alifba.alifba.presenation.activities.PictureVersions
 import com.alifba.alifba.presenation.activities.safari.storageFileUrl
 
 // The night sky, in the Wonder section: activities/{id} of type "sky", made to
@@ -102,6 +103,7 @@ data class Sky(
 
     companion object {
         fun fromFirestore(id: String, data: Map<String, Any?>): Sky? {
+            PictureVersions.note(data)
             if (data["type"] != SKY_TYPE) return null
             fun str(m: Map<*, *>?, k: String) = m?.get(k) as? String
             fun int(m: Map<*, *>?, k: String) = (m?.get(k) as? Number)?.toInt()

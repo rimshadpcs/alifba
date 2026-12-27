@@ -1,6 +1,7 @@
 {
   "type": "memory",
   "version": 1,
+  "artVersion": 2,
   "premium": true,
   "storagePath": "games/memory-zoo/v1/",
   "cardArt": "memory-zoo",

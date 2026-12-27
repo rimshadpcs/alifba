@@ -1,5 +1,7 @@
 package com.alifba.alifba.presenation.activities.safari
 
+import com.alifba.alifba.presenation.activities.PictureVersions
+
 /**
  * A safari (the Quran zoo): habitats set side by side as one wide panorama, with animals hidden
  * in it to find. Read from activities/{id}; the same fields on iOS (SafariModels.swift).
@@ -64,6 +66,7 @@ data class Safari(
     companion object {
         /** Null when the document isn't a safari or has nothing to find. */
         fun fromFirestore(id: String, data: Map<String, Any?>): Safari? {
+            PictureVersions.note(data)
             if (data["type"] != "safari") return null
             fun strings(v: Any?) = (v as? List<*>).orEmpty().filterIsInstance<String>()
             fun clip(v: Any?) = (v as? Map<*, *>)?.get("audio") as? String ?: ""

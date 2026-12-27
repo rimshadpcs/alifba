@@ -1,5 +1,6 @@
 package com.alifba.alifba.presenation.activities.memory
 
+import com.alifba.alifba.presenation.activities.PictureVersions
 import android.content.Context
 import android.util.Log
 import com.alifba.alifba.presenation.activities.safari.storageFileUrl
@@ -73,6 +74,7 @@ data class MemoryGame(
 
     companion object {
         fun fromFirestore(id: String, data: Map<String, Any?>): MemoryGame? {
+            PictureVersions.note(data)
             if (data["type"] != MEMORY_TYPE) return null
             fun str(m: Map<*, *>?, k: String) = (m?.get(k) as? String)?.takeIf { it.isNotBlank() }
             fun int(m: Map<*, *>?, k: String) = (m?.get(k) as? Number)?.toInt()
@@ -260,9 +262,10 @@ class MemoryStore(context: Context) {
      * Records a finished game. The device's copy straight away; then, when signed in, the Firestore document is read
      * and set whole. Runs on its own scope, so closing the game right away doesn't cut the save short.
      */
-    fun recordFinish(id: String, stars: Int, moves: Int) {
+    fun recordFinish(id: String, title: String, stars: Int, moves: Int) {
         val before = local(id)
         keepLocal(id, before.plus(stars, moves))
+        com.alifba.alifba.presenation.garden.MyGardenKeeper.finished("game:$id", title)
         val user = uid ?: return
         saveScope.launch {
             try {

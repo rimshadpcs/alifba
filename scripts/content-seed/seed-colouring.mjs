@@ -140,3 +140,4 @@ for (const book of books) {
   }, `colouring_books/${book.id} (version ${version})`);
 }
 console.log(dryRun ? '\nDry run: nothing was written.' : '\nDone.');
+console.log('If a hub card\'s page was redrawn, raise its cardArtVersion in content/activity_hub/colouring.json and seed the hub.');

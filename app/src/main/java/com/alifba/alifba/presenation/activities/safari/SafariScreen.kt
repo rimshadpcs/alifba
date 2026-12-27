@@ -1,5 +1,12 @@
 package com.alifba.alifba.presenation.activities.safari
 
+import com.alifba.alifba.presenation.activities.ScenePictures
+import com.alifba.alifba.presenation.activities.ScenePicture
+import com.alifba.alifba.presenation.activities.PictureVersions
+import com.alifba.alifba.presenation.garden.FOR_GARDEN
+import com.alifba.alifba.presenation.garden.GardenThingPicture
+import com.alifba.alifba.presenation.garden.MyGardenKeeper
+import com.alifba.alifba.presenation.garden.MyGardenNews
 import com.alifba.alifba.ui_components.widgets.BadgeRays
 import android.app.Application
 import android.content.Context
@@ -89,7 +96,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil.compose.AsyncImage
 import com.alifba.alifba.R
 import com.alifba.alifba.presenation.activities.CloseButton
 import com.alifba.alifba.presenation.activities.activityInk
@@ -133,7 +139,7 @@ internal object SafariCopy {
     const val NAMED = "A whole surah is named after me!"
     const val UNAVAILABLE = "This isn't ready yet."
     const val TAP = "Tap to continue"
-    const val BADGE = "New badge!"
+    const val WELL_DONE = "Well done!"
     const val GREAT = "Yay!"
     const val ADD = "Add to album"
     const val RESTART_TITLE = "Start again?"
@@ -173,7 +179,7 @@ private fun habitatColours(id: String): Triple<Color, Color, Color> = when (id) 
 
 internal fun storageFileUrl(path: String): String {
     val bucket = runCatching { FirebaseApp.getInstance().options.storageBucket }.getOrNull() ?: "alifba-app.appspot.com"
-    return "https://firebasestorage.googleapis.com/v0/b/$bucket/o/${Uri.encode(path)}?alt=media"
+    return "https://firebasestorage.googleapis.com/v0/b/$bucket/o/${Uri.encode(path)}?alt=media${PictureVersions.suffix(path)}"
 }
 
 /**
@@ -263,6 +269,9 @@ fun SafariScreen(activityId: String, alifbaFont: FontFamily, isTablet: Boolean, 
             null
         }
         if (loaded == null) { failed = true; return@LaunchedEffect }
+        // Its pictures first, behind the spinner, so the place comes up whole
+        val scenes = loaded.habitats.map { storageFileUrl(loaded.storagePath + it.scene) }
+        ScenePictures.ready(context, scenes.take(2), onDevice = scenes)
         progress = store.load(activityId)
         safari = loaded
         // The zoo always opens with its spoken intro; a tap moves it on
@@ -339,8 +348,8 @@ fun SafariScreen(activityId: String, alifbaFont: FontFamily, isTablet: Boolean, 
         progress = progress.copy(badges = progress.badges + earned)
         val saved = progress
         scope.launch { store.save(s.id, saved) }
-        celebrate = celebrate + earned
-        scope.launch { (context.applicationContext as? Application)?.let { JourneyAchievements(it).award(earned) } }
+        celebrate = celebrate + com.alifba.alifba.presenation.garden.MyGardenNews.toShow(earned, progress.badges)
+        scope.launch { (context.applicationContext as? Application)?.let { JourneyAchievements(it).award(earned, s.title) } }
     }
 
     // Where the child last touched: a card grows out of what was tapped
@@ -401,10 +410,7 @@ fun SafariScreen(activityId: String, alifbaFont: FontFamily, isTablet: Boolean, 
                 s.habitats.forEachIndexed { i, habitat ->
                     Box(modifier = Modifier.width(habitatWidth).height(screenHeight)) {
                         HabitatBackdrop(habitat.id, s.habitats.getOrNull(i + 1)?.id)
-                        AsyncImage(
-                            model = storageFileUrl(s.storagePath + habitat.scene), contentDescription = null,
-                            contentScale = ContentScale.FillBounds, modifier = Modifier.fillMaxSize().clipToBounds()
-                        )
+                        ScenePicture(storageFileUrl(s.storagePath + habitat.scene), ContentScale.FillBounds, Modifier.fillMaxSize().clipToBounds())
                         s.animalsIn(habitat.id).forEach { animal ->
                             SafariAnimalView(
                                 animal = animal,
@@ -626,7 +632,7 @@ fun SafariScreen(activityId: String, alifbaFont: FontFamily, isTablet: Boolean, 
         }
 
         celebrate.firstOrNull()?.let { badgeId ->
-            SafariBadge(badgeId, s.badgeLabel(badgeId), alifbaFont) { celebrate = celebrate.drop(1) }
+            SafariBadge(badgeId, s.badgeLabel(badgeId), alifbaFont, progress.badges - celebrate.drop(1).toSet()) { celebrate = celebrate.drop(1) }
         }
     }
 }
@@ -874,10 +880,15 @@ internal fun SafariConfirm(
     }
 }
 
-/** A badge has been earned: it arrives with a cheer, and a button sends it on its way. */
+/**
+ * A badge has been earned: it arrives with a cheer, and a button sends it on its way. [have]: the badges the child has
+ * now, for a garden thing that takes any two of them.
+ */
 @Composable
-internal fun SafariBadge(badgeId: String, label: String, alifbaFont: FontFamily, onDone: () -> Unit) {
+internal fun SafariBadge(badgeId: String, label: String, alifbaFont: FontFamily, have: Set<String> = emptySet(), onDone: () -> Unit) {
     val context = LocalContext.current
+    // What it gives the child's garden, shown in the badge's place. Some give nothing: then a gold star and "Well done!".
+    val gift = remember(badgeId) { MyGardenNews.gift(badgeId, have) } ?: MyGardenNews.newGift(badgeId)
     var shown by remember(badgeId) { mutableStateOf(false) }
     LaunchedEffect(badgeId) {
         shown = true
@@ -903,24 +914,25 @@ internal fun SafariBadge(badgeId: String, label: String, alifbaFont: FontFamily,
                 .widthIn(max = 360.dp)
                 .padding(vertical = 8.dp)
         ) {
-            Text(SafariCopy.BADGE, fontFamily = alifbaFont, fontWeight = FontWeight.Bold, fontSize = 26.sp, color = Color.White)
+            Text(if (gift == null) SafariCopy.WELL_DONE else FOR_GARDEN, fontFamily = alifbaFont, fontWeight = FontWeight.Bold, fontSize = 26.sp, color = Color.White)
             Box(Modifier.size(230.dp), contentAlignment = Alignment.Center) {
                 // Soft gold rays turning slowly behind it
                 BadgeRays(Modifier.fillMaxSize())
                 val s = stamp.value
-                AsyncImage(
-                    model = storageFileUrl("activities/badges/$badgeId.png"), contentDescription = label,
-                    modifier = Modifier.size(180.dp).graphicsLayer {
-                        val k = 1.7f - 0.7f * s
-                        scaleX = k
-                        scaleY = k
-                        rotationZ = -14f * (1f - s)
-                        alpha = s.coerceIn(0f, 1f)
-                    }
-                )
+                val landing = Modifier.size(180.dp).graphicsLayer {
+                    val k = 1.7f - 0.7f * s
+                    scaleX = k
+                    scaleY = k
+                    rotationZ = -14f * (1f - s)
+                    alpha = s.coerceIn(0f, 1f)
+                }
+                if (gift != null) GardenThingPicture(gift, landing.padding(12.dp))
+                else Box(landing.padding(18.dp).shadow(6.dp, CircleShape).background(safariGold, CircleShape).border(6.dp, Color.White, CircleShape), contentAlignment = Alignment.Center) {
+                    Icon(Icons.Rounded.Star, contentDescription = null, tint = Color.White, modifier = Modifier.size(84.dp))
+                }
             }
             Text(
-                label, fontFamily = alifbaFont, fontWeight = FontWeight.Bold, fontSize = 20.sp, color = activityInk, textAlign = TextAlign.Center,
+                gift?.let { MyGardenKeeper.table.name(it) } ?: label, fontFamily = alifbaFont, fontWeight = FontWeight.Bold, fontSize = 20.sp, color = activityInk, textAlign = TextAlign.Center,
                 modifier = Modifier.shadow(4.dp, CircleShape).background(Color.White, CircleShape).padding(horizontal = 20.dp, vertical = 8.dp)
             )
             Spacer(Modifier.height(12.dp))

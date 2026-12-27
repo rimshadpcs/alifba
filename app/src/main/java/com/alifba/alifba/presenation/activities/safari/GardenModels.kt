@@ -1,5 +1,7 @@
 package com.alifba.alifba.presenation.activities.safari
 
+import com.alifba.alifba.presenation.activities.PictureVersions
+
 /**
  * A garden (the Sunnah garden): beds set side by side as one panorama, like a safari, with plants
  * to grow. Each plant starts as an empty plot; tapping it runs the grow steps (seed, water, sun),
@@ -72,6 +74,7 @@ data class Garden(
     companion object {
         /** Null when the document isn't a garden or has nothing to grow. */
         fun fromFirestore(id: String, data: Map<String, Any?>): Garden? {
+            PictureVersions.note(data)
             if (data["type"] != "garden") return null
             fun strings(v: Any?) = (v as? List<*>).orEmpty().filterIsInstance<String>()
             fun clip(v: Any?) = (v as? Map<*, *>)?.get("audio") as? String ?: ""

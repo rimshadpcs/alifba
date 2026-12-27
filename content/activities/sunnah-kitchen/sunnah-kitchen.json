@@ -1,6 +1,7 @@
 {
   "type": "kitchen",
   "version": 12,
+  "artVersion": 2,
   "format": 4,
   "premium": false,
   "storagePath": "activities/sunnah-kitchen/v1/",

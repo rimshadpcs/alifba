@@ -105,6 +105,8 @@ import com.alifba.alifba.presenation.activities.CloseButton
 import com.alifba.alifba.presenation.activities.activityInk
 import com.alifba.alifba.presenation.activities.activitySky
 import com.alifba.alifba.presenation.activities.journey.JourneyEffect
+import com.alifba.alifba.presenation.garden.GardenColouringReward
+import com.alifba.alifba.presenation.garden.MyGardenKeeper
 import com.alifba.alifba.presenation.activities.journey.JourneySounds
 import com.alifba.alifba.presenation.activities.safari.safariGold
 import com.alifba.alifba.presenation.activities.voyage.sparkle
@@ -381,6 +383,8 @@ private fun ColouringPageScreen(
         val fills = if (to == null) progress.fills - region.id else progress.fills + (region.id to to)
         keep(progress.copy(fills = fills, updatedAt = System.currentTimeMillis()))
         latest.filled += 1
+        // Every area coloured: the book's painted pot is earned
+        if (to != null && before == null && page.regions.all { it.locked || it.id in fills }) MyGardenKeeper.finishedPage(info.id, book.id, book.title)
         JourneySounds.play(JourneyEffect.Fill)
     }
 
@@ -407,6 +411,7 @@ private fun ColouringPageScreen(
                 val entry = ColouringAlbumEntry("${info.id}-$now", book.id, info.id, fills, now)
                 album.addLocal(entry)
                 leftoverScope.launch { album.saveRemote(entry) }
+                MyGardenKeeper.finishedPage(info.id, book.id, book.title)
                 added = fills
                 JourneySounds.play(JourneyEffect.Stamp)
                 ColouringAnalytics.capture("colouring_album_added", mapOf("book_id" to book.id, "page_id" to info.id, "count" to kept.size + 1))
@@ -523,6 +528,7 @@ private fun ColouringPageScreen(
             }
         }
         added?.let { fills -> key(fills) { AddedToAlbum(page, fills, alifbaFont) { added = null } } }
+        GardenColouringReward(book.id, ready = added == null)
         if (askReset) SafariConfirm(
             alifbaFont, onKeep = { askReset = false }, body = ColouringCopy.RESET_BODY, icon = Icons.Rounded.FormatColorReset,
             theme = CardTheme.COLOURING, keep = ColouringCopy.KEEP

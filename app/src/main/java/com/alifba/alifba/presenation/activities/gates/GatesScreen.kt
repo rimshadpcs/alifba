@@ -94,6 +94,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.alifba.alifba.R
+import com.alifba.alifba.presenation.activities.ScenePictures
+import com.alifba.alifba.presenation.activities.firstPictures
+import com.alifba.alifba.presenation.activities.laterPictures
 import com.alifba.alifba.presenation.activities.CloseButton
 import com.alifba.alifba.presenation.activities.activityInk
 import com.alifba.alifba.presenation.activities.books.Book
@@ -222,9 +225,12 @@ fun GatesScreen(activityId: String, alifbaFont: FontFamily, isTablet: Boolean, o
             null
         }
         if (loaded == null) { failed = true; return@LaunchedEffect }
+        // Its pictures first, behind the spinner, so the place comes up whole
+        ScenePictures.ready(context, loaded.firstPictures)
         val p = store.load(activityId, loaded.gates.map { it.id } + listOfNotNull(loaded.quiz?.gate?.id), loaded.badgeId)
         progress = p
         act = loaded
+        ScenePictures.fetchAhead(context, loaded.laterPictures)
         if (p.finaleDone || loaded.archDue(p)) arch.snapTo(1f)
         if (p.finaleDone) glowAll.snapTo(0.4f)
         // The intro, the first time only
@@ -285,7 +291,7 @@ fun GatesScreen(activityId: String, alifbaFont: FontFamily, isTablet: Boolean, o
         fun award(id: String) {
             if (id.isEmpty()) return
             celebrate = id
-            scope.launch { (context.applicationContext as? Application)?.let { JourneyAchievements(it).award(listOf(id)) } }
+            scope.launch { (context.applicationContext as? Application)?.let { JourneyAchievements(it).award(listOf(id), a.title) } }
         }
 
         /** Done with a card: once every door is open, the finale arch appears after them */

@@ -78,6 +78,7 @@ import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.alifba.alifba.R
 import com.alifba.alifba.presenation.activities.journey.JourneyAudio
+import com.alifba.alifba.presenation.activities.journey.SpriteImages
 import com.alifba.alifba.presenation.activities.journey.drawNamedSprite
 import com.alifba.alifba.presenation.activities.play.PlayCelebration
 import com.alifba.alifba.presenation.activities.play.PlayCopy
@@ -228,6 +229,7 @@ fun MatchLinesScreen(
     onClose: () -> Unit
 ) {
     val context = LocalContext.current
+    SpriteImages.init(context) // the stickers are bundled pictures
     val scope = rememberCoroutineScope()
     val store = remember { MatchLinesStore(context) }
     val theme = CardTheme.JOURNEY
@@ -343,7 +345,7 @@ fun MatchLinesScreen(
             if (last) {
                 celebrating = true
                 sounds.play(LinesSound.FINISH)
-                store.recordCompleted(g.id)
+                store.recordCompleted(g.id, g.title)
                 delay(LinesTiming.END_CARD_AFTER_MS)
                 endCard = true
                 return@later
@@ -452,7 +454,7 @@ fun MatchLinesScreen(
                 Spacer(Modifier.height(PlayLayout.BOTTOM))
             }
             val g = game
-            if (endCard && g != null) PlayEndCard(theme, alifbaFont, g.title, onPlayAgain = ::playAgain, onClose = onClose)
+            if (endCard && g != null) PlayEndCard(theme, alifbaFont, g.title, onPlayAgain = ::playAgain, onClose = onClose, gameId = g.id)
         }
     }
 }

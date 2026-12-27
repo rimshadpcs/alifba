@@ -48,19 +48,15 @@ class AlifbaApp : Application(), ImageLoaderFactory {
     override fun onCreate() {
         super.onCreate()
         SoundEffectManager.initialize(this)
+        com.alifba.alifba.presenation.garden.MyGardenKeeper.start(this)
         FirebaseApp.initializeApp(this)
         createNotificationChannel()
         val postHogConfig = PostHogAndroidConfig(
             apiKey = POSTHOG_API_KEY,
             host = POSTHOG_HOST
         )
-        if (BuildConfig.DEBUG) {
-            postHogConfig.debug = true
-            postHogConfig.flushAt = 1
-            postHogConfig.flushIntervalSeconds = 1
-        }
-        // The QA build stays out of production analytics; PostHog calls before setup are no-ops
-        if (!QaMode.enabled) {
+        // Test builds (debug and QA) stay out of the real numbers; PostHog calls before setup are no-ops
+        if (!QaMode.enabled && !BuildConfig.DEBUG) {
             PostHogAndroid.setup(this, postHogConfig)
         }
         ensureInstallDate()

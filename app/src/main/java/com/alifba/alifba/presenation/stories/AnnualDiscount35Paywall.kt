@@ -1,5 +1,8 @@
 package com.alifba.alifba.presenation.stories
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
+import com.alifba.alifba.presenation.paywall.cheer
 import com.alifba.alifba.ui_components.dialogs.ParentGate
 import androidx.compose.runtime.saveable.rememberSaveable
 import com.alifba.alifba.utils.PremiumAccess
@@ -39,6 +42,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.runtime.Composable
@@ -189,6 +193,7 @@ fun AnnualDiscount35Paywall(
     var selectedPackage by remember { mutableStateOf<Package?>(null) }
     var isPurchasing by remember { mutableStateOf(false) }
     var isRestoring by remember { mutableStateOf(false) }
+    var message by remember { mutableStateOf<String?>(null) }
     var showIgnore by remember { mutableStateOf(false) }
     // Standard (non-discounted) annual price, read live from offerings.current — null until
     // fetched, and left null (not shown) rather than falling back to a hardcoded price if the
@@ -244,6 +249,7 @@ fun AnnualDiscount35Paywall(
 
                 override fun onError(error: PurchasesError, userCancelled: Boolean) {
                     isPurchasing = false
+                    if (!userCancelled) message = error.message
                 }
             }
         )
@@ -255,10 +261,12 @@ fun AnnualDiscount35Paywall(
             override fun onReceived(customerInfo: CustomerInfo) {
                 isRestoring = false
                 handleEntitlementResult(customerInfo)
+                if (!PremiumAccess.isPremium(customerInfo)) message = NO_SUBSCRIPTION_FOUND
             }
 
             override fun onError(error: PurchasesError) {
                 isRestoring = false
+                message = error.message
             }
         })
     }
@@ -301,6 +309,7 @@ fun AnnualDiscount35Paywall(
         if (isPurchasing || isRestoring) {
             PurchaseProcessingOverlay()
         }
+        message?.let { OfferMessage(it) { message = null } }
     }
 }
 
@@ -368,22 +377,30 @@ private fun AnnualDiscount35PaywallContent(
 
         Spacer(modifier = Modifier.height(32.dp * scale))
 
-        Image(
-            painter = painterResource(id = R.drawable.limitedoffer),
-            contentDescription = "Special Offer",
-            modifier = Modifier.size(120.dp * scale)
-        )
+        // The same sticker as the main paywall's FREE!, on a cool sunburst
+        Box(
+            modifier = Modifier
+                .padding(horizontal = 20.dp)
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(28.dp))
+                .drawBehind {
+                    val stripes = 24
+                    for (i in 0 until stripes) {
+                        drawArc(
+                            color = if (i % 2 == 0) Color(0xFFCFE6FF) else Color(0xFFEAF4FF),
+                            startAngle = i * 360f / stripes, sweepAngle = 360f / stripes, useCenter = true,
+                            topLeft = androidx.compose.ui.geometry.Offset(center.x - size.maxDimension, center.y - size.maxDimension),
+                            size = androidx.compose.ui.geometry.Size(size.maxDimension * 2, size.maxDimension * 2)
+                        )
+                    }
+                }
+                .padding(vertical = 26.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            com.alifba.alifba.presenation.paywall.PaywallSticker(word = "35% OFF", tag = "JUST FOR YOU", size = 52.sp * scale)
+        }
 
         Spacer(modifier = Modifier.height(12.dp * scale))
-
-        Text(
-            text = "35% OFF",
-            fontFamily = alifbaFont,
-            fontWeight = FontWeight.Bold,
-            fontSize = 44.sp * scale,
-            color = Color(0xFFf29c1f),
-            textAlign = TextAlign.Center
-        )
         Text(
             text = "Annual Plan — just for you",
             fontFamily = alifbaFont,
@@ -471,14 +488,14 @@ private fun AnnualDiscount35PaywallContent(
         Spacer(modifier = Modifier.height(if (isTablet) 32.dp else 20.dp))
 
         RainbowClaimOfferButton(
-            text = if (isPurchasing) "Processing..." else "Claim Offer",
+            text = if (isPurchasing) "Processing..." else cheer("Claim Offer"),
             onClick = onPurchaseClick,
             enabled = !isPurchasing,
             fontFamily = alifbaFont,
             height = 56.dp * scale,
             fontSize = 18.sp * scale,
             cornerRadius = 16.dp,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth().semantics { contentDescription = if (isPurchasing) "Processing..." else "Claim Offer" }
         )
 
         Spacer(modifier = Modifier.height(12.dp))

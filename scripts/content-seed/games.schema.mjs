@@ -31,6 +31,8 @@ const pair = z.object({
 export const memorySchema = z.object({
   type: z.literal('memory'),
   version: z.number().int().min(1),
+  // Raised each time its pictures are redrawn under the same names (upload-activity-art.mjs does it)
+  artVersion: z.number().int().min(1).optional(),
   premium: z.boolean(),
   storagePath: z.string().regex(/^games\/[a-z0-9-]+\/v\d+\/$/, 'games/{id}/v{n}/'),
   cardArt: text,
@@ -86,6 +88,8 @@ const linePair = z.object({
 export const matchLinesSchema = z.object({
   type: z.literal('match-lines'),
   version: z.number().int().min(1),
+  // Raised each time its pictures are redrawn under the same names (upload-activity-art.mjs does it)
+  artVersion: z.number().int().min(1).optional(),
   premium: z.boolean(),
   storagePath: z.string().regex(/^games\/[a-z0-9-]+\/v\d+\/$/, 'games/{id}/v{n}/'),
   cardArt: text,
@@ -138,6 +142,8 @@ const prophetCard = z.object({
 export const orderTimelineSchema = z.object({
   type: z.literal('order-timeline'),
   version: z.number().int().min(1),
+  // Raised each time its pictures are redrawn under the same names (upload-activity-art.mjs does it)
+  artVersion: z.number().int().min(1).optional(),
   premium: z.boolean(),
   storagePath: z.string().regex(/^games\/[a-z0-9-]+\/v\d+\/$/, 'games/{id}/v{n}/'),
   cardArt: text,

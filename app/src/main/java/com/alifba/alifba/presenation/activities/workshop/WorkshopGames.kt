@@ -147,6 +147,13 @@ private fun Pic(url: String, cx: Dp, cy: Dp, w: Dp, h: Dp, modifier: Modifier = 
 }
 
 /**
+ * The width of a picture [aspect] wide for its height, fitted in [w] by [h] (its height is that over [aspect]): on a
+ * phone's long, low panel a fitted picture is much narrower than its share of the width, so what goes on it is placed
+ * from this, not from the panel. iOS: fitted.
+ */
+private fun fittedWidth(aspect: Float, w: Dp, h: Dp): Dp = minOf(w, h * aspect)
+
+/**
  * Something to drag, centred on ([cx], [cy]) in the box, [w] by [h]. When let go, [onDrop] is given where its middle is
  * (pixels in the box): true keeps it there (the caller moves it), false springs it back. [onTap] if it can be tapped too.
  */
@@ -235,30 +242,35 @@ private fun Pinhole(x: WorkshopInteraction, art: (String) -> String, done: () ->
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val W = maxWidth
         val H = maxHeight
+        // The dark box as drawn (600 × 512): the slider stands at its front, the picture and the rays end inside it
+        val boxW = fittedWidth(600f / 512f, W * 0.48f, H * 0.6f)
+        val boxL = W * 0.68f - boxW / 2
+        val front = boxL + boxW * 0.02f
+        val backWall = boxL + boxW * 0.958f
         // The object in the sun
         Box(Modifier.offset(W * 0.22f - H * 0.31f, H * 0.55f - H * 0.31f).size(H * 0.62f).background(sunny, CircleShape))
         Pic(art(x.objectName), W * 0.22f, H * 0.55f, H * 0.45f, H * 0.45f)
         // The dark box, and inside it, on its back wall, the object upside down
-        Pic(art("pinhole_box"), W * 0.68f, H * 0.55f, W * 0.48f, H * 0.6f)
-        val k = (0.9f - 0.22f) / (0.45f - 0.22f)
-        if (show.value > 0f) Pic(art(x.objectName), W * 0.76f, H * 0.55f, H * 0.3f, H * 0.3f, Modifier.rotate(180f).alpha(show.value))
+        Pic(art("pinhole_box"), W * 0.68f, H * 0.55f, boxW, H * 0.6f)
+        val k = (backWall - W * 0.22f) / (front - W * 0.22f)
+        if (show.value > 0f) Pic(art(x.objectName), boxL + boxW * 0.667f, H * 0.55f, H * 0.3f, H * 0.3f, Modifier.rotate(180f).alpha(show.value))
         // The two rays from the object's top and bottom, crossing at the hole, to the back wall
         if (aligned) Canvas(Modifier.fillMaxSize()) {
-            val hx = size.width * 0.45f
+            val hx = front.toPx()
             val hy = size.height * hole
             for (fromY in listOf(0.55f - 0.225f, 0.55f + 0.225f)) {
                 val from = Offset(size.width * 0.22f, size.height * fromY)
-                val to = Offset(size.width * 0.9f, from.y + (hy - from.y) * k)
+                val to = Offset(backWall.toPx(), from.y + (hy - from.y) * k)
                 drawLine(lightRay.copy(alpha = 0.9f), from, Offset(hx, hy), strokeWidth = 2.dp.toPx(), cap = StrokeCap.Round)
                 drawLine(lightRay.copy(alpha = 0.9f), Offset(hx, hy), to, strokeWidth = 2.dp.toPx(), cap = StrokeCap.Round)
             }
         }
         // The slider on the box's front: a track, and the dark plate with its hole
-        Box(Modifier.offset(W * 0.45f - 3.dp, H * 0.25f).size(6.dp, H * 0.6f).background(ink.copy(alpha = 0.3f), RoundedCornerShape(3.dp)))
-        val plateW = 26.dp
+        Box(Modifier.offset(front - 3.dp, H * 0.25f).size(6.dp, H * 0.6f).background(ink.copy(alpha = 0.3f), RoundedCornerShape(3.dp)))
+        val plateW = minOf(26.dp, maxOf(boxW * 0.12f, 20.dp))
         val plateH = H * 0.12f
         Box(
-            Modifier.offset(W * 0.45f - plateW / 2, H * hole - plateH / 2).size(plateW, plateH).shadow(3.dp, RoundedCornerShape(6.dp)).background(Color(0xFF3A3340), RoundedCornerShape(6.dp))
+            Modifier.offset(front - plateW / 2, H * hole - plateH / 2).size(plateW, plateH).shadow(3.dp, RoundedCornerShape(6.dp)).background(Color(0xFF3A3340), RoundedCornerShape(6.dp))
                 .pointerInput(H) {
                     val hpx = H.toPx()
                     detectDragGestures(onDragStart = { touched = true; JourneySounds.play(JourneyEffect.Click) }) { change, amount ->
@@ -268,7 +280,7 @@ private fun Pinhole(x: WorkshopInteraction, art: (String) -> String, done: () ->
                 },
             contentAlignment = Alignment.Center
         ) { Box(Modifier.size(8.dp).background(Color.White, CircleShape)) }
-        if (!touched) TapHand(Modifier.offset(W * 0.45f - 10.dp, H * 0.3f))
+        if (!touched) TapHand(Modifier.offset(front - 10.dp, H * 0.3f))
     }
 }
 
@@ -295,8 +307,8 @@ private fun Balance(x: WorkshopInteraction, art: (String) -> String, alifbaFont:
         val hpx = constraints.maxHeight.toFloat()
         val bs = minOf(W * 0.07f, H * 0.11f)
         val trayTop = H * 0.83f
-        // The stand
-        Pic(art("balance_scale"), W * 0.5f, H - H * 0.275f, W * 0.6f, H * 0.55f)
+        // The stand, its top at the beam's middle
+        Pic(art("balance_scale"), W * 0.5f, H - H * 0.31f, W * 0.6f, H * 0.62f)
         // The beam, tilted to the heavier side (left down when the left is heavier), with a pan hanging from each end
         val a = Math.toRadians(tilt.toDouble()).toFloat()
         val px = W * 0.5f
@@ -391,22 +403,6 @@ private fun Build(x: WorkshopInteraction, art: (String) -> String, alifbaFont: F
     val placed = remember { mutableStateListOf<Placed>() }
     val scope = rememberCoroutineScope()
     LaunchedEffect(stages) { if (stages.isEmpty()) done() }
-    // The frame and its inside, as shares of the box
-    val fx = 0.5f; val fy = 0.48f; val fw = 0.62f; val fh = 0.78f
-    val inL = fx - fw / 2 + fw * 0.08f
-    val inT = fy - fh / 2 + fh * 0.08f
-    val inW = fw * 0.84f
-    val inH = fh * 0.84f
-    /** Each stage's band of the frame, top and bottom as shares of its inside: the lower half, the upper half, the middle */
-    fun band(s: Int) = when (s) { 0 -> 0.5f to 1f; 1 -> 0f to 0.5f; else -> 0.3f to 0.7f }
-    fun cols(s: Int) = ceil(stages[s].count / 2f).toInt().coerceAtLeast(1)
-    /** Where piece [j] of stage [s] goes, as shares of the box: two rows, the bottom row first */
-    fun slotOf(s: Int, j: Int): Offset {
-        val (b0, b1) = band(s)
-        val c = cols(s)
-        val rowH = (b1 - b0) / 2
-        return Offset(inL + inW * ((j % c) + 0.5f) / c, inT + inH * (b1 - ((j / c) + 0.5f) * rowH))
-    }
     fun place(from: Offset) {
         if (stage >= stages.size) return
         val p = Placed(stage, inStage, from, Animatable(0f))
@@ -424,6 +420,25 @@ private fun Build(x: WorkshopInteraction, art: (String) -> String, alifbaFont: F
         val H = maxHeight
         val wpx = constraints.maxWidth.toFloat()
         val hpx = constraints.maxHeight.toFloat()
+        // The building as drawn (800 × 900) and its inside, as shares of the box, so the bricks and books land on its wall
+        // and shelves
+        val fx = 0.5f; val fy = 0.48f
+        val fw = fittedWidth(800f / 900f, W * 0.62f, H * 0.78f) / W
+        val fh = W * fw / (H * (800f / 900f))
+        val inL = fx - fw / 2 + fw * 0.05f
+        val inT = fy - fh / 2 + fh * 0.08f
+        val inW = fw * 0.9f
+        val inH = fh * 0.84f
+        /** Each stage's band of the frame, top and bottom as shares of its inside: the lower half, the upper half, the middle */
+        fun band(s: Int) = when (s) { 0 -> 0.5f to 1f; 1 -> 0f to 0.5f; else -> 0.3f to 0.7f }
+        fun cols(s: Int) = ceil(stages[s].count / 2f).toInt().coerceAtLeast(1)
+        /** Where piece [j] of stage [s] goes, as shares of the box: two rows, the bottom row first */
+        fun slotOf(s: Int, j: Int): Offset {
+            val (b0, b1) = band(s)
+            val c = cols(s)
+            val rowH = (b1 - b0) / 2
+            return Offset(inL + inW * ((j % c) + 0.5f) / c, inT + inH * (b1 - ((j / c) + 0.5f) * rowH))
+        }
         val complete = stage >= stages.size
         if (complete) Box(
             Modifier.offset(W * (fx - fw * 0.6f), H * (fy - fh * 0.6f)).size(W * fw * 1.2f, H * fh * 1.2f)
@@ -447,9 +462,10 @@ private fun Build(x: WorkshopInteraction, art: (String) -> String, alifbaFont: F
             Tag("$inStage / ${stages[stage].count}", alifbaFont, Modifier.align(Alignment.TopStart).offset(W * 0.86f - 24.dp, H * 0.82f - ps - 28.dp))
             key(stage, inStage) {
                 DragPiece(W * 0.86f, H * 0.82f, ps, ps, onTap = { place(Offset(0.86f, 0.82f)) }, onDrop = { c ->
+                    // Anywhere on the building or near it
                     val sx = c.x / wpx
                     val sy = c.y / hpx
-                    if (abs(sx - fx) <= fw / 2 && abs(sy - fy) <= fh / 2) { place(Offset(sx, sy)); true } else false
+                    if (abs(sx - fx) <= 0.31f && abs(sy - fy) <= fh / 2) { place(Offset(sx, sy)); true } else false
                 }) { AsyncImage(item, contentDescription = null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize()) }
             }
             if (placed.isEmpty()) TapHand(Modifier.offset(W * 0.86f - 10.dp, H * 0.82f - 6.dp))
@@ -751,9 +767,8 @@ private fun Route(x: WorkshopInteraction, art: (String) -> String, alifbaFont: F
 // ---- 7. glider: put the wings on and launch (a wobbly landing); add the tail and launch again (a smooth one) ----
 private enum class GliderPhase { WINGS, READY, FLYING, TAIL, READY_AGAIN, FLYING_AGAIN, LANDED }
 
-/** The flight, from the hilltop down to the ground on the right, as shares of the box */
-private fun flightAt(t: Float): Offset {
-    val p0 = Offset(0.22f, 0.5f)
+/** The flight, from [p0] over the hilltop down to the ground on the right, as shares of the box */
+private fun flightAt(p0: Offset, t: Float): Offset {
     val p1 = Offset(0.55f, 0.42f)
     val p2 = Offset(0.8f, 0.88f)
     val u = 1 - t
@@ -804,34 +819,40 @@ private fun Glider(x: WorkshopInteraction, art: (String) -> String, alifbaFont: 
         val H = maxHeight
         val wpx = constraints.maxWidth.toFloat()
         val hpx = constraints.maxHeight.toFloat()
+        // The hill as drawn (700 × 520), in the bottom left corner; the glider waits over the stand on its top
+        val hillW = fittedWidth(700f / 520f, W * 0.45f, H * 0.45f)
+        val hillH = hillW * (520f / 700f)
+        // What the glider's widths are shares of: the panel's width, or less on a phone's low panel, so that its body
+        // stays in step with its wings and the hill
+        val span = minOf(W, H * 1.6f)
         // Same sizes and places as iOS: wings on top of the body, their inner roots meeting its top edge
-        val bodyW = W * 0.24f
+        val bodyW = span * 0.24f
         val bodyH = bodyW * 0.4f
-        val wingW = W * 0.2f
+        val wingW = span * 0.2f
         val wingH = H * 0.13f
-        val tailW = W * 0.1f
+        val tailW = span * 0.1f
         val tailH = H * 0.1f
-        val home = Offset(0.22f, 0.5f)
-        Pic(art("hill"), W * 0.225f, H * 0.775f, W * 0.45f, H * 0.45f)
+        val home = Offset(hillW * (342f / 700f) / W, 0.5f)
+        Pic(art("hill"), hillW / 2, H - hillH / 2, hillW, hillH)
         // The glider: the body, the wings on its sides, the tail at its back; flying, it follows the curve
         val t = flight.value
-        val at = flightAt(t)
+        val at = flightAt(home, t)
         val rotation = when (phase) {
             GliderPhase.FLYING -> sin(t * PI.toFloat() * 7f) * 18f * t
             GliderPhase.FLYING_AGAIN, GliderPhase.LANDED -> 8f * sin(t * PI.toFloat())
             else -> 0f
         }
-        val gw = W * 0.5f
+        val gw = span * 0.5f
         val gh = H * 0.24f
         val gx = W * at.x
         val gy = H * at.y - H * hopHeight * hop.value
         Box(Modifier.offset(gx - gw / 2, gy - gh / 2).size(gw, gh).graphicsLayer { rotationZ = rotation; alpha = fade.value }) {
             val mid = gw / 2
             val tailOn = phase == GliderPhase.READY_AGAIN || phase == GliderPhase.FLYING_AGAIN || phase == GliderPhase.LANDED
-            if (tailOn) Pic(art(x.fix), mid - W * 0.14f, gh / 2 + H * 0.025f, tailW, tailH)
+            if (tailOn) Pic(art(x.fix), mid - span * 0.14f, gh / 2 + H * 0.025f, tailW, tailH)
             Pic(art("glider_body"), mid, gh / 2, bodyW, bodyH)
-            if (0 in wings) Pic(art(x.parts.getOrElse(0) { "" }), mid - W * 0.09f, gh / 2 - H * 0.035f, wingW, wingH)
-            if (1 in wings) Pic(art(x.parts.getOrElse(1) { "" }), mid + W * 0.09f, gh / 2 - H * 0.035f, wingW, wingH)
+            if (0 in wings) Pic(art(x.parts.getOrElse(0) { "" }), mid - span * 0.09f, gh / 2 - H * 0.035f, wingW, wingH)
+            if (1 in wings) Pic(art(x.parts.getOrElse(1) { "" }), mid + span * 0.09f, gh / 2 - H * 0.035f, wingW, wingH)
         }
         // The dust where it bumped down
         if (dust.value > 0f && dust.value < 1f) Canvas(Modifier.fillMaxSize()) {
@@ -865,7 +886,7 @@ private fun Glider(x: WorkshopInteraction, art: (String) -> String, alifbaFont: 
         if (phase == GliderPhase.TAIL) {
             Box(Modifier.offset(W * trayX - tailW, H * 0.76f - tailW).size(tailW * 2).alpha(0.4f + 0.5f * glow).background(Brush.radialGradient(listOf(Color(0xFFFFF2B8), Color(0x00FFF2B8))), CircleShape))
             DragPiece(W * trayX, H * 0.76f, tailW, tailH, onDrop = { c ->
-                val back = Offset(home.x - 0.12f, home.y)
+                val back = Offset(home.x - span * 0.12f / W, home.y)
                 if (shareDistance(Offset(c.x / wpx, c.y / hpx), back) <= 0.15f) {
                     JourneySounds.play(JourneyEffect.Click)
                     phase = GliderPhase.READY_AGAIN
@@ -909,17 +930,22 @@ private fun Distill(art: (String) -> String, done: () -> Unit) {
                 JourneySounds.play(JourneyEffect.Click)
             }
         )
-        Pic(art("flask_muddy"), W * 0.22f, H * 0.55f, W * 0.25f, H * 0.4f)
+        // The flask as drawn (400 × 520): the tube starts at its beak
+        val flaskW = fittedWidth(400f / 520f, W * 0.25f, H * 0.4f)
+        val flaskH = flaskW * (520f / 400f)
+        val beakX = W * 0.22f + flaskW * 0.4f
+        val beakY = H * 0.55f - flaskH * (0.5f - 0.088f)
+        Pic(art("flask_muddy"), W * 0.22f, H * 0.55f, flaskW, flaskH)
         // The jar is sized from its picture's shape (300 × 420), centred at (0.8, 0.7), so the water and the drops land
-        // inside the glass; the tube runs from the flask's neck to just over its mouth (as on iOS)
+        // inside the glass; the tube runs from the flask's beak to just over its mouth (as on iOS)
         val jarH = minOf(H * 0.3f, W * 0.2f / JAR_ASPECT)
         val jarW = jarH * JAR_ASPECT
         val endY = H * 0.7f - jarH / 2 - H * 0.04f
         // The tube picture's line runs from 20% to 80% of its height
-        val tubeH = (endY - H * 0.38f) / 0.6f
+        val tubeH = maxOf(endY - beakY, 0.dp) / 0.6f
         AsyncImage(
             art("cooling_tube"), contentDescription = null, contentScale = ContentScale.FillBounds,
-            modifier = Modifier.offset(W * 0.3f, H * 0.38f - tubeH * 0.2f).size(W * 0.5f, tubeH)
+            modifier = Modifier.offset(beakX, beakY - tubeH * 0.2f).size(W * 0.8f - beakX, tubeH)
         )
         Pic(art("jar"), W * 0.8f, H * 0.7f, jarW, jarH)
         Canvas(Modifier.fillMaxSize()) {
@@ -936,7 +962,7 @@ private fun Distill(art: (String) -> String, done: () -> Unit) {
                 // The flame, flickering, under the flask
                 val fc = Offset(0.22f * w, 0.775f * h)
                 val fh = 0.08f * h * (0.85f + 0.15f * sin(clock * 2 * PI.toFloat() * 3))
-                val fw = 0.03f * w
+                val fw = minOf(0.03f * w, 0.14f * flaskW.toPx())
                 fun drop(c: Offset, hh: Float, ww: Float) = Path().apply {
                     moveTo(c.x, c.y - hh / 2)
                     quadraticTo(c.x + ww, c.y + hh * 0.1f, c.x, c.y + hh / 2)
@@ -948,16 +974,16 @@ private fun Distill(art: (String) -> String, done: () -> Unit) {
                 // Bubbles rising in the flask
                 for (k in 0 until 6) {
                     val u = (clock + k / 6f) % 1f
-                    val bx = 0.22f * w + sin((k * 1.7f + u * 6f)) * 0.03f * w
+                    val bx = 0.22f * w + sin((k * 1.7f + u * 6f)) * 0.137f * flaskW.toPx()
                     val by = (0.7f - 0.15f * u) * h
-                    drawCircle(Color.White.copy(alpha = 0.8f * (1 - u)), (3 + k % 3).dp.toPx(), Offset(bx, by), style = Stroke(1.5.dp.toPx()))
+                    drawCircle(Color.White.copy(alpha = 0.8f * (1 - u)), minOf((3 + k % 3).dp.toPx(), 0.06f * flaskW.toPx()), Offset(bx, by), style = Stroke(1.5.dp.toPx()))
                 }
                 // Steam along the tube
-                val s0 = Offset(0.3f * w, 0.38f * h)
+                val s0 = Offset(beakX.toPx(), beakY.toPx())
                 val s1 = Offset(0.8f * w, mouthY)
                 for (k in 0 until 4) {
                     val u = (clock + k / 4f) % 1f
-                    drawCircle(Color.White.copy(alpha = 0.85f * (1 - u * 0.6f)), (6 + 4 * u).dp.toPx(), s0 + (s1 - s0) * u)
+                    drawCircle(Color.White.copy(alpha = 0.85f * (1 - u * 0.6f)), minOf((6 + 4 * u).dp.toPx(), (0.02f + 0.013f * u) * h), s0 + (s1 - s0) * u)
                 }
                 // Clean drops falling into the jar
                 if (level.value < 1f) for (k in 0 until 2) {

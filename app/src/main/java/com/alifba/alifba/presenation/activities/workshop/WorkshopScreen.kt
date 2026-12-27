@@ -113,6 +113,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
+import com.alifba.alifba.presenation.activities.ScenePictures
+import com.alifba.alifba.presenation.activities.firstPictures
+import com.alifba.alifba.presenation.activities.laterPictures
 import com.alifba.alifba.presenation.activities.CloseButton
 import com.alifba.alifba.presenation.activities.activityInk
 import com.alifba.alifba.presenation.activities.books.TapHand
@@ -265,8 +268,11 @@ fun WorkshopScreen(activityId: String, alifbaFont: FontFamily, isTablet: Boolean
             null
         }
         if (loaded == null) { failed = true; return@LaunchedEffect }
+        // Its pictures first, behind the spinner, so the place comes up whole
+        ScenePictures.ready(context, loaded.firstPictures)
         progress = store.load(activityId)
         workshop = loaded
+        ScenePictures.fetchAhead(context, loaded.laterPictures)
         // The intro, the first time only
         if (!store.introSeen(activityId) && progress.done.isEmpty() && !progress.finaleDone && loaded.introLines.isNotEmpty()) intro = true
     }
@@ -374,7 +380,7 @@ fun WorkshopScreen(activityId: String, alifbaFont: FontFamily, isTablet: Boolean
         if (p.badge != a.badgeId && a.badgeId.isNotEmpty()) {
             p = p.copy(badge = a.badgeId)
             celebrate = true
-            scope.launch { (context.applicationContext as? Application)?.let { JourneyAchievements(it).award(listOf(a.badgeId)) } }
+            scope.launch { (context.applicationContext as? Application)?.let { JourneyAchievements(it).award(listOf(a.badgeId), a.title) } }
         }
         save(p)
     }

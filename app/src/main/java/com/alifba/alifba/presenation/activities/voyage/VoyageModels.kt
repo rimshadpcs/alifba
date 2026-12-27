@@ -1,5 +1,6 @@
 package com.alifba.alifba.presenation.activities.voyage
 
+import com.alifba.alifba.presenation.activities.PictureVersions
 import android.content.Context
 import android.util.Log
 import com.google.firebase.auth.FirebaseAuth
@@ -92,6 +93,7 @@ data class Voyage(
 
         /** Null when the document isn't a voyage or has nothing to find. */
         fun fromFirestore(id: String, data: Map<String, Any?>): Voyage? {
+            PictureVersions.note(data)
             if (data["type"] != "voyage") return null
             fun strings(v: Any?) = (v as? List<*>).orEmpty().filterIsInstance<String>()
             fun clip(v: Any?) = (v as? Map<*, *>)?.get("audio") as? String ?: ""

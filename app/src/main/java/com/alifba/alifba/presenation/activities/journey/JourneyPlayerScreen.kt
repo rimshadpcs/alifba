@@ -86,13 +86,13 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import coil.compose.AsyncImage
 import com.alifba.alifba.R
 import com.alifba.alifba.ui_components.widgets.buttons.SoundEffectManager
 import androidx.compose.material.icons.rounded.TouchApp
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.TransformOrigin
+import com.alifba.alifba.presenation.activities.ScenePicture
 import com.alifba.alifba.presenation.activities.activityInk
 import com.alifba.alifba.presenation.activities.safari.CardTheme
 import com.alifba.alifba.presenation.activities.safari.SafariConfirm
@@ -155,9 +155,10 @@ fun JourneyPlayerScreen(
     local: LocalJourneyRun? = null,
     viewModel: JourneyPlayerViewModel = viewModel()
 ) {
+    SpriteImages.init(androidx.compose.ui.platform.LocalContext.current) // the sprites are bundled pictures: ready before the first scene is drawn
     val screen by viewModel.screen.collectAsState()
     LaunchedEffect(activityId, local?.key) { if (local != null) viewModel.openLocal(local) else viewModel.open(activityId, startStop, startStep) }
-    DisposableEffect(Unit) { onDispose { viewModel.close() } }
+    DisposableEffect(Unit) { onDispose { viewModel.close(); LandPictures.clear() } }
     BackHandler { onClose() }
     // A collection's last chapter goes straight back to the chapter screen once it is finished
     val returnNow by viewModel.returnNow.collectAsState()
@@ -282,6 +283,11 @@ private fun StopScreen(s: JourneyScreenState.Playing, alifbaFont: FontFamily, vi
         // Scene, full screen: the drawn placeholder, covered by the real image once it is in Storage
         // The Seerah journey is one green riverside all the way: the same river in every step
         // The Sunnah kitchen: a warm wall and a wooden counter, under the counter scene once it has loaded
+        // The Prophets' trail and the Seerah river: the next stop's painted land is unpacked while the child plays this one, so the way there starts at once
+        if (s.journey.hasWay && s.journey.isDiorama) LaunchedEffect(stop.id) {
+            val next = s.journey.stops.getOrNull(s.journey.stops.indexOfFirst { it.id == stop.id } + 1)?.land ?: return@LaunchedEffect
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { LandPictures.get(next) }
+        }
         if (s.journey.sceneVariant == KITCHEN_VARIANT) KitchenScenePlaceholder()
         else ScenePlaceholder(stop, nightJourney = s.journey.sceneVariant == "night", riverside = s.journey.hasWay, trail = s.journey.isTrail, step = step, diorama = s.journey.isDiorama)
         // The kitchen moves to another room (Grandma's room, the neighbours' street) and back by
@@ -297,6 +303,9 @@ private fun StopScreen(s: JourneyScreenState.Playing, alifbaFont: FontFamily, vi
             slide.snapTo(if (goingBack) -1f else 1f)
             slide.animateTo(0f, tween(SCENE_SLIDE_MS, easing = FastOutSlowInEasing))
         }
+        /** The scene whose picture is still on its way: its step's things wait with it */
+        var waitingScene by remember { mutableStateOf<String?>(null) }
+        fun sceneWaits(scene: String, on: Boolean) { if (on) waitingScene = scene else if (waitingScene == scene) waitingScene = null }
         // A diorama is drawn by the app in layers: it has no scene image
         if (kitchen) androidx.compose.animation.AnimatedContent(
             targetState = s.scene,
@@ -309,20 +318,17 @@ private fun StopScreen(s: JourneyScreenState.Playing, alifbaFont: FontFamily, vi
         ) { scene ->
             Box(Modifier.fillMaxSize()) {
                 KitchenScenePlaceholder()
-                AsyncImage(model = viewModel.storageUrl(s.journey, scene), contentDescription = null, contentScale = ContentScale.FillWidth, modifier = Modifier.fillMaxSize())
+                ScenePicture(viewModel.storageUrl(s.journey, scene), ContentScale.FillWidth, Modifier.fillMaxSize()) { on -> sceneWaits(scene, on) }
             }
-        } else if (!s.journey.isDiorama) AsyncImage(
-            model = viewModel.storageUrl(s.journey, s.scene),
-            contentDescription = null,
-            contentScale = ContentScale.FillWidth,
-            modifier = Modifier.fillMaxSize()
-        )
+        } else if (!s.journey.isDiorama && s.scene.isNotEmpty()) s.scene.let { scene ->
+            ScenePicture(viewModel.storageUrl(s.journey, scene), ContentScale.FillWidth, Modifier.fillMaxSize()) { on -> sceneWaits(scene, on) }
+        }
         // A trail journey's pictures show only the land: the trail is drawn over them
         if (s.journey.isTrail && !s.journey.isDiorama && s.scene.isNotEmpty()) TrailOverScene(stop, step)
         // Steps that place themselves by scene anchors cover the whole screen, under the bar,
         // dialog and buttons. Keyed by step, so each one starts fresh.
         Box(Modifier.fillMaxSize().graphicsLayer { translationX = slide.value * size.width }) {
-        key(step?.id) {
+        if (waitingScene != s.scene) key(step?.id) {
             when (step) {
                 is JourneyStep.Explore -> ExploreStep(
                     step, s.player.seen, s.player.selected, stop.place("kaaba"), stop.place("black-stone"), alifbaFont, viewModel::onHotspot,
@@ -440,7 +446,7 @@ private fun StopScreen(s: JourneyScreenState.Playing, alifbaFont: FontFamily, vi
                     when (step) {
                         is JourneyStep.Say -> SayStep(step, s.player.count, s.speaking, compact, alifbaFont, viewModel::onPhrase, viewModel::onMore)
                         is JourneyStep.Sort -> SortStep(step, s.player.placed, alifbaFont, viewModel::onSort)
-                        is JourneyStep.Stamp -> StampStep(s.player.count >= 1, viewModel.stampUrl(step.stamp), compact, alifbaFont, viewModel::onStampPressed)
+                        is JourneyStep.Stamp -> StampStep(s.player.count >= 1, compact, alifbaFont, com.alifba.alifba.presenation.garden.MyGardenNews.run { gift(step.stamp) ?: newGift(step.stamp) }, viewModel::onStampPressed)
                         else -> Unit
                     }
                 }

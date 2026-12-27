@@ -1,5 +1,8 @@
 package com.alifba.alifba.presenation.paywall
 
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.runtime.key
+import androidx.compose.foundation.layout.offset
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
@@ -129,7 +132,7 @@ private enum class GatedAction { Purchase, Restore, Terms, Privacy }
 
 /**
  * The one paywall: banner, title, a list of plans, then the free-week timeline (yearly with a
- * trial) or a details card for the picked plan, and a pinned footer. [variant] picks the banner, the copy and the skip link. Prices and the trial come from
+ * trial) or a details card for the picked plan, and a pinned footer. [variant] picks the banner and the copy. Prices and the trial come from
  * the RevenueCat offering. Every time it opens, the grown-up gate comes first (App Store
  * guideline 1.3), so buying, restoring and the links are all behind it. While the 24-hour gift
  * runs, it shows the 20% gift instead of full price.
@@ -223,6 +226,12 @@ fun Paywall(
         run(action)
     }
 
+    // The plans and the rest rise into place once loaded, after the sticker has popped in
+    val revealed = state.offer != null
+    var ctaLit by remember { mutableStateOf(false) }
+    val calm = reduceMotion()
+    LaunchedEffect(revealed) { if (revealed) { kotlinx.coroutines.delay(if (calm) 0L else 1000L); ctaLit = true } }
+
     Box(modifier = modifier.fillMaxSize().background(PW.page)) {
         Column(modifier = Modifier.fillMaxSize()) {
             Column(
@@ -236,6 +245,7 @@ fun Paywall(
                 PaywallHeader(
                     variant = variant,
                     name = PaywallName(childName),
+                    sticker = state.offer?.let { o -> state.selected?.let { o.sticker(it) } },
                     onRestore = { gated(GatedAction.Restore) }
                 )
                 Column(modifier = Modifier.widthIn(max = 600.dp).fillMaxWidth()) {
@@ -243,6 +253,7 @@ fun Paywall(
                     PlanSection(
                         variant = variant,
                         state = state,
+                        revealed = revealed,
                         onSelect = vm::select,
                         onRetry = vm::load
                     )
@@ -251,13 +262,13 @@ fun Paywall(
                     if (offer != null && plan != null) {
                         Spacer(Modifier.height(22.dp))
                         if (plan == PaywallPlan.Yearly && offer.trialDays != null) {
-                            TrialTimeline(offer, Modifier.padding(horizontal = 12.dp))
+                            TrialTimeline(offer, Modifier.padding(horizontal = 16.dp).paywallRise(revealed, 750))
                         } else {
                             PlanDetails(
                                 plan = plan,
                                 offer = offer,
                                 onSwitchToYearly = { vm.select(PaywallPlan.Yearly) },
-                                modifier = Modifier.padding(horizontal = 20.dp)
+                                modifier = Modifier.padding(horizontal = 20.dp).paywallRise(revealed, 750)
                             )
                         }
                     }
@@ -267,6 +278,7 @@ fun Paywall(
             PaywallFooter(
                 variant = variant,
                 state = state,
+                ctaLit = ctaLit,
                 onCta = { gated(GatedAction.Purchase) },
                 onSkip = {
                     if (!busy) {
@@ -316,14 +328,28 @@ private fun openUrl(context: android.content.Context, url: String) {
 // ---------------------------------------------------------------------------------------------
 
 @Composable
-private fun PaywallHeader(variant: PaywallVariant, name: PaywallName, onRestore: () -> Unit) {
+private fun PaywallHeader(variant: PaywallVariant, name: PaywallName, sticker: Pair<String, String>?, onRestore: () -> Unit) {
+    // The big word in the picture's corner; pops in again when another plan is picked
+    @Composable
+    fun BoxScope.Sticker() {
+        if (sticker != null) {
+            key(sticker) {
+                PaywallSticker(
+                    word = sticker.first,
+                    tag = sticker.second,
+                    size = if (variant == PaywallVariant.Onboarding) 40.sp else 46.sp,
+                    modifier = Modifier.align(Alignment.BottomEnd).padding(end = 14.dp, bottom = if (variant == PaywallVariant.Onboarding) 6.dp else 12.dp)
+                )
+            }
+        }
+    }
     val (before, highlight, after) = variant.title(name)
     val title = buildAnnotatedString {
         append(before)
         withStyle(SpanStyle(color = PW.blue)) { append(highlight) }
         append(after)
     }
-    if (variant == PaywallVariant.Onboarding) {
+    if (variant == PaywallVariant.Onboarding) Box {
         OnboardingBanner(
             title = {
                 Column(
@@ -337,12 +363,17 @@ private fun PaywallHeader(variant: PaywallVariant, name: PaywallName, onRestore:
             },
             onRestore = onRestore
         )
+        Sticker()
     } else {
-        when (variant) {
-            PaywallVariant.AddProfile -> AddProfileBanner()
-            PaywallVariant.Lessons -> LessonsBanner()
-            PaywallVariant.Stories -> StoriesBanner()
-            else -> GamesBanner()
+        Box {
+            when (variant) {
+                PaywallVariant.AddProfile -> AddProfileBanner()
+                PaywallVariant.Lessons -> LessonsBanner()
+                PaywallVariant.Stories -> StoriesBanner()
+                PaywallVariant.Letters -> LettersBanner()
+                else -> GamesBanner()
+            }
+            Sticker()
         }
         Column(
             modifier = Modifier.widthIn(max = 600.dp).fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 18.dp),
@@ -363,6 +394,7 @@ private fun PaywallHeader(variant: PaywallVariant, name: PaywallName, onRestore:
 private fun PlanSection(
     variant: PaywallVariant,
     state: PaywallUiState,
+    revealed: Boolean,
     onSelect: (PaywallPlan) -> Unit,
     onRetry: () -> Unit
 ) {
@@ -372,13 +404,15 @@ private fun PlanSection(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp)
+                .padding(top = 10.dp)
                 .selectableGroup(),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             listOf(PaywallPlan.Yearly, PaywallPlan.Monthly, PaywallPlan.Lifetime)
                 .filter { it in offer.plans }
-                .forEach { plan ->
+                .forEachIndexed { index, plan ->
                     PlanRow(
+                        modifier = Modifier.paywallRise(revealed, 350 + index * 100),
                         plan = plan,
                         offer = offer,
                         variant = variant,
@@ -408,6 +442,7 @@ private fun PlanSection(
 /** Radio, name (with the SAVE tag on yearly) and a one-line note on the left; price and period on the right */
 @Composable
 private fun PlanRow(
+    modifier: Modifier = Modifier,
     plan: PaywallPlan,
     offer: PaywallOffer,
     variant: PaywallVariant,
@@ -419,7 +454,6 @@ private fun PlanRow(
     val price: String
     val period: String
     val note: String
-    var tag: String? = null
     when (plan) {
         PaywallPlan.Monthly -> {
             name = "Monthly"; price = offer.monthly?.formatted.orEmpty(); period = "per month"
@@ -430,7 +464,6 @@ private fun PlanRow(
             val perMonth = offer.yearlyPerMonth?.let { "$it/month" }
             note = offer.trialDays?.let { days -> perMonth?.let { "$days days free, then $it" } ?: "$days days free" }
                 ?: perMonth ?: "Billed once a year"
-            tag = offer.savePercent?.let { "SAVE $it%" }
         }
         PaywallPlan.Lifetime -> {
             name = "Lifetime"; price = offer.lifetime?.formatted.orEmpty(); period = "one time"
@@ -441,6 +474,7 @@ private fun PlanRow(
     val edge = if (selected) PW.blueEdge else PW.line
     val face = if (selected) PW.sky else Color.White
 
+    Box(modifier) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -464,26 +498,44 @@ private fun PlanRow(
     ) {
         PlanRadio(selected)
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(name, style = pwText(18.sp), maxLines = 1)
-                tag?.let {
-                    Text(
-                        it,
-                        style = pwText(12.sp, color = PW.goldInk).copy(letterSpacing = 0.04.em),
-                        maxLines = 1,
-                        modifier = Modifier
-                            .background(PW.gold, RoundedCornerShape(8.dp))
-                            .padding(horizontal = 8.dp, vertical = 3.dp)
-                    )
-                }
-            }
+            Text(name, style = pwText(18.sp), maxLines = 1)
             ShrinkToFitText(note, pwText(14.sp, color = if (plan == PaywallPlan.Yearly) PW.greenText else PW.muted))
         }
         Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(price, style = pwText(21.sp), maxLines = 1)
+            Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                // Yearly against twelve months of monthly
+                if (plan == PaywallPlan.Yearly) offer.yearlyFullPrice?.let {
+                    Text(it, style = pwText(14.sp, color = PW.muted).copy(textDecoration = TextDecoration.LineThrough), maxLines = 1, modifier = Modifier.padding(bottom = 2.dp))
+                }
+                Text(price, style = pwText(21.sp), maxLines = 1)
+            }
             Text(period, style = pwText(13.sp, color = if (selected) PW.blueDeep else PW.muted), maxLines = 1)
         }
     }
+    // Labels on the card's top edge: the free days and the saving on yearly, "PAY ONCE" on lifetime
+    Row(Modifier.fillMaxWidth().padding(horizontal = 52.dp).offset(y = (-11).dp)) {
+        when (plan) {
+            PaywallPlan.Yearly -> {
+                offer.trialDays?.let { PlanBadge("$it DAYS FREE", PW.gold, Color(0xFF3A2C00), Color(0xFF16171D)) }
+                Spacer(Modifier.weight(1f))
+                offer.savePercent?.let { PlanBadge("SAVE $it%", Color(0xFF21B35B), Color.White, Color(0xFF157A3C)) }
+            }
+            PaywallPlan.Lifetime -> PlanBadge("PAY ONCE", Color(0xFFFFE3EC), Color(0xFFA3264F), Color(0xFFA3264F))
+            PaywallPlan.Monthly -> Unit
+        }
+    }
+    }
+}
+
+@Composable
+private fun PlanBadge(text: String, fill: Color, ink: Color, edge: Color) {
+    val shape = RoundedCornerShape(9.dp)
+    Text(
+        text,
+        style = pwText(12.sp, color = ink).copy(letterSpacing = 0.05.em),
+        maxLines = 1,
+        modifier = Modifier.background(fill, shape).border(2.dp, edge, shape).padding(horizontal = 9.dp, vertical = 3.dp)
+    )
 }
 
 @Composable
@@ -499,10 +551,11 @@ private fun PlanRadio(selected: Boolean) {
 
 /** One line of text that shrinks its font rather than wrapping or clipping (long local prices) */
 @Composable
-private fun ShrinkToFitText(text: String, style: TextStyle) {
+internal fun ShrinkToFitText(text: String, style: TextStyle, modifier: Modifier = Modifier) {
     var size by remember(text) { mutableStateOf(style.fontSize) }
     Text(
         text = text,
+        modifier = modifier,
         style = style.copy(fontSize = size),
         maxLines = 1,
         softWrap = false,
@@ -513,7 +566,7 @@ private fun ShrinkToFitText(text: String, style: TextStyle) {
 }
 
 // ---------------------------------------------------------------------------------------------
-// How your free week works: three steps side by side, only while yearly with a trial is picked
+// How your free week works: three steps in a white card, only while yearly with a trial is picked
 // ---------------------------------------------------------------------------------------------
 
 private class TrialStep(val color: Color, val title: String, val detail: String, val icon: @Composable () -> Unit)
@@ -534,50 +587,33 @@ private fun TrialTimeline(offer: PaywallOffer, modifier: Modifier = Modifier) {
             CrownIcon(Color.White, Modifier.size(17.dp))
         }
     )
+    val shape = RoundedCornerShape(20.dp)
     Column(
-        modifier = modifier.fillMaxWidth(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(14.dp)
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(bottom = 4.dp)
+            .drawBehind { drawRoundRect(PW.line, topLeft = Offset(0f, 4.dp.toPx()), size = size, cornerRadius = CornerRadius(20.dp.toPx())) }
+            .background(Color.White, shape)
+            .border(2.dp, PW.line, shape)
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text(
-            "HOW YOUR FREE ${if (trial == 7) "WEEK" else "TRIAL"} WORKS",
-            style = pwText(14.sp, color = PW.greenText, align = TextAlign.Center).copy(letterSpacing = 0.07.em),
+            "How your free ${if (trial == 7) "week" else "trial"} works",
+            style = pwText(17.sp),
             modifier = Modifier.semantics { heading() }
         )
-        Box(Modifier.fillMaxWidth()) {
-            // Lines between the circle centres (1/6, 3/6 and 5/6 of the width), stopping short of each circle
-            Canvas(Modifier.matchParentSize()) {
-                val w = size.width
-                val gap = 24.dp.toPx()
-                val h = 3.dp.toPx()
-                val y = 17.dp.toPx() - h / 2f
-                fun segment(colors: List<Color>, from: Float, to: Float) {
-                    if (to <= from) return
-                    drawRoundRect(
-                        Brush.horizontalGradient(colors, startX = from, endX = to),
-                        topLeft = Offset(from, y),
-                        size = Size(to - from, h),
-                        cornerRadius = CornerRadius(h / 2f)
-                    )
+        steps.forEach { step ->
+            Row(
+                modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Box(Modifier.size(32.dp).background(step.color, CircleShape), contentAlignment = Alignment.Center) {
+                    step.icon()
                 }
-                segment(listOf(PW.green, PW.blue), w / 6f + gap, w / 2f - gap)
-                segment(listOf(PW.blue, PW.gold), w / 2f + gap, w * 5f / 6f - gap)
-            }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                steps.forEach { step ->
-                    Column(
-                        modifier = Modifier.weight(1f).semantics(mergeDescendants = true) {},
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        Box(Modifier.size(34.dp).background(step.color, CircleShape), contentAlignment = Alignment.Center) {
-                            step.icon()
-                        }
-                        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                            ShrinkToFitText(step.title, pwText(16.sp, align = TextAlign.Center))
-                            Text(step.detail, style = pwText(14.sp, FontWeight.Normal, PW.body, 1.35f, TextAlign.Center))
-                        }
-                    }
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(step.title, style = pwText(16.sp))
+                    Text(step.detail, style = pwText(14.sp, FontWeight.Normal, PW.body, 1.35f))
                 }
             }
         }
@@ -629,12 +665,12 @@ private fun PlanDetails(
         when (plan) {
             PaywallPlan.Yearly -> DetailsHeading(
                 "Yearly plan",
-                "Full access to every lesson, audio story and mini game. ${offer.yearly?.formatted.orEmpty()} today and each year."
+                "Full access to Arabic writing and every lesson, audio story and mini game. ${offer.yearly?.formatted.orEmpty()} today and each year."
             )
             PaywallPlan.Monthly -> {
                 DetailsHeading(
                     "Monthly plan",
-                    "Full access to every lesson, audio story and mini game. ${offer.monthly?.formatted.orEmpty()} today and each month."
+                    "Full access to Arabic writing and every lesson, audio story and mini game. ${offer.monthly?.formatted.orEmpty()} today and each month."
                 )
                 if (offer.yearly != null && offer.yearlyPerMonth != null) {
                     val perMonth = offer.yearlyPerMonth
@@ -660,7 +696,7 @@ private fun PlanDetails(
                 }
             }
             PaywallPlan.Lifetime -> {
-                DetailsHeading("Lifetime", "Every lesson, audio story and mini game, for good.")
+                DetailsHeading("Lifetime", "Arabic writing and every lesson, audio story and mini game, for good.")
                 listOf("One payment", "Every child", "Forever, including new content").forEach { line ->
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         Box(Modifier.size(26.dp).background(PW.green, CircleShape), contentAlignment = Alignment.Center) {
@@ -690,6 +726,7 @@ private fun DetailsHeading(title: String, body: String) {
 private fun PaywallFooter(
     variant: PaywallVariant,
     state: PaywallUiState,
+    ctaLit: Boolean,
     onCta: () -> Unit,
     onSkip: () -> Unit,
     onRestore: () -> Unit,
@@ -736,19 +773,21 @@ private fun PaywallFooter(
             state.message?.let {
                 Text(it, style = pwText(14.sp, FontWeight.Normal, PW.error, align = TextAlign.Center), modifier = Modifier.padding(bottom = 8.dp))
             }
+            val ctaInk = if (offer == null || !ctaLit) PW.muted else Color.White
             LessonPrimaryButton(
-                kind = if (offer == null) LessonButtonKind.Disabled else LessonButtonKind.Yellow,
+                // Grey until the page has risen into place, then blue
+                kind = if (offer == null || !ctaLit) LessonButtonKind.Disabled else LessonButtonKind.Primary,
                 height = 62.dp,
                 onClick = onCta,
                 modifier = Modifier.semantics { contentDescription = listOfNotNull(ctaTitle, ctaSub).joinToString(". ") }
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(1.dp)) {
-                    ShrinkToFitText(ctaTitle, pwText(21.sp, color = Color(0xFF141414), align = TextAlign.Center))
-                    ctaSub?.let { ShrinkToFitText(it, pwText(13.sp, FontWeight.Normal, Color(0xFF4A3A10), align = TextAlign.Center)) }
+                    ShrinkToFitText(if (offer == null || plan == null) ctaTitle else cheer(ctaTitle), pwText(21.sp, color = ctaInk, align = TextAlign.Center))
+                    ctaSub?.let { ShrinkToFitText(it, pwText(13.sp, FontWeight.Normal, ctaInk.copy(alpha = 0.9f), align = TextAlign.Center)) }
                 }
             }
             Text(
-                variant.skipText,
+                PaywallSkipText,
                 style = pwText(16.sp, color = PW.body, align = TextAlign.Center),
                 modifier = Modifier
                     .heightIn(min = 40.dp)

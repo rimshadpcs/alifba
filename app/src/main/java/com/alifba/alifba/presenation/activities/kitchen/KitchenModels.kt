@@ -1,5 +1,6 @@
 package com.alifba.alifba.presenation.activities.kitchen
 
+import com.alifba.alifba.presenation.activities.PictureVersions
 import android.content.Context
 import android.util.Log
 import com.alifba.alifba.presenation.activities.journey.Journey
@@ -147,6 +148,7 @@ data class Kitchen(
     companion object {
         /** Null when the document isn't a kitchen or has no recipes it can play. */
         fun fromFirestore(id: String, data: Map<String, Any?>): Kitchen? {
+            PictureVersions.note(data)
             if (data["type"] != "kitchen") return null
             fun text(m: Map<*, *>?, key: String) = m?.get(key) as? String ?: ""
             fun strings(v: Any?) = (v as? List<*>).orEmpty().filterIsInstance<String>().filter { it.isNotBlank() }

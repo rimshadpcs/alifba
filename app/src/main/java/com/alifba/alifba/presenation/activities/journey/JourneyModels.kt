@@ -1,5 +1,7 @@
 package com.alifba.alifba.presenation.activities.journey
 
+import com.alifba.alifba.presenation.activities.PictureVersions
+
 // A journey as stored in Firestore at activities/{activityId} (see scripts/content-seed and
 // content/activities/hajj/hajj.json). A journey is a list of stops; a stop is a list of steps.
 // iOS mirrors every type and name in this package under Features/Activities/Journey.
@@ -499,6 +501,7 @@ data class Journey(
     companion object {
         /** Builds a journey from the Firestore document's data, or null if it isn't a usable journey. */
         fun fromFirestore(id: String, data: Map<String, Any?>): Journey? {
+            PictureVersions.note(data)
             if (data["type"] != "journey") return null
             val parts = (data["parts"] as? List<*>).orEmpty().mapNotNull { raw ->
                 val m = raw as? Map<*, *> ?: return@mapNotNull null

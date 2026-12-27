@@ -420,6 +420,8 @@ class MainActivity : ComponentActivity() {
         if (intent?.getBooleanExtra("track_notification", false) == true) {
             pendingAppOpenSource = "notification"
             pendingNotificationType = intent.getStringExtra("notification_type") ?: "unknown"
+            // "Amina's plants are dying" opens the garden
+            if (com.alifba.alifba.presenation.garden.MyGardenReminder.isGarden(pendingNotificationType)) com.alifba.alifba.presenation.garden.MyGardenLinks.garden = true
             pendingNotificationTime = intent.getLongExtra("notification_time", 0)
                 .takeIf { it > 0L }
             logReminderClicked(
@@ -545,26 +547,6 @@ fun logLessonEvent(
         }
     } catch (e: Exception) {
         android.util.Log.e("PostHog", "Failed to capture lesson event: ${e.message}", e)
-    }
-}
-
-@Composable
-fun SplashScreenDummy(modifier: Modifier = Modifier) {
-    Box(
-        modifier = modifier.background(color = Color.White) // Ensure white background
-    ) {
-        // Center the Lottie animation
-        Box(
-            modifier = Modifier
-                .size(100.dp)
-                .align(Alignment.Center)
-        ) {
-            LottieAnimationLoading(
-                showDialog = remember { mutableStateOf(true) },
-                isTransparentBackground = false, // White background for splash screen
-                lottieName = "moon_thinking"
-            )
-        }
     }
 }
 

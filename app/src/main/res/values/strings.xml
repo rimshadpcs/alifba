@@ -1,6 +1,7 @@
 <resources>
     <string name="app_name">Alifba</string>
     <string name="home">Learn</string>
+    <string name="write">Write</string>
     <string name="stories">Listen</string>
     <string name="activities">Activities</string>
     <string name="play">Play</string>

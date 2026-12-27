@@ -1,6 +1,7 @@
 {
   "type": "voyage",
   "version": 3,
+  "artVersion": 2,
   "premium": false,
   "storagePath": "activities/wonders-of-water/v1/",
   "cardArt": "wonders-of-water",

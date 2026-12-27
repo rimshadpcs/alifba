@@ -1,6 +1,7 @@
 {
   "type": "journey",
   "version": 35,
+  "artVersion": 2,
   "premium": false,
   "storagePath": "activities/hajj/v1/",
   "cardArt": "hajj",

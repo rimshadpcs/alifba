@@ -1,5 +1,6 @@
 package com.alifba.alifba.presenation.activities.matchlines
 
+import com.alifba.alifba.presenation.activities.PictureVersions
 import android.content.Context
 import androidx.compose.ui.graphics.Color
 import com.alifba.alifba.presenation.activities.play.PlayCompletionStore
@@ -60,6 +61,7 @@ data class MatchLinesGame(
 
     companion object {
         fun fromFirestore(id: String, data: Map<String, Any?>): MatchLinesGame? {
+            PictureVersions.note(data)
             if (data["type"] != MATCH_LINES_TYPE) return null
             fun str(m: Map<*, *>?, k: String) = (m?.get(k) as? String)?.takeIf { it.isNotBlank() }
             fun int(k: String) = (data[k] as? Number)?.toInt()

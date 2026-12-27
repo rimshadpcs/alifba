@@ -299,7 +299,7 @@ fun MemoryScreen(
                 delay(MemoryTiming.FINISH_AFTER_MS)
                 celebrating = true
                 sounds.play(MemoryEffect.Fanfare)
-                store.recordFinish(g.id, g.starsFor(r.moves), r.moves)
+                store.recordFinish(g.id, g.title, g.starsFor(r.moves), r.moves)
                 line = g.doneText.takeIf { it.isNotBlank() }?.let { MemoryLine(++lines, it) }
                 delay(MemoryTiming.END_CARD_AFTER_MS)
                 endCard = true
@@ -363,7 +363,7 @@ fun MemoryScreen(
             val g = game
             val r = round
             if (endCard && g != null && r != null) {
-                PlayEndCard(theme, alifbaFont, g.title, onPlayAgain = ::playAgain, onClose = onClose) {
+                PlayEndCard(theme, alifbaFont, g.title, onPlayAgain = ::playAgain, onClose = onClose, gameId = g.id) {
                     MemoryEndBody(theme, alifbaFont, g.doneText, g.starsFor(r.moves), r.moves)
                 }
             }

@@ -88,6 +88,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.alifba.alifba.R
+import com.alifba.alifba.presenation.activities.ScenePictures
+import com.alifba.alifba.presenation.activities.pagePictures
 import com.alifba.alifba.presenation.activities.CloseButton
 import com.alifba.alifba.presenation.activities.activityInk
 import com.alifba.alifba.presenation.activities.journey.JourneyAudio
@@ -195,6 +197,7 @@ fun BookReaderScreen(book: Book, alifbaFont: FontFamily, isTablet: Boolean, onCl
     LaunchedEffect(book.id) {
         progress = store.load(book.id)
         audio.prefetch(book.audio.values.map { it.file })
+        ScenePictures.fetchAhead(context, book.pagePictures)
         // Every clip's word timings, kept beside the clips for offline
         for ((clip, c) in book.audio) {
             val path = c.words ?: continue
@@ -428,7 +431,7 @@ private fun finish(book: Book, store: BookStore, progress: BookProgress?, result
     scope.launch {
         store.saveRemote(book.id, p)
         if (first && book.badgeId.isNotEmpty()) (context.applicationContext as? android.app.Application)?.let {
-            com.alifba.alifba.presenation.activities.journey.JourneyAchievements(it).award(listOf(book.badgeId))
+            com.alifba.alifba.presenation.activities.journey.JourneyAchievements(it).award(listOf(book.badgeId), book.title)
         }
     }
 }

@@ -1,5 +1,6 @@
 package com.alifba.alifba.presenation.activities.playground
 
+import com.alifba.alifba.presenation.activities.PictureVersions
 import android.content.Context
 import android.util.Log
 import com.alifba.alifba.presenation.activities.books.BookStore
@@ -83,6 +84,7 @@ data class Playground(
 
     companion object {
         fun fromFirestore(id: String, data: Map<String, Any?>): Playground? {
+            PictureVersions.note(data)
             if (data["type"] != PLAYGROUND_TYPE) return null
             fun str(m: Map<*, *>?, k: String) = m?.get(k) as? String
             fun strs(v: Any?) = (v as? List<*>).orEmpty().filterIsInstance<String>()

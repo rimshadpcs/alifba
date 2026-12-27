@@ -45,6 +45,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Star
+import com.alifba.alifba.presenation.activities.ScenePictures
+import com.alifba.alifba.presenation.activities.scenes
 import com.alifba.alifba.presenation.activities.safari.SafariCopy
 import com.alifba.alifba.presenation.activities.safari.SafariConfirm
 import androidx.compose.material.icons.rounded.Replay
@@ -74,7 +76,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil.compose.AsyncImage
 import com.alifba.alifba.presenation.activities.CloseButton
 import com.alifba.alifba.presenation.activities.activityInk
 import com.alifba.alifba.presenation.activities.journey.JourneyAchievements
@@ -149,6 +150,10 @@ fun KitchenScreen(activityId: String, alifbaFont: FontFamily, isTablet: Boolean,
         if (((data?.get("format") as? Number)?.toInt() ?: 1) > JOURNEY_FORMAT) { needsUpdate = true; failed = true; return@LaunchedEffect }
         val loaded = data?.let { Kitchen.fromFirestore(activityId, it) }
         if (loaded == null) { failed = true; return@LaunchedEffect }
+        // The counter (and the kitchen, for the rules) first, behind the spinner; then the recipes' other rooms
+        fun file(path: String) = storageFileUrl(if (path.startsWith("activities/")) path else loaded.storagePath + path)
+        ScenePictures.ready(context, listOf(file(KITCHEN_COUNTER_SCENE), file(KITCHEN_HOME_SCENE)))
+        ScenePictures.fetchAhead(context, loaded.recipes.flatMap { loaded.recipeJourney(it, fullDua = true).scenes() }.map(::file))
         progress = store.load(activityId)
         harvest = runCatching { GardenStore(context).load(GARDEN_ID).harvest }.getOrDefault(emptySet())
         kitchen = loaded
@@ -188,7 +193,7 @@ fun KitchenScreen(activityId: String, alifbaFont: FontFamily, isTablet: Boolean,
                             save(progress.copy(cooked = cooked, badges = progress.badges + earned, currentRecipe = "", currentStep = ""))
                             justCooked = recipe.id
                             celebrate = celebrate + earned
-                            if (earned.isNotEmpty()) scope.launch { (context.applicationContext as? Application)?.let { JourneyAchievements(it).award(earned) } }
+                            if (earned.isNotEmpty()) scope.launch { (context.applicationContext as? Application)?.let { JourneyAchievements(it).award(earned, k.title) } }
                         })
                 }
             }
@@ -207,8 +212,9 @@ fun KitchenScreen(activityId: String, alifbaFont: FontFamily, isTablet: Boolean,
     BackHandler { if (askRestart) askRestart = false else if (pantryOpen) pantryOpen = false else onClose() }
 
     Box(Modifier.fillMaxSize().background(kitchenCream)) {
-        KitchenScenePlaceholder()
+        // The drawn kitchen only stands behind the kitchen itself: while it loads, a plain warm wall and the spinner
         if (k != null) {
+            KitchenScenePlaceholder()
             val density = LocalDensity.current
             val direction = androidx.compose.ui.platform.LocalLayoutDirection.current
             val topClear = with(density) { WindowInsets.safeDrawing.getTop(this).toDp() } + if (isTablet) 76.dp else 62.dp
@@ -251,6 +257,12 @@ fun KitchenScreen(activityId: String, alifbaFont: FontFamily, isTablet: Boolean,
                 }
             }
         }
+
+        // The kitchen's own bar has the close button; until it is in, one stands here
+        if (k == null) CloseButton(
+            isTablet = isTablet, onClose = onClose,
+            modifier = Modifier.align(Alignment.TopEnd).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.End)).padding(end = 16.dp, top = 10.dp)
+        )
 
         if (k != null && pantryOpen) PantryPanel(k, harvest, alifbaFont) { pantryOpen = false }
         // Start again, as in the garden: the shelf empties, the dish under way is forgotten and the

@@ -1,5 +1,8 @@
 package com.alifba.alifba.presenation.stories
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
+import com.alifba.alifba.presenation.paywall.cheer
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
@@ -198,12 +201,14 @@ fun DiscountPaywall(
     val timeRemaining = ((deadline - now) / 1000).coerceAtLeast(0L)
 
     var isPurchasing by remember { mutableStateOf(false) }
+    var isRestoring by remember { mutableStateOf(false) }
+    var message by remember { mutableStateOf<String?>(null) }
 
     // Consumes the system back gesture/button while a purchase is in flight — the overlay
     // passed into each content composable blocks touches to the on-screen close/ignore/claim
     // controls, but the hardware back button is a separate input channel a touch-blocking
     // overlay alone doesn't stop.
-    BackHandler(enabled = isPurchasing) {}
+    BackHandler(enabled = isPurchasing || isRestoring) {}
 
     // Whichever path opened this screen (skip chain, banner, notification), the "first skip
     // ever" discount has now been seen. Matches iOS markDownsellSeen() on appear.
@@ -271,6 +276,7 @@ fun DiscountPaywall(
                             }
                             override fun onError(error: PurchasesError, userCancelled: Boolean) {
                                 finishPurchaseAttempt()
+                                if (!userCancelled) message = error.message
                             }
                         }
                     )
@@ -280,9 +286,31 @@ fun DiscountPaywall(
                     // Couldn't verify current entitlement state — fail safe by not starting a
                     // purchase rather than risking a duplicate charge.
                     finishPurchaseAttempt()
+                    message = error.message
                 }
             })
         }
+    }
+
+    val onRestoreClick: () -> Unit = {
+        isRestoring = true
+        Purchases.sharedInstance.restorePurchases(object : ReceiveCustomerInfoCallback {
+            override fun onReceived(customerInfo: CustomerInfo) {
+                isRestoring = false
+                if (PremiumAccess.isPremium(customerInfo)) {
+                    subscriptionViewModel.setPremium(true)
+                    SubscriptionTrialReminderReceiver.cancelDiscountReminder(context)
+                    onSuccess()
+                } else {
+                    message = NO_SUBSCRIPTION_FOUND
+                }
+            }
+
+            override fun onError(error: PurchasesError) {
+                isRestoring = false
+                message = error.message
+            }
+        })
     }
 
     val onCloseAction = {
@@ -308,10 +336,25 @@ fun DiscountPaywall(
         selectedPackage = selectedPackage,
         originalPrice = originalPrice,
         monthlyPrice = monthlyPrice,
-        isPurchasing = isPurchasing,
+        isPurchasing = isPurchasing || isRestoring,
         onClose = onCloseAction,
         onClaimClick = onClaimClickAction,
-        childName = childName
+        childName = childName,
+        isRestoring = isRestoring,
+        onRestoreClick = onRestoreClick
+    )
+    message?.let { OfferMessage(it) { message = null } }
+}
+
+internal const val NO_SUBSCRIPTION_FOUND = "No active subscription found."
+
+/** A purchase or restore on an offer page that didn't work; the 35% offer uses it too */
+@Composable
+internal fun OfferMessage(text: String, onDismiss: () -> Unit) {
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = onDismiss,
+        text = { Text(text) },
+        confirmButton = { androidx.compose.material3.TextButton(onClick = onDismiss) { Text("OK") } }
     )
 }
 
@@ -324,7 +367,9 @@ fun DiscountPaywallContent(
     isPurchasing: Boolean,
     onClose: () -> Unit,
     onClaimClick: () -> Unit,
-    childName: String? = null
+    childName: String? = null,
+    isRestoring: Boolean = false,
+    onRestoreClick: () -> Unit = {}
 ) {
     val k = LessonTheme.scale()
     val context = LocalContext.current
@@ -388,26 +433,19 @@ fun DiscountPaywallContent(
                             horizontalArrangement = Arrangement.End,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            // Unchanged: this screen's Restore has never been wired up on Android
                             Text(
-                                text = "Restore",
+                                text = if (isRestoring) "Restoring..." else "Restore",
                                 style = LessonTheme.answer().copy(fontSize = (17 * k).sp, color = LessonTheme.primaryEdge),
-                                modifier = Modifier.clickable(enabled = !isPurchasing) { }
+                                modifier = Modifier.clickable(enabled = !isPurchasing, onClick = onRestoreClick)
                             )
                         }
 
-                        GiftIllustration(modifier = Modifier
-                            .padding(top = 2.dp)
-                            .size((64 * k).dp))
-
-                        Text(
-                            text = if (giftActive) "A gift for $familyName family" else "For $familyName family",
-                            style = LessonTheme.answer().copy(fontSize = (18 * k).sp, color = Color(0xFF8A5A00)),
-                            modifier = Modifier.padding(top = 10.dp)
-                        )
-                        Text(
-                            text = "20% off",
-                            style = LessonTheme.question().copy(fontSize = (58 * k).sp, lineHeight = (64 * k).sp)
+                        // The same sticker as the main paywall's FREE!
+                        com.alifba.alifba.presenation.paywall.PaywallSticker(
+                            word = "20% OFF",
+                            tag = (if (giftActive) "A gift for $familyName family" else "For $familyName family").uppercase(),
+                            size = (44 * k).sp,
+                            modifier = Modifier.padding(top = 14.dp, bottom = 18.dp)
                         )
                         Text(
                             text = if (giftActive) "Alifba Premium, for a whole year" else "Alifba Premium, yearly",
@@ -508,8 +546,10 @@ fun DiscountPaywallContent(
                         onClick = { if (enabled) onClaimClick() }
                     ) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            val title = if (isPurchasing) "Processing..." else if (giftActive) "Claim my 20% gift" else "Get 20% off yearly"
                             Text(
-                                text = if (isPurchasing) "Processing..." else if (giftActive) "Claim my 20% gift" else "Get 20% off yearly",
+                                text = if (isPurchasing) title else cheer(title),
+                                modifier = Modifier.semantics { contentDescription = title },
                                 style = LessonTheme.button().copy(fontSize = (21 * k).sp, color = Color.White),
                                 maxLines = 1
                             )

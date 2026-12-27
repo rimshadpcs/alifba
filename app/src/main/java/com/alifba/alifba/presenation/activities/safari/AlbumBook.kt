@@ -1,6 +1,5 @@
 package com.alifba.alifba.presenation.activities.safari
 
-import android.content.Context
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
@@ -28,22 +27,17 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -57,7 +51,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
@@ -69,26 +62,17 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.alifba.alifba.R
 import com.alifba.alifba.presenation.activities.CloseButton
-import com.alifba.alifba.presenation.activities.HubItem
 import com.alifba.alifba.presenation.activities.activityInk
 import com.alifba.alifba.presenation.activities.journey.JourneyEffect
 import com.alifba.alifba.presenation.activities.journey.JourneySounds
-import com.alifba.alifba.presenation.activities.kitchen.Kitchen
-import com.alifba.alifba.presenation.activities.kitchen.KitchenStore
 import com.alifba.alifba.presenation.activities.voyage.Voyage
-import com.alifba.alifba.presenation.activities.voyage.VoyageStore
-import com.google.firebase.firestore.FirebaseFirestore
-import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.tasks.await
 import kotlin.math.abs
 
-// The albums: each activity keeps an album book of polaroids, one for every animal, plant, wonder or dish, in colour
+// The albums: each activity keeps an album book of polaroids, one for every animal, plant or wonder, in colour
 // once it's found and a grey "?" until then. The book opens flat across the screen, two pages at a time, and its
-// pages turn like a real book's. The same book opens from inside each activity ("My album") and from the hub's
-// "My albums" shelf, which holds every activity's book. iOS: AlbumBook.swift.
+// pages turn like a real book's. Each book opens from inside its own activity ("My album"). The
+// colouring album is drawn by the same book, and also opens from the hub ("My colouring"). iOS: AlbumBook.swift.
 
 /** One polaroid: its picture (a bundled drawable, or drawn by its book's [AlbumBookData.picture]), its name, and whether it has been found yet */
 internal data class AlbumItem(val id: String, val name: String, val art: String, val found: Boolean)
@@ -114,14 +98,10 @@ internal data class AlbumBookData(
 ) {
     val total: Int get() = groups.sumOf { it.items.size }
     val found: Int get() = groups.sumOf { g -> g.items.count { it.found } }
-    /** The first thing found, for the book's cover */
-    val coverItem: AlbumItem? get() = groups.asSequence().flatMap { it.items }.firstOrNull { it.found }
     val countText: String get() = count ?: AlbumCopy.found(found, total)
 }
 
 internal object AlbumCopy {
-    const val ALBUMS = "My albums"
-    const val EMPTY = "Play the activities to fill your albums!"
     const val THE_END = "More to find!"
     fun found(found: Int, of: Int) = "$found / $of found"
 }
@@ -147,136 +127,6 @@ internal fun Garden.albumBook(grown: Set<String>) = AlbumBookData(id, title, Car
 internal fun Voyage.albumBook(found: Set<String>) = AlbumBookData(id, title, CardTheme.SEA, zones.map { z ->
     AlbumGroup(z.title, wondersIn(z.id).map { AlbumItem(it.id, it.title, it.sticker, it.id in found) })
 })
-
-internal fun Kitchen.albumBook(cooked: List<String>) = AlbumBookData(
-    id, title, CardTheme.KITCHEN, listOf(AlbumGroup(title, recipes.sortedBy { it.order }.map { AlbumItem(it.id, it.title, it.dish, it.id in cooked) }))
-)
-
-/** The album book of a hub card's activity, with what the child has done in it; null when it has no album */
-internal suspend fun loadAlbumBook(context: Context, item: HubItem): AlbumBookData? {
-    val data = try {
-        FirebaseFirestore.getInstance().collection("activities").document(item.id).get().await().data
-    } catch (e: Exception) {
-        null
-    } ?: return null
-    return when (data["type"]) {
-        "safari" -> Safari.fromFirestore(item.id, data)?.albumBook(SafariStore(context).load(item.id).found)
-        "garden" -> Garden.fromFirestore(item.id, data)?.albumBook(GardenStore(context).load(item.id).grown)
-        "voyage" -> Voyage.fromFirestore(item.id, data)?.albumBook(VoyageStore(context).load(item.id).found)
-        "kitchen" -> Kitchen.fromFirestore(item.id, data)?.albumBook(KitchenStore(context).load(item.id).cooked)
-        else -> null
-    }
-}
-
-/** The kinds of hub card that keep an album */
-internal val ALBUM_TYPES = setOf("safari", "garden", "voyage", "kitchen")
-
-/** The colouring album, on the shelf after the activities' books: its book, and opening it */
-internal class ExtraAlbum(val book: AlbumBookData, val open: @Composable (onClose: () -> Unit) -> Unit)
-
-// ---- the shelf of books, from the hub ----
-
-/**
- * "My albums", from the hub: every activity's album book standing on a shelf, each with its count. Tapping one
- * opens it. [items] are the hub's cards that keep an album.
- */
-@Composable
-internal fun AlbumsScreen(
-    items: List<HubItem>, alifbaFont: FontFamily, isTablet: Boolean, onClose: () -> Unit,
-    /** The colouring album, loaded again each time the shelf shows; null for none */
-    extra: (suspend () -> ExtraAlbum?)? = null
-) {
-    val context = LocalContext.current
-    var books by remember { mutableStateOf<List<AlbumBookData>?>(null) }
-    var extras by remember { mutableStateOf<List<ExtraAlbum>>(emptyList()) }
-    var open by remember { mutableStateOf<AlbumBookData?>(null) }
-    /** Goes up when a book closes, to read the shelf again (a picture may have been taken out) */
-    var reload by remember { mutableIntStateOf(0) }
-    LaunchedEffect(items, reload) {
-        val loaded = coroutineScope {
-            val found = items.map { async { loadAlbumBook(context, it) } }
-            val more = async { extra?.invoke() }
-            found.awaitAll().filterNotNull() to listOfNotNull(more.await())
-        }
-        extras = loaded.second
-        books = loaded.first + loaded.second.map { it.book }
-    }
-    open?.let { book ->
-        val close = { open = null; reload += 1 }
-        val custom = extras.firstOrNull { it.book.id == book.id }
-        // The colouring album handles back itself (a picture open in it closes first)
-        if (custom != null) custom.open(close) else {
-            AlbumBookView(book, alifbaFont, isTablet, onOpen = null, onClose = close)
-            androidx.activity.compose.BackHandler { close() }
-        }
-        return
-    }
-    androidx.activity.compose.BackHandler { onClose() }
-    Box(Modifier.fillMaxSize().background(com.alifba.alifba.presenation.activities.activitySky)) {
-        Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
-            AlbumTopBar(AlbumCopy.ALBUMS, null, isTablet, alifbaFont, onBack = onClose)
-            val list = books
-            Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
-                when {
-                    list == null -> CircularProgressIndicator(color = activityInk)
-                    list.isEmpty() -> Text(AlbumCopy.EMPTY, fontFamily = alifbaFont, fontWeight = FontWeight.Bold, fontSize = 18.sp, color = activityInk)
-                    else -> BoxWithConstraints(Modifier.fillMaxSize()) {
-                        val bookH = (maxHeight * 0.72f).coerceAtMost(if (isTablet) 340.dp else 230.dp)
-                        // The shelf the books stand on
-                        Box(
-                            Modifier.align(Alignment.BottomCenter).padding(bottom = 18.dp).fillMaxWidth().padding(horizontal = 24.dp).height(14.dp)
-                                .shadow(4.dp, RoundedCornerShape(6.dp)).background(Color(0xFFA7744A), RoundedCornerShape(6.dp))
-                        )
-                        LazyRow(
-                            Modifier.align(Alignment.BottomCenter).padding(bottom = 30.dp),
-                            horizontalArrangement = Arrangement.spacedBy(if (isTablet) 34.dp else 22.dp),
-                            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 40.dp),
-                            verticalAlignment = Alignment.Bottom
-                        ) {
-                            items(list, key = { it.id }) { book ->
-                                BookCover(book, bookH, alifbaFont) {
-                                    JourneySounds.play(JourneyEffect.Click)
-                                    open = book
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-/** A book standing on the shelf: its cover in the activity's colour, its title, a polaroid of its first find, its count */
-@Composable
-private fun BookCover(book: AlbumBookData, height: Dp, alifbaFont: FontFamily, onOpen: () -> Unit) {
-    val width = height * 0.74f
-    Box(
-        Modifier.size(width, height).shadow(8.dp, RoundedCornerShape(topEnd = 14.dp, bottomEnd = 14.dp, topStart = 4.dp, bottomStart = 4.dp))
-            .clip(RoundedCornerShape(topEnd = 14.dp, bottomEnd = 14.dp, topStart = 4.dp, bottomStart = 4.dp))
-            .background(book.theme.ring)
-            .clickable(onClick = onOpen)
-    ) {
-        // The spine
-        Box(Modifier.fillMaxHeight().width(width * 0.1f).background(book.theme.ink.copy(alpha = 0.35f)))
-        Column(Modifier.fillMaxSize().padding(start = width * 0.16f, end = 10.dp, top = 12.dp, bottom = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(
-                book.title, fontFamily = alifbaFont, fontWeight = FontWeight.Bold, fontSize = 15.sp, lineHeight = 18.sp, color = book.theme.ink,
-                textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.background(book.theme.header, RoundedCornerShape(8.dp)).padding(horizontal = 8.dp, vertical = 4.dp)
-            )
-            Spacer(Modifier.weight(1f))
-            Polaroid(
-                book.coverItem ?: AlbumItem("cover", "", "", false), book, alifbaFont, width * 0.62f, tilt = -5f, showName = false
-            )
-            Spacer(Modifier.weight(1f))
-            Text(
-                book.countText, fontFamily = alifbaFont, fontWeight = FontWeight.Bold, fontSize = 12.sp, color = Color.White, maxLines = 1,
-                modifier = Modifier.background(safariGold, CircleShape).padding(horizontal = 10.dp, vertical = 3.dp)
-            )
-        }
-    }
-}
 
 // ---- the open book ----
 
@@ -480,9 +330,9 @@ private fun PageArrow(icon: androidx.compose.ui.graphics.vector.ImageVector, ena
     }
 }
 
-/** The bar over the shelf and the open book: back, the title (and count), and close */
+/** The bar over the open book, and over the colouring album while it loads: back, the title (and count), and close */
 @Composable
-private fun AlbumTopBar(title: String, count: String?, isTablet: Boolean, alifbaFont: FontFamily, onBack: () -> Unit, light: Boolean = false) {
+internal fun AlbumTopBar(title: String, count: String?, isTablet: Boolean, alifbaFont: FontFamily, onBack: () -> Unit, light: Boolean = false) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(
             Modifier.size(if (isTablet) 56.dp else 44.dp).shadow(4.dp, CircleShape).background(Color.White, CircleShape).clickable { JourneySounds.play(JourneyEffect.Click); onBack() },

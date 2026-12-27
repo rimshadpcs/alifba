@@ -126,7 +126,8 @@ internal fun KitchenScenePlaceholder() {
  * The pictures bundled with the app (res/drawable-nodpi), drawn in place of a drawn sprite. Food,
  * dishes and recipe cards keep their own names; the kitchen's other things are kept as
  * "kitchen_{name}" and the Hajj and Umrah things as "hajj_{name}" (content/activities/hajj/sprites),
- * so they can't clash with another picture. The same names as iOS's KitchenArt.
+ * so they can't clash with another picture. The Prophets' trail's stickers keep their own names. The
+ * same names as iOS's KitchenArt.
  */
 internal object SpriteImages {
     private var resources: Resources? = null
@@ -143,6 +144,12 @@ internal object SpriteImages {
         "sermon_scroll", "dua_family", "dua_heart", "dua_door", "dua_book", "star", "pebble", "rock", "pouch",
         "meat_portion", "basket_house", "basket_heart", "basket_hands", "scissors"
     )
+    /** The Prophets' trail's 25 stickers, also the cards of "Prophets and their signs" and "Prophets in order" */
+    private val prophetStickers = listOf(
+        "tree", "star_mountain", "ark", "wind", "she_camel", "cool_fire", "lantern", "kaaba", "dish", "family_tree", "well",
+        "spring", "scales", "staff", "two_stars", "hourglass", "armour", "crown", "lamp", "bright_star", "whale", "mihrab",
+        "scroll", "cradle", "quran"
+    ).mapTo(HashSet()) { "sticker_$it" }
 
     fun init(context: Context) {
         if (resources != null) return
@@ -154,6 +161,7 @@ internal object SpriteImages {
         name.startsWith("food_") || name.startsWith("dish_") || name.startsWith("recipe_") -> name
         name in kitchenThings -> "kitchen_$name"
         name in hajjThings -> "hajj_$name"
+        name in prophetStickers -> name
         name.startsWith("pillar_") -> "hajj_pillar"
         else -> null
     }
@@ -168,6 +176,13 @@ internal object SpriteImages {
             if (id == 0) null else runCatching { BitmapFactory.decodeResource(res, id)?.asImageBitmap() }.getOrNull()
         }
     }
+
+    /** [file] unpacked afresh and not kept, for pictures too big to keep (see LandPictures) */
+    fun read(file: String): ImageBitmap? {
+        val res = resources ?: return null
+        val id = res.getIdentifier(file, "drawable", pkg)
+        return if (id == 0) null else runCatching { BitmapFactory.decodeResource(res, id)?.asImageBitmap() }.getOrNull()
+    }
 }
 
 /** Draws the bundled picture [file] to fit [box], or [sprite]'s drawing when there is no such picture. */
@@ -176,14 +191,15 @@ internal fun DrawScope.drawPictureOr(file: String, sprite: JourneySprite, box: R
 }
 
 /** Draws [image] as large as fits in [box], keeping its shape, centred. */
-internal fun DrawScope.drawFitted(image: ImageBitmap, box: Rect) {
+internal fun DrawScope.drawFitted(image: ImageBitmap, box: Rect, alpha: Float = 1f) {
     val k = minOf(box.width / image.width, box.height / image.height)
     val w = image.width * k
     val h = image.height * k
     drawImage(
         image,
         dstOffset = IntOffset((box.center.x - w / 2).roundToInt(), (box.center.y - h / 2).roundToInt()),
-        dstSize = IntSize(w.roundToInt().coerceAtLeast(1), h.roundToInt().coerceAtLeast(1))
+        dstSize = IntSize(w.roundToInt().coerceAtLeast(1), h.roundToInt().coerceAtLeast(1)),
+        alpha = alpha
     )
 }
 

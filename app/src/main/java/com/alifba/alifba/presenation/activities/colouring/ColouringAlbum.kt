@@ -80,8 +80,8 @@ import com.alifba.alifba.presenation.activities.safari.AlbumBookData
 import com.alifba.alifba.presenation.activities.safari.AlbumBookView
 import com.alifba.alifba.presenation.activities.safari.AlbumGroup
 import com.alifba.alifba.presenation.activities.safari.AlbumItem
+import com.alifba.alifba.presenation.activities.safari.AlbumTopBar
 import com.alifba.alifba.presenation.activities.safari.CardTheme
-import com.alifba.alifba.presenation.activities.safari.ExtraAlbum
 import com.alifba.alifba.presenation.activities.safari.SafariConfirm
 import com.alifba.alifba.presenation.activities.safari.cardButtonInk
 import com.alifba.alifba.presenation.activities.safari.safariGold
@@ -102,7 +102,7 @@ import org.json.JSONObject
 import java.util.Date
 
 // The colouring album: "Add to album" on a page keeps a copy of the picture as it is then, so the child can start the
-// page again and still have the one they made. The copies are a book on the "My albums" shelf, and from the colouring
+// page again and still have the one they made. The copies are a book, opened from the hub ("My colouring") and from the colouring
 // books' own "My album" button. Only the colours are kept (a few hundred bytes), and each picture is drawn again from
 // its page. A grown-up can save a picture to the phone's photos, behind the parent gate. iOS: ColouringAlbum.swift.
 
@@ -325,25 +325,25 @@ internal class ColouringAlbum(val entries: List<ColouringAlbumEntry>, val books:
     }
 }
 
-/** The colouring album on the "My albums" shelf */
-internal suspend fun colouringExtraAlbum(context: Context, alifbaFont: FontFamily, isTablet: Boolean): ExtraAlbum {
-    val album = ColouringAlbum.load(context)
-    return ExtraAlbum(album.book()) { onClose -> ColouringAlbumScreen(alifbaFont, isTablet, onClose, start = album) }
-}
-
 /**
  * The colouring album, open. Tapping a picture shows it big, with "Save to Photos" (behind the parent gate) and
- * "Take out". [start] is an album already loaded, to open at once.
+ * "Take out". Opens from the hub ("My colouring") and from each colouring book ("My album").
  */
 @Composable
-internal fun ColouringAlbumScreen(alifbaFont: FontFamily, isTablet: Boolean, onClose: () -> Unit, start: ColouringAlbum? = null) {
+internal fun ColouringAlbumScreen(alifbaFont: FontFamily, isTablet: Boolean, onClose: () -> Unit) {
     val context = LocalContext.current
-    var album by remember { mutableStateOf(start) }
+    var album by remember { mutableStateOf<ColouringAlbum?>(null) }
     var viewing by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(Unit) { if (album == null) album = ColouringAlbum.load(context) }
     val a = album
     if (a == null) {
-        Box(Modifier.fillMaxSize().background(Color(0x8C1F2A44)), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = Color.White) }
+        Box(Modifier.fillMaxSize().background(Color(0x8C1F2A44)), contentAlignment = Alignment.Center) {
+            CircularProgressIndicator(color = Color.White)
+            // It can be left while it loads
+            Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing), contentAlignment = Alignment.TopCenter) {
+                AlbumTopBar(ColouringAlbumCopy.TITLE, null, isTablet, alifbaFont, onBack = onClose)
+            }
+        }
         BackHandler { onClose() }
         return
     }

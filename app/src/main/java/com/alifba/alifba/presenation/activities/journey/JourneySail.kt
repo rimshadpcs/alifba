@@ -42,6 +42,7 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontFamily
@@ -221,7 +222,7 @@ internal fun SailStep(
         ) {
             // The riverside itself, so it can slide, and the way sailed so far in gold
             Canvas(modifier = Modifier.fillMaxSize()) {
-                drawRiverside(imageTop.toPx(), imageHeight.toPx(), slide.value, boatAt = null, land = land, fromLand = fromLand, trail = trail, diorama = diorama, way = way)
+                drawRiverside(imageTop.toPx(), imageHeight.toPx(), slide.value, boatAt = null, land = land, fromLand = fromLand, trail = trail, diorama = diorama, way = way, moving = true)
                 if (sailed > 0f) {
                     val wake = Path().apply {
                         val steps = 40
@@ -539,7 +540,9 @@ internal fun androidx.compose.ui.graphics.drawscope.DrawScope.drawRiverside(
     /** Seen from the side: a sky and far hills above, the ground and the way in the lower half */
     diorama: Boolean = false,
     /** How the stretch being travelled is drawn: "water" in place of the track, "air" for a faint path through the sky, or empty */
-    way: String = ""
+    way: String = "",
+    /** A step that travels from [fromLand] to [land], even when they are the same */
+    moving: Boolean = false
 ) {
     val here = riverLand(land)
     val before = riverLand(fromLand)
@@ -565,14 +568,16 @@ internal fun androidx.compose.ui.graphics.drawscope.DrawScope.drawRiverside(
     /** Nothing lies on the way itself in a diorama */
     fun onWay(y: Float): Boolean = diorama && if (trail) y in 0.08f..0.32f else y in 0.03f..0.36f
     val horizon = imageTop + imageHeight * horizonAt
-    if (!over) {
+    // A painted land (see LandPictures.kt) stands in for everything drawn here but the way, its signposts and the walker, or the river, its docks and the boat
+    val bare = over || (diorama && drawLandPictures(imageTop, slide, fromLand, land, trail, moving))
+    if (!bare) {
         if (diorama) {
             drawDioramaSky(imageTop, imageHeight, slide, horizon, before, here)
             clipRect(top = horizon) { wash(before.ground, here.ground) }
         } else wash(before.ground, here.ground)
     }
     // Broad soft patches: darker meadow, paler dunes
-    if (!over) meadows.forEach { (x, y, w) ->
+    if (!bare) meadows.forEach { (x, y, w) ->
         everyStretch(x) { wx ->
             val c = at(wx, ground(y))
             val width = size.width * DOCK_GAP * w
@@ -601,7 +606,8 @@ internal fun androidx.compose.ui.graphics.drawscope.DrawScope.drawRiverside(
         val trackChange = size.width * (change - slide)
         if (before.track != here.track && trackChange > 0f) clipRect(right = trackChange) { drawPath(path, before.track, style = track) }
         // A night picture: the track is as dark as the land round it
-        if (over && here.shade > 0f) drawPath(path, nightShade.copy(alpha = here.shade), style = track)
+        if (bare && here.shade > 0f) clipRect(left = if (before === here) 0f else trackChange.coerceIn(0f, size.width)) { drawPath(path, nightShade.copy(alpha = here.shade), style = track) }
+        if (bare && before !== here && before.shade > 0f && trackChange > 0f) clipRect(right = trackChange) { drawPath(path, nightShade.copy(alpha = before.shade), style = track) }
         drawPath(path, Color(0xFFB07A4A), style = Stroke(dot * 0.6f, cap = StrokeCap.Round, pathEffect = PathEffect.dashPathEffect(floatArrayOf(dot, dot * 1.6f))))
         if (way == "air") {
             // Travel through the sky: a faint dotted path above the track
@@ -616,18 +622,49 @@ internal fun androidx.compose.ui.graphics.drawscope.DrawScope.drawRiverside(
         }
     } else {
         val bank = Stroke(imageHeight * (RIVER_WIDTH + 0.035f))
-        drawPath(path, here.bank, style = bank)
         val changeAt = size.width * (change - slide)
-        if (before.bank != here.bank && changeAt > 0f) clipRect(right = changeAt) { drawPath(path, before.bank, style = bank) }
-        drawPath(path, riverWater, style = Stroke(imageHeight * RIVER_WIDTH))
-        drawPath(path, riverLight, style = Stroke(imageHeight * 0.012f))
+        if (bare) {
+            // Over a painted land: a bank, a line of wet sand, deep water at the edges, light on the middle and a few glints
+            val soft = size.width * LAND_BLEND
+            /** Draws the bank's width in [a] left of the change and [b] right of it, melting as the painted lands do */
+            fun across(a: Color, b: Color) =
+                if (before === here) drawPath(path, b, style = bank)
+                else drawPath(path, Brush.horizontalGradient(listOf(a, b), startX = changeAt - soft, endX = changeAt + soft), style = bank)
+            /** A line along the river, [lift] of the picture's height above its middle; a dashed one lies still on the water as the riverside slides */
+            fun water(color: Long, width: Float, lift: Float = 0f, alpha: Float = 1f, dash: FloatArray? = null, phase: Float = 0f) =
+                translate(top = -imageHeight * lift) {
+                    drawPath(
+                        path, Color(color), alpha = alpha,
+                        style = Stroke(
+                            imageHeight * width, cap = if (dash == null) StrokeCap.Butt else StrokeCap.Round,
+                            pathEffect = dash?.let { d -> PathEffect.dashPathEffect(FloatArray(d.size) { d[it] * imageHeight }, phase * imageHeight) }
+                        )
+                    )
+                }
+            across(before.bank, here.bank)
+            water(0xFFEAD9AE, RIVER_WIDTH + 0.012f)
+            water(0xFF4A9CD6, RIVER_WIDTH)
+            water(0xFF63B4E6, RIVER_WIDTH - 0.016f, lift = -0.004f)
+            water(0xFF86CBF0, 0.042f, lift = 0.010f)
+            val along = slide * size.width / imageHeight
+            water(0xFFFFFFFF, 0.0055f, lift = 0.027f, alpha = 0.75f, dash = floatArrayOf(0.05f, 0.13f, 0.025f, 0.235f), phase = along)
+            water(0xFFFFFFFF, 0.0055f, lift = -0.012f, alpha = 0.6f, dash = floatArrayOf(0.03f, 0.21f, 0.06f, 0.14f), phase = along + 0.17f)
+            water(0xFFD5EEFA, 0.005f, lift = -0.036f, alpha = 0.7f, dash = floatArrayOf(0.04f, 0.29f, 0.03f, 0.08f), phase = along + 0.3f)
+            // A night picture: the river is as dark as the land round it
+            if (before.shade > 0f || here.shade > 0f) across(nightShade.copy(alpha = before.shade), nightShade.copy(alpha = here.shade))
+        } else {
+            drawPath(path, here.bank, style = bank)
+            if (before.bank != here.bank && changeAt > 0f) clipRect(right = changeAt) { drawPath(path, before.bank, style = bank) }
+            drawPath(path, riverWater, style = Stroke(imageHeight * RIVER_WIDTH))
+            drawPath(path, riverLight, style = Stroke(imageHeight * 0.012f))
+        }
     }
     // A dock on the far bank at the start of every stretch
     val dock = imageHeight * DOCK_SIZE
     everyStretch(0f) { wx ->
         val p = at(wx, wayY(wx, diorama && trail))
-        // On a trail, a signpost stands beside the track instead
-        if (trail) drawSprite(JourneySprite.TrailSign, Rect(Offset(p.x - dock / 2, p.y - imageHeight * TRAIL_WIDTH / 2 - dock), Size(dock, dock)))
+        // On a trail, and where the caravan crosses the sand, a signpost stands beside the track instead
+        if (trail || way == "sand") drawSprite(JourneySprite.TrailSign, Rect(Offset(p.x - dock / 2, p.y - imageHeight * TRAIL_WIDTH / 2 - dock), Size(dock, dock)))
         else drawSprite(JourneySprite.RiverDock, Rect(Offset(p.x - dock / 2, p.y - imageHeight * RIVER_WIDTH / 2 - dock * 0.62f), Size(dock, dock)))
     }
     if (boatAt != null) {
@@ -640,7 +677,7 @@ internal fun androidx.compose.ui.graphics.drawscope.DrawScope.drawRiverside(
             drawSprite(JourneySprite.RiverBoat, Rect(Offset(p.x - boat / 2, p.y - boat * 0.72f), Size(boat, boat)))
         }
     }
-    if (over) return
+    if (bare) return
     rocks.forEach { (x, y, s) ->
         if (onWay(y)) return@forEach
         everyStretch(x) { wx ->

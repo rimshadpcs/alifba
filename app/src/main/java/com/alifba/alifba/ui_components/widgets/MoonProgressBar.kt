@@ -37,8 +37,8 @@ fun MoonProgressBar(
     modifier: Modifier = Modifier
 ) {
     val isTablet = LocalConfiguration.current.screenWidthDp > 600
-    val thumbSize = if (isTablet) 52.dp else 38.dp
-    val barHeight = if (isTablet) 20.dp else 14.dp
+    val thumbSize = if (isTablet) (41.6f * LessonTheme.scale()).dp else 38.dp
+    val barHeight = if (isTablet) (16 * LessonTheme.scale()).dp else 14.dp
     val clamped = progress.coerceIn(0f, 1f)
     val animatedProgress by animateFloatAsState(
         targetValue = clamped,

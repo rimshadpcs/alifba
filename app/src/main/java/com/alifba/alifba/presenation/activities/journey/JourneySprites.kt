@@ -13,6 +13,9 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
+import kotlin.math.roundToInt
 
 // Simple drawn shapes used by the interactions until the final sprite art arrives. Every sprite is
 // drawn inside a box from fractions of its width and height, and iOS's JourneySprites.swift uses
@@ -55,8 +58,16 @@ internal fun SpriteView(sprite: JourneySprite, width: Dp, height: Dp, modifier: 
     Canvas(modifier = modifier.size(width, height)) { drawSprite(sprite, Rect(Offset.Zero, size)) }
 }
 
-/** Draws [sprite] to fill [box]. */
+/** Draws [sprite] to fill [box]: its bundled picture when it has one (see [trailPictures]), else its drawing. */
 internal fun DrawScope.drawSprite(sprite: JourneySprite, box: Rect) {
+    // The cloak's corners are where its box's are, so it is stretched; every other picture keeps its shape
+    if (sprite == JourneySprite.Cloak) SpriteImages.file("seerah_cloak")?.let {
+        return drawImage(
+            it, dstOffset = IntOffset(box.left.roundToInt(), box.top.roundToInt()),
+            dstSize = IntSize(box.width.roundToInt().coerceAtLeast(1), box.height.roundToInt().coerceAtLeast(1))
+        )
+    }
+    trailPictures[sprite]?.let { SpriteImages.file(it) }?.let { return drawFitted(it, box) }
     val w = box.width
     val h = box.height
     fun at(x: Float, y: Float) = Offset(box.left + w * x, box.top + h * y)
@@ -1980,6 +1991,8 @@ internal const val FLOOD = "flood"
  * palm thatch and fronds once the pillars are up. The same numbers as iOS.
  */
 internal fun DrawScope.drawMasjidBuild(bricks: Int, ofBricks: Int, trunks: Int, ofTrunks: Int, box: Rect) {
+    // Made of its bundled pictures when they are all there; the shapes below are for when one is missing
+    if (drawMasjidPictures(bricks, ofBricks, trunks, ofTrunks, box)) return
     val w = box.width
     val h = box.height
     fun rect(x: Float, y: Float, rw: Float, rh: Float, color: Color, corner: Float = 0f) =
@@ -2052,6 +2065,8 @@ internal val DRAG_TOYS = setOf("scales", "chain", "anthill", "kaaba_build", "cam
  * The same on iOS (drawDragToy).
  */
 internal fun DrawScope.drawDragToy(toy: String, got: Int, wanted: Int, share: Float, box: Rect) {
+    // Made of its bundled pictures when they are all there; the shapes below are for when one is missing
+    if (drawToyPictures(toy, got, wanted, share, box)) return
     val w = box.width
     val h = box.height
     fun p(x: Float, y: Float) = Offset(box.left + w * x, box.top + h * y)

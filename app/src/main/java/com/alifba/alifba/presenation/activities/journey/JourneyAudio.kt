@@ -44,6 +44,9 @@ class JourneyAudio(
         }
     }
 
+    /** Whether something is being said, from the moment it is asked for until its last clip is over */
+    val isBusy get() = job?.isActive == true
+
     /** Called once when the first clips of the current sequence are over, however that happens */
     private var onMark: (() -> Unit)? = null
 

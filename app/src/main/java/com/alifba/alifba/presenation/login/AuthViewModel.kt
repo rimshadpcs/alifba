@@ -855,6 +855,11 @@ class AuthViewModel @Inject constructor(
             doc.reference.delete().await()
         }
 
+        // Each child's garden
+        for (doc in userRef.collection("gardens").get().await().documents) {
+            doc.reference.delete().await()
+        }
+
         val progressSnap = userRef.collection("progress").get().await()
         for (doc in progressSnap.documents) {
             doc.reference.delete().await()

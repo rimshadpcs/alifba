@@ -1,5 +1,8 @@
 package com.alifba.alifba.presenation.activities.journey
 
+import com.alifba.alifba.presenation.activities.ScenePictures
+import com.alifba.alifba.presenation.activities.scenes
+import com.alifba.alifba.presenation.activities.PictureVersions
 import android.app.Application
 import android.net.Uri
 import android.util.Log
@@ -134,10 +137,11 @@ class JourneyPlayerViewModel(application: Application) : AndroidViewModel(applic
             }
 
             audio = JourneyAudio(getApplication(), viewModelScope, journey.storagePath, journey.version) { storageUrl(journey, it) }
-            engine = JourneyEngine(journey, progress, startStop, startStep, ::handle)
+            val opened = JourneyEngine(journey, progress, startStop, startStep, ::handle)
+            engine = opened
             // Stamps earned before, or while there was no profile to keep them in, join the achievements now
             launch { achievements.award(progress.stamps) }
-            publish()
+            begin(opened)
         }
     }
 
@@ -150,8 +154,22 @@ class JourneyPlayerViewModel(application: Application) : AndroidViewModel(applic
         audio?.stop()
         spoken = ""
         audio = JourneyAudio(getApplication(), viewModelScope, run.journey.storagePath, run.journey.version) { storageUrl(run.journey, it) }
-        engine = JourneyEngine(run.journey, run.progress, null, null, ::handle)
+        val opened = JourneyEngine(run.journey, run.progress, null, null, ::handle)
+        engine = opened
+        // Its scene is usually in already, fetched as the kitchen opened
+        if (run.journey.isDiorama || opened.scene.isEmpty() || ScenePictures.inHand(getApplication(), storageUrl(run.journey, opened.scene))) publish()
+        else viewModelScope.launch { begin(opened) }
+    }
+
+    /** Shows the journey once its first scene is in, then fetches the scenes after it */
+    private suspend fun begin(opened: JourneyEngine) {
+        val journey = opened.journey
+        val context: Application = getApplication()
+        if (!journey.isDiorama && opened.scene.isNotEmpty()) ScenePictures.ready(context, listOf(storageUrl(journey, opened.scene)))
+        // Closed, or another journey opened, while waiting
+        if (engine !== opened) return
         publish()
+        if (!journey.isDiorama) ScenePictures.fetchAhead(context, journey.scenes(opened.state.stopIndex).map { storageUrl(journey, it) })
     }
 
     /** The run in hand when it is a journey made on the device; null for one loaded from Firestore */
@@ -312,7 +330,7 @@ class JourneyPlayerViewModel(application: Application) : AndroidViewModel(applic
             is JourneyEvent.StopCompleted -> track("stop_completed", "stop_id" to event.stopId)
             is JourneyEvent.StampEarned -> {
                 track("stamp_earned", "stamp" to event.stamp)
-                viewModelScope.launch { achievements.award(listOf(event.stamp)) }
+                viewModelScope.launch { achievements.award(listOf(event.stamp), engine?.journey?.parts?.firstOrNull { it.stamp == event.stamp }?.title) }
             }
             is JourneyEvent.VirtueEarned -> {
                 track("virtue_earned", "stop_id" to event.stopId, "virtue" to event.virtue)
@@ -337,18 +355,12 @@ class JourneyPlayerViewModel(application: Application) : AndroidViewModel(applic
     }
 
     /** Download address of a file of this journey (a scene image) in the Storage bucket. */
-    /** Download address of a stamp's picture (activities/badges/{stampId}.png in the Storage bucket). */
-    fun stampUrl(stampId: String): String {
-        val bucket = FirebaseApp.getInstance().options.storageBucket ?: "alifba-app.appspot.com"
-        return "https://firebasestorage.googleapis.com/v0/b/$bucket/o/${Uri.encode("activities/badges/$stampId.png")}?alt=media"
-    }
-
     fun storageUrl(journey: Journey, relativePath: String): String {
         val bucket = FirebaseApp.getInstance().options.storageBucket ?: "alifba-app.appspot.com"
         // A file shared between journeys is given by its full path in the bucket; a journey's own
         // is relative to its storage path
         val path = if (relativePath.startsWith("activities/")) relativePath else journey.storagePath + relativePath
-        return "https://firebasestorage.googleapis.com/v0/b/$bucket/o/${Uri.encode(path)}?alt=media"
+        return "https://firebasestorage.googleapis.com/v0/b/$bucket/o/${Uri.encode(path)}?alt=media${PictureVersions.suffix(path)}"
     }
 
     override fun onCleared() {

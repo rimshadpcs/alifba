@@ -5,6 +5,7 @@
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <!-- Saving a colouring picture to the photos (behind the parent gate); only Android 9 and older ask for this -->
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
@@ -21,6 +22,8 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Alifba"
         tools:targetApi="31">
+        <!-- Android 16 lets big tablets turn every app sideways. This keeps our own choice: upright, and sideways only in Activities. It stops working once we target API 37. -->
+        <property android:name="android.window.PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY" android:value="true" />
         <activity
             android:name=".presenation.main.MainActivity"
             android:exported="true"
@@ -34,6 +37,14 @@
             </intent-filter>
         </activity>
         <receiver android:name=".service.LessonReminderReceiver" />
+        <!-- Puts the daily reminder back after the phone restarts -->
+        <receiver
+            android:name=".service.LessonReminderBootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
         <receiver android:name=".service.SubscriptionTrialReminderReceiver" />
         <service
             android:name=".service.MyFirebaseMessagingService"
@@ -83,6 +94,11 @@
     <meta-data android:name="io.sentry.traces.sample-rate" android:value="1.0" />
     <!-- enable Sentry Logs -->
     <meta-data android:name="io.sentry.logs.enabled" android:value="true" />
+
+    <!-- Lets a grown-up share the page a child keeps at the end of the Write tab -->
+    <provider android:name=".presenation.write.WriteShareProvider" android:authorities="${applicationId}.share" android:exported="false" android:grantUriPermissions="true">
+        <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/write_share_paths" />
+    </provider>
 </application>
 
 </manifest>

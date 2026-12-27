@@ -1,6 +1,7 @@
 {
   "type": "safari",
   "version": 5,
+  "artVersion": 2,
   "premium": false,
   "storagePath": "activities/quran-zoo/v1/",
   "cardArt": "quran-zoo",

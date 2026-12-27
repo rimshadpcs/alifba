@@ -5,5 +5,18 @@
         <meta-data
             android:name="io.sentry.auto-init"
             android:value="false" />
+        <!-- Draws a finished garden and reports how smoothly: see the class for how to open it -->
+        <activity
+            android:name=".presenation.garden.GardenSpeedTestActivity"
+            android:exported="true"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar" />
+        <!-- The garden with made-up progress: see MyGardenDebugActivity -->
+        <activity
+            android:name="com.alifba.alifba.presenation.garden.MyGardenDebugActivity"
+            android:exported="true" />
+        <!-- The Write tab with made-up progress: see WriteDebugActivity -->
+        <activity
+            android:name="com.alifba.alifba.presenation.write.WriteDebugActivity"
+            android:exported="true" />
     </application>
 </manifest>

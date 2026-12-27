@@ -397,8 +397,3 @@ internal fun PaywallTrialStep(title: String, detail: String, marker: TimelineMar
 }
 
 
-private fun scaledDp(base: Int, scale: Float) = (base * scale).dp
-
-private fun scaledSp(base: Int, scale: Float) = (base * scale).sp
-
-private fun timelineItemGap(scale: Float) = if (scale > 1f) 10.dp else scaledDp(8, scale)

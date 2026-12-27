@@ -624,7 +624,7 @@ fun getAvatarDrawable(avatarName: String): Int {
         "Imamoth" -> R.drawable.imamoth
         "Khilafox" -> R.drawable.khilafox
         "Shukraf" -> R.drawable.shukraf
-        "Jannah Bee" -> R.drawable.jannahbee
+        "Jannah Bee", "Jannahbee" -> R.drawable.jannahbee
         "Qadragon" -> R.drawable.qadragon
         "Sabracorn" -> R.drawable.sabracorn
         "Sadiqling" -> R.drawable.sadiqling

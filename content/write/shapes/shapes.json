@@ -1,0 +1,226 @@
+[
+{
+"shape": "a pencil",
+"span": 412,
+"reach": [
+178,
+400
+]
+},
+{
+"shape": "a boat with a fish below",
+"span": 454,
+"reach": [
+442,
+418
+]
+},
+{
+"shape": "a boat with two birds above",
+"span": 454,
+"reach": [
+442,
+328
+]
+},
+{
+"shape": "a boat with three stars above",
+"span": 454,
+"reach": [
+442,
+384
+]
+},
+{
+"shape": "a dinosaur with an egg",
+"span": 368,
+"reach": [
+300,
+356
+]
+},
+{
+"shape": "a baby dinosaur",
+"span": 368,
+"reach": [
+300,
+356
+]
+},
+{
+"shape": "a dinosaur with a butterfly above",
+"span": 450,
+"reach": [
+300,
+438
+]
+},
+{
+"shape": "a sitting bear",
+"span": 256,
+"reach": [
+202,
+244
+]
+},
+{
+"shape": "a bear with a bee above",
+"span": 328,
+"reach": [
+202,
+316
+]
+},
+{
+"shape": "a leaping dolphin",
+"span": 396,
+"reach": [
+384,
+330
+]
+},
+{
+"shape": "a dolphin with a ball on top",
+"span": 420,
+"reach": [
+384,
+408
+]
+},
+{
+"shape": "a castle with a slide",
+"span": 490,
+"reach": [
+478,
+416
+]
+},
+{
+"shape": "a castle with three balloons",
+"span": 490,
+"reach": [
+478,
+418
+]
+},
+{
+"shape": "a rocket",
+"span": 498,
+"reach": [
+486,
+278
+]
+},
+{
+"shape": "a rocket with a planet above",
+"span": 498,
+"reach": [
+486,
+366
+]
+},
+{
+"shape": "a submarine",
+"span": 456,
+"reach": [
+444,
+404
+]
+},
+{
+"shape": "a submarine with the sun above",
+"span": 456,
+"reach": [
+444,
+404
+]
+},
+{
+"shape": "a winding road with a car",
+"span": 374,
+"reach": [
+334,
+362
+]
+},
+{
+"shape": "a winding road with a balloon above",
+"span": 454,
+"reach": [
+334,
+442
+]
+},
+{
+"shape": "a snail with a raindrop above",
+"span": 356,
+"reach": [
+344,
+338
+]
+},
+{
+"shape": "an ice cream with two cherries",
+"span": 454,
+"reach": [
+280,
+442
+]
+},
+{
+"shape": "a dinosaur with a caterpillar",
+"span": 390,
+"reach": [
+340,
+378
+]
+},
+{
+"shape": "a flamingo",
+"span": 516,
+"reach": [
+328,
+504
+]
+},
+{
+"shape": "a giraffe",
+"span": 382,
+"reach": [
+286,
+370
+]
+},
+{
+"shape": "a nest with a baby bird",
+"span": 348,
+"reach": [
+336,
+310
+]
+},
+{
+"shape": "a water drop",
+"span": 350,
+"reach": [
+244,
+338
+]
+},
+{
+"shape": "a tadpole",
+"span": 426,
+"reach": [
+414,
+324
+]
+},
+{
+"shape": "a swan with two eggs below",
+"span": 380,
+"reach": [
+366,
+368
+]
+}
+]
