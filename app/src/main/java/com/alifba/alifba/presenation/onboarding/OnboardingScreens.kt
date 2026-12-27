@@ -1322,7 +1322,10 @@ private fun FillBlankQuestion(
     val k = LessonTheme.scale()
     val pieces = (question.prompt ?: "").split("[ ______ ]")
     val before = pieces.firstOrNull().orEmpty().split(" ").filter { it.isNotBlank() }
-    val after = pieces.getOrNull(1).orEmpty().split(" ").filter { it.isNotBlank() }
+    val rest = pieces.getOrNull(1).orEmpty().split(" ").filter { it.isNotBlank() }
+    // A full stop right after the blank stays on the blank's line instead of wrapping alone
+    val stop = rest.firstOrNull()?.takeIf { word -> word.none { it.isLetterOrDigit() } }
+    val after = if (stop == null) rest else rest.drop(1)
     val rowHeight = (46 * k).dp
     val blankState = when {
         checked == null -> AnswerState.Selected
@@ -1344,42 +1347,45 @@ private fun FillBlankQuestion(
                     }
                 }
                 before.forEach { Word(it) }
-                if (selected != null) {
-                    // The chosen chip sits in the sentence; tap it to take it back
-                    Box(
-                        modifier = Modifier
-                            .height(rowHeight)
-                            .clip(RoundedCornerShape(14.dp))
-                            .background(
-                                when (blankState) {
-                                    AnswerState.Correct -> LessonTheme.correctTint
-                                    AnswerState.Wrong -> LessonTheme.wrongTint
-                                    else -> LessonTheme.sky
-                                }
-                            )
-                            .border(2.dp, blankState.border, RoundedCornerShape(14.dp))
-                            .clickable(enabled = checked == null) { onSelected(null) }
-                            .padding(horizontal = 14.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = selected,
-                            style = LessonTheme.question().copy(fontSize = (27 * k).sp, color = blankState.text)
-                        )
-                    }
-                } else {
-                    Box(
-                        modifier = Modifier.height(rowHeight).width((100 * k).dp),
-                        contentAlignment = Alignment.Center
-                    ) {
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    if (selected != null) {
+                        // The chosen chip sits in the sentence; tap it to take it back
                         Box(
                             modifier = Modifier
-                                .offset(y = (13 * k).dp)
-                                .fillMaxWidth()
-                                .height(4.dp)
-                                .background(LessonTheme.blankLine, RoundedCornerShape(2.dp))
-                        )
+                                .height(rowHeight)
+                                .clip(RoundedCornerShape(14.dp))
+                                .background(
+                                    when (blankState) {
+                                        AnswerState.Correct -> LessonTheme.correctTint
+                                        AnswerState.Wrong -> LessonTheme.wrongTint
+                                        else -> LessonTheme.sky
+                                    }
+                                )
+                                .border(2.dp, blankState.border, RoundedCornerShape(14.dp))
+                                .clickable(enabled = checked == null) { onSelected(null) }
+                                .padding(horizontal = 14.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = selected,
+                                style = LessonTheme.question().copy(fontSize = (27 * k).sp, color = blankState.text)
+                            )
+                        }
+                    } else {
+                        Box(
+                            modifier = Modifier.height(rowHeight).width((100 * k).dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .offset(y = (13 * k).dp)
+                                    .fillMaxWidth()
+                                    .height(4.dp)
+                                    .background(LessonTheme.blankLine, RoundedCornerShape(2.dp))
+                            )
+                        }
                     }
+                    stop?.let { Word(it) }
                 }
                 after.forEach { Word(it) }
             }

@@ -322,7 +322,7 @@ private fun PremiumCard(isPremium: Boolean, k: Float, onSeePlans: () -> Unit) {
                         }
                         Text(
                             text = feature,
-                            style = LessonTheme.answer().copy(fontSize = (19 * k).sp),
+                            style = LessonTheme.answer().copy(fontSize = (19 * k).sp, textAlign = TextAlign.Start),
                             modifier = Modifier.weight(1f)
                         )
                     }

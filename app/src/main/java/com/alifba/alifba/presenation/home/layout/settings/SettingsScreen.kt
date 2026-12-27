@@ -332,7 +332,7 @@ fun SettingsRow(
 
         Text(
             text = title,
-            style = LessonTheme.answer().copy(fontSize = (19 * k).sp),
+            style = LessonTheme.answer().copy(fontSize = (19 * k).sp, textAlign = TextAlign.Start),
             modifier = Modifier.weight(1f)
         )
 
